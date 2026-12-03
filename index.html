@@ -25,7 +25,7 @@
   <p class="lock-kicker">Bread Café · 准备中</p>
   <h1 class="lock-title">面包还在烤哦</h1>
   <p class="lock-sub">北京时间 12 月 5 日 00:00 准时开门</p>
-  <div class="countdown" id="countdown">
+  <div class="countdown">
     <div><b data-u="d">0</b><span>天</span></div>
     <div><b data-u="h">00</b><span>时</span></div>
     <div><b data-u="m">00</b><span>分</span></div>
@@ -44,48 +44,35 @@
   <p class="hint pulse">轻点木门，推门进去</p>
 </div>
 
-<!-- ============ NPC 对话 ============ -->
-<div id="intro" class="screen intro" hidden>
-  <div class="intro-bg"></div>
-  <img class="npc" id="npc" src="assets/img/npc_default.webp" alt="小面包 NPC">
-  <div class="dialog" id="dialog">
-    <div class="dialog-name">小面包 · 店长 NPC</div>
-    <p class="dialog-text" id="dialogText"></p>
-    <span class="dialog-next">▼</span>
-  </div>
-  <button class="skip" id="skipIntro">跳过</button>
-</div>
-
-<!-- ============ 主体 ============ -->
-<main id="main" hidden>
+<!-- ============ 主体：一章一章 ============ -->
+<div id="app" hidden>
+  <nav class="progress" id="progress" aria-label="进度"></nav>
   <button class="music" id="musicBtn" aria-label="音乐开关"><span></span><span></span><span></span></button>
 
-  <header class="hero">
-    <p class="kicker">2026 · 12 · 05</p>
-    <h1 class="hero-title">生日快乐<br><span id="heroName">小面包</span></h1>
-    <p class="hero-sub">Bread Café 今日只为你一个人营业</p>
-  </header>
-
-  <!-- 原型档案 -->
-  <section class="sec profile reveal">
-    <h2 class="sec-title"><i>01</i>店长原型档案</h2>
-    <div class="file-card">
-      <div class="file-photo"><img src="assets/img/model.webp" alt="咖啡馆里的小面包 NPC 模型" loading="lazy"></div>
+  <!-- 1 档案 -->
+  <section class="stage" id="ch-profile">
+    <div class="file">
+      <div class="file-head step">
+        <span class="file-tag">CONFIDENTIAL</span>
+        <h2>Bread Café · 店长档案</h2>
+      </div>
+      <div class="file-photo step from-left"><img src="assets/img/model.webp" alt="咖啡馆里的小面包 NPC"></div>
       <dl class="file-info">
-        <div><dt>角色</dt><dd>小面包</dd></div>
-        <div><dt>职业</dt><dd>Bread Café 店长 NPC</dd></div>
-        <div><dt>标志物</dt><dd>吐司发卡 · 小熊挂件</dd></div>
-        <div><dt>生日</dt><dd>12 月 5 日</dd></div>
-        <div><dt>原型</dt><dd class="stamp">就是你</dd></div>
+        <div class="step"><dt>角色</dt><dd>小面包</dd></div>
+        <div class="step"><dt>职业</dt><dd>Bread Café 店长 NPC</dd></div>
+        <div class="step"><dt>标志物</dt><dd>吐司发卡 · 吐司项链 · 小熊挂件</dd></div>
+        <div class="step"><dt>生日</dt><dd>12 月 5 日</dd></div>
+        <div class="step"><dt>原型</dt><dd>？？？</dd></div>
       </dl>
+      <div class="stamp" id="stamp">就是你</div>
+      <p class="file-note step">咖啡馆里那个会说“欢迎光临”的店长，从帽子上的吐司到腰上的小熊，都是照着你画的。</p>
     </div>
-    <p class="note">咖啡馆里那个会说“欢迎光临”的店长，从帽子上的吐司到腰上的小熊，都是照着你画的。</p>
+    <button class="next-btn" hidden>下一站 →</button>
   </section>
 
-  <!-- 蛋糕 -->
-  <section class="sec cake-sec reveal" id="cakeSec">
-    <h2 class="sec-title"><i>02</i>生日蛋糕</h2>
-    <p class="sec-sub" id="cakeHint">先许个愿，再对着麦克风吹一口气<br>（不想开麦就直接点蜡烛）</p>
+  <!-- 2 蛋糕 -->
+  <section class="stage" id="ch-cake">
+    <p class="stage-hint step" id="cakeHint">先闭上眼睛许个愿……</p>
     <div class="cake-stage">
       <div class="cake" id="cake">
         <div class="candles" id="candles"></div>
@@ -94,23 +81,23 @@
         <div class="plate"></div>
       </div>
     </div>
-    <div class="cake-actions">
-      <button class="btn" id="micBtn">🎤 用麦克风吹蜡烛</button>
-      <button class="btn ghost" id="relightBtn" hidden>再点一次蜡烛</button>
+    <div class="cake-actions step" id="cakeActions">
+      <button class="btn" id="micBtn">🎤 对着麦克风吹蜡烛</button>
+      <p class="tiny">不想开麦也可以直接点蜡烛</p>
     </div>
     <div class="wish" id="wishBox" hidden>
       <p class="wish-title">🎉 生日快乐！</p>
-      <p class="wish-sub">刚刚许的愿望可以写在这里。<br>放心，它只会留在你的手机里，谁也看不到。</p>
+      <p class="wish-sub">刚刚许的愿望可以写在这里。<br>它只会留在你的手机里，谁也看不到。</p>
       <textarea id="wishInput" rows="2" maxlength="80" placeholder="悄悄写下来……"></textarea>
-      <button class="btn small" id="wishSave">收好</button>
+      <button class="btn small ghost" id="wishSave">收好</button>
       <p class="wish-saved" id="wishSaved" hidden>愿望已经放进烤箱里了，等它慢慢发酵 ✨</p>
     </div>
+    <button class="next-btn" hidden>下一站 →</button>
   </section>
 
-  <!-- 信 -->
-  <section class="sec letter-sec reveal">
-    <h2 class="sec-title"><i>03</i>一封信</h2>
-    <p class="sec-sub">点一下吐司火漆，拆开它</p>
+  <!-- 3 信 -->
+  <section class="stage" id="ch-letter">
+    <p class="stage-hint step">有一封寄给你的信</p>
     <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="拆开信封">
       <div class="env-back"></div>
       <div class="env-paper"><span></span><span></span><span></span></div>
@@ -118,47 +105,52 @@
       <div class="env-flap"></div>
       <div class="env-seal">🍞</div>
       <div class="env-to">To: <span id="envTo">小面包</span></div>
+      <div class="env-stamp">BREAD<br>CAFÉ</div>
     </div>
+    <p class="hint pulse step" id="envHint">点一下吐司火漆，拆开它</p>
+    <button class="next-btn" hidden>下一站 →</button>
   </section>
 
-  <!-- 插图 -->
-  <section class="sec gallery-sec reveal">
-    <h2 class="sec-title"><i>04</i>小面包的生日日记</h2>
-    <p class="sec-sub">左右滑一滑</p>
-    <div class="carousel" id="carousel"></div>
-    <div class="dots" id="dots"></div>
+  <!-- 4 日记 -->
+  <section class="stage" id="ch-diary">
+    <div class="diary-head step"><h2>小面包的生日日记</h2><span id="diaryCount">1 / 4</span></div>
+    <div class="diary" id="diary"></div>
+    <button class="btn ghost step" id="diaryNext">翻到下一页 ›</button>
+    <button class="next-btn" hidden>下一站 →</button>
   </section>
 
-  <!-- 卡包 -->
-  <section class="sec gacha-sec reveal">
-    <h2 class="sec-title"><i>05</i>生日限定卡包</h2>
-    <p class="sec-sub">共 2 包 · 10 张生日券 · 隐藏款概率 <b>千亿分之一</b></p>
-    <div class="gacha" id="gacha">
-      <div class="pack" id="pack" role="button" tabindex="0" aria-label="撕开卡包">
-        <div class="pack-top"></div>
-        <div class="pack-body">
-          <span class="pack-logo">🍞</span>
-          <span class="pack-name">Bread Café<br>生日限定</span>
-          <span class="pack-count" id="packCount">第 1 / 2 包</span>
-        </div>
-        <div class="pack-shine"></div>
+  <!-- 5 卡包 -->
+  <section class="stage dark" id="ch-gacha">
+    <div class="gacha-head step">
+      <h2>生日限定卡包</h2>
+      <p>共 2 包 · 10 张生日券 · 隐藏款概率 <b>千亿分之一</b></p>
+    </div>
+    <div class="pack step" id="pack" role="button" tabindex="0" aria-label="撕开卡包">
+      <div class="pack-top"></div>
+      <div class="pack-body">
+        <span class="pack-logo">🍞</span>
+        <span class="pack-name">Bread Café<br>生日限定</span>
+        <span class="pack-count" id="packCount">第 1 / 2 包</span>
       </div>
-      <p class="hint pulse" id="packHint">点击卡包，撕开它</p>
-      <div class="draw" id="draw" hidden></div>
-      <div class="gacha-actions">
-        <button class="btn" id="nextPack" hidden>再开一包</button>
-        <button class="btn ghost" id="albumBtn" hidden>查看我的券册</button>
-      </div>
+      <div class="pack-shine"></div>
+    </div>
+    <p class="hint pulse" id="packHint">点击卡包，撕开它</p>
+    <div class="draw" id="draw" hidden></div>
+    <p class="hint" id="flipHint" hidden>一张一张翻开它们</p>
+    <div class="gacha-actions">
+      <button class="btn gold" id="nextPack" hidden>再开一包</button>
+      <button class="btn ghost-dark" id="albumBtn" hidden>查看我的券册</button>
     </div>
     <p class="fine">兑换方式：截图发给 <span class="fromName">叮当</span>，长期有效。</p>
+    <button class="next-btn" hidden>下一站 →</button>
   </section>
 
-  <!-- 合照 -->
-  <section class="sec photo-sec reveal">
-    <h2 class="sec-title"><i>06</i>我们的存档</h2>
+  <!-- 6 存档 -->
+  <section class="stage" id="ch-photos">
+    <p class="stage-hint step">轻点照片，让它慢慢显影</p>
     <div class="photos" id="photos"></div>
-    <div class="tbc">
-      <div class="polaroid locked">
+    <div class="tbc" id="tbc" hidden>
+      <div class="polaroid locked drop">
         <div class="ph-lock">
           <span class="lock-ico">🔒</span>
           <span>2027.12.05</span>
@@ -166,29 +158,47 @@
         </div>
         <p>下一张，留给明年</p>
       </div>
-      <p class="tbc-text">未完待续……</p>
-      <p class="tbc-sub">2027 的生日，我们再来更新这一页</p>
+      <p class="tbc-text" id="tbcText"></p>
+      <p class="tbc-sub step">2027 的生日，我们再来更新这一页</p>
     </div>
+    <button class="next-btn" hidden>去领最后的礼物 →</button>
   </section>
 
-  <!-- 海报 -->
-  <section class="sec poster-sec reveal">
-    <h2 class="sec-title"><i>07</i>带走一张生日海报</h2>
-    <p class="sec-sub">生成后长按图片保存，可以当壁纸</p>
-    <button class="btn" id="posterBtn">生成我的生日海报</button>
-    <div class="poster-out" id="posterOut" hidden>
-      <img id="posterImg" alt="生日海报">
-      <a class="btn small ghost" id="posterDl" download="小面包生日海报.png">下载图片</a>
+  <!-- 7 终章 -->
+  <section class="stage" id="ch-end">
+    <h1 class="end-title" id="endTitle"></h1>
+    <p class="end-sub step">HAPPY BIRTHDAY · 2026.12.05</p>
+    <div class="printer step" id="printer">
+      <div class="printer-slot"><span>Bread Café 照相馆</span></div>
+      <div class="printer-paper" id="printerPaper"><img id="posterImg" alt="生日海报"></div>
+    </div>
+    <p class="tiny step" id="posterTip">长按海报保存，可以当手机壁纸</p>
+    <div class="end-actions step">
+      <a class="btn small ghost" id="posterDl" download="小面包生日海报.png">下载海报</a>
+      <button class="btn small" id="creditsBtn">播放制作名单</button>
     </div>
   </section>
+</div>
 
-  <footer class="foot">
-    <p>Bread Café · 今日营业结束，谢谢光临</p>
-    <p class="credit">背景音乐：“BossaBossa” Kevin MacLeod (incompetech.com)，CC BY 4.0</p>
-  </footer>
-</main>
+<!-- 章节标题卡 -->
+<div class="titlecard" id="titlecard" hidden><small id="tcNo"></small><h2 id="tcName"></h2><span id="tcIcon"></span></div>
 
-<!-- 信纸展开 -->
+<!-- 转场 -->
+<div class="iris" id="iris"><span>🍞</span></div>
+
+<!-- NPC 对话 -->
+<div class="talk" id="talk" hidden>
+  <div class="talk-bg"></div>
+  <img class="npc" id="npc" src="assets/img/npc_default.webp" alt="小面包 NPC">
+  <div class="dialog">
+    <div class="dialog-name">小面包 · 店长 NPC</div>
+    <p class="dialog-text" id="dialogText"></p>
+    <span class="dialog-next">▼</span>
+  </div>
+  <button class="skip" id="skipTalk">跳过</button>
+</div>
+
+<!-- 信纸 -->
 <div class="overlay" id="letterOverlay" hidden>
   <article class="paper" id="paper">
     <p class="greet" id="letterGreet"></p>
@@ -196,7 +206,7 @@
     <p class="sign" id="letterSign"></p>
     <p class="ldate" id="letterDate"></p>
   </article>
-  <button class="btn small close-letter" id="closeLetter">把信折好</button>
+  <button class="btn small close-letter" id="closeLetter" hidden>把信折好</button>
 </div>
 
 <!-- 大图 -->
@@ -209,6 +219,12 @@
     <div class="album-grid" id="albumGrid"></div>
     <button class="btn small" id="closeAlbum">合上</button>
   </div>
+</div>
+
+<!-- 片尾 -->
+<div class="credits" id="credits" hidden>
+  <div class="roll" id="roll"></div>
+  <button class="skip" id="skipCredits">跳过</button>
 </div>
 
 <canvas id="confetti"></canvas>
