@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小面包生日快乐</title>
+<meta name="description" content="Bread Café 今日特别营业">
+<meta name="theme-color" content="#f6ecdc">
+<meta property="og:title" content="Bread Café · 今日特别营业">
+<meta property="og:description" content="有一份为你准备的生日礼物">
+<meta property="og:image" content="assets/img/ill6_poster.webp">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍞</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Long+Cang&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ 倒计时锁 ============ -->
+<div id="lock" class="screen lock" hidden>
+  <div class="lock-oven">
+    <div class="oven-window"><div class="oven-bread"></div><div class="oven-glow"></div></div>
+  </div>
+  <p class="lock-kicker">Bread Café · 准备中</p>
+  <h1 class="lock-title">面包还在烤哦</h1>
+  <p class="lock-sub">北京时间 12 月 5 日 00:00 准时开门</p>
+  <div class="countdown" id="countdown">
+    <div><b data-u="d">0</b><span>天</span></div>
+    <div><b data-u="h">00</b><span>时</span></div>
+    <div><b data-u="m">00</b><span>分</span></div>
+    <div><b data-u="s">00</b><span>秒</span></div>
+  </div>
+</div>
+
+<!-- ============ 开门 ============ -->
+<div id="door" class="screen door" hidden>
+  <div class="awning"></div>
+  <div class="shop-sign">Bread Café</div>
+  <p class="door-kicker">今日特别营业 · 仅限一位客人</p>
+  <button class="door-btn" id="doorBtn" aria-label="推门进去">
+    <span class="door-panel"><span class="door-window"></span><span class="door-knob"></span><span class="door-plate">OPEN</span></span>
+  </button>
+  <p class="hint pulse">轻点木门，推门进去</p>
+</div>
+
+<!-- ============ NPC 对话 ============ -->
+<div id="intro" class="screen intro" hidden>
+  <div class="intro-bg"></div>
+  <img class="npc" id="npc" src="assets/img/npc_default.webp" alt="小面包 NPC">
+  <div class="dialog" id="dialog">
+    <div class="dialog-name">小面包 · 店长 NPC</div>
+    <p class="dialog-text" id="dialogText"></p>
+    <span class="dialog-next">▼</span>
+  </div>
+  <button class="skip" id="skipIntro">跳过</button>
+</div>
+
+<!-- ============ 主体 ============ -->
+<main id="main" hidden>
+  <button class="music" id="musicBtn" aria-label="音乐开关"><span></span><span></span><span></span></button>
+
+  <header class="hero">
+    <p class="kicker">2026 · 12 · 05</p>
+    <h1 class="hero-title">生日快乐<br><span id="heroName">小面包</span></h1>
+    <p class="hero-sub">Bread Café 今日只为你一个人营业</p>
+  </header>
+
+  <!-- 原型档案 -->
+  <section class="sec profile reveal">
+    <h2 class="sec-title"><i>01</i>店长原型档案</h2>
+    <div class="file-card">
+      <div class="file-photo"><img src="assets/img/model.webp" alt="咖啡馆里的小面包 NPC 模型" loading="lazy"></div>
+      <dl class="file-info">
+        <div><dt>角色</dt><dd>小面包</dd></div>
+        <div><dt>职业</dt><dd>Bread Café 店长 NPC</dd></div>
+        <div><dt>标志物</dt><dd>吐司发卡 · 小熊挂件</dd></div>
+        <div><dt>生日</dt><dd>12 月 5 日</dd></div>
+        <div><dt>原型</dt><dd class="stamp">就是你</dd></div>
+      </dl>
+    </div>
+    <p class="note">咖啡馆里那个会说“欢迎光临”的店长，从帽子上的吐司到腰上的小熊，都是照着你画的。</p>
+  </section>
+
+  <!-- 蛋糕 -->
+  <section class="sec cake-sec reveal" id="cakeSec">
+    <h2 class="sec-title"><i>02</i>生日蛋糕</h2>
+    <p class="sec-sub" id="cakeHint">先许个愿，再对着麦克风吹一口气<br>（不想开麦就直接点蜡烛）</p>
+    <div class="cake-stage">
+      <div class="cake" id="cake">
+        <div class="candles" id="candles"></div>
+        <div class="tier tier-top"><span class="cream"></span><span class="berries"></span></div>
+        <div class="tier tier-bottom"><span class="cream"></span><span class="minis"><i></i><i></i><i></i><i></i></span></div>
+        <div class="plate"></div>
+      </div>
+    </div>
+    <div class="cake-actions">
+      <button class="btn" id="micBtn">🎤 用麦克风吹蜡烛</button>
+      <button class="btn ghost" id="relightBtn" hidden>再点一次蜡烛</button>
+    </div>
+    <div class="wish" id="wishBox" hidden>
+      <p class="wish-title">🎉 生日快乐！</p>
+      <p class="wish-sub">刚刚许的愿望可以写在这里。<br>放心，它只会留在你的手机里，谁也看不到。</p>
+      <textarea id="wishInput" rows="2" maxlength="80" placeholder="悄悄写下来……"></textarea>
+      <button class="btn small" id="wishSave">收好</button>
+      <p class="wish-saved" id="wishSaved" hidden>愿望已经放进烤箱里了，等它慢慢发酵 ✨</p>
+    </div>
+  </section>
+
+  <!-- 信 -->
+  <section class="sec letter-sec reveal">
+    <h2 class="sec-title"><i>03</i>一封信</h2>
+    <p class="sec-sub">点一下吐司火漆，拆开它</p>
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="拆开信封">
+      <div class="env-back"></div>
+      <div class="env-paper"><span></span><span></span><span></span></div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="env-seal">🍞</div>
+      <div class="env-to">To: <span id="envTo">小面包</span></div>
+    </div>
+  </section>
+
+  <!-- 插图 -->
+  <section class="sec gallery-sec reveal">
+    <h2 class="sec-title"><i>04</i>小面包的生日日记</h2>
+    <p class="sec-sub">左右滑一滑</p>
+    <div class="carousel" id="carousel"></div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <!-- 卡包 -->
+  <section class="sec gacha-sec reveal">
+    <h2 class="sec-title"><i>05</i>生日限定卡包</h2>
+    <p class="sec-sub">共 2 包 · 10 张生日券 · 隐藏款概率 <b>千亿分之一</b></p>
+    <div class="gacha" id="gacha">
+      <div class="pack" id="pack" role="button" tabindex="0" aria-label="撕开卡包">
+        <div class="pack-top"></div>
+        <div class="pack-body">
+          <span class="pack-logo">🍞</span>
+          <span class="pack-name">Bread Café<br>生日限定</span>
+          <span class="pack-count" id="packCount">第 1 / 2 包</span>
+        </div>
+        <div class="pack-shine"></div>
+      </div>
+      <p class="hint pulse" id="packHint">点击卡包，撕开它</p>
+      <div class="draw" id="draw" hidden></div>
+      <div class="gacha-actions">
+        <button class="btn" id="nextPack" hidden>再开一包</button>
+        <button class="btn ghost" id="albumBtn" hidden>查看我的券册</button>
+      </div>
+    </div>
+    <p class="fine">兑换方式：截图发给 <span class="fromName">叮当</span>，长期有效。</p>
+  </section>
+
+  <!-- 合照 -->
+  <section class="sec photo-sec reveal">
+    <h2 class="sec-title"><i>06</i>我们的存档</h2>
+    <div class="photos" id="photos"></div>
+    <div class="tbc">
+      <div class="polaroid locked">
+        <div class="ph-lock">
+          <span class="lock-ico">🔒</span>
+          <span>2027.12.05</span>
+          <small id="nextBday">距离解锁还有 365 天</small>
+        </div>
+        <p>下一张，留给明年</p>
+      </div>
+      <p class="tbc-text">未完待续……</p>
+      <p class="tbc-sub">2027 的生日，我们再来更新这一页</p>
+    </div>
+  </section>
+
+  <!-- 海报 -->
+  <section class="sec poster-sec reveal">
+    <h2 class="sec-title"><i>07</i>带走一张生日海报</h2>
+    <p class="sec-sub">生成后长按图片保存，可以当壁纸</p>
+    <button class="btn" id="posterBtn">生成我的生日海报</button>
+    <div class="poster-out" id="posterOut" hidden>
+      <img id="posterImg" alt="生日海报">
+      <a class="btn small ghost" id="posterDl" download="小面包生日海报.png">下载图片</a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Bread Café · 今日营业结束，谢谢光临</p>
+    <p class="credit">背景音乐：“BossaBossa” Kevin MacLeod (incompetech.com)，CC BY 4.0</p>
+  </footer>
+</main>
+
+<!-- 信纸展开 -->
+<div class="overlay" id="letterOverlay" hidden>
+  <article class="paper" id="paper">
+    <p class="greet" id="letterGreet"></p>
+    <div id="letterBody"></div>
+    <p class="sign" id="letterSign"></p>
+    <p class="ldate" id="letterDate"></p>
+  </article>
+  <button class="btn small close-letter" id="closeLetter">把信折好</button>
+</div>
+
+<!-- 大图 -->
+<div class="overlay lightbox" id="lightbox" hidden><img id="lightImg" alt=""><p id="lightCap"></p></div>
+
+<!-- 券册 -->
+<div class="overlay" id="album" hidden>
+  <div class="album">
+    <h3>我的生日券册</h3>
+    <div class="album-grid" id="albumGrid"></div>
+    <button class="btn small" id="closeAlbum">合上</button>
+  </div>
+</div>
+
+<canvas id="confetti"></canvas>
+<audio id="bgm" src="assets/audio/bgm.mp3" loop preload="none"></audio>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
