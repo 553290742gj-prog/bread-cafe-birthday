@@ -684,7 +684,7 @@
       await Promise.all([
         document.fonts.load('900 100px "Noto Sans SC"', "生日快乐，" + G.toName + "千亿分之一的你"),
         document.fonts.load('300 60px "Noto Sans SC"', "MERRY CHRISTMAS & HAPPY BIRTHDAY"),
-        document.fonts.load('400 40px "Noto Sans SC"', "—— Bread Café 圣诞季特别营业八十亿人里，千亿分之一的你")
+        document.fonts.load('400 40px "Noto Sans SC"', "Bread Café 圣诞季特别营业八十亿人里，千亿分之一的你")
       ]);
     } catch (e) {}
     const W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H;
@@ -716,8 +716,8 @@
     // string lights
     const lt = await loadImg("assets/img/lights.webp"); x.drawImage(lt, -20, 0, W + 40, lt.height * (W + 40) / lt.width);
     x.textAlign = "center";
-    x.fillStyle = "#e8c67a"; x.font = '300 34px "Source Han Sans CN", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif'; x.letterSpacing = "6px";
-    x.fillText("MERRY CHRISTMAS & HAPPY BIRTHDAY", W / 2, 240); x.letterSpacing = "0px";
+    x.fillStyle = "#e8c67a"; x.font = '300 40px "Source Han Sans CN", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif'; x.letterSpacing = "14px";
+    x.fillText("HAPPY BIRTHDAY", W / 2 + 7, 240); x.letterSpacing = "0px";
     // 3D snow globe with the Tokyo illustration inside
     const gimg = await loadImg("assets/img/globe.webp"), img = await loadImg("assets/img/xmas_tokyo.webp");
     const gs = 760 / gimg.width, gx = (W - 760) / 2, gy = 320;
@@ -774,7 +774,9 @@
     x.fillStyle = "#d4d8ea"; x.font = '400 40px "Source Han Sans CN", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
     x.fillText("八十亿人里，千亿分之一的你", W / 2, 1710);
     x.fillStyle = "#e8c67a"; x.font = '400 32px "Source Han Sans CN", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
-    x.fillText("—— Bread Café 圣诞季特别营业", W / 2, 1790);
+    const ft = "Bread Café 圣诞季特别营业", fw = x.measureText(ft).width;
+    x.fillText(ft, W / 2, 1790);
+    x.fillRect(W / 2 - fw / 2 - 86, 1779, 66, 2); x.fillRect(W / 2 + fw / 2 + 20, 1779, 66, 2);
     x.fillStyle = "rgba(232,198,122,.6)"; x.font = '300 26px "Source Han Sans CN", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif'; x.letterSpacing = "8px";
     x.fillText("2026 · 12 · 05", W / 2, 1838); x.letterSpacing = "0px";
     return c.toDataURL("image/png");
