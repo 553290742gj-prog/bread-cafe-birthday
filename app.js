@@ -133,8 +133,8 @@
   /* ================= NPC talk ================= */
   const talkEl = $("#talk"), npcWrap = $("#npcWrap"), npc = $("#npc"), dlg = $("#dialogText");
   const FACES = ["default", "encouragement", "help", "listening", "wait", "not_ready", "restart"];
-  FACES.forEach(f => { const i = new Image(); i.src = `assets/img/npc_${f}.webp`; });
-  ["orn_r", "orn_g", "orn_y", "orn_r_s", "orn_g_s", "orn_y_s", "orn_off_s", "cake"].forEach(f => { const i = new Image(); i.src = `assets/img/${f}.webp`; });
+  // everything not needed for the first screen: fetched quietly after the loader finishes
+  const WARM = [...FACES.map(f => `npc_${f}`), "orn_r", "orn_g", "orn_y", "orn_r_s", "orn_g_s", "orn_y_s", "orn_off_s", "cake", "envelope", "giftbox", "cardback", "xmas_tokyo"].map(f => `assets/img/${f}.webp`);
   function talk(lines, solid = false) {
     return new Promise(resolve => {
       if (!lines || !lines.length) return resolve();
@@ -803,7 +803,7 @@
   });
 
   /* ================= flow: lock → door → intro → chapters ================= */
-  const unlockAt = new Date(G.unlockAt).getTime();
+  const unlockAt = params.has("t") ? Date.now() + (+params.get("t") || 12) * 1000 : new Date(G.unlockAt).getTime(); // ?t=12 rehearses the midnight moment
   function show(id) { ["lock", "door"].forEach(s => $("#" + s).hidden = s !== id); }
   /* 3D snow globe on the lock screen: drag / tilt to look around, tap to shake the snow */
   function startGlobe() {
@@ -867,8 +867,12 @@
     const els = { d: $('[data-u="d"]'), h: $('[data-u="h"]'), m: $('[data-u="m"]'), s: $('[data-u="s"]') };
     const tick = () => {
       const left = unlockAt - Date.now();
-      if (left <= 0) { clearInterval(iv); startDoor(); return; }
+      if (left <= 0) { clearInterval(iv); midnight(); return; }
       const s = Math.floor(left / 1000);
+      if (s < 10 && s > 0) {  // last seconds: big centre digits, matching the cells
+        const big = $("#finalCount"); big.hidden = false; $("#lock").classList.add("final");
+        const v = String(s); if (big.textContent !== v) { big.textContent = v; big.classList.remove("go"); void big.offsetWidth; big.classList.add("go"); try { tone(s === 1 ? 1320 : 880, now(), .25, "sine", .12); } catch (e) {} buzz(15); }
+      }
       const set = (el, v) => { if (el.textContent !== v) { el.textContent = v; el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); } };
       set(els.d, String(Math.floor(s / 86400)));
       set(els.h, String(Math.floor(s % 86400 / 3600)).padStart(2, "0"));
@@ -879,6 +883,37 @@
       $("#bakePct").textContent = pct.toFixed(pct < 99 ? 0 : 1) + "%";
     };
     const iv = setInterval(tick, 1000); tick();
+  }
+  /* the moment it turns midnight: fireworks + greeting, then the door */
+  async function midnight() {
+    $("#finalCount").hidden = true;
+    const o = $("#midnight"); o.hidden = false;
+    try { ac().resume(); sfx.bell(); setTimeout(() => sfx.chime(), 600); } catch (e) {}
+    buzz([30, 60, 30, 60, 80]);
+    const cv = $("#fwCv"), x = cv.getContext("2d"), D = Math.min(devicePixelRatio || 1, 2);
+    const W = cv.width = innerWidth * D, H = cv.height = innerHeight * D;
+    const parts = [], cols = ["#f2c45a", "#e2434f", "#3fae7c", "#ffffff", "#ffb3c1", "#7ad0ff"];
+    const burst = () => {
+      const bx = W * (.15 + Math.random() * .7), by = H * (.12 + Math.random() * .38), c = cols[Math.floor(Math.random() * cols.length)];
+      for (let i = 0; i < 70; i++) { const a = Math.random() * 6.283, sp = (1.5 + Math.random() * 4.5) * D; parts.push({ x: bx, y: by, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 60 + Math.random() * 40, c }); }
+      try { tone(180 + Math.random() * 120, now(), .3, "triangle", .05); } catch (e) {}
+    };
+    let t = 0, run = true;
+    const loop = () => {
+      if (!run) return;
+      x.globalCompositeOperation = "destination-out"; x.fillStyle = "rgba(0,0,0,.22)"; x.fillRect(0, 0, W, H); x.globalCompositeOperation = "lighter";
+      if (t % 28 === 0 && t < 260) burst(); t++;
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const p = parts[i]; p.vx *= .975; p.vy = p.vy * .975 + .05 * D; p.x += p.vx; p.y += p.vy; p.life--;
+        if (p.life <= 0) { parts.splice(i, 1); continue; }
+        x.globalAlpha = Math.min(1, p.life / 40); x.fillStyle = p.c; x.beginPath(); x.arc(p.x, p.y, 2.2 * D, 0, 6.283); x.fill();
+      }
+      x.globalAlpha = 1; requestAnimationFrame(loop);
+    };
+    burst(); loop();
+    await sleep(5200);
+    o.classList.add("bye"); await sleep(700); run = false; o.hidden = true;
+    startDoor();
   }
   function startDoor() {
     show("door");
@@ -899,5 +934,18 @@
     }, { once: true });
   }
   paintProgress();
-  if (!preview && Date.now() < unlockAt) startLock(); else startDoor();
+  /* loader: fetch what the first screens need (with progress), then warm the rest in the background */
+  (async () => {
+    const locked = !preview && Date.now() < unlockAt;
+    const first = ["globe", "lights", "cafe_bg", "holly", "xmas_street", "npc_default"].map(f => `assets/img/${f}.webp`);
+    let done = 0;
+    const tick = () => { const p = Math.round(++done / first.length * 100); $("#ldFill").style.width = p + "%"; $("#ldPct").textContent = p + "%"; };
+    const one = src => new Promise(res => { const i = new Image(); i.onload = i.onerror = () => { tick(); res(); }; i.src = src; });
+    await Promise.race([Promise.all(first.map(one)), sleep(9000)]);
+    await sleep(250);
+    const ld = $("#loader"); ld.classList.add("bye"); setTimeout(() => ld.remove(), 700);
+    if (locked) startLock(); else startDoor();
+    const rest = [...new Set([...WARM, ...G.illustrations.map(i => i.src), ...G.photos.map(p => p.src), ...G.cards.filter(c => c.img).map(c => c.img)])];
+    for (const src of rest) await new Promise(res => { const i = new Image(); i.onload = i.onerror = res; i.src = src; });
+  })();
 })();

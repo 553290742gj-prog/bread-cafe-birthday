@@ -6,9 +6,16 @@
 <title>小面包生日快乐</title>
 <meta name="description" content="Bread Café · 圣诞季特别营业">
 <meta name="theme-color" content="#141b33">
-<meta property="og:title" content="Bread Café · 圣诞季特别营业">
-<meta property="og:description" content="有一份为你准备的生日礼物">
-<meta property="og:image" content="assets/img/xmas_street.webp">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bread Café">
+<meta property="og:url" content="https://553290742gj-prog.github.io/bread-cafe-birthday/">
+<meta property="og:title" content="小面包，生日快乐 · Bread Café 圣诞季特别营业">
+<meta property="og:description" content="有一份为你准备的生日礼物，点开看看吧">
+<meta property="og:image" content="https://553290742gj-prog.github.io/bread-cafe-birthday/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://553290742gj-prog.github.io/bread-cafe-birthday/assets/img/share.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,6 +23,14 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="bg-cafe">
+
+<!-- 加载 -->
+<div id="loader" class="loader">
+  <div class="ld-bread">🍞</div>
+  <p class="ld-t">面包出炉中…</p>
+  <div class="ld-bar"><i id="ldFill"></i></div>
+  <small id="ldPct">0%</small>
+</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -56,6 +71,18 @@
   <div class="bake"><div class="bake-bar"><i id="bakeFill"></i><b id="bakeBread">🍞</b></div><p>烤制进度 <span id="bakePct">0%</span> · 出炉时间 00:00</p></div>
   <p class="script lock-script">see you at midnight</p>
   <p class="tiny">轻点水晶球摇一摇 · 按住拖动可以转着看</p>
+  <div class="final-count" id="finalCount" hidden></div>
+</div>
+
+<!-- ============ 零点那一刻 ============ -->
+<div id="midnight" class="midnight" hidden>
+  <canvas id="fwCv"></canvas>
+  <div class="mn-text">
+    <p class="kicker">00 : 00 · 12.05</p>
+    <h1>生日快乐</h1>
+    <h2>小面包</h2>
+    <p class="mn-sub">面包出炉啦，店门为你打开了</p>
+  </div>
 </div>
 
 <!-- ============ 开门 ============ -->
