@@ -200,7 +200,7 @@
     busy = true;
     const iris = $("#iris");
     iris.classList.add("cover"); sfx.whoosh();
-    await sleep(470);
+    await sleep(800);
     $$(".stage").forEach(s => s.classList.remove("active"));
     const st = stageOf(i);
     st.classList.add("active");
@@ -216,7 +216,7 @@
       tc.hidden = false; restartAnim(tc);
       $$("#tcIcon, #tcNo, #tcName, #tcSub, #titlecard .line").forEach(restartAnim);
       sfx.jingle();
-      await sleep(1650);
+      await sleep(2550);
       tc.hidden = true;
     } else await sleep(300);
     busy = false;
@@ -693,6 +693,23 @@
     let g = x.createRadialGradient(W / 2, 0, 50, W / 2, 300, 1500);
     g.addColorStop(0, "#2a3a6e"); g.addColorStop(.55, "#141b33"); g.addColorStop(1, "#0c1124");
     x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const [cafe, ornR, ornG, ornY, gift, holly] = await Promise.all(["cafe_bg", "orn_r", "orn_g", "orn_y", "giftbox", "holly"].map(n => loadImg(`assets/img/${n}.webp`).catch(() => null)));
+    // blurred cafe interior under the night tint
+    if (cafe) {
+      const cs = Math.max(W / cafe.width, H / cafe.height);
+      x.save(); x.filter = "blur(6px)"; x.globalAlpha = .38; x.drawImage(cafe, (W - cafe.width * cs) / 2, (H - cafe.height * cs) / 2, cafe.width * cs, cafe.height * cs); x.restore();
+      g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "rgba(20,28,60,.55)"); g.addColorStop(.45, "rgba(16,22,48,.35)"); g.addColorStop(.68, "rgba(12,16,36,.75)"); g.addColorStop(1, "rgba(10,13,30,.95)");
+      x.fillStyle = g; x.fillRect(0, 0, W, H);
+    }
+    // warm bokeh
+    for (let i = 0; i < 26; i++) {
+      const bx = Math.random() * W, by = 200 + Math.random() * 1100, br = 14 + Math.random() * 40, hue = ["255,200,120", "255,140,110", "150,220,170", "255,225,160"][i % 4];
+      const bg = x.createRadialGradient(bx, by, 0, bx, by, br); bg.addColorStop(0, `rgba(${hue},.35)`); bg.addColorStop(1, `rgba(${hue},0)`);
+      x.fillStyle = bg; x.beginPath(); x.arc(bx, by, br, 0, 6.283); x.fill();
+    }
+    // gold double frame
+    x.strokeStyle = "rgba(232,198,122,.75)"; x.lineWidth = 3; rr(x, 34, 34, W - 68, H - 68, 28); x.stroke();
+    x.strokeStyle = "rgba(232,198,122,.35)"; x.lineWidth = 1.5; rr(x, 48, 48, W - 96, H - 96, 20); x.stroke();
     // snow
     for (let i = 0; i < 160; i++) { x.globalAlpha = .25 + Math.random() * .6; x.fillStyle = "#fff"; x.beginPath(); x.arc(Math.random() * W, Math.random() * H, 1.5 + Math.random() * 4, 0, 6.283); x.fill(); }
     x.globalAlpha = 1;
@@ -728,16 +745,41 @@
     x.fillStyle = g; x.fillRect(cxp - R, cyp - R, 2 * R, 2 * R);
     x.restore();
     x.strokeStyle = "rgba(255,255,255,.35)"; x.lineWidth = 4; x.beginPath(); x.arc(cxp, cyp, R - 2, 0, 6.283); x.stroke();
+    // snowy ground under the globe
+    const baseB = gy + gimg.height * gs - 40;
+    g = x.createRadialGradient(W / 2, baseB, 20, W / 2, baseB, 470); g.addColorStop(0, "rgba(235,242,255,.55)"); g.addColorStop(.5, "rgba(220,230,255,.18)"); g.addColorStop(1, "rgba(220,230,255,0)");
+    x.save(); x.translate(0, baseB); x.scale(1, .16); x.translate(0, -baseB); x.fillStyle = g; x.fillRect(0, baseB - 470, W, 940); x.restore();
+    // hanging baubles beside the globe
+    const hang = (im, hx, len, w) => {
+      if (!im) return; const h = im.height * w / im.width;
+      x.strokeStyle = "rgba(232,198,122,.7)"; x.lineWidth = 2; x.beginPath(); x.moveTo(hx, 70); x.lineTo(hx, 70 + len); x.stroke();
+      x.save(); x.shadowColor = "rgba(0,0,0,.45)"; x.shadowBlur = 24; x.shadowOffsetY = 10; x.drawImage(im, hx - w / 2, 70 + len - 6, w, h); x.restore();
+    };
+    hang(ornR, 105, 330, 104); hang(ornG, 985, 420, 96); hang(ornY, 190, 520, 74); hang(ornY, 900, 280, 70);
+    // gift box + holly by the base
+    if (gift) { const gw = 200, gh = gift.height * gw / gift.width; x.save(); x.shadowColor = "rgba(0,0,0,.5)"; x.shadowBlur = 30; x.shadowOffsetY = 12; x.drawImage(gift, 80, baseB + 10 - gh, gw, gh); x.restore(); }
+    if (holly) { x.save(); x.translate(905, baseB - 50); x.rotate(.35); x.drawImage(holly, -85, -85, 170, 170); x.restore(); }
+    // gold sparkles
+    const spark = (sx, sy, r) => {
+      x.save(); x.translate(sx, sy); x.fillStyle = "#ffe7a6"; x.shadowColor = "rgba(255,215,130,.9)"; x.shadowBlur = 18;
+      x.beginPath(); for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, rad = k % 2 ? r * .22 : r; x.lineTo(Math.cos(a) * rad, Math.sin(a) * rad); } x.closePath(); x.fill(); x.restore();
+    };
+    [[230, 420, 22], [850, 380, 28], [300, 860, 16], [800, 900, 20], [170, 1350, 18], [920, 1400, 22], [540, 300, 14], [120, 1700, 14], [965, 1660, 16]].forEach(p => spark(...p));
     // titles
+    x.textAlign = "center"; x.shadowColor = "rgba(0,0,0,.45)"; x.shadowBlur = 20;
     x.fillStyle = "#fff"; x.font = '900 116px "Source Han Sans CN", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
-    x.fillText("生日快乐", W / 2, 1480);
+    x.fillText("生日快乐", W / 2, 1460);
     x.fillStyle = "#e8c67a"; x.font = '900 100px "Source Han Sans CN", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
-    x.fillText(G.toName, W / 2, 1610);
-    x.fillStyle = "rgba(232,198,122,.7)"; x.fillRect(W / 2 - 120, 1660, 240, 2);
-    x.fillStyle = "#c9cde0"; x.font = '400 40px "Source Han Sans CN", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
-    x.fillText("八十亿人里，千亿分之一的你", W / 2, 1740);
-    x.fillStyle = "#e8c67a"; x.font = '400 34px "Source Han Sans CN", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
-    x.fillText("—— Bread Café 圣诞季特别营业", W / 2, 1830);
+    x.fillText(G.toName, W / 2, 1585); x.shadowBlur = 0;
+    // ornament divider
+    x.fillStyle = "rgba(232,198,122,.7)"; x.fillRect(W / 2 - 190, 1632, 160, 2); x.fillRect(W / 2 + 30, 1632, 160, 2);
+    x.save(); x.translate(W / 2, 1633); x.rotate(Math.PI / 4); x.fillStyle = "#e8c67a"; x.fillRect(-9, -9, 18, 18); x.restore();
+    x.fillStyle = "#d4d8ea"; x.font = '400 40px "Source Han Sans CN", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
+    x.fillText("八十亿人里，千亿分之一的你", W / 2, 1710);
+    x.fillStyle = "#e8c67a"; x.font = '400 32px "Source Han Sans CN", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
+    x.fillText("—— Bread Café 圣诞季特别营业", W / 2, 1790);
+    x.fillStyle = "rgba(232,198,122,.6)"; x.font = '300 26px "Source Han Sans CN", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif'; x.letterSpacing = "8px";
+    x.fillText("2026 · 12 · 05", W / 2, 1838); x.letterSpacing = "0px";
     return c.toDataURL("image/png");
   }
 

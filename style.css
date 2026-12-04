@@ -108,25 +108,25 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 @keyframes nudge{0%,80%,100%{transform:none}90%{transform:translateX(5px)}}
 
 /* titlecard */
-.titlecard{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(120% 70% at 50% 0%,#2a3a6e,var(--night) 60%,#0c1124);animation:tc 1.7s ease forwards;pointer-events:none}
+.titlecard{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(120% 70% at 50% 0%,#2a3a6e,var(--night) 60%,#0c1124);animation:tc 2.6s ease forwards;pointer-events:none}
 .titlecard .orb{position:relative;width:104px;height:104px;border-radius:50%;margin-bottom:26px;display:flex;align-items:center;justify-content:center;font-size:42px;
-  background:radial-gradient(circle at 35% 30%,#ffb3b3,var(--berry) 55%,#5e141c);box-shadow:0 0 40px rgba(179,48,60,.6),inset 0 -8px 20px rgba(0,0,0,.3);animation:orbdrop 1.2s cubic-bezier(.3,1.5,.5,1) both;transform-origin:50% -120px}
+  background:radial-gradient(circle at 35% 30%,#ffb3b3,var(--berry) 55%,#5e141c);box-shadow:0 0 40px rgba(179,48,60,.6),inset 0 -8px 20px rgba(0,0,0,.3);animation:orbdrop 2.2s cubic-bezier(.22,.8,.3,1) both;transform-origin:50% -120px}
 .titlecard .orb::before{content:"";position:absolute;top:-14px;left:50%;width:24px;height:16px;margin-left:-12px;border-radius:4px;background:linear-gradient(#f2d38f,#a37a30)}
 .titlecard .orb::after{content:"";position:absolute;bottom:100%;left:50%;width:1px;height:50vh;background:var(--gold2)}
 .titlecard.g .orb{background:radial-gradient(circle at 35% 30%,#9fd9b8,var(--pine) 55%,#173528);box-shadow:0 0 40px rgba(46,90,72,.7)}
 .titlecard.y .orb{background:radial-gradient(circle at 35% 30%,#fff3c4,var(--gold) 55%,#8a6a2c);box-shadow:0 0 40px rgba(232,198,122,.6)}
-@keyframes orbdrop{0%{transform:translateY(-60vh)}60%{transform:translateY(0) rotate(8deg)}80%{transform:rotate(-4deg)}100%{transform:none}}
-.titlecard small{font-size:11px;letter-spacing:.4em;color:var(--gold);animation:tctext 2.1s .3s ease both}
-.titlecard h2{font-size:36px;margin:10px 0 0;animation:tctext 2.1s .4s ease both}
-.titlecard .line{display:block;width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:16px auto;animation:tctext 2.1s .5s ease both}
-.titlecard .script{font-size:12px;letter-spacing:.3em;text-transform:uppercase;animation:tctext 2.1s .6s ease both}
+@keyframes orbdrop{0%{transform:translateY(-60vh)}45%{transform:translateY(0) rotate(6deg)}65%{transform:rotate(-4deg)}82%{transform:rotate(2deg)}100%{transform:none}}
+.titlecard small{font-size:11px;letter-spacing:.4em;color:var(--gold);animation:tctext 2.6s .5s ease both}
+.titlecard h2{font-size:36px;margin:10px 0 0;animation:tctext 2.6s .6s ease both}
+.titlecard .line{display:block;width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:16px auto;animation:tctext 2.6s .7s ease both}
+.titlecard .script{font-size:12px;letter-spacing:.3em;text-transform:uppercase;animation:tctext 2.6s .8s ease both}
 @keyframes tc{0%{opacity:0}10%{opacity:1}82%{opacity:1}100%{opacity:0}}
 @keyframes tctext{0%{opacity:0;transform:translateY(14px)}30%{opacity:1;transform:none}}
 
-.iris{position:fixed;inset:0;z-index:75;background:var(--night);clip-path:circle(0% at 50% 50%);pointer-events:none;display:flex;align-items:center;justify-content:center;transition:clip-path .45s cubic-bezier(.65,0,.35,1)}
-.iris span{font-size:50px;opacity:0;transition:opacity .2s}
+.iris{position:fixed;inset:0;z-index:75;background:var(--night);clip-path:circle(0% at 50% 50%);pointer-events:none;display:flex;align-items:center;justify-content:center;transition:clip-path .75s cubic-bezier(.65,0,.35,1)}
+.iris span{font-size:50px;opacity:0;transition:opacity .35s}
 .iris.cover{clip-path:circle(80vmax at 50% 50%);pointer-events:auto}
-.iris.cover span{opacity:1;animation:spin 1.4s linear infinite}
+.iris.cover span{opacity:1;animation:spin 4.5s linear infinite}
 
 /* ================= talk ================= */
 .talk{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;animation:fade .3s}
