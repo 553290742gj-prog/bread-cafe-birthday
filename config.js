@@ -102,7 +102,7 @@ window.GIFT = {
     ["特别出演", "腰间的小熊挂件"],
     ["甜点师", "生日蛋糕 × 1"],
     ["卡池", "三丽鸥、San-X、Chiikawa 的小伙伴们（友情客串）"],
-    ["背景音乐", "BossaBossa — Kevin MacLeod"],
+    ["背景音乐", "Jingle Bells Calm — Kevin MacLeod (incompetech.com · CC BY 4.0)"],
     ["鸣谢", "你出现在这个世界上"]
   ]
 };

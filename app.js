@@ -53,20 +53,27 @@
   }
   const bgm = $("#bgm"); bgm.volume = .4;
   const musicBtn = $("#musicBtn");
-  function playBgm() { bgm.play().then(() => musicBtn.classList.add("on")).catch(() => musicBtn.classList.remove("on")); }
-  function duck(on) { bgm.volume = on ? .07 : .4; }
+  let fadeIv = 0;
+  function fadeVol(to, ms = 800) {
+    clearInterval(fadeIv);
+    const from = bgm.volume, t0 = performance.now();
+    fadeIv = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms); bgm.volume = from + (to - from) * k; if (k >= 1) clearInterval(fadeIv); }, 30);
+  }
+  function playBgm() { bgm.volume = 0; bgm.play().then(() => { musicBtn.classList.add("on"); fadeVol(.4, 2500); }).catch(() => musicBtn.classList.remove("on")); }
+  function duck(on) { fadeVol(on ? .06 : .4, on ? 500 : 1500); }
   musicBtn.addEventListener("click", () => { if (bgm.paused) playBgm(); else { bgm.pause(); musicBtn.classList.remove("on"); } });
 
   /* ================= snow ================= */
   const sn = $("#snow"), sx = sn.getContext("2d");
   let flakes = [];
   function sizeSnow() {
-    const d = Math.min(devicePixelRatio || 1, 2);
+    const d = Math.min(devicePixelRatio || 1, 1.5);
     sn.width = innerWidth * d; sn.height = innerHeight * d;
-    const n = Math.round(Math.min(70, innerWidth / 7));
+    const n = Math.round(Math.min(50, innerWidth / 8));
     flakes = Array.from({ length: n }, () => ({ x: Math.random() * sn.width, y: Math.random() * sn.height, r: (.8 + Math.random() * 2.2) * d, v: (.3 + Math.random() * .8) * d, a: Math.random() * 6.28, o: .35 + Math.random() * .5 }));
   }
   function snowLoop() {
+    if (document.hidden) { setTimeout(snowLoop, 500); return; }
     sx.clearRect(0, 0, sn.width, sn.height);
     for (const f of flakes) {
       f.y += f.v; f.a += .01; f.x += Math.sin(f.a) * .4;
@@ -117,6 +124,7 @@
     const chars = Array.from(text);
     for (let k = 1; k <= chars.length; k++) { el.textContent = chars.slice(0, k).join(""); await sleep(speed); }
   }
+  const buzz = p => { try { if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(p); } catch (e) {} };
   function restartAnim(el) { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; }
   function lightbox(src, cap) { $("#lightImg").src = src; $("#lightCap").textContent = cap; $("#lightbox").hidden = false; }
   $("#lightbox").addEventListener("click", () => $("#lightbox").hidden = true);
@@ -136,7 +144,8 @@
         if (done) return; done = true;
         clearInterval(typing);
         talkEl.removeEventListener("click", onClick); $("#skipTalk").removeEventListener("click", onSkip);
-        talkEl.hidden = true; resolve();
+        talkEl.classList.add("leaving");
+        setTimeout(() => { talkEl.hidden = true; talkEl.classList.remove("leaving"); resolve(); }, 220);
       };
       const next = () => {
         if (typing) { clearInterval(typing); typing = null; dlg.textContent = full.join(""); return; }
@@ -150,7 +159,7 @@
         typing = setInterval(() => {
           dlg.textContent = full.slice(0, ++k).join("");
           if (k >= full.length) { clearInterval(typing); typing = null; }
-        }, 42);
+        }, 30);
       };
       const onClick = e => { if (e.target.id !== "skipTalk") next(); };
       const onSkip = e => { e.stopPropagation(); finish(); };
@@ -189,13 +198,13 @@
     busy = true;
     const iris = $("#iris");
     iris.classList.add("cover"); sfx.whoosh();
-    await sleep(600);
+    await sleep(470);
     $$(".stage").forEach(s => s.classList.remove("active"));
     const st = stageOf(i);
     st.classList.add("active");
     const nb = $(".next-btn", st); if (nb) nb.hidden = true;
     cur = i; paintProgress();
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0 });
     resetSteps(st);
     iris.classList.remove("cover");
     if (showTitle) {
@@ -205,9 +214,9 @@
       tc.hidden = false; restartAnim(tc);
       $$("#tcIcon, #tcNo, #tcName, #tcSub, #titlecard .line").forEach(restartAnim);
       sfx.jingle();
-      await sleep(2000);
+      await sleep(1650);
       tc.hidden = true;
-    } else await sleep(400);
+    } else await sleep(300);
     busy = false;
     CH[i].enter(st);
   }
@@ -216,7 +225,8 @@
     paintProgress();
     const st = stageOf(i), nb = $(".next-btn", st);
     if (!nb || i >= CH.length - 1 || cur !== i) return;
-    nb.hidden = false; sfx.pop();
+    nb.hidden = false; sfx.pop(); buzz(15);
+    setTimeout(() => { const r = nb.getBoundingClientRect(); if (r.bottom > innerHeight - 20) nb.scrollIntoView({ behavior: "smooth", block: "center" }); }, 250);
   }
   $$(".stage .next-btn").forEach(nb => nb.addEventListener("click", async () => {
     if (busy) return;
@@ -230,7 +240,7 @@
     const stamp = $("#stamp"), dd = $$(".file-info dd", st).pop(), folder = $(".folder", st);
     stamp.classList.remove("slam"); dd.textContent = "？？？";
     await sleep(200);
-    for (const s of $$(".step:not(.file-note)", st)) { s.classList.add("show"); sfx.blip(500 + Math.random() * 300); await sleep(420); }
+    for (const s of $$(".step:not(.file-note)", st)) { s.classList.add("show"); sfx.blip(500 + Math.random() * 300); await sleep(320); }
     await sleep(500);
     dd.textContent = "……";
     await sleep(700);
@@ -276,7 +286,7 @@
   }
   function blowOut(c) {
     if (!candlesReady || !c.classList.contains("lit") || c.classList.contains("out")) return;
-    c.classList.add("out"); tone(220, now(), .25, "sine", .05);
+    c.classList.add("out"); tone(220, now(), .25, "sine", .05); buzz(12);
     if ($$(".candle:not(.out)").length === 0) celebrate();
   }
   async function celebrate() {
@@ -351,7 +361,8 @@
       for (let k = 1; k <= plain.length; k++) {
         if (letterSkip) break;
         p.textContent = plain.slice(0, k).join("");
-        await sleep(/[，。！？、；…]/.test(plain[k - 1]) ? 260 : 80);
+        await sleep(/[，。！？、；…]/.test(plain[k - 1]) ? 220 : 55);
+        if (k % 12 === 0) { const r = p.getBoundingClientRect(); if (r.bottom > innerHeight - 80) overlay.scrollBy({ top: r.bottom - innerHeight + 120, behavior: "smooth" }); }
       }
       p.classList.remove("caret"); p.innerHTML = html;
       if (!letterSkip) await sleep(400);
@@ -405,7 +416,7 @@
   }
   async function lightSpot(i) {
     if (tokyoBusy || lit.includes(i)) { tkText.innerHTML = `<em>${esc(T.spots[i].icon + " " + T.spots[i].name)}</em><br>${esc(T.spots[i].text)}`; return; }
-    lit.push(i); store.set("tokyoLit", lit);
+    lit.push(i); store.set("tokyoLit", lit); buzz(15);
     sfx.jingle(); tone(880 + lit.length * 220, now() + .1, .5, "sine", .1);
     paintTokyo();
     tkText.innerHTML = `<em>${esc(T.spots[i].icon + " " + T.spots[i].name)}</em><br>${esc(T.spots[i].text)}`;
@@ -456,6 +467,12 @@
     await sleep(1400);
     $("#diaryNext").classList.add("show");
   }
+  let tx0 = null;
+  diary.addEventListener("touchstart", e => { tx0 = e.touches[0].clientX; }, { passive: true });
+  diary.addEventListener("touchend", e => {
+    if (tx0 == null) return; const dx = e.changedTouches[0].clientX - tx0; tx0 = null;
+    if (dx < -45 && !$("#diaryNext").hidden && $("#diaryNext").classList.contains("show")) $("#diaryNext").click();
+  }, { passive: true });
   $("#diaryNext").addEventListener("click", async () => {
     if (page >= G.illustrations.length - 1) return;
     const old = $(".page:last-child", diary);
@@ -510,7 +527,7 @@
   let opening = false;
   async function openPack() {
     if (opening || pack.classList.contains("torn")) return; opening = true;
-    pack.classList.add("torn"); sfx.jingle();
+    pack.classList.add("torn"); sfx.jingle(); buzz([20, 40, 20]);
     const t = now(); for (let i = 0; i < 6; i++) tone(300 + Math.random() * 900, t + i * .03, .08, "sawtooth", .03);
     await sleep(700); pack.classList.add("gone"); $("#packHint").hidden = true;
     await sleep(450); pack.hidden = true;
@@ -528,7 +545,7 @@
       setTimeout(() => sfx.blip(500 + i * 80), i * 150);
       el.addEventListener("click", () => {
         if (el.classList.contains("flip")) { if (c.rarity === "UR") bigReveal(c); return; }
-        el.classList.add("flip"); flipped++;
+        el.classList.add("flip"); flipped++; buzz(c.rarity === "R" ? 10 : 25);
         if (!owned.includes(id)) { owned.push(id); store.set("owned", owned); }
         if (c.rarity === "UR") setTimeout(() => bigReveal(c), 650);
         else if (c.rarity === "SSR") { setTimeout(() => confetti(70, true), 300); sfx.chime(); }
@@ -599,7 +616,7 @@
       if (img.complete) fit(); else img.addEventListener("load", fit);
       f.addEventListener("click", () => {
         if (!f.classList.contains("raw")) { lightbox(p.src, p.caption); return; }
-        f.classList.remove("raw"); sfx.chime();
+        f.classList.remove("raw"); sfx.chime(); buzz(12);
         setTimeout(() => typeInto(f.querySelector("p"), p.caption, 90).then(placeGarland), 1600);
         developed++;
         if (developed === G.photos.length) setTimeout(afterPhotos, 3200);
@@ -656,9 +673,9 @@
   async function makePoster() {
     try {
       await Promise.all([
-        document.fonts.load('900 100px "Noto Serif SC"', "生日快乐，" + G.toName + "千亿分之一的你"),
-        document.fonts.load('80px "Great Vibes"', "Merry Christmas & Happy Birthday"),
-        document.fonts.load('40px "Long Cang"', "from " + G.fromName)
+        document.fonts.load('900 100px "Noto Sans SC"', "生日快乐，" + G.toName + "千亿分之一的你"),
+        document.fonts.load('300 60px "Noto Sans SC"', "MERRY CHRISTMAS & HAPPY BIRTHDAY"),
+        document.fonts.load('400 40px "Noto Sans SC"', "—— Bread Café 圣诞季特别营业 · from " + G.fromName + "2026 · 12 · 05八十亿人里，千亿分之一的你")
       ]);
     } catch (e) {}
     const W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H;
@@ -681,8 +698,8 @@
       x.fillStyle = bg; x.beginPath(); x.arc(bx, by, 34, 0, 6.283); x.fill();
     }
     x.textAlign = "center";
-    x.fillStyle = "#e8c67a"; x.font = '78px "Great Vibes", cursive';
-    x.fillText("Merry Christmas & Happy Birthday", W / 2, 250);
+    x.fillStyle = "#e8c67a"; x.font = '300 34px "Source Han Sans CN", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif'; x.letterSpacing = "6px";
+    x.fillText("MERRY CHRISTMAS & HAPPY BIRTHDAY", W / 2, 240); x.letterSpacing = "0px";
     // globe
     const cxp = W / 2, cyp = 760, R = 410;
     x.save(); x.shadowColor = "rgba(232,198,122,.45)"; x.shadowBlur = 90;
@@ -704,16 +721,16 @@
     x.save(); x.shadowColor = "rgba(0,0,0,.5)"; x.shadowBlur = 40; x.shadowOffsetY = 20;
     x.fillStyle = g; rr(x, cxp - bw / 2, by0, bw, bh, 34); x.fill(); x.restore();
     x.strokeStyle = "#b8924a"; x.lineWidth = 3; rr(x, cxp - bw / 2 + 44, by0 + 36, bw - 88, bh - 72, 12); x.stroke();
-    x.fillStyle = "#e8c67a"; x.font = '700 38px "Noto Serif SC", serif'; x.fillText("2026 · 12 · 05", cxp, by0 + 89);
+    x.fillStyle = "#e8c67a"; x.font = '700 38px "Source Han Sans CN", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif'; x.fillText("2026 · 12 · 05", cxp, by0 + 89);
     // titles
-    x.fillStyle = "#fff"; x.font = '900 112px "Noto Serif SC", "Songti SC", serif';
+    x.fillStyle = "#fff"; x.font = '900 116px "Source Han Sans CN", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
     x.fillText("生日快乐", W / 2, 1480);
-    x.fillStyle = "#e8c67a"; x.font = '900 96px "Noto Serif SC", "Songti SC", serif';
+    x.fillStyle = "#e8c67a"; x.font = '900 100px "Source Han Sans CN", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
     x.fillText(G.toName, W / 2, 1610);
     x.fillStyle = "rgba(232,198,122,.7)"; x.fillRect(W / 2 - 120, 1660, 240, 2);
-    x.fillStyle = "#c9cde0"; x.font = '700 40px "Noto Serif SC", serif';
+    x.fillStyle = "#c9cde0"; x.font = '400 40px "Source Han Sans CN", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
     x.fillText("八十亿人里，千亿分之一的你", W / 2, 1740);
-    x.fillStyle = "#e8c67a"; x.font = '48px "Long Cang", "KaiTi", cursive';
+    x.fillStyle = "#e8c67a"; x.font = '400 34px "Source Han Sans CN", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
     x.fillText(`—— Bread Café 圣诞季特别营业 · from ${G.fromName}`, W / 2, 1830);
     return c.toDataURL("image/png");
   }
