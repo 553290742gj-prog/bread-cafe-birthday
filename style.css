@@ -194,13 +194,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .envelope.open .env-paper{transform:translateY(-90px)}
 
 .overlay{position:fixed;inset:0;z-index:65;background:rgba(59,42,33,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:calc(20px + env(safe-area-inset-top)) 16px 30px;overflow-y:auto;animation:fade .3s}
-.paper{position:relative;width:100%;max-width:480px;background:#fffdf6;border-radius:8px;padding:32px 22px 28px;font-family:var(--hand);font-size:23px;line-height:40px;color:#3a2c22;
-  background-image:repeating-linear-gradient(transparent 0 39px,#eedfca 39px 40px);background-position:0 31px;box-shadow:0 20px 40px rgba(0,0,0,.25);animation:unfold .8s cubic-bezier(.3,1.3,.5,1);transform-origin:top}
+.paper{position:relative;width:100%;max-width:480px;background:#fffdf6;border-radius:8px;padding:32px 22px 28px;font-family:"Source Han Sans CN","Source Han Sans SC","Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:17px;line-height:36px;letter-spacing:.03em;color:#3a2c22;
+  background-image:repeating-linear-gradient(transparent 0 35px,#eedfca 35px 36px);background-position:0 32px;box-shadow:0 20px 40px rgba(0,0,0,.25);animation:unfold .8s cubic-bezier(.3,1.3,.5,1);transform-origin:top}
 @keyframes unfold{from{transform:scaleY(.05) translateY(40vh);opacity:0}}
-.paper p{margin:0;text-indent:2em;min-height:40px}
+.paper p{margin:0;text-indent:2em;min-height:36px}
 .paper .greet{text-indent:0}
-.paper .sign{text-align:right;text-indent:0;margin-top:16px}
-.paper .ldate{text-align:right;text-indent:0;font-size:18px;color:var(--muted)}
+.paper .greet:empty{display:none}
+.paper .sign{text-align:right;text-indent:0;margin-top:36px;font-weight:500;color:var(--cocoa)}
+.paper .ldate{text-align:right;text-indent:0;font-size:14px;color:var(--muted)}
 .paper .caret::after{content:"|";animation:pulse .8s infinite;color:var(--toast)}
 .sticker{background:linear-gradient(transparent 55%,rgba(232,150,74,.35) 55%);cursor:pointer;border-radius:2px}
 .pop-bread{position:fixed;z-index:90;font-size:28px;pointer-events:none;animation:popb 1s ease-out forwards}

@@ -91,7 +91,8 @@
   function resetSteps(el) { $$(".step", el).forEach(s => s.classList.remove("show")); }
   async function typeInto(el, text, speed = 60) {
     el.textContent = "";
-    for (let k = 1; k <= text.length; k++) { el.textContent = text.slice(0, k); await sleep(speed); }
+    const chars = Array.from(text);
+    for (let k = 1; k <= chars.length; k++) { el.textContent = chars.slice(0, k).join(""); await sleep(speed); }
   }
   function lightbox(src, cap) { $("#lightImg").src = src; $("#lightCap").textContent = cap; $("#lightbox").hidden = false; }
   $("#lightbox").addEventListener("click", () => $("#lightbox").hidden = true);
@@ -313,16 +314,16 @@
     letterSkip = false;
     await sleep(800);
     $("#letterGreet").textContent = "";
-    await typeInto($("#letterGreet"), L.greeting, 90);
+    if (L.greeting) await typeInto($("#letterGreet"), L.greeting, 90);
     for (const para of L.paragraphs) {
       const p = document.createElement("p"); body.appendChild(p);
       const html = esc(para).replace(/\[\[(.+?)\]\]/g, '<span class="sticker">$1</span>');
       if (letterSkip) { p.innerHTML = html; continue; }
-      const plain = para.replace(/\[\[(.+?)\]\]/g, "$1");
+      const plain = Array.from(para.replace(/\[\[(.+?)\]\]/g, "$1"));
       p.classList.add("caret");
       for (let k = 1; k <= plain.length; k++) {
         if (letterSkip) break;
-        p.textContent = plain.slice(0, k);
+        p.textContent = plain.slice(0, k).join("");
         await sleep(/[，。！？、；…]/.test(plain[k - 1]) ? 260 : 80);
       }
       p.classList.remove("caret"); p.innerHTML = html;
@@ -339,7 +340,8 @@
     const s = e.target.closest(".sticker");
     if (!s) { letterSkip = true; return; }
     const r = s.getBoundingClientRect();
-    ["🍞", "🥐", "🧸", "✨"].forEach((em, i) => {
+    const pops = /太阳/.test(s.textContent) ? ["☀️", "🌅", "✨", "🌻"] : ["🍞", "🎂", "🧸", "✨"];
+    pops.forEach((em, i) => {
       const b = document.createElement("span"); b.className = "pop-bread"; b.textContent = em;
       b.style.left = (r.left + r.width / 2 - 14 + (i - 1.5) * 18) + "px"; b.style.top = (r.top - 10) + "px";
       b.style.animationDelay = i * 60 + "ms";
