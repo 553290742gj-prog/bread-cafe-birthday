@@ -133,6 +133,7 @@
   const talkEl = $("#talk"), npcWrap = $("#npcWrap"), npc = $("#npc"), dlg = $("#dialogText");
   const FACES = ["default", "encouragement", "help", "listening", "wait", "not_ready", "restart"];
   FACES.forEach(f => { const i = new Image(); i.src = `assets/img/npc_${f}.webp`; });
+  ["orn_r", "orn_g", "orn_y", "cake"].forEach(f => { const i = new Image(); i.src = `assets/img/${f}.webp`; });
   function talk(lines, solid = false) {
     return new Promise(resolve => {
       if (!lines || !lines.length) return resolve();
@@ -332,7 +333,7 @@
   const env = $("#envelope"), overlay = $("#letterOverlay");
   let letterRead = store.get("letterRead", false), letterSkip = false, letterOpening = false;
   async function enterLetter(st) {
-    env.classList.remove("in", "open"); void env.offsetWidth;
+    env.classList.remove("in", "open", "pull"); $("#ch-letter").classList.remove("opening"); void env.offsetWidth;
     await steps(st, 300, ".kicker, .stage-ttl");
     env.classList.add("in"); sfx.whoosh();
     await sleep(1100);
@@ -341,8 +342,10 @@
   }
   async function openLetter() {
     if (letterOpening || !env.classList.contains("in")) return; letterOpening = true;
-    env.classList.add("open"); sfx.chime();
-    await sleep(1100);
+    $("#ch-letter").classList.add("opening"); env.classList.add("open"); sfx.chime();
+    await sleep(1150);
+    env.classList.add("pull"); sfx.page();
+    await sleep(450);
     overlay.hidden = false; overlay.scrollTop = 0; document.body.style.overflow = "hidden";
     $("#closeLetter").hidden = true;
     const L = G.letter, body = $("#letterBody");
@@ -388,7 +391,7 @@
     sfx.blip(880 + Math.random() * 400);
   });
   $("#closeLetter").addEventListener("click", () => {
-    overlay.hidden = true; document.body.style.overflow = ""; env.classList.remove("open");
+    overlay.hidden = true; document.body.style.overflow = ""; env.classList.remove("open", "pull"); $("#ch-letter").classList.remove("opening");
     $("#envHint").textContent = "想再读一遍，就再点一下信封";
     letterRead = true; store.set("letterRead", true);
     complete(2);
@@ -579,7 +582,9 @@
       <button class="gbtn small">收下这张卡</button>`;
     document.body.appendChild(o);
     confetti(200, true); sfx.fanfare();
-    o.querySelector("button").addEventListener("click", () => o.remove());
+    const close = () => { if (o.classList.contains("bye")) return; o.classList.add("bye"); setTimeout(() => o.remove(), 250); };
+    o.querySelector("button").addEventListener("click", e => { e.stopPropagation(); close(); });
+    setTimeout(() => o.addEventListener("click", close), 1200);
   }
   $("#albumBtn").addEventListener("click", () => {
     const grid = $("#albumGrid"); grid.innerHTML = "";

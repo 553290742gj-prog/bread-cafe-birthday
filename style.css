@@ -337,7 +337,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 @keyframes tease{50%{box-shadow:0 0 18px 4px rgba(242,196,90,.7)}}
 .gacha-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 .reveal-card{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;overflow:hidden;background:radial-gradient(circle,rgba(60,25,30,.88),rgba(14,8,12,.96));animation:fade .3s}
-.reveal-card .rays{position:absolute;width:160vmax;height:160vmax;background:repeating-conic-gradient(rgba(255,215,120,.16) 0 8deg,transparent 8deg 20deg);animation:spin 18s linear infinite}
+.reveal-card > *:not(.rays){position:relative;z-index:2}
+.reveal-card .rays{pointer-events:none;z-index:0;position:absolute;width:160vmax;height:160vmax;background:repeating-conic-gradient(rgba(255,215,120,.16) 0 8deg,transparent 8deg 20deg);animation:spin 18s linear infinite}
 .reveal-card .big{position:relative;width:min(66vw,280px);aspect-ratio:5/7;border-radius:16px;overflow:hidden;border:4px solid var(--gold);box-shadow:0 0 40px 10px rgba(242,196,90,.5);animation:zoomin .8s cubic-bezier(.3,1.6,.5,1)}
 .reveal-card .big img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 @keyframes zoomin{from{transform:scale(.2) rotate(-20deg);opacity:0}}
@@ -434,3 +435,35 @@ button,.card,.photo,.envelope,.giftpack,.eglobe,.globe .ball,.postcard,.candle{-
 .npc,.card,.page,.photo,.giftpack,.cake,.envelope{will-change:transform}
 .dialog{cursor:pointer}
 .diary{touch-action:pan-y}
+
+/* ================= 3D baubles ================= */
+.orn{gap:6px}
+.orn button{width:26px;height:33px;border:0;border-radius:0;padding:10px 0 0;font-size:10px;line-height:1;box-shadow:none;background:url(assets/img/orn_y.webp) center/contain no-repeat;filter:grayscale(1) brightness(.55);opacity:.6}
+.orn button::after{display:none}
+.orn button::before{top:-11px;height:12px}
+.orn button.done{background:url(assets/img/orn_r.webp) center/contain no-repeat;filter:none;opacity:1;box-shadow:none}
+.orn button.done:nth-child(3n+2){background:url(assets/img/orn_g.webp) center/contain no-repeat}
+.orn button.done:nth-child(3n){background:url(assets/img/orn_y.webp) center/contain no-repeat}
+.orn button.now{background:url(assets/img/orn_y.webp) center/contain no-repeat;box-shadow:none;filter:drop-shadow(0 0 7px rgba(255,220,140,.95));transform-origin:50% -11px}
+.titlecard .orb{width:132px;height:168px;border-radius:0;font-size:0;background:url(assets/img/orn_r.webp) center/contain no-repeat;box-shadow:none;filter:drop-shadow(0 0 30px rgba(226,67,79,.45)) drop-shadow(0 18px 24px rgba(0,0,0,.45));transform-origin:50% -60px}
+.titlecard .orb::before{display:none}
+.titlecard .orb::after{bottom:calc(100% - 2px);background:linear-gradient(transparent,var(--gold2))}
+.titlecard.g .orb{background-image:url(assets/img/orn_g.webp);box-shadow:none;filter:drop-shadow(0 0 30px rgba(63,174,124,.45)) drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+.titlecard.y .orb{background-image:url(assets/img/orn_y.webp);box-shadow:none;filter:drop-shadow(0 0 30px rgba(232,198,122,.55)) drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+.reveal-card.bye{transition:opacity .25s;opacity:0}
+
+/* ================= letter pull-out ================= */
+.envelope.in{transition:transform 1s cubic-bezier(.3,1.25,.5,1),opacity .5s}
+.envelope.pull{transform:translateY(70px) scale(.9);opacity:0;transition:transform .6s cubic-bezier(.5,0,.75,0),opacity .5s .1s}
+.envelope.pull .env-paper{transform:translateY(-150px) scale(1.06);transition:transform .5s ease-in}
+#letterOverlay{background:rgba(9,12,28,.96)}
+.paper{animation:pullout .75s cubic-bezier(.2,1.1,.4,1) both;transform-origin:50% 100%}
+@keyframes pullout{0%{transform:translateY(38vh) scale(.5);opacity:0}25%{opacity:1}100%{transform:none}}
+#ch-letter .kicker,#ch-letter .stage-ttl{transition:opacity .4s,transform .4s}
+#ch-letter.opening .kicker,#ch-letter.opening .stage-ttl,#ch-letter.opening #envHint{opacity:0;transform:translateY(-10px)}
+#ch-letter.opening .envelope.open .env-paper{transform:translateY(-70px)}
+#letterOverlay .paper{margin-top:auto}
+#letterOverlay .close-letter{margin-bottom:auto}
+.env-front{z-index:2}
+.envelope.open .env-flap{z-index:0}
+.envelope.open .env-paper{z-index:1}
