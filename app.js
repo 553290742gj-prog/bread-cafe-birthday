@@ -693,7 +693,7 @@
     let g = x.createRadialGradient(W / 2, 0, 50, W / 2, 300, 1500);
     g.addColorStop(0, "#2a3a6e"); g.addColorStop(.55, "#141b33"); g.addColorStop(1, "#0c1124");
     x.fillStyle = g; x.fillRect(0, 0, W, H);
-    const [cafe, ornR, ornG, ornY, gift, holly] = await Promise.all(["cafe_bg", "orn_r", "orn_g", "orn_y", "giftbox", "holly"].map(n => loadImg(`assets/img/${n}.webp`).catch(() => null)));
+    const [cafe, ornR, ornG, ornY] = await Promise.all(["cafe_bg", "orn_r", "orn_g", "orn_y"].map(n => loadImg(`assets/img/${n}.webp`).catch(() => null)));
     // blurred cafe interior under the night tint
     if (cafe) {
       const cs = Math.max(W / cafe.width, H / cafe.height);
@@ -756,9 +756,6 @@
       x.save(); x.shadowColor = "rgba(0,0,0,.45)"; x.shadowBlur = 24; x.shadowOffsetY = 10; x.drawImage(im, hx - w / 2, 70 + len - 6, w, h); x.restore();
     };
     hang(ornR, 105, 330, 104); hang(ornG, 985, 420, 96); hang(ornY, 190, 520, 74); hang(ornY, 900, 280, 70);
-    // gift box + holly by the base
-    if (gift) { const gw = 200, gh = gift.height * gw / gift.width; x.save(); x.shadowColor = "rgba(0,0,0,.5)"; x.shadowBlur = 30; x.shadowOffsetY = 12; x.drawImage(gift, 80, baseB + 10 - gh, gw, gh); x.restore(); }
-    if (holly) { x.save(); x.translate(905, baseB - 50); x.rotate(.35); x.drawImage(holly, -85, -85, 170, 170); x.restore(); }
     // gold sparkles
     const spark = (sx, sy, r) => {
       x.save(); x.translate(sx, sy); x.fillStyle = "#ffe7a6"; x.shadowColor = "rgba(255,215,130,.9)"; x.shadowBlur = 18;
