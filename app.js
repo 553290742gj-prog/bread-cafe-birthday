@@ -308,19 +308,22 @@
   let micStream = null, micRaf = 0;
   $("#micBtn").addEventListener("click", async () => {
     if (micStream || !candlesReady) return;
-    try { micStream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+    try { micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
     catch (e) { $("#cakeHint").textContent = "没法用麦克风也没关系，点一下蜡烛就能吹灭它"; return; }
     const a = ac(); if (a.state === "suspended") a.resume();
     const src = a.createMediaStreamSource(micStream), an = a.createAnalyser();
     an.fftSize = 512; src.connect(an);
+    const mute = a.createGain(); mute.gain.value = 0; an.connect(mute); mute.connect(a.destination); // keeps iOS pulling mic data
     const buf = new Uint8Array(an.fftSize);
-    $("#micBtn").textContent = "🌬️ 对着手机用力吹～";
-    let strong = 0;
+    $("#micBtn").textContent = "🌬️ 对着手机轻轻吹一下～";
+    let strong = 0, floor = .01, frames = 0;
     const check = () => {
       an.getByteTimeDomainData(buf);
       let sum = 0; for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; sum += v * v; }
-      if (Math.sqrt(sum / buf.length) > .16) { strong++; if (strong % 7 === 0) { const lit = $$(".candle.lit:not(.out)"); if (lit.length) blowOut(lit[Math.floor(Math.random() * lit.length)]); } }
-      else strong = Math.max(0, strong - 1);
+      const rms = Math.sqrt(sum / buf.length); frames++;
+      if (frames < 15) floor = Math.min(.035, Math.max(floor, rms)); // brief calibration of room noise
+      if (frames > 15 && rms > Math.max(.018, floor * 1.6)) { strong++; if (strong % 2 === 0) { const lit = $$(".candle.lit:not(.out)"); if (lit.length) blowOut(lit[Math.floor(Math.random() * lit.length)]); } }
+      else strong = 0;
       if (micStream) micRaf = requestAnimationFrame(check);
     };
     check();
@@ -681,7 +684,7 @@
       await Promise.all([
         document.fonts.load('900 100px "Noto Sans SC"', "生日快乐，" + G.toName + "千亿分之一的你"),
         document.fonts.load('300 60px "Noto Sans SC"', "MERRY CHRISTMAS & HAPPY BIRTHDAY"),
-        document.fonts.load('400 40px "Noto Sans SC"', "—— Bread Café 圣诞季特别营业 · from " + G.fromName + "2026 · 12 · 05八十亿人里，千亿分之一的你")
+        document.fonts.load('400 40px "Noto Sans SC"', "—— Bread Café 圣诞季特别营业八十亿人里，千亿分之一的你")
       ]);
     } catch (e) {}
     const W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H;
@@ -703,9 +706,21 @@
     const gs = 760 / gimg.width, gx = (W - 760) / 2, gy = 320;
     const cxp = gx + 319 * gs, cyp = gy + 297 * gs, R = 236 * gs;
     x.save(); x.shadowColor = "rgba(232,198,122,.45)"; x.shadowBlur = 120; x.drawImage(gimg, gx, gy, 760, gimg.height * gs); x.restore();
+    // photo on an offscreen canvas: circle-clipped, faded out above the base, vignetted rim
+    const D = Math.ceil(2 * R), oc = document.createElement("canvas"); oc.width = oc.height = D; const o = oc.getContext("2d");
+    const pr = R * .93, s = Math.max(2 * pr / img.width, 2 * pr / img.height);
+    o.beginPath(); o.arc(R, R, pr, 0, 6.283); o.clip();
+    o.drawImage(img, R - img.width * s / 2, R - pr - (img.height * s - 2 * pr) * .2, img.width * s, img.height * s);
+    let og = o.createRadialGradient(R, R * .9, pr * .55, R, R, pr);
+    og.addColorStop(0, "rgba(10,14,30,0)"); og.addColorStop(1, "rgba(10,14,30,.55)");
+    o.fillStyle = og; o.fillRect(0, 0, D, D);
+    o.globalCompositeOperation = "destination-in";
+    og = o.createLinearGradient(0, 0, 0, D); og.addColorStop(0, "#000"); og.addColorStop(.66, "#000"); og.addColorStop(.8, "rgba(0,0,0,0)"); og.addColorStop(1, "rgba(0,0,0,0)");
+    o.fillStyle = og; o.fillRect(0, 0, D, D);
+    o.globalCompositeOperation = "destination-in"; og = o.createRadialGradient(R, R, pr * .82, R, R, pr);
+    og.addColorStop(0, "#000"); og.addColorStop(1, "rgba(0,0,0,0)"); o.fillStyle = og; o.fillRect(0, 0, D, D);
     x.save(); x.beginPath(); x.arc(cxp, cyp, R - 4, 0, 6.283); x.clip();
-    const s = Math.max(2 * R / img.width, 2 * R / img.height);
-    x.globalAlpha = .95; x.drawImage(img, cxp - img.width * s / 2, cyp - R - (img.height * s - 2 * R) * .2, img.width * s, img.height * s); x.globalAlpha = 1;
+    x.globalAlpha = .9; x.drawImage(oc, cxp - R, cyp - R); x.globalAlpha = 1;
     for (let i = 0; i < 50; i++) { x.globalAlpha = .5 + Math.random() * .5; x.fillStyle = "#fff"; x.beginPath(); x.arc(cxp - R + Math.random() * 2 * R, cyp - R + Math.random() * 2 * R, 2 + Math.random() * 3.5, 0, 6.283); x.fill(); }
     x.globalAlpha = 1;
     g = x.createRadialGradient(cxp - R * .35, cyp - R * .5, 10, cxp - R * .35, cyp - R * .5, R * .6);
@@ -713,8 +728,6 @@
     x.fillStyle = g; x.fillRect(cxp - R, cyp - R, 2 * R, 2 * R);
     x.restore();
     x.strokeStyle = "rgba(255,255,255,.35)"; x.lineWidth = 4; x.beginPath(); x.arc(cxp, cyp, R - 2, 0, 6.283); x.stroke();
-    x.fillStyle = "#5a3a12"; x.font = '700 21px "Source Han Sans CN", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
-    x.fillText("2026 · 12 · 05", W / 2, gy + 607 * gs);
     // titles
     x.fillStyle = "#fff"; x.font = '900 116px "Source Han Sans CN", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
     x.fillText("生日快乐", W / 2, 1480);
@@ -724,7 +737,7 @@
     x.fillStyle = "#c9cde0"; x.font = '400 40px "Source Han Sans CN", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
     x.fillText("八十亿人里，千亿分之一的你", W / 2, 1740);
     x.fillStyle = "#e8c67a"; x.font = '400 34px "Source Han Sans CN", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
-    x.fillText(`—— Bread Café 圣诞季特别营业 · from ${G.fromName}`, W / 2, 1830);
+    x.fillText("—— Bread Café 圣诞季特别营业", W / 2, 1830);
     return c.toDataURL("image/png");
   }
 
@@ -815,10 +828,14 @@
       const left = unlockAt - Date.now();
       if (left <= 0) { clearInterval(iv); startDoor(); return; }
       const s = Math.floor(left / 1000);
-      els.d.textContent = Math.floor(s / 86400);
-      els.h.textContent = String(Math.floor(s % 86400 / 3600)).padStart(2, "0");
-      els.m.textContent = String(Math.floor(s % 3600 / 60)).padStart(2, "0");
-      els.s.textContent = String(s % 60).padStart(2, "0");
+      const set = (el, v) => { if (el.textContent !== v) { el.textContent = v; el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); } };
+      set(els.d, String(Math.floor(s / 86400)));
+      set(els.h, String(Math.floor(s % 86400 / 3600)).padStart(2, "0"));
+      set(els.m, String(Math.floor(s % 3600 / 60)).padStart(2, "0"));
+      set(els.s, String(s % 60).padStart(2, "0"));
+      const pct = Math.max(0, Math.min(100, 100 - left / 864000)); // last 24h = baking
+      $("#bakeFill").style.width = pct + "%"; $("#bakeBread").style.left = pct + "%";
+      $("#bakePct").textContent = pct.toFixed(pct < 99 ? 0 : 1) + "%";
     };
     const iv = setInterval(tick, 1000); tick();
   }

@@ -332,7 +332,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .card[data-r=UR] .in img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
 .card[data-r=UR] .rar{position:absolute;top:5px;left:5px;background:linear-gradient(90deg,#ff7a6b,#f2c45a)}
 .card[data-r=UR] .urcap{position:absolute;bottom:0;left:0;right:0;padding:14px 3px 5px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-size:9.5px;font-weight:700;text-align:center}
-.card.flip[data-r=SSR],.card.flip[data-r=UR]{filter:drop-shadow(0 0 12px rgba(242,196,90,.8))}
+.card.flip[data-r=SSR] .front,.card.flip[data-r=UR] .front{box-shadow:0 0 18px rgba(242,196,90,.85)}
 .card[data-r=UR]:not(.flip) .back,.card[data-r=SSR]:not(.flip) .back{animation:tease 1.6s ease-in-out infinite}
 @keyframes tease{50%{box-shadow:0 0 18px 4px rgba(242,196,90,.7)}}
 .gacha-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
@@ -520,10 +520,51 @@ img.lights{height:auto;top:-10px;animation:lightsglow 3s ease-in-out infinite}
 
 .eglobe{position:relative;display:block;width:min(66vw,260px)!important;aspect-ratio:640/800;margin:0 auto;cursor:pointer}
 .eg-frame{width:100%;height:100%;display:block}
-.eglobe .ball{position:absolute;left:12.97%;top:7.63%;width:73.75%;height:59%;aspect-ratio:auto;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25);opacity:.94}
+.eglobe .ball{position:absolute;left:15.55%;top:9.7%;width:68.6%;height:54.87%;aspect-ratio:auto;border-radius:50%;overflow:hidden;box-shadow:none;opacity:.9;
+  -webkit-mask:linear-gradient(to bottom,#000 64%,transparent 79%),radial-gradient(closest-side,#000 82%,transparent 100%);-webkit-mask-composite:source-in;
+  mask:linear-gradient(to bottom,#000 64%,transparent 79%),radial-gradient(closest-side,#000 82%,transparent 100%);mask-composite:intersect}
+.eglobe .ball::before{content:"";position:absolute;inset:0;z-index:1;border-radius:50%;background:radial-gradient(closest-side at 50% 45%,rgba(10,14,30,0) 60%,rgba(10,14,30,.5) 100%);pointer-events:none}
+.eglobe .ball::after{z-index:2}
 .env-letter{position:absolute;left:9%;right:9%;top:5%;height:86%;z-index:0;border-radius:4px;background:var(--paper);box-shadow:0 -2px 10px rgba(0,0,0,.2);padding:18px 16px;transition:transform .75s .2s cubic-bezier(.3,1.2,.5,1)}
 .env-letter span{display:block;height:5px;border-radius:3px;background:#e9dcc6;margin-bottom:11px}
 .env-letter span:nth-child(2){width:78%}.env-letter span:nth-child(3){width:56%}
 .env-img{z-index:1}
 .envelope .env-to{z-index:2}
 .envelope.open .env-letter{transform:translateY(-62%)}
+
+/* ===== richer countdown (lock) ===== */
+.lock{background:linear-gradient(180deg,rgba(22,30,64,.78) 0%,rgba(16,22,48,.62) 38%,rgba(10,13,30,.93) 100%),url(assets/img/cafe_bg.webp) center/cover;justify-content:center;padding-top:calc(40px + env(safe-area-inset-top))}
+.lock>*{position:relative;z-index:1}
+.lock .lights{position:absolute}
+.lock-bokeh{position:absolute!important;inset:0;z-index:0!important;pointer-events:none;
+  background:radial-gradient(60% 34% at 50% 34%,rgba(255,190,110,.28),transparent 70%),
+  radial-gradient(14px 14px at 12% 22%,rgba(255,210,140,.55),transparent),radial-gradient(10px 10px at 86% 18%,rgba(255,180,120,.5),transparent),
+  radial-gradient(18px 18px at 8% 62%,rgba(255,120,110,.35),transparent),radial-gradient(12px 12px at 92% 56%,rgba(140,220,170,.4),transparent),
+  radial-gradient(9px 9px at 20% 84%,rgba(255,220,150,.45),transparent),radial-gradient(16px 16px at 80% 86%,rgba(255,200,130,.4),transparent);
+  animation:bokeh 4s ease-in-out infinite alternate}
+@keyframes bokeh{to{opacity:.55}}
+.lock .globe3d{width:min(60vw,236px,31vh);margin-bottom:6px}
+.lock-title{font-size:27px;display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 0}
+.lt-holly{width:30px;height:30px;transform:rotate(-20deg)}.lt-holly.r{transform:scaleX(-1) rotate(-20deg)}
+.lock-sub{margin:4px 0 14px}
+.cd-head{display:flex;align-items:center;gap:10px;width:100%;max-width:330px;margin:0 0 10px;font-size:12px;letter-spacing:.25em;color:var(--gold)}
+.cd-head::before,.cd-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.cd-head::after{background:linear-gradient(270deg,transparent,var(--gold))}
+.countdown{gap:4px;max-width:340px;align-items:center}
+.countdown .cd{flex:1;position:relative;padding:12px 0 7px;border-radius:14px;background:linear-gradient(180deg,#9a2a36 0%,#7a1c25 50%,#5c121a 51%,#6e1821 100%);border:1.5px solid var(--gold);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 6px rgba(0,0,0,.3),0 8px 18px rgba(0,0,0,.45),0 0 18px rgba(232,198,122,.18);overflow:visible}
+.countdown .cd::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.35);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.countdown .cd::after{content:"";position:absolute;left:4px;right:4px;top:-6px;height:11px;border-radius:10px 10px 8px 8px;background:radial-gradient(circle at 25% 100%,#fff 3px,transparent 3.5px),radial-gradient(circle at 70% 100%,#fff 4px,transparent 4.5px),linear-gradient(#fff,#e9eefc);background-size:100% 100%;box-shadow:0 2px 3px rgba(0,0,0,.25)}
+.countdown b{position:relative;font-family:var(--sans);font-weight:700;font-size:30px;line-height:1.15;color:#fff6e4;text-shadow:0 2px 6px rgba(0,0,0,.4),0 0 12px rgba(255,210,140,.35)}
+.countdown b.pop{animation:cdpop .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes cdpop{0%{transform:translateY(-35%) scale(.85);opacity:.2}100%{transform:none;opacity:1}}
+.countdown span{display:block;font-size:11px;color:var(--gold);margin-top:2px}
+.countdown .sep{flex:0 0 auto;font-style:normal;font-weight:700;color:var(--gold);font-size:18px;animation:sepb 1s steps(1) infinite}
+@keyframes sepb{50%{opacity:.25}}
+.bake{width:100%;max-width:300px;margin:18px auto 0}
+.bake-bar{position:relative;height:10px;border-radius:6px;background:rgba(255,255,255,.1);border:1px solid rgba(232,198,122,.45);box-shadow:inset 0 1px 3px rgba(0,0,0,.4)}
+.bake-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,#f2c45a,#e88a3a,#e2434f);box-shadow:0 0 10px rgba(242,160,80,.6);transition:width 1s linear}
+.bake-bar b{position:absolute;top:50%;font-size:20px;transform:translate(-50%,-55%);transition:left 1s linear;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{margin-top:-3px}}
+.bake p{margin:8px 0 0;font-size:11.5px;color:var(--soft);letter-spacing:.08em}
+.bake p span{color:var(--gold);font-weight:700}
+.lock-script{margin:14px 0 0}

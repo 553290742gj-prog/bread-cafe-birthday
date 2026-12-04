@@ -37,20 +37,23 @@
 
 <!-- ============ 倒计时 ============ -->
 <div id="lock" class="screen lock" hidden>
+  <i class="lock-bokeh" aria-hidden="true"></i>
   <img class="lights" src="assets/img/lights.webp" alt="" aria-hidden="true">
   <p class="kicker">BREAD CAFÉ · PREPARING</p>
   <div class="globe3d" id="globe3d"><div class="gw">
     <img src="assets/img/globe.webp" alt="东京塔水晶球">
     <canvas id="globeCv"></canvas><i class="gloss"></i>
   </div></div>
-  <h1 class="ttl lock-title">面包还在烤哦</h1>
+  <h1 class="ttl lock-title"><img class="lt-holly" src="assets/img/holly.webp" alt="">面包还在烤哦<img class="lt-holly r" src="assets/img/holly.webp" alt=""></h1>
   <p class="lock-sub">北京时间 12 月 5 日 00:00 准时开门</p>
+  <p class="cd-head"><span>距离小面包的生日还有</span></p>
   <div class="countdown">
-    <div class="glass"><b data-u="d">0</b><span>天</span></div>
-    <div class="glass"><b data-u="h">00</b><span>时</span></div>
-    <div class="glass"><b data-u="m">00</b><span>分</span></div>
-    <div class="glass"><b data-u="s">00</b><span>秒</span></div>
+    <div class="cd"><b data-u="d">0</b><span>天</span></div><i class="sep">:</i>
+    <div class="cd"><b data-u="h">00</b><span>时</span></div><i class="sep">:</i>
+    <div class="cd"><b data-u="m">00</b><span>分</span></div><i class="sep">:</i>
+    <div class="cd"><b data-u="s">00</b><span>秒</span></div>
   </div>
+  <div class="bake"><div class="bake-bar"><i id="bakeFill"></i><b id="bakeBread">🍞</b></div><p>烤制进度 <span id="bakePct">0%</span> · 出炉时间 00:00</p></div>
   <p class="script lock-script">see you at midnight</p>
   <p class="tiny">轻点水晶球摇一摇 · 按住拖动可以转着看</p>
 </div>
