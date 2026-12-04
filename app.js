@@ -715,12 +715,12 @@
     og.addColorStop(0, "rgba(10,14,30,0)"); og.addColorStop(1, "rgba(10,14,30,.55)");
     o.fillStyle = og; o.fillRect(0, 0, D, D);
     o.globalCompositeOperation = "destination-in";
-    og = o.createLinearGradient(0, 0, 0, D); og.addColorStop(0, "#000"); og.addColorStop(.66, "#000"); og.addColorStop(.8, "rgba(0,0,0,0)"); og.addColorStop(1, "rgba(0,0,0,0)");
+    og = o.createLinearGradient(0, 0, 0, D); og.addColorStop(0, "#000"); og.addColorStop(.82, "#000"); og.addColorStop(.9, "rgba(0,0,0,0)"); og.addColorStop(1, "rgba(0,0,0,0)");
     o.fillStyle = og; o.fillRect(0, 0, D, D);
-    o.globalCompositeOperation = "destination-in"; og = o.createRadialGradient(R, R, pr * .82, R, R, pr);
+    o.globalCompositeOperation = "destination-in"; og = o.createRadialGradient(R, R, pr * .9, R, R, pr);
     og.addColorStop(0, "#000"); og.addColorStop(1, "rgba(0,0,0,0)"); o.fillStyle = og; o.fillRect(0, 0, D, D);
     x.save(); x.beginPath(); x.arc(cxp, cyp, R - 4, 0, 6.283); x.clip();
-    x.globalAlpha = .9; x.drawImage(oc, cxp - R, cyp - R); x.globalAlpha = 1;
+    x.globalAlpha = 1; x.drawImage(oc, cxp - R, cyp - R); x.globalAlpha = 1;
     for (let i = 0; i < 50; i++) { x.globalAlpha = .5 + Math.random() * .5; x.fillStyle = "#fff"; x.beginPath(); x.arc(cxp - R + Math.random() * 2 * R, cyp - R + Math.random() * 2 * R, 2 + Math.random() * 3.5, 0, 6.283); x.fill(); }
     x.globalAlpha = 1;
     g = x.createRadialGradient(cxp - R * .35, cyp - R * .5, 10, cxp - R * .35, cyp - R * .5, R * .6);
