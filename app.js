@@ -169,6 +169,26 @@
       next();
     });
   }
+  // one NPC line with answer buttons; resolves with the picked index
+  function ask(face, text, options) {
+    return new Promise(resolve => {
+      talkEl.classList.add("solid", "asking"); talkEl.hidden = false; restartAnim(npcWrap);
+      npc.src = `assets/img/npc_${face}.webp`;
+      const box = $("#choices"); box.innerHTML = ""; box.hidden = true;
+      const full = Array.from(text); let k = 0; dlg.textContent = ""; sfx.blip(760);
+      const iv = setInterval(() => { dlg.textContent = full.slice(0, ++k).join(""); if (k >= full.length) { clearInterval(iv); box.hidden = false; } }, 30);
+      $("#skipTalk").hidden = true;
+      options.forEach((label, idx) => {
+        const b = document.createElement("button"); b.className = "choice"; b.textContent = label;
+        b.addEventListener("click", e => {
+          e.stopPropagation(); sfx.blip(900);
+          talkEl.classList.add("leaving");
+          setTimeout(() => { talkEl.hidden = true; talkEl.classList.remove("leaving", "asking"); box.hidden = true; $("#skipTalk").hidden = false; resolve(idx); }, 220);
+        });
+        box.appendChild(b);
+      });
+    });
+  }
 
   /* ================= chapters ================= */
   const CH = [
@@ -924,9 +944,20 @@
       await sleep(1200);
       show(null);
       $("#app").hidden = false;
+      const visits = store.get("visits", 0) + 1; store.set("visits", visits);
       if (maxCh > 0) {
-        await talk([{ face: "encouragement", text: `欢迎回来！上次你走到了「${CH[maxCh].name}」，我们接着来～` }], true);
-        goTo(maxCh);
+        const after = Date.now() > unlockAt + 86400000;           // birthday (Beijing) is over
+        const allSeen = maxCh >= CH.length - 1;
+        const hello = after ? "叮铃——欢迎回来！生日过完了还回来坐坐，店里一直给你留着位置哦。"
+          : allSeen ? "叮铃——欢迎回来！今晚的八道“菜”你都尝过啦。"
+          : `叮铃——欢迎回来！上次你走到了「${CH[maxCh].name}」。`;
+        await talk([{ face: "encouragement", text: hello }], true);
+        const pick = await ask("help", "这次想从哪里开始？",
+          allSeen ? ["直接去「最后的礼物」", "从头再逛一遍", "自己挑一章（点顶上的圣诞球）"]
+                  : [`接着看「${CH[maxCh].name}」`, "从头再逛一遍"]);
+        if (pick === 1) { await talk(G.intro.slice(-1), true); goTo(0); }
+        else goTo(maxCh);
+        if (pick === 2) setTimeout(() => $(".orn")?.classList.add("hint-pulse"), 2200);
       } else {
         await talk(G.intro, true);
         goTo(0);

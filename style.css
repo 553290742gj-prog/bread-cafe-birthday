@@ -593,3 +593,12 @@ img.lights{height:auto;top:-10px;animation:lightsglow 3s ease-in-out infinite}
 .ld-bar{width:180px;height:6px;border-radius:4px;background:rgba(255,255,255,.1);border:1px solid rgba(232,198,122,.4);overflow:hidden}
 .ld-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4a0e16,#a8293a,#d2475a);transition:width .3s}
 .loader small{font-size:11px;letter-spacing:.1em;color:var(--soft)}
+
+/* ===== NPC choices ===== */
+.choices{display:flex;flex-direction:column;gap:8px;margin-top:12px;animation:tctext .5s ease both}
+.choice{width:100%;padding:11px 14px;border-radius:14px;border:1.5px solid var(--gold);background:linear-gradient(180deg,#9a2a36,#6e1821);color:#fff6e4;font:inherit;font-size:14px;font-weight:500;letter-spacing:.04em;box-shadow:0 4px 10px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.2);cursor:pointer}
+.choice:nth-child(2){background:rgba(255,255,255,.75);color:#5c121a}
+.choice:nth-child(3){background:transparent;color:#7a1c25;border-style:dashed}
+.talk.asking .dialog-next{display:none}
+.orn.hint-pulse button{animation:hintp 1.2s ease-in-out 4}
+@keyframes hintp{50%{transform:translateY(4px) scale(1.18)}}
