@@ -40,10 +40,7 @@
   <svg class="lights" viewBox="0 0 380 60"><use href="#string"/></svg>
   <p class="kicker">BREAD CAFÉ · PREPARING</p>
   <div class="globe">
-    <div class="ball"><div class="ball-snow"></div><div class="floor"></div>
-      <svg class="g-tower" viewBox="0 0 24 52"><use href="#tower"/></svg>
-      <span class="g-tree">🎄</span><span class="g-house">🏠</span>
-    </div>
+    <div class="ball" id="globeBall"><canvas id="globeCv"></canvas></div>
     <div class="base"><span>2026 · 12 · 05</span></div>
   </div>
   <h1 class="ttl lock-title">面包还在烤哦</h1>
@@ -55,6 +52,7 @@
     <div class="glass"><b data-u="s">00</b><span>秒</span></div>
   </div>
   <p class="script lock-script">see you at midnight</p>
+  <p class="tiny">轻点水晶球，摇一摇</p>
 </div>
 
 <!-- ============ 开门 ============ -->
@@ -108,13 +106,7 @@
     <p class="stage-hint step" id="cakeHint">生日蛋糕来咯——</p>
     <div class="cake-stage">
       <div class="cake" id="cake">
-        <div class="plate"></div>
-        <div class="body"><i class="layer" style="top:46px"></i><i class="layer" style="top:90px"></i></div>
-        <div class="top"></div>
-        <i class="berry" style="bottom:164px;left:28px"></i><i class="berry" style="bottom:176px;left:66px"></i><i class="berry" style="bottom:178px;right:76px"></i><i class="berry" style="bottom:164px;right:26px"></i>
-        <i class="rosette" style="bottom:150px;left:50px"></i><i class="rosette" style="bottom:150px;right:52px"></i><i class="rosette" style="bottom:148px;left:116px"></i>
-        <div class="choc">Happy Birthday</div>
-        <span class="santa-fig">🎅</span><span class="tree-fig">🎄</span>
+        <img class="cake-img" src="assets/img/cake.webp" alt="圣诞草莓蛋糕">
         <div class="candles" id="candles"></div>
       </div>
     </div>
@@ -239,7 +231,7 @@
 <!-- NPC 对话 -->
 <div class="talk" id="talk" hidden>
   <div class="talk-bg"></div>
-  <div class="npc" id="npcWrap"><img id="npc" src="assets/img/npc_default.webp" alt="小面包 NPC"><img class="hat" id="hat" src="assets/img/santa_hat.webp" alt=""></div>
+  <div class="npc" id="npcWrap"><img id="npc" src="assets/img/npc_default.webp" alt="小面包 NPC"></div>
   <div class="dialog">
     <div class="dialog-name">小面包 · 店长 NPC</div>
     <svg class="dlg-holly" viewBox="0 0 46 30"><use href="#holly"/></svg>
