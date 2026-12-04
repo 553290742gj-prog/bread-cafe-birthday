@@ -12,6 +12,7 @@
   const params = new URLSearchParams(location.search);
   if (params.has("reset")) { try { Object.keys(localStorage).filter(k => k.startsWith("bread_")).forEach(k => localStorage.removeItem(k)); } catch (e) {} }
   const preview = params.has("preview") || params.has("reset");
+  if (params.has("bg")) document.body.classList.add("bg-cafe");
 
   $("#envTo").textContent = G.toName;
   $("#pcTo").textContent = G.toName;
@@ -133,7 +134,7 @@
   const talkEl = $("#talk"), npcWrap = $("#npcWrap"), npc = $("#npc"), dlg = $("#dialogText");
   const FACES = ["default", "encouragement", "help", "listening", "wait", "not_ready", "restart"];
   FACES.forEach(f => { const i = new Image(); i.src = `assets/img/npc_${f}.webp`; });
-  ["orn_r", "orn_g", "orn_y", "cake"].forEach(f => { const i = new Image(); i.src = `assets/img/${f}.webp`; });
+  ["orn_r", "orn_g", "orn_y", "orn_r_s", "orn_g_s", "orn_y_s", "orn_off_s", "cake"].forEach(f => { const i = new Image(); i.src = `assets/img/${f}.webp`; });
   function talk(lines, solid = false) {
     return new Promise(resolve => {
       if (!lines || !lines.length) return resolve();
@@ -211,7 +212,7 @@
     if (showTitle) {
       const tc = $("#titlecard");
       tc.classList.remove("g", "y"); if (i % 3 === 1) tc.classList.add("g"); if (i % 3 === 2) tc.classList.add("y");
-      $("#tcNo").textContent = `第 ${NUM[i]} 章`; $("#tcName").textContent = CH[i].name; $("#tcIcon").textContent = CH[i].icon; $("#tcSub").textContent = CH[i].sub;
+      $("#tcNo").textContent = `第 ${NUM[i]} 章`; $("#tcName").textContent = CH[i].name; $("#tcIcon").innerHTML = `<img src="assets/img/orn_${["r", "g", "y"][i % 3]}.webp" alt="">`; $("#tcSub").textContent = CH[i].sub;
       tc.hidden = false; restartAnim(tc);
       $$("#tcIcon, #tcNo, #tcName, #tcSub, #titlecard .line").forEach(restartAnim);
       sfx.jingle();
@@ -508,7 +509,7 @@
   function resetPackUI() {
     pack.classList.remove("torn", "gone"); pack.hidden = false;
     $("#packCount").textContent = `FOR ${G.toName} · ${packIdx + 1} / ${packs.length}`;
-    $("#packHint").hidden = false; $("#packHint").textContent = "点一下礼物，拉开丝带";
+    $("#packHint").hidden = false; $("#packHint").textContent = "点一下，拆开礼物";
     draw.hidden = true; draw.innerHTML = ""; $("#flipHint").hidden = true;
     $("#nextPack").hidden = true;
   }
@@ -693,40 +694,27 @@
     for (let i = 0; i < 160; i++) { x.globalAlpha = .25 + Math.random() * .6; x.fillStyle = "#fff"; x.beginPath(); x.arc(Math.random() * W, Math.random() * H, 1.5 + Math.random() * 4, 0, 6.283); x.fill(); }
     x.globalAlpha = 1;
     // string lights
-    x.strokeStyle = "#3a3326"; x.lineWidth = 4; x.beginPath(); x.moveTo(-20, 40);
-    for (let k = 0; k < 6; k++) x.quadraticCurveTo(k * 200 + 100, 130, k * 200 + 200, 50);
-    x.stroke();
-    const bulbs = ["#f2c45a", "#e2434f", "#3fae7c"];
-    for (let k = 0; k < 12; k++) {
-      const bx = 40 + k * 90, by = 62 + Math.abs(Math.sin((bx / 200) * Math.PI)) * 34;
-      const bg = x.createRadialGradient(bx, by, 0, bx, by, 34); bg.addColorStop(0, "#fff"); bg.addColorStop(.35, bulbs[k % 3]); bg.addColorStop(1, "rgba(0,0,0,0)");
-      x.fillStyle = bg; x.beginPath(); x.arc(bx, by, 34, 0, 6.283); x.fill();
-    }
+    const lt = await loadImg("assets/img/lights.webp"); x.drawImage(lt, -20, 0, W + 40, lt.height * (W + 40) / lt.width);
     x.textAlign = "center";
     x.fillStyle = "#e8c67a"; x.font = '300 34px "Source Han Sans CN", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif'; x.letterSpacing = "6px";
     x.fillText("MERRY CHRISTMAS & HAPPY BIRTHDAY", W / 2, 240); x.letterSpacing = "0px";
-    // globe
-    const cxp = W / 2, cyp = 760, R = 410;
-    x.save(); x.shadowColor = "rgba(232,198,122,.45)"; x.shadowBlur = 90;
-    x.fillStyle = "#1a2347"; x.beginPath(); x.arc(cxp, cyp, R, 0, 6.283); x.fill(); x.restore();
-    const img = await loadImg("assets/img/xmas_tokyo.webp");
-    x.save(); x.beginPath(); x.arc(cxp, cyp, R, 0, 6.283); x.clip();
+    // 3D snow globe with the Tokyo illustration inside
+    const gimg = await loadImg("assets/img/globe.webp"), img = await loadImg("assets/img/xmas_tokyo.webp");
+    const gs = 760 / gimg.width, gx = (W - 760) / 2, gy = 320;
+    const cxp = gx + 319 * gs, cyp = gy + 297 * gs, R = 236 * gs;
+    x.save(); x.shadowColor = "rgba(232,198,122,.45)"; x.shadowBlur = 120; x.drawImage(gimg, gx, gy, 760, gimg.height * gs); x.restore();
+    x.save(); x.beginPath(); x.arc(cxp, cyp, R - 4, 0, 6.283); x.clip();
     const s = Math.max(2 * R / img.width, 2 * R / img.height);
-    x.drawImage(img, cxp - img.width * s / 2, cyp - R - (img.height * s - 2 * R) * .2, img.width * s, img.height * s);
-    for (let i = 0; i < 60; i++) { x.globalAlpha = .5 + Math.random() * .5; x.fillStyle = "#fff"; x.beginPath(); x.arc(cxp - R + Math.random() * 2 * R, cyp - R + Math.random() * 2 * R, 2 + Math.random() * 4, 0, 6.283); x.fill(); }
+    x.globalAlpha = .95; x.drawImage(img, cxp - img.width * s / 2, cyp - R - (img.height * s - 2 * R) * .2, img.width * s, img.height * s); x.globalAlpha = 1;
+    for (let i = 0; i < 50; i++) { x.globalAlpha = .5 + Math.random() * .5; x.fillStyle = "#fff"; x.beginPath(); x.arc(cxp - R + Math.random() * 2 * R, cyp - R + Math.random() * 2 * R, 2 + Math.random() * 3.5, 0, 6.283); x.fill(); }
     x.globalAlpha = 1;
-    g = x.createRadialGradient(cxp - 140, cyp - 200, 10, cxp - 140, cyp - 200, 220);
-    g.addColorStop(0, "rgba(255,255,255,.55)"); g.addColorStop(1, "rgba(255,255,255,0)");
+    g = x.createRadialGradient(cxp - R * .35, cyp - R * .5, 10, cxp - R * .35, cyp - R * .5, R * .6);
+    g.addColorStop(0, "rgba(255,255,255,.45)"); g.addColorStop(1, "rgba(255,255,255,0)");
     x.fillStyle = g; x.fillRect(cxp - R, cyp - R, 2 * R, 2 * R);
     x.restore();
-    x.strokeStyle = "rgba(255,255,255,.45)"; x.lineWidth = 6; x.beginPath(); x.arc(cxp, cyp, R, 0, 6.283); x.stroke();
-    // wooden base
-    const by0 = cyp + R - 70, bw = 600, bh = 150;
-    g = x.createLinearGradient(0, by0, 0, by0 + bh); g.addColorStop(0, "#7a4b2e"); g.addColorStop(1, "#4b2c1a");
-    x.save(); x.shadowColor = "rgba(0,0,0,.5)"; x.shadowBlur = 40; x.shadowOffsetY = 20;
-    x.fillStyle = g; rr(x, cxp - bw / 2, by0, bw, bh, 34); x.fill(); x.restore();
-    x.strokeStyle = "#b8924a"; x.lineWidth = 3; rr(x, cxp - bw / 2 + 44, by0 + 36, bw - 88, bh - 72, 12); x.stroke();
-    x.fillStyle = "#e8c67a"; x.font = '700 38px "Source Han Sans CN", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif'; x.fillText("2026 · 12 · 05", cxp, by0 + 89);
+    x.strokeStyle = "rgba(255,255,255,.35)"; x.lineWidth = 4; x.beginPath(); x.arc(cxp, cyp, R - 2, 0, 6.283); x.stroke();
+    x.fillStyle = "#5a3a12"; x.font = '700 21px "Source Han Sans CN", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
+    x.fillText("2026 · 12 · 05", W / 2, gy + 607 * gs);
     // titles
     x.fillStyle = "#fff"; x.font = '900 116px "Source Han Sans CN", "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
     x.fillText("生日快乐", W / 2, 1480);
@@ -763,97 +751,59 @@
   /* ================= flow: lock → door → intro → chapters ================= */
   const unlockAt = new Date(G.unlockAt).getTime();
   function show(id) { ["lock", "door"].forEach(s => $("#" + s).hidden = s !== id); }
-  /* snow globe on the lock screen: snow falls onto Tokyo Tower and piles up */
+  /* 3D snow globe on the lock screen: drag / tilt to look around, tap to shake the snow */
   function startGlobe() {
-    const cvg = $("#globeCv"), g = cvg.getContext("2d"), S = 230, D = Math.min(devicePixelRatio || 1, 3);
-    cvg.width = S * D; cvg.height = S * D; g.scale(D, D);
-    const GY = 178;                        // ground line
-    const pile = new Float32Array(S);       // snow height per column
-    for (let i = 0; i < S; i++) pile[i] = 2 + Math.sin(i / 9) * 1.2;
-    // ledges flakes can rest on: [x1, x2, y]
-    const ledges = [[100, 130, 128], [107, 123, 93], [49, 61, 145], [45, 65, 157], [158, 192, 158]];
-    const ledgeSnow = ledges.map(([a, b]) => new Float32Array(b - a));
-    const lights = Array.from({ length: 26 }, () => ({ x: Math.random() * S, y: 120 + Math.random() * 55, r: 2 + Math.random() * 5, c: ["255,214,140", "255,170,120", "190,210,255", "255,240,200"][Math.floor(Math.random() * 4)], p: Math.random() * 6 }));
-    const mk = (top) => ({ x: Math.random() * S, y: top ? -5 - Math.random() * 60 : Math.random() * S, vx: 0, vy: .25 + Math.random() * .35, r: .8 + Math.random() * 1.6, w: Math.random() * 6.28 });
-    let flakes = Array.from({ length: 110 }, () => mk(false)), t = 0, swirl = 0;
-    function tower() {
-      g.save();
-      g.shadowColor = "rgba(255,140,60,.9)"; g.shadowBlur = 14;
-      g.strokeStyle = "#ff6a3d"; g.lineWidth = 2.2; g.lineJoin = "round";
-      g.beginPath();
-      g.moveTo(92, GY); g.quadraticCurveTo(106, 140, 111, 95); g.lineTo(113.5, 60);
-      g.moveTo(138, GY); g.quadraticCurveTo(124, 140, 119, 95); g.lineTo(116.5, 60);
-      g.stroke();
-      g.lineWidth = 1; g.strokeStyle = "rgba(255,150,90,.85)"; g.beginPath();
-      for (let y = 66; y < GY; y += 9) {
-        const k = (y - 60) / (GY - 60), half = 1.5 + Math.pow(k, 2.2) * 22.5;
-        const k2 = (y + 9 - 60) / (GY - 60), half2 = 1.5 + Math.pow(k2, 2.2) * 22.5;
-        g.moveTo(115 - half, y); g.lineTo(115 + half2, y + 9); g.moveTo(115 + half, y); g.lineTo(115 - half2, y + 9);
-      }
-      g.stroke();
-      g.shadowBlur = 10; g.shadowColor = "rgba(255,230,180,.9)";
-      g.fillStyle = "#fff3dc"; g.fillRect(100, 128, 30, 6); g.fillRect(107, 93, 16, 4);
-      g.fillStyle = "#ff8a5c"; g.fillRect(113.5, 40, 3, 20);
-      g.fillStyle = (Math.floor(t / 40) % 2) ? "#ff3b3b" : "#ffb0a0"; g.beginPath(); g.arc(115, 39, 1.8, 0, 6.28); g.fill();
-      g.restore();
-    }
-    function tree(x, y) {
-      g.fillStyle = "#4a2d1c"; g.fillRect(x - 3, y - 10, 6, 10);
-      g.fillStyle = "#1f4a3a";
-      [[y - 8, 20, 24], [y - 22, 16, 20], [y - 34, 11, 17]].forEach(([base, w, h]) => { g.beginPath(); g.moveTo(x, base - h); g.lineTo(x - w, base); g.lineTo(x + w, base); g.fill(); });
-      const pts = [[-10, -14], [8, -12], [-4, -20], [12, -10], [3, -28], [-8, -30], [5, -38], [-2, -44], [-14, -10]];
-      pts.forEach(([dx, dy], i) => { const on = (t / 25 + i) % 3 < 1.6; g.fillStyle = ["#ffd56b", "#ff6b6b", "#8fe3b5"][i % 3]; g.globalAlpha = on ? 1 : .4; g.beginPath(); g.arc(x + dx, y + dy, 1.5, 0, 6.28); g.fill(); });
-      g.globalAlpha = 1;
-      g.fillStyle = "#ffe08a"; g.font = "10px serif"; g.textAlign = "center"; g.fillText("★", x, y - 49);
-    }
-    function house() {
-      g.fillStyle = "#3a2a3e"; g.fillRect(160, 158, 30, 22);
-      g.fillStyle = "#5a3040"; g.beginPath(); g.moveTo(156, 159); g.lineTo(175, 144); g.lineTo(194, 159); g.fill();
-      g.fillStyle = "#ffcf7a"; g.shadowColor = "#ffb84d"; g.shadowBlur = 8; g.fillRect(165, 164, 7, 7); g.fillRect(178, 164, 7, 7); g.shadowBlur = 0;
-    }
+    const box = $("#globe3d"), gw = $(".gw", box), cvg = $("#globeCv"), g = cvg.getContext("2d");
+    const D = Math.min(devicePixelRatio || 1, 2.5);
+    let S = 0;
+    const size = () => { S = cvg.clientWidth || 180; cvg.width = S * D; cvg.height = S * D; g.setTransform(D, 0, 0, D, 0, 0); };
+    size(); addEventListener("resize", size);
+    const R = () => S / 2, FLOOR = .7;                  // snow ground inside the sphere (fraction of radius below centre)
+    const mk = top => { const r = R(); return { x: r + (Math.random() * 2 - 1) * r * .8, y: top ? r * .2 - Math.random() * r * .3 : Math.random() * S, vx: 0, vy: .15 + Math.random() * .3, s: .7 + Math.random() * 1.5, w: Math.random() * 6.28, rest: 0 }; };
+    let flakes = Array.from({ length: 90 }, () => mk(false)), swirl = 0, tiltX = 0, tiltY = 0, tx = 0, ty = 0;
+    const inside = (x, y) => { const r = R(), dx = x - r, dy = y - r; return dx * dx + dy * dy < (r - 3) * (r - 3); };
     function frame() {
       if ($("#lock").hidden) return;
-      t++;
-      let sky = g.createLinearGradient(0, 0, 0, S);
-      sky.addColorStop(0, "#0e1530"); sky.addColorStop(.6, "#26386e"); sky.addColorStop(1, "#3b4f8c");
-      g.fillStyle = sky; g.fillRect(0, 0, S, S);
-      for (const l of lights) { const a = .35 + .25 * Math.sin(t / 30 + l.p); const rg = g.createRadialGradient(l.x, l.y, 0, l.x, l.y, l.r); rg.addColorStop(0, `rgba(${l.c},${a})`); rg.addColorStop(1, `rgba(${l.c},0)`); g.fillStyle = rg; g.beginPath(); g.arc(l.x, l.y, l.r, 0, 6.28); g.fill(); }
-      tower(); tree(55, 178); house();
-      // ground + pile
-      g.fillStyle = "#eef2ff"; g.beginPath(); g.moveTo(0, S);
-      for (let x = 0; x < S; x++) g.lineTo(x, GY - pile[x]);
-      g.lineTo(S, S); g.fill();
-      g.fillStyle = "#fff";
-      ledges.forEach(([a, b, y], k) => { for (let i = 0; i < b - a; i++) if (ledgeSnow[k][i] > .3) g.fillRect(a + i, y - ledgeSnow[k][i], 1.2, ledgeSnow[k][i]); });
-      // flakes
-      swirl *= .985;
+      const r = R();
+      tiltX += (tx - tiltX) * .08; tiltY += (ty - tiltY) * .08;
+      gw.style.transform = `rotateX(${tiltY * -10}deg) rotateY(${tiltX * 12}deg)`;
+      box.style.setProperty("--hx", (35 + tiltX * 18) + "%"); box.style.setProperty("--hy", (25 + tiltY * 14) + "%");
+      g.clearRect(0, 0, S, S);
+      swirl *= .982;
       g.fillStyle = "#fff";
       for (const f of flakes) {
+        if (f.rest) { f.rest--; g.globalAlpha = Math.min(.9, f.rest / 60); g.beginPath(); g.arc(f.x, f.y, f.s, 0, 6.283); g.fill(); if (!f.rest) Object.assign(f, mk(true)); continue; }
         f.w += .03;
-        if (swirl > .05) { f.vx += (Math.random() - .5) * swirl * .6; f.vy += (Math.random() - .62) * swirl * .5; }
-        f.vx *= .96; f.vy += (.3 + f.r * .12 - f.vy) * .04;
-        f.x += f.vx + Math.sin(f.w) * .25; f.y += f.vy;
-        if (f.x < 0) f.x += S; if (f.x > S) f.x -= S;
-        let landed = false;
-        const cx = Math.floor(f.x);
-        if (f.vy > 0 && f.y >= GY - pile[cx]) { if (pile[cx] < 12) for (let d = -2; d <= 2; d++) { const c = cx + d; if (c >= 0 && c < S) pile[c] += .1 * (3 - Math.abs(d)) / 3; } landed = true; }
-        else if (f.vy > 0) ledges.forEach(([a, b, y], k) => { if (!landed && f.x >= a && f.x < b && f.y >= y - ledgeSnow[k][Math.floor(f.x - a)] - 1 && f.y <= y + 1) { const i = Math.floor(f.x - a); if (ledgeSnow[k][i] < 3.5) ledgeSnow[k][i] += .5; landed = true; } });
-        if (landed) Object.assign(f, mk(true));
-        g.globalAlpha = .9; g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.28); g.fill();
+        if (swirl > .05) { f.vx += (Math.random() - .5) * swirl * .5; f.vy += (Math.random() - .6) * swirl * .45; }
+        f.vx += tiltX * .02; f.vx *= .96; f.vy += (.22 + f.s * .1 - f.vy) * .035;
+        f.x += f.vx + Math.sin(f.w) * .2; f.y += f.vy;
+        if (f.y > r + r * FLOOR - Math.abs(f.x - r) * .12) { f.y = r + r * FLOOR - Math.abs(f.x - r) * .12; f.rest = 120 + Math.random() * 160; f.vx = f.vy = 0; }
+        if (!inside(f.x, f.y)) { const a = Math.atan2(f.y - r, f.x - r); f.x = r + Math.cos(a) * (r - 4); f.y = r + Math.sin(a) * (r - 4); f.vx *= -.4; f.vy *= -.4; }
+        g.globalAlpha = .85; g.beginPath(); g.arc(f.x, f.y, f.s, 0, 6.283); g.fill();
       }
       g.globalAlpha = 1;
       requestAnimationFrame(frame);
     }
-    $("#globeBall").addEventListener("click", () => {
-      const gl = $(".globe"); gl.classList.remove("shake-it"); void gl.offsetWidth; gl.classList.add("shake-it");
-      swirl = 2.2;
-      // kick the settled snow back into the water
-      for (let x = 0; x < S; x += 3) if (pile[x] > 3) flakes.push({ x, y: GY - pile[x], vx: (Math.random() - .5) * 2, vy: -1.5 - Math.random() * 2, r: .8 + Math.random() * 1.4, w: 0 });
-      for (let x = 0; x < S; x++) pile[x] = Math.min(pile[x], 3);
-      ledgeSnow.forEach(a => a.fill(0));
-      flakes.forEach(f => { f.vy -= Math.random() * 2.5; f.vx += (Math.random() - .5) * 3; });
-      setTimeout(() => { flakes = flakes.slice(0, 160); }, 6000);
+    // drag to tilt
+    const point = e => { const b = box.getBoundingClientRect(), p = e.touches ? e.touches[0] : e; tx = Math.max(-1, Math.min(1, ((p.clientX - b.left) / b.width - .5) * 2)); ty = Math.max(-1, Math.min(1, ((p.clientY - b.top) / b.height - .5) * 2)); };
+    box.addEventListener("pointermove", point); box.addEventListener("touchmove", point, { passive: true });
+    box.addEventListener("pointerleave", () => { tx = ty = 0; }); box.addEventListener("touchend", () => { tx = ty = 0; });
+    const onTilt = e => { if (e.gamma == null) return; tx = Math.max(-1, Math.min(1, e.gamma / 30)); ty = Math.max(-1, Math.min(1, (e.beta - 45) / 30)); };
+    let tiltAsked = false;
+    box.addEventListener("click", () => {
+      box.classList.remove("shake-it"); void box.offsetWidth; box.classList.add("shake-it");
+      swirl = 2.4;
+      flakes.forEach(f => { f.rest = 0; f.vy -= 1 + Math.random() * 2.5; f.vx += (Math.random() - .5) * 3; });
+      for (let i = 0; i < 40; i++) { const f = mk(false); f.y = R() * (1 + FLOOR) - 4; f.vy = -1.5 - Math.random() * 2.5; f.vx = (Math.random() - .5) * 3; flakes.push(f); }
+      setTimeout(() => { flakes = flakes.slice(0, 130); }, 7000);
       try { ac().resume(); sfx.jingle(); } catch (e) {}
+      buzz(20);
+      if (!tiltAsked) {
+        tiltAsked = true;
+        const DOE = window.DeviceOrientationEvent;
+        if (DOE && typeof DOE.requestPermission === "function") DOE.requestPermission().then(s => { if (s === "granted") addEventListener("deviceorientation", onTilt); }).catch(() => {});
+        else if (DOE) addEventListener("deviceorientation", onTilt);
+      }
     });
     frame();
   }
