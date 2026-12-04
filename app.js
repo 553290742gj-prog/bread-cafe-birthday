@@ -14,6 +14,7 @@
   const preview = params.has("preview") || params.has("reset");
 
   $("#envTo").textContent = G.toName;
+  $("#pcTo").textContent = G.toName;
   $$(".fromName").forEach(e => e.textContent = G.fromName);
 
   /* ================= audio ================= */
@@ -31,8 +32,9 @@
   }
   const now = () => { try { return ac().currentTime; } catch (e) { return 0; } };
   const sfx = {
-    bell() { const t = now(); tone(1568, t, 1.2, "sine", .2); tone(2093, t + .12, 1.4, "sine", .16); },
+    bell() { const t = now(); tone(1568, t, 1.2, "sine", .2); tone(2093, t + .12, 1.4, "sine", .16); tone(2637, t + .24, 1.4, "sine", .08); },
     chime() { const t = now(); [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, t + i * .07, .6, "sine", .12)); },
+    jingle() { const t = now(); for (let i = 0; i < 6; i++) { tone(2400 + Math.random() * 900, t + i * .05, .18, "sine", .05); } },
     blip(f = 880) { tone(f, now(), .12, "sine", .08); },
     pop() { const t = now(); tone(600, t, .08, "square", .04); tone(900, t + .04, .1, "sine", .08); },
     thump() { const t = now(); tone(110, t, .25, "sine", .35); tone(70, t, .3, "triangle", .3); },
@@ -55,17 +57,39 @@
   function duck(on) { bgm.volume = on ? .07 : .4; }
   musicBtn.addEventListener("click", () => { if (bgm.paused) playBgm(); else { bgm.pause(); musicBtn.classList.remove("on"); } });
 
+  /* ================= snow ================= */
+  const sn = $("#snow"), sx = sn.getContext("2d");
+  let flakes = [];
+  function sizeSnow() {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    sn.width = innerWidth * d; sn.height = innerHeight * d;
+    const n = Math.round(Math.min(70, innerWidth / 7));
+    flakes = Array.from({ length: n }, () => ({ x: Math.random() * sn.width, y: Math.random() * sn.height, r: (.8 + Math.random() * 2.2) * d, v: (.3 + Math.random() * .8) * d, a: Math.random() * 6.28, o: .35 + Math.random() * .5 }));
+  }
+  function snowLoop() {
+    sx.clearRect(0, 0, sn.width, sn.height);
+    for (const f of flakes) {
+      f.y += f.v; f.a += .01; f.x += Math.sin(f.a) * .4;
+      if (f.y > sn.height + 5) { f.y = -5; f.x = Math.random() * sn.width; }
+      sx.globalAlpha = f.o; sx.fillStyle = "#fff";
+      sx.beginPath(); sx.arc(f.x, f.y, f.r, 0, 6.283); sx.fill();
+    }
+    sx.globalAlpha = 1;
+    requestAnimationFrame(snowLoop);
+  }
+  sizeSnow(); addEventListener("resize", sizeSnow); snowLoop();
+
   /* ================= confetti ================= */
   const cv = $("#confetti"), cx = cv.getContext("2d");
   let parts = [], raf = 0;
   function confetti(n = 120, gold = false) {
     const d = devicePixelRatio || 1;
     cv.width = innerWidth * d; cv.height = innerHeight * d;
-    const cols = gold ? ["#f2c45a", "#ffe39a", "#ff9b5c", "#fff"] : ["#e8964a", "#f3c7c2", "#d9545a", "#f2c45a", "#9fb7c9", "#fff"];
+    const cols = gold ? ["#f2c45a", "#ffe39a", "#e8c67a", "#fff"] : ["#b3303c", "#e2434f", "#2e5a48", "#3fae7c", "#e8c67a", "#fff"];
     for (let i = 0; i < n; i++) parts.push({
       x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .4,
       vx: (Math.random() - .5) * 4, vy: 2 + Math.random() * 4, r: Math.random() * 6.28, vr: (Math.random() - .5) * .3,
-      w: 6 + Math.random() * 8, h: 4 + Math.random() * 6, c: cols[i % cols.length], bread: Math.random() < .08
+      w: 6 + Math.random() * 8, h: 4 + Math.random() * 6, c: cols[i % cols.length], em: Math.random() < .08 ? ["🍞", "❄️", "⭐"][i % 3] : ""
     });
     if (!raf) loop();
   }
@@ -75,7 +99,7 @@
     parts.forEach(p => {
       p.x += p.vx * d; p.y += p.vy * d; p.r += p.vr; p.vy += .03;
       cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r);
-      if (p.bread) { cx.font = `${18 * d}px serif`; cx.fillText("🍞", 0, 0); }
+      if (p.em) { cx.font = `${18 * d}px serif`; cx.fillText(p.em, 0, 0); }
       else { cx.fillStyle = p.c; cx.fillRect(-p.w * d / 2, -p.h * d / 2, p.w * d, p.h * d); }
       cx.restore();
     });
@@ -84,9 +108,8 @@
   }
 
   /* ================= helpers ================= */
-  // reveal .step children of el one after another
   async function steps(el, gap = 380, sel = ".step") {
-    for (const s of $$(sel, el)) { if (!s.closest("[hidden]")) { s.classList.add("show"); await sleep(gap); } }
+    for (const s of $$(sel, el)) { if (!s.closest("[hidden]") && !s.classList.contains("show")) { s.classList.add("show"); await sleep(gap); } }
   }
   function resetSteps(el) { $$(".step", el).forEach(s => s.classList.remove("show")); }
   async function typeInto(el, text, speed = 60) {
@@ -94,19 +117,28 @@
     const chars = Array.from(text);
     for (let k = 1; k <= chars.length; k++) { el.textContent = chars.slice(0, k).join(""); await sleep(speed); }
   }
+  function restartAnim(el) { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; }
   function lightbox(src, cap) { $("#lightImg").src = src; $("#lightCap").textContent = cap; $("#lightbox").hidden = false; }
   $("#lightbox").addEventListener("click", () => $("#lightbox").hidden = true);
 
   /* ================= NPC talk ================= */
-  const talkEl = $("#talk"), npc = $("#npc"), dlg = $("#dialogText");
-  ["default", "listening", "encouragement", "help", "wait", "not_ready", "restart"].forEach(f => { const i = new Image(); i.src = `assets/img/npc_${f}.webp`; });
+  const talkEl = $("#talk"), npcWrap = $("#npcWrap"), npc = $("#npc"), hat = $("#hat"), dlg = $("#dialogText");
+  // beret left/right edge (% of image width) for each face, used to seat the santa hat
+  const BERET = { default: [25.3, 68.9], encouragement: [26.2, 72.2], help: [29.5, 75.0], listening: [23.0, 67.5], wait: [22.0, 69.2], not_ready: [32.2, 68.8], restart: [31.4, 75.0] };
+  Object.keys(BERET).forEach(f => { const i = new Image(); i.src = `assets/img/npc_${f}.webp`; });
+  function seatHat(face) {
+    const [l, r] = BERET[face] || BERET.default, span = r - l;
+    hat.style.left = (l - .1 * span) + "%";
+    hat.style.width = (1.376 * span) + "%";
+    hat.style.top = "-7%";
+  }
   function talk(lines, solid = false) {
     return new Promise(resolve => {
       if (!lines || !lines.length) return resolve();
       talkEl.classList.toggle("solid", solid);
       talkEl.hidden = false;
-      npc.style.animation = "none"; void npc.offsetWidth; npc.style.animation = "";
-      let i = -1, typing = null, full = "", done = false;
+      restartAnim(npcWrap);
+      let i = -1, typing = null, full = [], done = false;
       const finish = () => {
         if (done) return; done = true;
         clearInterval(typing);
@@ -114,16 +146,17 @@
         talkEl.hidden = true; resolve();
       };
       const next = () => {
-        if (typing) { clearInterval(typing); typing = null; dlg.textContent = full; return; }
+        if (typing) { clearInterval(typing); typing = null; dlg.textContent = full.join(""); return; }
         i++;
         if (i >= lines.length) return finish();
-        const l = lines[i];
-        const src = `assets/img/npc_${l.face || "default"}.webp`;
-        if (!npc.src.endsWith(src)) { npc.src = src; npc.classList.remove("pop"); void npc.offsetWidth; npc.classList.add("pop"); }
-        full = l.text; let k = 0; dlg.textContent = "";
+        const l = lines[i], face = BERET[l.face] ? l.face : "default";
+        const src = `assets/img/npc_${face}.webp`;
+        if (!npc.src.endsWith(src)) { npc.src = src; seatHat(face); npcWrap.classList.remove("pop"); void npcWrap.offsetWidth; npcWrap.classList.add("pop"); }
+        else seatHat(face);
+        full = Array.from(l.text); let k = 0; dlg.textContent = "";
         sfx.blip(700 + Math.random() * 200);
         typing = setInterval(() => {
-          dlg.textContent = full.slice(0, ++k);
+          dlg.textContent = full.slice(0, ++k).join("");
           if (k >= full.length) { clearInterval(typing); typing = null; }
         }, 42);
       };
@@ -136,16 +169,17 @@
 
   /* ================= chapters ================= */
   const CH = [
-    { id: "profile", icon: "📋", name: "店长档案", enter: enterProfile },
-    { id: "cake",    icon: "🎂", name: "生日蛋糕", enter: enterCake },
-    { id: "letter",  icon: "💌", name: "一封信",   enter: enterLetter },
-    { id: "diary",   icon: "📖", name: "生日日记", enter: enterDiary },
-    { id: "gacha",   icon: "🎴", name: "限定卡包", enter: enterGacha },
-    { id: "photos",  icon: "📷", name: "我们的存档", enter: enterPhotos },
-    { id: "end",     icon: "🎁", name: "最后的礼物", enter: enterEnd }
+    { id: "profile", icon: "📋", name: "店长档案",   sub: "Who's the manager?", enter: enterProfile },
+    { id: "cake",    icon: "🎂", name: "圣诞蛋糕",   sub: "Make a wish",        enter: enterCake },
+    { id: "letter",  icon: "💌", name: "一封信",     sub: "A letter for you",   enter: enterLetter },
+    { id: "tokyo",   icon: "🗼", name: "云过东京圣诞", sub: "Christmas in Tokyo", enter: enterTokyo },
+    { id: "diary",   icon: "📖", name: "生日日记",   sub: "Birthday diary",     enter: enterDiary },
+    { id: "gacha",   icon: "🎁", name: "圣诞卡包",   sub: "Gifts from Santa",   enter: enterGacha },
+    { id: "photos",  icon: "📷", name: "我们的存档", sub: "Our memories",       enter: enterPhotos },
+    { id: "end",     icon: "⭐", name: "最后的礼物", sub: "One more gift",      enter: enterEnd }
   ];
-  const NUM = ["一", "二", "三", "四", "五", "六", "七"];
-  let maxCh = store.get("maxCh", 0); // number of chapters completed
+  const NUM = ["一", "二", "三", "四", "五", "六", "七", "八"];
+  let maxCh = Math.min(store.get("maxCh", 0), CH.length - 1);
   let cur = -1, busy = false;
   const prog = $("#progress");
   CH.forEach((c, i) => {
@@ -155,7 +189,7 @@
     prog.appendChild(b);
   });
   function paintProgress() {
-    $$("button", prog).forEach((b, i) => { b.classList.toggle("done", i < maxCh); b.classList.toggle("now", i === cur); });
+    $$("button", prog).forEach((b, i) => { b.classList.toggle("done", i < maxCh && i !== cur); b.classList.toggle("now", i === cur); });
   }
   const stageOf = i => $("#ch-" + CH[i].id);
 
@@ -174,18 +208,19 @@
     iris.classList.remove("cover");
     if (showTitle) {
       const tc = $("#titlecard");
-      $("#tcNo").textContent = `第 ${NUM[i]} 章`; $("#tcName").textContent = CH[i].name; $("#tcIcon").textContent = CH[i].icon;
-      tc.hidden = false; tc.style.animation = "none"; void tc.offsetWidth; tc.style.animation = "";
-      [$("#tcNo"), $("#tcName"), $("#tcIcon")].forEach(e => { e.style.animation = "none"; void e.offsetWidth; e.style.animation = ""; });
-      sfx.chime();
-      await sleep(1900);
+      tc.classList.remove("g", "y"); if (i % 3 === 1) tc.classList.add("g"); if (i % 3 === 2) tc.classList.add("y");
+      $("#tcNo").textContent = `第 ${NUM[i]} 章`; $("#tcName").textContent = CH[i].name; $("#tcIcon").textContent = CH[i].icon; $("#tcSub").textContent = CH[i].sub;
+      tc.hidden = false; restartAnim(tc);
+      $$("#tcIcon, #tcNo, #tcName, #tcSub, #titlecard .line").forEach(restartAnim);
+      sfx.jingle();
+      await sleep(2000);
       tc.hidden = true;
     } else await sleep(400);
     busy = false;
     CH[i].enter(st);
   }
   function complete(i) {
-    if (maxCh < i + 1) { maxCh = i + 1; store.set("maxCh", maxCh); }
+    if (maxCh < i + 1) { maxCh = Math.min(i + 1, CH.length - 1); store.set("maxCh", maxCh); }
     paintProgress();
     const st = stageOf(i), nb = $(".next-btn", st);
     if (!nb || i >= CH.length - 1 || cur !== i) return;
@@ -199,9 +234,8 @@
   }));
 
   /* ---------- 1 profile ---------- */
-  let profileDone = false;
   async function enterProfile(st) {
-    const stamp = $("#stamp"), dd = $$(".file-info dd", st).pop();
+    const stamp = $("#stamp"), dd = $$(".file-info dd", st).pop(), folder = $(".folder", st);
     stamp.classList.remove("slam"); dd.textContent = "？？？";
     await sleep(200);
     for (const s of $$(".step:not(.file-note)", st)) { s.classList.add("show"); sfx.blip(500 + Math.random() * 300); await sleep(420); }
@@ -210,40 +244,40 @@
     await sleep(700);
     stamp.classList.add("slam");
     await sleep(330);
-    sfx.thump(); $(".file", st).classList.add("shake"); setTimeout(() => $(".file", st).classList.remove("shake"), 400);
+    sfx.thump(); folder.classList.add("shake"); setTimeout(() => folder.classList.remove("shake"), 400);
     dd.textContent = "就是你！";
     await sleep(600);
     $(".file-note", st).classList.add("show");
     await sleep(900);
-    profileDone = true;
     complete(0);
   }
 
   /* ---------- 2 cake ---------- */
   const candlesEl = $("#candles");
-  for (let i = 0; i < 5; i++) {
+  const CANDLE_POS = [[54, 176], [92, 188], [126, 192], [160, 188], [196, 176]];
+  CANDLE_POS.forEach(([l, b]) => {
     const c = document.createElement("div");
-    c.className = "candle"; c.innerHTML = '<span class="flame"></span><span class="smoke"></span>';
+    c.className = "candle"; c.style.left = l + "px"; c.style.bottom = b + "px";
+    c.innerHTML = '<span class="flame"></span><span class="smoke"></span>';
     c.addEventListener("click", () => blowOut(c));
     candlesEl.appendChild(c);
-  }
+  });
   let cakeDone = store.get("cakeDone", false), celebrated = false, candlesReady = false;
   async function enterCake(st) {
-    const cake = $("#cake");
-    $("#wishBox").hidden = true; $("#cakeActions").hidden = false; celebrated = false; candlesReady = false;
+    const cake = $("#cake"), hint = $("#cakeHint");
+    $("#wishBox").hidden = true; $("#wishSaved").hidden = true; $("#cakeActions").hidden = false; celebrated = false; candlesReady = false;
     $$(".candle").forEach(c => c.classList.remove("lit", "out"));
     cake.classList.remove("in"); void cake.offsetWidth;
-    $("#cakeHint").textContent = "生日蛋糕来咯——";
-    $("#cakeHint").classList.add("show");
-    await sleep(300);
+    hint.textContent = "生日蛋糕来咯——";
+    await steps(st, 300, ".stage-ttl, #cakeHint");
     cake.classList.add("in");
     await sleep(700); sfx.thump();
     await sleep(500);
-    $("#cakeHint").textContent = "点上蜡烛……";
+    hint.textContent = "点上蜡烛……";
     for (const [k, c] of $$(".candle").entries()) { c.classList.add("lit"); tone(660 + k * 110, now(), .3, "sine", .1); await sleep(380); }
     candlesReady = true;
     await sleep(400);
-    $("#cakeHint").textContent = "先闭上眼睛许个愿，然后吹灭蜡烛";
+    hint.textContent = "先闭上眼睛许个愿，然后吹灭蜡烛";
     $("#cakeActions").classList.add("show");
     if (cakeDone) complete(1);
   }
@@ -296,8 +330,7 @@
   let letterRead = store.get("letterRead", false), letterSkip = false, letterOpening = false;
   async function enterLetter(st) {
     env.classList.remove("in", "open"); void env.offsetWidth;
-    $(".stage-hint", st).classList.add("show");
-    await sleep(400);
+    await steps(st, 300, ".kicker, .stage-ttl");
     env.classList.add("in"); sfx.whoosh();
     await sleep(1100);
     $("#envHint").classList.add("show");
@@ -307,11 +340,12 @@
     if (letterOpening || !env.classList.contains("in")) return; letterOpening = true;
     env.classList.add("open"); sfx.chime();
     await sleep(1100);
-    overlay.hidden = false; document.body.style.overflow = "hidden";
+    overlay.hidden = false; overlay.scrollTop = 0; document.body.style.overflow = "hidden";
     $("#closeLetter").hidden = true;
     const L = G.letter, body = $("#letterBody");
     body.innerHTML = ""; $("#letterSign").textContent = ""; $("#letterDate").textContent = "";
     letterSkip = false;
+    restartAnim($("#paper"));
     await sleep(800);
     $("#letterGreet").textContent = "";
     if (L.greeting) await typeInto($("#letterGreet"), L.greeting, 90);
@@ -340,7 +374,7 @@
     const s = e.target.closest(".sticker");
     if (!s) { letterSkip = true; return; }
     const r = s.getBoundingClientRect();
-    const pops = /太阳/.test(s.textContent) ? ["☀️", "🌅", "✨", "🌻"] : ["🍞", "🎂", "🧸", "✨"];
+    const pops = /太阳/.test(s.textContent) ? ["☀️", "🌅", "✨", "🌻"] : ["🍞", "🎂", "🎄", "✨"];
     pops.forEach((em, i) => {
       const b = document.createElement("span"); b.className = "pop-bread"; b.textContent = em;
       b.style.left = (r.left + r.width / 2 - 14 + (i - 1.5) * 18) + "px"; b.style.top = (r.top - 10) + "px";
@@ -356,12 +390,63 @@
     complete(2);
   });
 
-  /* ---------- 4 diary ---------- */
+  /* ---------- 4 tokyo ---------- */
+  const T = G.tokyo, postcard = $("#postcard"), spotsEl = $("#spots"), tkText = $("#tkText"), pcImg = $("#pcImg");
+  let lit = [], tokyoBusy = false;
+  function paintTokyo() {
+    const k = lit.length;
+    pcImg.style.filter = k >= T.spots.length ? "none" : `grayscale(${.85 - k * .28}) brightness(${.45 + k * .18})`;
+    $("#pcStamps").innerHTML = lit.map(i => `<span>${T.spots[i].icon}</span>`).join("");
+    $$("button", spotsEl).forEach((b, i) => b.classList.toggle("on", lit.includes(i)));
+  }
+  async function enterTokyo(st) {
+    postcard.classList.remove("flip");
+    lit = store.get("tokyoLit", []);
+    spotsEl.innerHTML = T.spots.map(s => `<button><b>${s.icon}</b>${esc(s.name)}</button>`).join("");
+    $$("button", spotsEl).forEach((b, i) => b.addEventListener("click", () => lightSpot(i)));
+    $("#pcMsg").innerHTML = "";
+    paintTokyo();
+    tkText.textContent = T.intro;
+    await steps(st, 450);
+    if (lit.length >= T.spots.length) { await sleep(400); flipPostcard(true); }
+  }
+  async function lightSpot(i) {
+    if (tokyoBusy || lit.includes(i)) { tkText.innerHTML = `<em>${esc(T.spots[i].icon + " " + T.spots[i].name)}</em><br>${esc(T.spots[i].text)}`; return; }
+    lit.push(i); store.set("tokyoLit", lit);
+    sfx.jingle(); tone(880 + lit.length * 220, now() + .1, .5, "sine", .1);
+    paintTokyo();
+    tkText.innerHTML = `<em>${esc(T.spots[i].icon + " " + T.spots[i].name)}</em><br>${esc(T.spots[i].text)}`;
+    if (lit.length >= T.spots.length) {
+      tokyoBusy = true;
+      await sleep(1600);
+      confetti(90, true);
+      await flipPostcard(false);
+      tokyoBusy = false;
+    }
+  }
+  async function flipPostcard(instant) {
+    postcard.classList.add("flip"); sfx.whoosh();
+    tkText.textContent = "一张来自东京的明信片 · 轻点可以翻面";
+    const msg = $("#pcMsg");
+    if (instant) msg.innerHTML = esc(T.postcard) + `<span class="sg">${esc(T.postcardSign)}</span>`;
+    else {
+      await sleep(900);
+      msg.textContent = "";
+      const chars = Array.from(T.postcard);
+      for (let k = 1; k <= chars.length; k++) { msg.textContent = chars.slice(0, k).join(""); await sleep(/[，。——\n]/.test(chars[k - 1]) ? 220 : 75); }
+      msg.innerHTML = esc(T.postcard) + `<span class="sg">${esc(T.postcardSign)}</span>`;
+      await sleep(600);
+    }
+    complete(3);
+  }
+  postcard.addEventListener("click", () => { if (lit.length >= T.spots.length && !tokyoBusy) { postcard.classList.toggle("flip"); sfx.page(); } });
+
+  /* ---------- 5 diary ---------- */
   let page = 0;
   const diary = $("#diary");
   function renderPage(i) {
     const it = G.illustrations[i];
-    const el = document.createElement("figure"); el.className = "page"; el.style.margin = "0";
+    const el = document.createElement("figure"); el.className = "page";
     el.innerHTML = `<span class="day">DAY ${i + 1}</span><img src="${it.src}" alt="${esc(it.caption)}"><p></p>`;
     el.querySelector("img").addEventListener("click", () => lightbox(it.src, it.caption));
     diary.appendChild(el);
@@ -371,12 +456,11 @@
   async function enterDiary(st) {
     diary.innerHTML = ""; page = 0;
     G.illustrations.forEach(it => { const i = new Image(); i.src = it.src; });
+    $("#diaryNext").hidden = false;
     $(".diary-head", st).classList.add("show");
     await sleep(300);
     renderPage(0);
     await sleep(1400);
-    $("#diaryNext").hidden = false;
-    $("#diaryNext").textContent = "翻到下一页 ›";
     $("#diaryNext").classList.add("show");
   }
   $("#diaryNext").addEventListener("click", async () => {
@@ -389,39 +473,40 @@
     if (page === G.illustrations.length - 1) {
       $("#diaryNext").hidden = true;
       await sleep(1800);
-      complete(3);
+      complete(4);
     }
   });
 
-  /* ---------- 5 gacha ---------- */
+  /* ---------- 6 gacha ---------- */
   const cards = G.cards.map((c, i) => ({ ...c, id: i }));
   const ur = cards.find(c => c.rarity === "UR");
   const rest = cards.filter(c => c !== ur);
   let order = store.get("order", null);
-  if (!order || order.length !== rest.length) {
+  if (!order || order.length !== rest.length || order.some(id => !rest.find(c => c.id === id))) {
     order = rest.map(c => c.id).sort(() => Math.random() - .5);
     const ssr = rest.find(c => c.rarity === "SSR");
-    if (ssr) { order = order.filter(x => x !== ssr.id); order.splice(4 + Math.floor(Math.random() * 5), 0, ssr.id); }
+    if (ssr) { order = order.filter(x => x !== ssr.id); order.splice(4 + Math.floor(Math.random() * (order.length - 3)), 0, ssr.id); }
     store.set("order", order);
   }
   const packs = [order.slice(0, 4).concat(ur.id), order.slice(4)];
   let packIdx = store.get("packIdx", 0);
-  let owned = store.get("owned", []);
+  let owned = store.get("owned", []).filter(id => cards[id]);
   const pack = $("#pack"), draw = $("#draw");
   function resetPackUI() {
     pack.classList.remove("torn", "gone"); pack.hidden = false;
-    $("#packCount").textContent = `第 ${packIdx + 1} / ${packs.length} 包`;
-    $("#packHint").hidden = false; $("#packHint").textContent = "点击卡包，撕开它";
+    $("#packCount").textContent = `FOR ${G.toName} · ${packIdx + 1} / ${packs.length}`;
+    $("#packHint").hidden = false; $("#packHint").textContent = "点一下礼物，拉开丝带";
     draw.hidden = true; draw.innerHTML = ""; $("#flipHint").hidden = true;
     $("#nextPack").hidden = true;
   }
   async function enterGacha(st) {
     $("#albumBtn").hidden = !owned.length;
     if (packIdx >= packs.length) {
-      pack.hidden = true; $("#packHint").hidden = false; $("#packHint").textContent = "两包都开完啦";
-      $("#nextPack").hidden = false; $("#nextPack").textContent = "重新开包，再玩一次";
+      pack.hidden = true; $("#packHint").hidden = false; $("#packHint").textContent = "两包礼物都拆完啦";
+      $("#nextPack").hidden = false; $("#nextPack").textContent = "重新拆包，再玩一次";
+      draw.hidden = true; $("#flipHint").hidden = true;
       await steps(st);
-      complete(4);
+      complete(5);
       return;
     }
     resetPackUI();
@@ -432,9 +517,9 @@
   let opening = false;
   async function openPack() {
     if (opening || pack.classList.contains("torn")) return; opening = true;
-    pack.classList.add("torn");
+    pack.classList.add("torn"); sfx.jingle();
     const t = now(); for (let i = 0; i < 6; i++) tone(300 + Math.random() * 900, t + i * .03, .08, "sawtooth", .03);
-    await sleep(500); pack.classList.add("gone"); $("#packHint").hidden = true;
+    await sleep(700); pack.classList.add("gone"); $("#packHint").hidden = true;
     await sleep(450); pack.hidden = true;
     draw.hidden = false; $("#flipHint").hidden = false;
     let flipped = 0;
@@ -443,9 +528,10 @@
       const c = cards[id];
       const el = document.createElement("div");
       el.className = "card"; el.dataset.r = c.rarity; el.style.animationDelay = i * 0.15 + "s";
-      el.innerHTML = c.rarity === "UR"
-        ? `<div class="face back">🍞</div><div class="face front"><img src="${c.img}" alt=""><span class="rar">UR</span><span class="urcap">${esc(c.name)} · ${esc(c.title)}</span></div>`
-        : `<div class="face back">🍞</div><div class="face front"><span class="rar">${c.rarity}</span><span class="glyph">${esc(c.glyph)}</span><span class="cname">${esc(c.name)}</span><span class="ctitle">${esc(c.title)}</span><span class="ccoupon">${esc(c.coupon)}</span></div>`;
+      const front = c.rarity === "UR"
+        ? `<div class="in"><img src="${c.img}" alt=""><span class="rar">UR</span><span class="urcap">${esc(c.name)} · ${esc(c.title)}</span></div>`
+        : `<div class="in"><span class="rar">${c.rarity}</span><span class="glyph">${esc(c.glyph)}</span><span class="cname">${esc(c.name)}</span><span class="ctitle">${esc(c.title)}</span><span class="ccoupon">${esc(c.coupon)}</span><span class="hol">❄️</span></div>`;
+      el.innerHTML = `<div class="face back">🎁</div><div class="face front">${front}</div>`;
       setTimeout(() => sfx.blip(500 + i * 80), i * 150);
       el.addEventListener("click", () => {
         if (el.classList.contains("flip")) { if (c.rarity === "UR") bigReveal(c); return; }
@@ -465,8 +551,8 @@
     $("#flipHint").hidden = true;
     $("#albumBtn").hidden = false;
     $("#nextPack").hidden = false;
-    if (packIdx < packs.length) $("#nextPack").textContent = "再开一包";
-    else { $("#nextPack").textContent = "重新开包，再玩一次"; setTimeout(() => complete(4), 1200); }
+    if (packIdx < packs.length) $("#nextPack").textContent = "再拆一包";
+    else { $("#nextPack").textContent = "重新拆包，再玩一次"; setTimeout(() => complete(5), 1200); }
   }
   pack.addEventListener("click", openPack);
   pack.addEventListener("keydown", e => { if (e.key === "Enter") openPack(); });
@@ -480,7 +566,7 @@
     o.innerHTML = `<div class="rays"></div><span class="tag">UR · 隐藏款 · 出现概率 千亿分之一</span>
       <div class="big"><img src="${c.img}" alt=""></div>
       <h3>${esc(c.name)} · ${esc(c.coupon)}</h3><p>${esc(c.desc)}</p>
-      <button class="btn small gold">收下这张卡</button>`;
+      <button class="gbtn small">收下这张卡</button>`;
     document.body.appendChild(o);
     confetti(200, true); sfx.fanfare();
     o.querySelector("button").addEventListener("click", () => o.remove());
@@ -499,99 +585,159 @@
   });
   $("#closeAlbum").addEventListener("click", () => { $("#album").hidden = true; document.body.style.overflow = ""; });
 
-  /* ---------- 6 photos ---------- */
+  /* ---------- 7 photos ---------- */
   const photosEl = $("#photos");
   const nextBday = new Date("2027-12-05T00:00:00+08:00").getTime();
+  function placeGarland() {
+    const third = photosEl.children[2];
+    if (third) photosEl.style.setProperty("--row2", (third.offsetTop - 30) + "px");
+  }
+  addEventListener("resize", placeGarland);
   async function enterPhotos(st) {
     photosEl.innerHTML = ""; $("#tbc").hidden = true; $("#tbcText").textContent = "";
     $(".stage-hint", st).classList.add("show");
     let developed = 0;
     G.photos.forEach((p, i) => {
-      const f = document.createElement("figure"); f.className = "polaroid photo raw"; f.style.margin = "0";
+      const f = document.createElement("figure"); f.className = "photo raw";
       f.style.animationDelay = (0.3 + i * 0.35) + "s";
-      f.innerHTML = `<div class="film"><img src="${p.src}" alt="${esc(p.caption)}"></div><p></p>`;
+      f.innerHTML = `<span class="pin"></span><div class="film"><img src="${p.src}" alt="${esc(p.caption)}"></div><p></p>`;
+      const img = f.querySelector("img");
+      const fit = () => { if (img.naturalWidth) { f.style.setProperty("--ar", `${img.naturalWidth}/${img.naturalHeight}`); placeGarland(); } };
+      if (img.complete) fit(); else img.addEventListener("load", fit);
       f.addEventListener("click", () => {
         if (!f.classList.contains("raw")) { lightbox(p.src, p.caption); return; }
         f.classList.remove("raw"); sfx.chime();
-        setTimeout(() => typeInto(f.querySelector("p"), p.caption, 90), 1600);
+        setTimeout(() => typeInto(f.querySelector("p"), p.caption, 90).then(placeGarland), 1600);
         developed++;
         if (developed === G.photos.length) setTimeout(afterPhotos, 3200);
       });
       photosEl.appendChild(f);
     });
+    requestAnimationFrame(placeGarland);
   }
   async function afterPhotos() {
     const tbc = $("#tbc"); tbc.hidden = false;
     const days = Math.max(0, Math.ceil((nextBday - Date.now()) / 86400000));
     $("#nextBday").textContent = days > 0 ? `距离解锁还有 ${days} 天` : "已经可以更新啦";
-    $(".drop", tbc).style.animation = "none"; void tbc.offsetWidth; $(".drop", tbc).style.animation = "";
+    restartAnim($(".drop", tbc));
     tbc.scrollIntoView({ behavior: "smooth", block: "center" });
     sfx.thump();
     await sleep(1300);
-    await typeInto($("#tbcText"), "未完待续……", 200);
+    await typeInto($("#tbcText"), "To be continued…", 110);
     await steps(tbc, 500);
     await sleep(600);
-    complete(5);
+    complete(6);
   }
 
-  /* ---------- 7 end ---------- */
+  /* ---------- 8 end ---------- */
   let posterUrl = "";
   async function enterEnd(st) {
     const t = $("#endTitle");
-    const txt = ["生", "日", "快", "乐", "<br>", ...[...G.toName].map(ch => `<b>${ch}</b>`)];
-    t.innerHTML = txt.map((ch, i) => ch === "<br>" ? "<br>" : `<span class="${ch.startsWith("<b>") ? "hl" : ""}" style="animation-delay:${i * .12}s">${ch.replace(/<\/?b>/g, "")}</span>`).join("");
+    const txt = ["生", "日", "快", "乐", "<br>", ...Array.from(G.toName).map(ch => "*" + ch)];
+    t.innerHTML = txt.map((ch, i) => ch === "<br>" ? "<br>" : `<span class="${ch[0] === "*" ? "hl" : ""}" style="animation-delay:${i * .12}s">${esc(ch.replace(/^\*/, ""))}</span>`).join("");
     sfx.fanfare();
     await sleep(1400);
     confetti(150);
-    $(".end-sub", st).classList.add("show");
-    await sleep(500);
-    $("#printer").classList.add("show");
-    $("#printerPaper").classList.remove("out");
-    if (!posterUrl) posterUrl = await makePoster();
-    $("#posterImg").src = posterUrl; $("#posterDl").href = posterUrl;
-    await sleep(500);
-    $("#printerPaper").classList.add("out");
-    const tt = now(); for (let i = 0; i < 30; i++) tone(180 + (i % 2) * 40, tt + i * .1, .06, "square", .02);
-    await sleep(3300);
-    await steps(st, 400, "#posterTip, .end-actions");
-    complete(6);
+    await steps(st, 450);
+    complete(7);
+    makePoster().then(u => posterUrl = u).catch(() => {});
   }
+  $("#eglobe").addEventListener("click", () => {
+    const g = $("#eglobe"); g.classList.remove("shake-it"); void g.offsetWidth; g.classList.add("shake-it");
+    sfx.jingle(); confetti(40, true);
+  });
+  $("#posterBtn").addEventListener("click", async () => {
+    const b = $("#posterBtn"); b.textContent = "正在生成……";
+    try { if (!posterUrl) posterUrl = await makePoster(); }
+    catch (e) { b.textContent = "生成失败，再试一次"; return; }
+    b.textContent = "再看一次海报";
+    $("#posterFull").src = posterUrl; $("#posterDl").href = posterUrl;
+    $("#posterOverlay").hidden = false; document.body.style.overflow = "hidden";
+    restartAnim($("#posterFull"));
+    sfx.chime();
+  });
+  $("#closePoster").addEventListener("click", () => { $("#posterOverlay").hidden = true; document.body.style.overflow = ""; });
+
   function loadImg(src) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
   function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
   async function makePoster() {
-    try { await document.fonts.load('80px "ZCOOL KuaiLe"', "生日快乐" + G.toName); await document.fonts.load('60px "Long Cang"', "千亿分之一的你"); } catch (e) {}
+    try {
+      await Promise.all([
+        document.fonts.load('900 100px "Noto Serif SC"', "生日快乐，" + G.toName + "千亿分之一的你"),
+        document.fonts.load('80px "Great Vibes"', "Merry Christmas & Happy Birthday"),
+        document.fonts.load('40px "Long Cang"', "from " + G.fromName)
+      ]);
+    } catch (e) {}
     const W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H;
     const x = c.getContext("2d");
-    x.fillStyle = "#f8efe1"; x.fillRect(0, 0, W, H);
-    const img = await loadImg("assets/img/ill6_poster.webp");
-    const fx = 70, fy = 70, fw = W - 140, fh = 1360;
-    x.save(); x.shadowColor = "rgba(74,50,38,.25)"; x.shadowBlur = 40; x.shadowOffsetY = 14;
-    x.fillStyle = "#fff"; rr(x, fx - 20, fy - 20, fw + 40, fh + 200, 18); x.fill(); x.restore();
-    x.save(); rr(x, fx, fy, fw, fh, 10); x.clip();
-    const s = Math.max(fw / img.width, fh / img.height);
-    x.drawImage(img, fx + (fw - img.width * s) / 2, fy, img.width * s, img.height * s);
+    // night sky
+    let g = x.createRadialGradient(W / 2, 0, 50, W / 2, 300, 1500);
+    g.addColorStop(0, "#2a3a6e"); g.addColorStop(.55, "#141b33"); g.addColorStop(1, "#0c1124");
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    // snow
+    for (let i = 0; i < 160; i++) { x.globalAlpha = .25 + Math.random() * .6; x.fillStyle = "#fff"; x.beginPath(); x.arc(Math.random() * W, Math.random() * H, 1.5 + Math.random() * 4, 0, 6.283); x.fill(); }
+    x.globalAlpha = 1;
+    // string lights
+    x.strokeStyle = "#3a3326"; x.lineWidth = 4; x.beginPath(); x.moveTo(-20, 40);
+    for (let k = 0; k < 6; k++) x.quadraticCurveTo(k * 200 + 100, 130, k * 200 + 200, 50);
+    x.stroke();
+    const bulbs = ["#f2c45a", "#e2434f", "#3fae7c"];
+    for (let k = 0; k < 12; k++) {
+      const bx = 40 + k * 90, by = 62 + Math.abs(Math.sin((bx / 200) * Math.PI)) * 34;
+      const bg = x.createRadialGradient(bx, by, 0, bx, by, 34); bg.addColorStop(0, "#fff"); bg.addColorStop(.35, bulbs[k % 3]); bg.addColorStop(1, "rgba(0,0,0,0)");
+      x.fillStyle = bg; x.beginPath(); x.arc(bx, by, 34, 0, 6.283); x.fill();
+    }
+    x.textAlign = "center";
+    x.fillStyle = "#e8c67a"; x.font = '78px "Great Vibes", cursive';
+    x.fillText("Merry Christmas & Happy Birthday", W / 2, 250);
+    // globe
+    const cxp = W / 2, cyp = 760, R = 410;
+    x.save(); x.shadowColor = "rgba(232,198,122,.45)"; x.shadowBlur = 90;
+    x.fillStyle = "#1a2347"; x.beginPath(); x.arc(cxp, cyp, R, 0, 6.283); x.fill(); x.restore();
+    const img = await loadImg("assets/img/xmas_tokyo.webp");
+    x.save(); x.beginPath(); x.arc(cxp, cyp, R, 0, 6.283); x.clip();
+    const s = Math.max(2 * R / img.width, 2 * R / img.height);
+    x.drawImage(img, cxp - img.width * s / 2, cyp - R - (img.height * s - 2 * R) * .2, img.width * s, img.height * s);
+    for (let i = 0; i < 60; i++) { x.globalAlpha = .5 + Math.random() * .5; x.fillStyle = "#fff"; x.beginPath(); x.arc(cxp - R + Math.random() * 2 * R, cyp - R + Math.random() * 2 * R, 2 + Math.random() * 4, 0, 6.283); x.fill(); }
+    x.globalAlpha = 1;
+    g = x.createRadialGradient(cxp - 140, cyp - 200, 10, cxp - 140, cyp - 200, 220);
+    g.addColorStop(0, "rgba(255,255,255,.55)"); g.addColorStop(1, "rgba(255,255,255,0)");
+    x.fillStyle = g; x.fillRect(cxp - R, cyp - R, 2 * R, 2 * R);
     x.restore();
-    x.fillStyle = "#4a3226"; x.textAlign = "center";
-    x.font = '64px "Long Cang", "KaiTi", cursive'; x.fillText("千亿分之一的你", W / 2, fy + fh + 115);
-    x.font = '108px "ZCOOL KuaiLe", "PingFang SC", sans-serif'; x.fillText(`生日快乐，${G.toName}`, W / 2, 1720);
-    x.font = '36px "PingFang SC", "Microsoft YaHei", sans-serif'; x.fillStyle = "#e8964a"; x.fillText("HAPPY BIRTHDAY · 2026.12.05", W / 2, 1790);
-    x.fillStyle = "#8a7464"; x.font = '28px "PingFang SC", "Microsoft YaHei", sans-serif'; x.fillText(`Bread Café 特别营业 · from ${G.fromName}`, W / 2, 1850);
+    x.strokeStyle = "rgba(255,255,255,.45)"; x.lineWidth = 6; x.beginPath(); x.arc(cxp, cyp, R, 0, 6.283); x.stroke();
+    // wooden base
+    const by0 = cyp + R - 70, bw = 600, bh = 150;
+    g = x.createLinearGradient(0, by0, 0, by0 + bh); g.addColorStop(0, "#7a4b2e"); g.addColorStop(1, "#4b2c1a");
+    x.save(); x.shadowColor = "rgba(0,0,0,.5)"; x.shadowBlur = 40; x.shadowOffsetY = 20;
+    x.fillStyle = g; rr(x, cxp - bw / 2, by0, bw, bh, 34); x.fill(); x.restore();
+    x.strokeStyle = "#b8924a"; x.lineWidth = 3; rr(x, cxp - bw / 2 + 44, by0 + 36, bw - 88, bh - 72, 12); x.stroke();
+    x.fillStyle = "#e8c67a"; x.font = '700 38px "Noto Serif SC", serif'; x.fillText("2026 · 12 · 05", cxp, by0 + 89);
+    // titles
+    x.fillStyle = "#fff"; x.font = '900 112px "Noto Serif SC", "Songti SC", serif';
+    x.fillText("生日快乐", W / 2, 1480);
+    x.fillStyle = "#e8c67a"; x.font = '900 96px "Noto Serif SC", "Songti SC", serif';
+    x.fillText(G.toName, W / 2, 1610);
+    x.fillStyle = "rgba(232,198,122,.7)"; x.fillRect(W / 2 - 120, 1660, 240, 2);
+    x.fillStyle = "#c9cde0"; x.font = '700 40px "Noto Serif SC", serif';
+    x.fillText("八十亿人里，千亿分之一的你", W / 2, 1740);
+    x.fillStyle = "#e8c67a"; x.font = '48px "Long Cang", "KaiTi", cursive';
+    x.fillText(`—— Bread Café 圣诞季特别营业 · from ${G.fromName}`, W / 2, 1830);
     return c.toDataURL("image/png");
   }
 
   // credits
   $("#creditsBtn").addEventListener("click", () => {
     const cr = $("#credits"), roll = $("#roll");
-    roll.innerHTML = `<h3>Bread Café · 生日特别营业</h3>` +
+    roll.innerHTML = `<h3>Bread Café<br>圣诞季 · 生日特别营业</h3>` +
       G.credits.map(([k, v]) => `<dl><dt>${esc(k)}</dt><dd>${esc(v)}</dd></dl>`).join("") +
-      `<p class="fin">生日快乐，${esc(G.toName)}<small>THANK YOU FOR PLAYING</small></p>`;
-    roll.style.animation = "none"; void roll.offsetWidth; roll.style.animation = "";
+      `<p class="fin">Happy Birthday<small>生日快乐，${esc(G.toName)}</small></p>`;
+    restartAnim(roll);
     cr.hidden = false; $(".end-card", cr)?.remove();
     const end = () => {
       if ($(".end-card", cr)) return;
       roll.style.animation = "none"; roll.innerHTML = "";
       const e = document.createElement("div"); e.className = "end-card";
-      e.innerHTML = `<div class="tbc-big">To be continued……</div><p>下一次更新：2027.12.05</p><p>Bread Café 今日营业结束，谢谢光临</p><button class="btn small gold">回到店里</button>`;
+      e.innerHTML = `<div class="tbc-big">To be continued…</div><p>下一次更新：2027.12.05</p><p>Bread Café 今日营业结束，谢谢光临 🎄</p><button class="gbtn small">回到店里</button>`;
       cr.appendChild(e);
       e.querySelector("button").addEventListener("click", () => { cr.hidden = true; });
     };
@@ -621,14 +767,13 @@
     $("#doorBtn").addEventListener("click", async () => {
       try { ac().resume(); } catch (e) {}
       sfx.bell(); playBgm();
-      $("#door").classList.add("open");
-      await sleep(1100);
+      $("#door").classList.add("enter");
+      await sleep(1200);
       show(null);
       $("#app").hidden = false;
       if (maxCh > 0) {
-        const at = Math.min(maxCh, CH.length - 1);
-        await talk([{ face: "encouragement", text: `欢迎回来！上次你走到了「${CH[at].name}」，我们接着来～` }], true);
-        goTo(at);
+        await talk([{ face: "encouragement", text: `欢迎回来！上次你走到了「${CH[maxCh].name}」，我们接着来～` }], true);
+        goTo(maxCh);
       } else {
         await talk(G.intro, true);
         goTo(0);
