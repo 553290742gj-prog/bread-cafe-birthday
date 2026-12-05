@@ -41,7 +41,6 @@
   };
   const S = season(), SD = SEASONS[S] || SEASONS.xmas;
   document.body.dataset.season = S;
-  document.body.dataset.style = params.get("style") || "a";
   $("#hKicker").textContent = "BREAD CAFÉ · " + SD.kicker;
   $("#hSeason").textContent = SD.label;
 
