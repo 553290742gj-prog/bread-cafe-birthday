@@ -965,6 +965,8 @@
     }, { once: true });
   }
   paintProgress();
+  // offline cache: once opened, the café still works with no signal
+  if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
   /* loader: fetch what the first screens need (with progress), then warm the rest in the background */
   (async () => {
     const locked = !preview && Date.now() < unlockAt;
