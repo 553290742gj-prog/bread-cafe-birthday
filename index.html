@@ -33,30 +33,24 @@
 <img class="h-lights" id="hLights" src="2026/assets/img/lights.webp" alt="" aria-hidden="true">
 
 <main class="home">
-  <!-- 招牌 -->
-  <header class="sign">
-    <i class="chain l"></i><i class="chain r"></i>
-    <div class="sign-board">
+  <!-- 店名 + 立绘 + 今日特供 -->
+  <header class="top">
+    <div class="brand">
       <p class="h-kicker" id="hKicker">BREAD CAFÉ</p>
       <h1 class="h-title" id="hTitle">Bread Café</h1>
       <p class="h-season" id="hSeason"></p>
     </div>
-    <span class="open-tag">OPEN</span>
-  </header>
-
-  <!-- 黑板 + 店长 + 柜台 -->
-  <section class="scene">
+    <div class="cover">
+      <button class="h-npc" id="hNpc" aria-label="小面包"><img id="hNpcImg" src="assets/img/xiaomianbao.webp" alt=""></button>
+      <p class="poke-bubble" id="pokeBubble" hidden></p>
+      <span class="cover-cap" id="coverCap">轻点她试试</span>
+    </div>
     <div class="board">
       <p class="bd-k">TODAY'S SPECIAL</p>
       <p class="b-date" id="bDate"></p>
       <p class="b-text" id="bText"></p>
     </div>
-    <div class="npc-wrap">
-      <p class="poke-bubble" id="pokeBubble" hidden></p>
-      <button class="h-npc" id="hNpc" aria-label="店长 NPC"><img id="hNpcImg" src="2026/assets/img/npc_default.webp" alt=""></button>
-    </div>
-    <div class="counter-top"></div>
-  </section>
+  </header>
 
   <!-- 菜单 -->
   <p class="sec-t"><span>MENU · 今日菜单</span></p>

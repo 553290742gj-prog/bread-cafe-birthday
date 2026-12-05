@@ -41,6 +41,7 @@
   };
   const S = season(), SD = SEASONS[S] || SEASONS.xmas;
   document.body.dataset.season = S;
+  document.body.dataset.style = params.get("style") || "a";
   $("#hKicker").textContent = "BREAD CAFÉ · " + SD.kicker;
   $("#hSeason").textContent = SD.label;
 
@@ -91,15 +92,15 @@
   if (md === "12-05") setTimeout(() => window.__fxBurst?.(), 600);
 
   // poke the NPC; lots of pokes = hidden line
+  // her 立绘: tap for a little bounce and a line
   let pokes = 0;
-  const FACE = ["default", "listening", "help", "wait", "not_ready", "encouragement"];
   $("#hNpc").addEventListener("click", () => {
     pokes++;
     const n = $("#hNpc"); n.classList.remove("poke"); void n.offsetWidth; n.classList.add("poke"); buzz(10);
+    $("#coverCap")?.classList.add("gone");
     const pb = $("#pokeBubble"); pb.hidden = false; pb.classList.remove("in"); void pb.offsetWidth; pb.classList.add("in");
     clearTimeout(pb._t); pb._t = setTimeout(() => pb.hidden = true, pokes === 12 ? 7000 : 3200);
-    if (pokes === 12) { $("#hNpcImg").src = "2026/assets/img/npc_encouragement.webp"; typeText(pb, H.secret); window.__fxBurst?.(); store.set("egg_secret", true); return; }
-    $("#hNpcImg").src = `2026/assets/img/npc_${FACE[pokes % FACE.length]}.webp`;
+    if (pokes === 12) { typeText(pb, H.secret); window.__fxBurst?.(); store.set("egg_secret", true); return; }
     typeText(pb, H.pokes[(pokes - 1) % H.pokes.length]);
   });
   // tap the title 5 times: a little burst of the season's particles

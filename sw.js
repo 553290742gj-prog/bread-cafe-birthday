@@ -1,8 +1,8 @@
 /* Bread Café offline cache.
  * Bump VERSION whenever site files change so phones pick up the new copy. */
-const VERSION = "bread-v2";
+const VERSION = "bread-v3";
 const CORE = [
-  "./", "index.html", "home.css", "home.js", "home-config.js", "manifest.webmanifest",
+  "./", "index.html", "home.css", "home.js", "home-config.js", "manifest.webmanifest", "assets/img/xiaomianbao.webp",
   "2026/", "2026/index.html", "2026/style.css", "2026/app.js", "2026/config.js",
   "2026/assets/img/cafe_bg.webp",
   "2026/assets/img/cake.webp",
