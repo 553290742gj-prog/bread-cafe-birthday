@@ -3,21 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>小面包生日快乐</title>
-<meta name="description" content="Bread Café · 圣诞季特别营业">
+<title>Bread Café</title>
+<meta name="description" content="Bread Café · 小面包的专属咖啡店">
 <meta name="theme-color" content="#141b33">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bread Café">
 <meta property="og:url" content="https://553290742gj-prog.github.io/bread-cafe-birthday/">
 <meta property="og:title" content="小面包，生日快乐 · Bread Café 圣诞季特别营业">
 <meta property="og:description" content="有一份为你准备的生日礼物，点开看看吧">
-<meta property="og:image" content="https://553290742gj-prog.github.io/bread-cafe-birthday/assets/img/share.jpg">
+<meta property="og:image" content="https://553290742gj-prog.github.io/bread-cafe-birthday/2026/assets/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://553290742gj-prog.github.io/bread-cafe-birthday/assets/img/share.jpg">
-<link rel="icon" type="image/png" href="assets/img/icon-64.png">
-<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="icon" type="image/png" href="2026/assets/img/icon-64.png">
+<link rel="apple-touch-icon" href="2026/assets/img/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -26,292 +25,90 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home.css">
 </head>
-<body class="bg-cafe">
+<body>
+<div class="h-bg" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<img class="h-lights" id="hLights" src="2026/assets/img/lights.webp" alt="" aria-hidden="true">
 
-<!-- 加载 -->
-<div id="loader" class="loader">
-  <div class="ld-bread">🍞</div>
-  <p class="ld-t">面包出炉中…</p>
-  <div class="ld-bar"><i id="ldFill"></i></div>
-  <small id="ldPct">0%</small>
-</div>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <radialGradient id="bulbY"><stop offset="0" stop-color="#fff6cf"/><stop offset=".55" stop-color="#f2c45a"/><stop offset="1" stop-color="#f2c45a" stop-opacity="0"/></radialGradient>
-    <radialGradient id="bulbR"><stop offset="0" stop-color="#ffd0d0"/><stop offset=".55" stop-color="#e2434f"/><stop offset="1" stop-color="#e2434f" stop-opacity="0"/></radialGradient>
-    <radialGradient id="bulbG"><stop offset="0" stop-color="#d4ffe6"/><stop offset=".55" stop-color="#3fae7c"/><stop offset="1" stop-color="#3fae7c" stop-opacity="0"/></radialGradient>
-    <g id="string">
-      <path d="M0 10 Q 45 40 90 14 T 180 14 T 270 14 T 380 12" fill="none" stroke="#3a3326" stroke-width="2"/>
-      <circle class="b1" cx="22" cy="26" r="9" fill="url(#bulbY)"/><circle class="b2" cx="58" cy="32" r="9" fill="url(#bulbR)"/><circle class="b3" cx="100" cy="18" r="9" fill="url(#bulbG)"/>
-      <circle class="b1" cx="140" cy="32" r="9" fill="url(#bulbY)"/><circle class="b2" cx="180" cy="16" r="9" fill="url(#bulbR)"/><circle class="b3" cx="222" cy="32" r="9" fill="url(#bulbG)"/>
-      <circle class="b1" cx="262" cy="18" r="9" fill="url(#bulbY)"/><circle class="b2" cx="305" cy="32" r="9" fill="url(#bulbR)"/><circle class="b3" cx="345" cy="18" r="9" fill="url(#bulbG)"/>
-    </g>
-    <g id="holly"><ellipse cx="14" cy="14" rx="13" ry="6" fill="#2e5a48" transform="rotate(-25 14 14)"/><ellipse cx="32" cy="14" rx="13" ry="6" fill="#3b7259" transform="rotate(25 32 14)"/><circle cx="21" cy="19" r="4" fill="#c4303d"/><circle cx="26" cy="21" r="4" fill="#d9414d"/><circle cx="23" cy="24" r="4" fill="#b3303c"/></g>
-    <g id="tower"><path d="M11 0 L13 0 L14 10 L17 30 L24 52 L0 52 L7 30 L10 10Z" fill="#e8553f"/><rect x="5" y="28" width="14" height="3" fill="#fff"/><rect x="8" y="14" width="8" height="2" fill="#fff"/></g>
-  </defs>
-</svg>
-
-<canvas id="snow" aria-hidden="true"></canvas>
-
-<!-- ============ 倒计时 ============ -->
-<div id="lock" class="screen lock" hidden>
-  <i class="lock-bokeh" aria-hidden="true"></i>
-  <img class="lights" src="assets/img/lights.webp" alt="" aria-hidden="true">
-  <p class="kicker">BREAD CAFÉ · PREPARING</p>
-  <div class="globe3d" id="globe3d"><div class="gw">
-    <img src="assets/img/globe.webp" alt="东京塔水晶球">
-    <canvas id="globeCv"></canvas><i class="gloss"></i>
-  </div></div>
-  <h1 class="ttl lock-title"><img class="lt-holly" src="assets/img/holly.webp" alt="">面包还在烤哦<img class="lt-holly r" src="assets/img/holly.webp" alt=""></h1>
-  <p class="lock-sub">北京时间 12 月 5 日 00:00 准时开门</p>
-  <p class="cd-head"><span>距离小面包的生日还有</span></p>
-  <div class="countdown">
-    <div class="cd"><b data-u="d">0</b><span>天</span></div><i class="sep">:</i>
-    <div class="cd"><b data-u="h">00</b><span>时</span></div><i class="sep">:</i>
-    <div class="cd"><b data-u="m">00</b><span>分</span></div><i class="sep">:</i>
-    <div class="cd"><b data-u="s">00</b><span>秒</span></div>
-  </div>
-  <div class="bake"><div class="bake-bar"><i id="bakeFill"></i><b id="bakeBread">🍞</b></div><p>烤制进度 <span id="bakePct">0%</span> · 出炉时间 00:00</p></div>
-  <p class="script lock-script">see you at midnight</p>
-  <p class="tiny">轻点水晶球摇一摇 · 按住拖动可以转着看</p>
-  <div class="final-count" id="finalCount" hidden></div>
-</div>
-
-<!-- ============ 零点那一刻 ============ -->
-<div id="midnight" class="midnight" hidden>
-  <canvas id="fwCv"></canvas>
-  <div class="mn-text">
-    <p class="kicker">00 : 00 · 12.05</p>
-    <h1>生日快乐</h1>
-    <h2>小面包</h2>
-    <p class="mn-sub">面包出炉啦，店门为你打开了</p>
-  </div>
-</div>
-
-<!-- ============ 开门 ============ -->
-<div id="door" class="screen door" hidden>
-  <div class="door-bg"></div><div class="door-fade"></div>
-  <div class="door-panel glass">
-    <p class="kicker">CHRISTMAS SEASON · TOKYO</p>
-    <h1 class="ttl">Bread Café</h1>
-    <p class="script">Merry Christmas &amp; Happy Birthday</p>
-    <p class="door-text">圣诞季特别营业 · 今晚只招待一位客人<br>在东京的雪夜里，为你开门</p>
-    <button class="gbtn" id="doorBtn">🔔 推门进去</button>
-  </div>
-</div>
-
-<!-- ============ 章节 ============ -->
-<div id="app" hidden>
-  <header class="topbar">
-    <img class="lights" src="assets/img/lights.webp" alt="" aria-hidden="true">
-    <nav class="orn" id="progress" aria-label="进度"></nav>
-    <button class="music" id="musicBtn" aria-label="音乐开关"><span></span><span></span><span></span></button>
+<main class="home">
+  <header class="h-head">
+    <p class="h-kicker" id="hKicker">BREAD CAFÉ</p>
+    <h1 class="h-title" id="hTitle">Bread Café</h1>
+    <p class="h-season" id="hSeason"></p>
   </header>
 
-  <!-- 1 档案 -->
-  <section class="stage desk" id="ch-profile">
-    <div class="folder">
-      <span class="xtag step">🎄 圣诞限定版</span>
-      <div class="sheet">
-        <div class="file-head step"><span class="ftag">CONFIDENTIAL</span><h2>Bread Café · 店长档案</h2></div>
-        <div class="file-row">
-          <div class="pol step from-left"><span class="tape"></span><img src="assets/img/model.webp" alt="咖啡馆里的小面包 NPC"></div>
-          <dl class="file-info">
-            <div class="step"><dt>角色</dt><dd>小面包</dd></div>
-            <div class="step"><dt>职业</dt><dd>Bread Café 店长</dd></div>
-            <div class="step"><dt>标志物</dt><dd>吐司发卡 · 小熊挂件</dd></div>
-            <div class="step"><dt>生日</dt><dd>12 月 5 日</dd></div>
-            <div class="step"><dt>原型</dt><dd>？？？</dd></div>
-          </dl>
-        </div>
-        <p class="file-note step">咖啡馆里那个会说“欢迎光临”的店长，从帽子上的吐司到腰上的小熊，都是照着你画的。</p>
-      </div>
-      <div class="stamp" id="stamp">就是你</div>
-      <img class="holly-deco" src="assets/img/holly.webp" alt="">
-    </div>
-    <button class="next-btn" hidden>下一站 →</button>
-  </section>
-
-  <!-- 2 蛋糕 -->
-  <section class="stage" id="ch-cake">
-    <div class="spot"></div>
-    <h2 class="ttl stage-ttl step">日式圣诞草莓蛋糕</h2>
-    <p class="stage-hint step" id="cakeHint">生日蛋糕来咯——</p>
-    <div class="cake-stage">
-      <div class="cake" id="cake">
-        <img class="cake-img" src="assets/img/cake.webp" alt="圣诞草莓蛋糕">
-        <div class="candles" id="candles"></div>
-      </div>
-    </div>
-    <div class="cake-actions step" id="cakeActions">
-      <button class="gbtn" id="micBtn">🎤 对着麦克风吹蜡烛</button>
-      <p class="tiny">不想开麦也可以直接点蜡烛</p>
-    </div>
-    <div class="wish card-paper" id="wishBox" hidden>
-      <p class="wish-title">🎉 生日快乐！</p>
-      <p class="wish-sub">刚刚许的愿望可以写在这里。<br>它只会留在你的手机里，谁也看不到。</p>
-      <textarea id="wishInput" rows="2" maxlength="80" placeholder="悄悄写下来……"></textarea>
-      <button class="rbtn small" id="wishSave">收好</button>
-      <p class="wish-saved" id="wishSaved" hidden>愿望已经挂到圣诞树上了 ✨</p>
-    </div>
-    <button class="next-btn" hidden>下一站 →</button>
-  </section>
-
-  <!-- 3 信 -->
-  <section class="stage" id="ch-letter">
-    <p class="kicker step">AIR MAIL · FROM <span class="fromName">叮当</span></p>
-    <h2 class="ttl stage-ttl step">有一封寄给你的信</h2>
-    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="拆开信封">
-      <div class="env-letter"><span></span><span></span><span></span></div>
-      <img class="env-img" src="assets/img/envelope.webp" alt="">
-      <i class="env-glow"></i>
-      <div class="env-to">To: <span id="envTo">小面包</span></div>
-    </div>
-    <p class="hint pulse step" id="envHint">点一下火漆，拆开它</p>
-    <button class="next-btn" hidden>下一站 →</button>
-  </section>
-
-  <!-- 4 东京 -->
-  <section class="stage" id="ch-tokyo">
-    <div class="postcard step" id="postcard">
-      <div class="pc-front"><img src="assets/img/xmas_tokyo.webp" alt="东京圣诞夜" id="pcImg"><p>东京的圣诞，先在这里过一次</p>
-        <div class="pc-stamps" id="pcStamps"></div>
-      </div>
-      <div class="pc-back">
-        <div class="pc-msg" id="pcMsg"></div>
-        <div class="pc-right"><div class="pstamp big"><div><svg viewBox="0 0 24 52"><use href="#tower"/></svg>TOKYO</div></div>
-          <div class="pm">TOKYO<br>★ CHRISTMAS ★<br>2026</div>
-          <div class="pc-to">To: <b id="pcTo">小面包</b></div></div>
-      </div>
-    </div>
-    <div class="spots step" id="spots"></div>
-    <p class="tk-text step" id="tkText"></p>
-    <button class="next-btn" hidden>下一站 →</button>
-  </section>
-
-  <!-- 5 日记 -->
-  <section class="stage" id="ch-diary">
-    <div class="diary-head step"><h2 class="ttl">小面包的生日日记</h2><span id="diaryCount">1 / 4</span></div>
-    <div class="diary" id="diary"></div>
-    <button class="ghost-btn step" id="diaryNext">翻到下一页 ›（也可以左滑）</button>
-    <button class="next-btn" hidden>下一站 →</button>
-  </section>
-
-  <!-- 6 卡包 -->
-  <section class="stage berrybg" id="ch-gacha">
-    <div class="gacha-head step">
-      <h2 class="ttl">圣诞限定 · 生日卡包</h2>
-      <p>共 2 包 · 10 张生日券 · 隐藏款概率 <b>千亿分之一</b></p>
-    </div>
-    <div class="giftpack step" id="pack" role="button" tabindex="0" aria-label="拆开礼物卡包">
-      <img class="gift-img" src="assets/img/giftbox.webp" alt=""><i class="gift-burst"></i>
-      <span class="lbl" id="packCount">FOR 小面包 · 1 / 2</span>
-    </div>
-    <p class="hint pulse" id="packHint">点一下，拆开礼物</p>
-    <div class="draw" id="draw" hidden></div>
-    <p class="hint" id="flipHint" hidden>一张一张翻开它们</p>
-    <div class="gacha-actions">
-      <button class="gbtn small" id="nextPack" hidden>再拆一包</button>
-      <button class="ghost-btn small" id="albumBtn" hidden>查看我的券册</button>
-    </div>
-    <p class="fine">兑换方式：截图发给 <span class="fromName">叮当</span>，长期有效。</p>
-    <button class="next-btn" hidden>下一站 →</button>
-  </section>
-
-  <!-- 7 存档 -->
-  <section class="stage" id="ch-photos">
-    <p class="stage-hint step">轻点照片，让它慢慢显影</p>
-    <div class="garland" id="photos"></div>
-    <div class="tbc" id="tbc" hidden>
-      <div class="lockpol drop">
-        <div class="ph-lock"><span class="lock-ico">🔒</span><span>2027.12.05</span><small id="nextBday">距离解锁还有 365 天</small></div>
-        <p>下一张，留给明年</p>
-      </div>
-      <p class="script tbc-text" id="tbcText"></p>
-      <p class="tbc-sub step">2027 的生日，我们再来更新这一页</p>
-    </div>
-    <button class="next-btn" hidden>去领最后的礼物 →</button>
-  </section>
-
-  <!-- 8 终章 -->
-  <section class="stage" id="ch-end">
-    <h1 class="ttl end-title" id="endTitle"></h1>
-    <p class="script end-sub step">Merry Christmas &amp; Happy Birthday</p>
-    <div class="eglobe step" id="eglobe">
-      <img class="eg-frame" src="assets/img/globe.webp" alt=""><div class="ball"><img id="posterImg" alt="东京圣诞夜" src="assets/img/xmas_tokyo.webp"></div>
-    </div>
-    <p class="tiny step" id="posterTip">生成的海报可以长按保存，当手机壁纸</p>
-    <div class="end-actions step">
-      <button class="gbtn small" id="posterBtn">生成生日海报</button>
-      <button class="ghost-btn small" id="creditsBtn">播放制作名单</button>
+  <!-- 店长 + 今日特供 -->
+  <section class="counter">
+    <button class="h-npc" id="hNpc" aria-label="店长 NPC"><img id="hNpcImg" src="2026/assets/img/npc_default.webp" alt=""></button>
+    <div class="bubble" id="bubble">
+      <p class="b-date" id="bDate"></p>
+      <p class="b-text" id="bText"></p>
     </div>
   </section>
-</div>
 
-<!-- 章节标题卡 -->
-<div class="titlecard" id="titlecard" hidden>
-  <div class="orb" id="tcIcon"></div>
-  <small id="tcNo"></small><h2 class="ttl" id="tcName"></h2><i class="line"></i><span class="script" id="tcSub"></span>
-</div>
+  <!-- 菜单 -->
+  <nav class="menu">
+    <div id="shelf"></div>
+    <button class="m-item" id="openWallet">
+      <span class="m-ico">🎟️</span>
+      <span class="m-main"><b>生日券夹</b><small id="walletSub">抽到的券都在这里</small></span>
+      <span class="m-go">›</span>
+    </button>
+    <button class="m-item" id="openArchive">
+      <span class="m-ico">📷</span>
+      <span class="m-main"><b>我们的存档</b><small id="archiveSub">未完待续</small></span>
+      <span class="m-go">›</span>
+    </button>
+  </nav>
 
-<!-- 转场 -->
-<div class="iris" id="iris"><span>❄️</span></div>
+  <p class="h-foot">Bread Café · since 2026.12.05<br><span id="visitLine"></span></p>
+</main>
 
-<!-- NPC 对话 -->
-<div class="talk" id="talk" hidden>
-  <div class="talk-bg"></div>
-  <div class="npc" id="npcWrap"><img id="npc" src="assets/img/npc_default.webp" alt="小面包 NPC"></div>
-  <div class="dialog">
-    <div class="dialog-name">小面包 · 店长 NPC</div>
-    <img class="dlg-holly" src="assets/img/holly.webp" alt="">
-    <p class="dialog-text" id="dialogText"></p>
-    <div class="choices" id="choices" hidden></div>
-    <span class="dialog-next">▼</span>
+<!-- 券夹 -->
+<section class="sheet" id="wallet" hidden>
+  <div class="sheet-card">
+    <header class="sheet-head"><h2>生日券夹</h2><button class="x" data-close aria-label="关闭">×</button></header>
+    <p class="sheet-tip">想用哪张就点「使用」，会生成一张兑换凭证，发给叮当就能兑换。</p>
+    <div class="coupons" id="coupons"></div>
+    <p class="sheet-more" id="walletMore"></p>
   </div>
-  <button class="skip" id="skipTalk">跳过</button>
-</div>
+</section>
 
-<!-- 信纸 -->
-<div class="overlay" id="letterOverlay" hidden>
-  <article class="paper" id="paper">
-    <span class="paper-star">🌟</span>
-    <p class="greet" id="letterGreet"></p>
-    <div id="letterBody"></div>
-    <p class="sign" id="letterSign"></p>
-    <p class="ldate" id="letterDate"></p>
-  </article>
-  <button class="gbtn small close-letter" id="closeLetter" hidden>把信折好</button>
-</div>
-
-<!-- 海报 -->
-<div class="overlay" id="posterOverlay" hidden>
-  <img id="posterFull" alt="生日海报" class="poster-full">
-  <p class="tiny light">长按图片保存到相册</p>
-  <div class="end-actions"><a class="gbtn small" id="posterDl" download="小面包生日海报.png">下载海报</a><button class="ghost-btn small" id="closePoster">关闭</button></div>
-</div>
-
-<div class="overlay lightbox" id="lightbox" hidden><img id="lightImg" alt=""><p id="lightCap"></p></div>
-
-<div class="overlay" id="album" hidden>
-  <div class="album">
-    <h3 class="ttl">我的生日券册</h3>
-    <div class="album-grid" id="albumGrid"></div>
-    <button class="rbtn small" id="closeAlbum">合上</button>
+<!-- 使用确认 -->
+<section class="sheet confirm" id="confirm" hidden>
+  <div class="sheet-card small">
+    <p class="c-q" id="cQ"></p>
+    <p class="c-note">用掉之后会盖上「已兑换」的章，券还会留在券夹里做纪念。</p>
+    <div class="c-btns"><button class="btn-red" id="cYes">使用</button><button class="btn-ghost" data-close>再想想</button></div>
   </div>
-</div>
+</section>
 
-<div class="credits" id="credits" hidden>
-  <div class="roll" id="roll"></div>
-  <button class="skip" id="skipCredits">跳过</button>
-</div>
+<!-- 兑换凭证 -->
+<section class="sheet voucher" id="voucher" hidden>
+  <div class="v-wrap">
+    <img id="vImg" alt="兑换凭证">
+    <p class="v-tip">长按图片保存，发给叮当就能兑换</p>
+    <div class="c-btns"><button class="btn-red" id="vShare" hidden>发送凭证</button><button class="btn-ghost" data-close>收好了</button></div>
+  </div>
+</section>
 
-<canvas id="confetti"></canvas>
-<audio id="bgm" src="assets/audio/bgm.mp3" loop preload="none"></audio>
+<!-- 存档 -->
+<section class="sheet" id="archive" hidden>
+  <div class="sheet-card">
+    <header class="sheet-head"><h2>我们的存档</h2><button class="x" data-close aria-label="关闭">×</button></header>
+    <div class="arch" id="arch"></div>
+  </div>
+</section>
 
-<script src="config.js"></script>
-<script src="app.js"></script>
+<!-- 看大图 -->
+<section class="sheet lightbox" id="lightbox" hidden>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+</section>
+
+<script src="2026/config.js"></script>
+<script src="home-config.js"></script>
+<script src="home.js"></script>
 </body>
 </html>

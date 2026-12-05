@@ -602,3 +602,9 @@ img.lights{height:auto;top:-10px;animation:lightsglow 3s ease-in-out infinite}
 .talk.asking .dialog-next{display:none}
 .orn.hint-pulse button{animation:hintp 1.2s ease-in-out 4}
 @keyframes hintp{50%{transform:translateY(4px) scale(1.18)}}
+
+/* back to the cafe home */
+.homebtn{pointer-events:auto;position:absolute;top:calc(24px + env(safe-area-inset-top));left:10px;width:34px;height:34px;border-radius:50%;background:rgba(20,27,51,.6);border:1px solid rgba(232,198,122,.5);color:var(--gold);font-size:19px;line-height:31px;text-align:center;text-decoration:none;z-index:2}
+
+.door-home{position:absolute;top:calc(16px + env(safe-area-inset-top));z-index:3}
+

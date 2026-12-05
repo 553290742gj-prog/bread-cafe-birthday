@@ -1,19 +1,49 @@
 /* Bread Café offline cache.
  * Bump VERSION whenever site files change so phones pick up the new copy. */
-const VERSION = "bread-v1";
+const VERSION = "bread-v2";
 const CORE = [
-  "./", "index.html", "style.css", "app.js", "config.js", "manifest.webmanifest",
-  "assets/img/cafe_bg.webp", "assets/img/cake.webp", "assets/img/cardback.webp", "assets/img/envelope.webp",
-  "assets/img/giftbox.webp", "assets/img/globe.webp", "assets/img/holly.webp",
-  "assets/img/icon-180.png", "assets/img/icon-192.png", "assets/img/icon-512.png", "assets/img/icon-64.png",
-  "assets/img/ill1_cake.webp", "assets/img/ill2_bake.webp", "assets/img/ill3_gift.webp", "assets/img/ill4_window.webp",
-  "assets/img/ill5_card.webp", "assets/img/ill6_poster.webp", "assets/img/lights.webp", "assets/img/model.webp",
-  "assets/img/npc_default.webp", "assets/img/npc_encouragement.webp", "assets/img/npc_help.webp", "assets/img/npc_listening.webp",
-  "assets/img/npc_not_ready.webp", "assets/img/npc_restart.webp", "assets/img/npc_wait.webp",
-  "assets/img/orn_g.webp", "assets/img/orn_g_s.webp", "assets/img/orn_off.webp", "assets/img/orn_off_s.webp",
-  "assets/img/orn_r.webp", "assets/img/orn_r_s.webp", "assets/img/orn_y.webp", "assets/img/orn_y_s.webp",
-  "assets/img/photo_cap.webp", "assets/img/photo_instax.webp", "assets/img/photo_shelf.webp",
-  "assets/img/xmas_street.webp", "assets/img/xmas_tokyo.webp"
+  "./", "index.html", "home.css", "home.js", "home-config.js", "manifest.webmanifest",
+  "2026/", "2026/index.html", "2026/style.css", "2026/app.js", "2026/config.js",
+  "2026/assets/img/cafe_bg.webp",
+  "2026/assets/img/cake.webp",
+  "2026/assets/img/cardback.webp",
+  "2026/assets/img/envelope.webp",
+  "2026/assets/img/giftbox.webp",
+  "2026/assets/img/globe.webp",
+  "2026/assets/img/holly.webp",
+  "2026/assets/img/icon-180.png",
+  "2026/assets/img/icon-192.png",
+  "2026/assets/img/icon-512.png",
+  "2026/assets/img/icon-64.png",
+  "2026/assets/img/ill1_cake.webp",
+  "2026/assets/img/ill2_bake.webp",
+  "2026/assets/img/ill3_gift.webp",
+  "2026/assets/img/ill4_window.webp",
+  "2026/assets/img/ill5_card.webp",
+  "2026/assets/img/ill6_poster.webp",
+  "2026/assets/img/lights.webp",
+  "2026/assets/img/model.webp",
+  "2026/assets/img/npc_default.webp",
+  "2026/assets/img/npc_encouragement.webp",
+  "2026/assets/img/npc_help.webp",
+  "2026/assets/img/npc_listening.webp",
+  "2026/assets/img/npc_not_ready.webp",
+  "2026/assets/img/npc_restart.webp",
+  "2026/assets/img/npc_wait.webp",
+  "2026/assets/img/orn_g.webp",
+  "2026/assets/img/orn_g_s.webp",
+  "2026/assets/img/orn_off.webp",
+  "2026/assets/img/orn_off_s.webp",
+  "2026/assets/img/orn_r.webp",
+  "2026/assets/img/orn_r_s.webp",
+  "2026/assets/img/orn_y.webp",
+  "2026/assets/img/orn_y_s.webp",
+  "2026/assets/img/photo_cap.webp",
+  "2026/assets/img/photo_instax.webp",
+  "2026/assets/img/photo_shelf.webp",
+  "2026/assets/img/share.jpg",
+  "2026/assets/img/xmas_street.webp",
+  "2026/assets/img/xmas_tokyo.webp"
 ];
 const MUSIC = "assets/audio/bgm.mp3";
 
@@ -84,7 +114,7 @@ self.addEventListener("fetch", e => {
       if (r.ok) c.put(req, r.clone());
       return r;
     } catch (err) {
-      return (await c.match(req, { ignoreSearch: true })) || (req.mode === "navigate" ? c.match("index.html") : Response.error());
+      return (await c.match(req, { ignoreSearch: true })) || (req.mode === "navigate" ? (url.pathname.includes("/2026/") ? c.match("2026/index.html") : c.match("index.html")) : Response.error());
     }
   })());
 });
