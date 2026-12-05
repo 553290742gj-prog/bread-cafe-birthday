@@ -96,9 +96,11 @@
   $("#hNpc").addEventListener("click", () => {
     pokes++;
     const n = $("#hNpc"); n.classList.remove("poke"); void n.offsetWidth; n.classList.add("poke"); buzz(10);
-    if (pokes === 12) { $("#hNpcImg").src = "2026/assets/img/npc_encouragement.webp"; typeText($("#bText"), H.secret); window.__fxBurst?.(); store.set("egg_secret", true); return; }
+    const pb = $("#pokeBubble"); pb.hidden = false; pb.classList.remove("in"); void pb.offsetWidth; pb.classList.add("in");
+    clearTimeout(pb._t); pb._t = setTimeout(() => pb.hidden = true, pokes === 12 ? 7000 : 3200);
+    if (pokes === 12) { $("#hNpcImg").src = "2026/assets/img/npc_encouragement.webp"; typeText(pb, H.secret); window.__fxBurst?.(); store.set("egg_secret", true); return; }
     $("#hNpcImg").src = `2026/assets/img/npc_${FACE[pokes % FACE.length]}.webp`;
-    typeText($("#bText"), pokes > 12 ? line : H.pokes[(pokes - 1) % H.pokes.length]);
+    typeText(pb, H.pokes[(pokes - 1) % H.pokes.length]);
   });
   // tap the title 5 times: a little burst of the season's particles
   let tt = 0, tTimer;
@@ -108,17 +110,22 @@
   const CHN = ["店长档案", "圣诞蛋糕", "一封信", "云过东京圣诞", "生日日记", "圣诞卡包", "我们的存档", "最后的礼物"];
   function renderShelf() {
     const now = Date.now();
-    $("#shelf").innerHTML = "";
-    H.volumes.forEach((v, i) => {
-      const open = v.url && now >= new Date(v.date).getTime() - (v.year === 2026 ? Infinity : 0);
-      const b = document.createElement(open ? "a" : "div");
-      b.className = "m-item" + (open && i === 0 ? " hero" : "") + (open ? "" : " locked");
-      if (open) b.href = v.url;
-      let sub = v.sub;
-      if (open && v.year === 2026) { const m = store.get("maxCh", 0); sub = m >= CHN.length - 1 ? `${v.sub} · 已全部看完，随时重温` : m > 0 ? `${v.sub} · 看到「${CHN[m]}」` : v.sub; }
-      if (!open) { const days = Math.max(0, Math.ceil((new Date(v.date).getTime() - now) / 864e5)); sub = `筹备中 · 还有 ${days} 天`; }
-      b.innerHTML = `<span class="m-ico">${open ? (v.year === 2026 ? "🎄" : "🎂") : "🔒"}</span><span class="m-main"><b>${esc(v.title)}</b><small>${esc(sub)}</small></span><span class="m-go">${open ? "›" : ""}</span>`;
-      $("#shelf").appendChild(b);
+    $("#shelf").innerHTML = ""; $("#shelfLocked").innerHTML = "";
+    H.volumes.forEach(v => {
+      const open = !!v.url;
+      if (open) {
+        let sub = v.sub;
+        if (v.year === 2026) { const m = store.get("maxCh", 0); sub = m >= CHN.length - 1 ? "已全部看完 · 随时可以重温" : m > 0 ? `上次看到「${CHN[m]}」` : v.sub; }
+        const a = document.createElement("a"); a.className = "hero"; a.href = v.url;
+        a.style.setProperty("--img", `url(${v.year}/assets/img/${v.cover || "xmas_street.webp"})`);
+        a.innerHTML = `<span class="hero-tag">${v.year}.12.05</span><span class="hero-txt"><b>${esc(v.title)}</b><small>${esc(v.sub)}</small><em>${esc(sub === v.sub ? "点进去看看" : sub)}</em></span><span class="hero-go">进店 ›</span>`;
+        $("#shelf").appendChild(a);
+      } else {
+        const days = Math.max(0, Math.ceil((new Date(v.date).getTime() - now) / 864e5));
+        const d = document.createElement("div"); d.className = "next";
+        d.innerHTML = `<span class="nx-l">🔒</span><span class="nx-m"><b>${esc(v.title)}</b><small>筹备中 · 敬请期待</small></span><span class="nx-r"><b>${days}</b><small>天后开门</small></span>`;
+        $("#shelfLocked").appendChild(d);
+      }
     });
   }
   renderShelf();
@@ -135,7 +142,7 @@
   function walletSub() {
     const owned = store.get("owned", []).filter(id => cards[id]);
     const u = owned.filter(id => used[id]).length;
-    $("#walletSub").textContent = owned.length ? `已收集 ${owned.length} / ${cards.length} 张 · 已使用 ${u} 张` : "还没有抽到券，去 2026 那一册拆卡包吧";
+    $("#walletSub").textContent = owned.length ? `已收集 ${owned.length}/${cards.length} · 已用 ${u} 张` : "还没有抽到券，去 2026 那一册拆卡包吧";
   }
   function renderWallet() {
     const owned = store.get("owned", []).filter(id => cards[id]).map(id => cards[id]).sort((a, b) => (used[a.id] ? 1 : 0) - (used[b.id] ? 1 : 0) || rank[a.rarity] - rank[b.rarity]);
@@ -208,6 +215,7 @@
     if (days > 0) { const f = document.createElement("div"); f.className = "ph lock"; f.innerHTML = `<span style="font-size:26px">🔒</span><b>${esc(L.label)}</b><small>未完待续 · 还有 ${days} 天</small>`; box.appendChild(f); }
   }
   $("#archiveSub").textContent = `${photos.length} 张 · 未完待续`;
+  $("#archArt").innerHTML = photos.slice(0, 3).map(p => `<i style="background-image:url(${esc(p.src)})"></i>`).join("");
   $("#openArchive").addEventListener("click", () => { renderArchive(); openSheet("archive"); });
 
   walletSub();

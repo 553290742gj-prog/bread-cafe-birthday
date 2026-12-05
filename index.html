@@ -33,38 +33,47 @@
 <img class="h-lights" id="hLights" src="2026/assets/img/lights.webp" alt="" aria-hidden="true">
 
 <main class="home">
-  <header class="h-head">
-    <p class="h-kicker" id="hKicker">BREAD CAFÉ</p>
-    <h1 class="h-title" id="hTitle">Bread Café</h1>
-    <p class="h-season" id="hSeason"></p>
+  <!-- 招牌 -->
+  <header class="sign">
+    <i class="chain l"></i><i class="chain r"></i>
+    <div class="sign-board">
+      <p class="h-kicker" id="hKicker">BREAD CAFÉ</p>
+      <h1 class="h-title" id="hTitle">Bread Café</h1>
+      <p class="h-season" id="hSeason"></p>
+    </div>
+    <span class="open-tag">OPEN</span>
   </header>
 
-  <!-- 店长 + 今日特供 -->
-  <section class="counter">
-    <button class="h-npc" id="hNpc" aria-label="店长 NPC"><img id="hNpcImg" src="2026/assets/img/npc_default.webp" alt=""></button>
-    <div class="bubble" id="bubble">
+  <!-- 黑板 + 店长 + 柜台 -->
+  <section class="scene">
+    <div class="board">
+      <p class="bd-k">TODAY'S SPECIAL</p>
       <p class="b-date" id="bDate"></p>
       <p class="b-text" id="bText"></p>
     </div>
+    <div class="npc-wrap">
+      <p class="poke-bubble" id="pokeBubble" hidden></p>
+      <button class="h-npc" id="hNpc" aria-label="店长 NPC"><img id="hNpcImg" src="2026/assets/img/npc_default.webp" alt=""></button>
+    </div>
+    <div class="counter-top"></div>
   </section>
 
   <!-- 菜单 -->
-  <nav class="menu">
-    <div id="shelf"></div>
-    <button class="m-item" id="openWallet">
-      <span class="m-ico">🎟️</span>
-      <span class="m-main"><b>生日券夹</b><small id="walletSub">抽到的券都在这里</small></span>
-      <span class="m-go">›</span>
+  <p class="sec-t"><span>MENU · 今日菜单</span></p>
+  <div id="shelf"></div>
+  <div class="tiles">
+    <button class="tile t-wallet" id="openWallet">
+      <span class="t-art"><i></i><i></i><i></i></span>
+      <b>生日券夹</b><small id="walletSub">抽到的券都在这里</small>
     </button>
-    <button class="m-item" id="openArchive">
-      <span class="m-ico">📷</span>
-      <span class="m-main"><b>我们的存档</b><small id="archiveSub">未完待续</small></span>
-      <span class="m-go">›</span>
+    <button class="tile t-arch" id="openArchive">
+      <span class="t-art" id="archArt"></span>
+      <b>我们的存档</b><small id="archiveSub">未完待续</small>
     </button>
-  </nav>
+  </div>
+  <div id="shelfLocked"></div>
 
-  <p class="h-foot">Bread Café · since 2026.12.05<br><span id="visitLine"></span></p>
-</main>
+  <p class="h-foot">Bread Café · since 2026.12.05<br><span id="visitLine"></span></p></main>
 
 <!-- 券夹 -->
 <section class="sheet" id="wallet" hidden>
