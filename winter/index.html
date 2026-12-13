@@ -1106,15 +1106,30 @@ function serveCoffee14(){
 }
 const coffeeTour14=new URLSearchParams(location.search).get('story')==='latte'
 if(coffeeTour14)$('hint').textContent='轻点餐包或红杯子'
+// Coordinates are in the shared 2172 × 724 room. Trace the near edge of the
+// lower right pane and the brass finial so both stay in front of every visitor.
+const guestWindow={
+ x:1413,face:329,base:375.5,focusX:1388,focusY:301,
+ glass:[
+   [1355,293.2],[1466.2,286.4],[1466.2,361.7],[1449.2,361.7],
+   [1448.5,359],[1446.7,356.4],[1444.7,354.9],[1440.5,353.3],
+   [1439.5,351.3],[1439.5,346.1],[1441.8,345.1],[1441.4,344.1],
+   [1440,343],[1435.8,340.7],[1435.1,339.2],[1433.9,338.5],
+   [1432.5,339.2],[1432.4,340.7],[1428.2,343.1],[1425.8,344.8],
+   [1426.5,346],[1427.6,346.1],[1427.6,351.7],[1426.6,353.4],
+   [1422.8,355],[1420.6,356.7],[1418.9,359.1],[1418.4,361.8],
+   [1355,362.2]
+ ]
+}
 const windowTour=new URLSearchParams(location.search).get('story')==='window'
-if(windowTour)$('hint').textContent='轻点左边的窗格，看看谁来了'
+if(windowTour)$('hint').textContent='轻点右下角的窗格，看看谁来了'
 const presentTour=new URLSearchParams(location.search).get('story')==='christmas'
 if(presentTour)$('hint').textContent='轻点红色礼盒，看看还有多久'
 const previewMail=new URLSearchParams(location.search).get('story')==='moon'
 const birthdayTour=new URLSearchParams(location.search).get('story')==='birthday'
 if(birthdayTour)$('hint').textContent='轻点书桌上的水晶球'
 if(previewMail)$('hint').textContent='轻点美乐蒂或库洛米'
-let W,H,dpr,zoom=windowTour?(innerWidth>innerHeight?1.7:1.5):coffeeTour14?(innerWidth>innerHeight?1.52:1.32):presentTour?(innerWidth>innerHeight&&innerHeight<500?1.11:1):birthdayTour?(innerWidth>innerHeight?1.64:1.36):previewMail?(innerWidth>innerHeight?1.54:1.25):1,cx=windowTour?1355:coffeeTour14?1795:birthdayTour?1753:previewMail?1717:presentTour||innerWidth<innerHeight?824:1046,cy=windowTour?271:coffeeTour14?498:presentTour?397:birthdayTour?390:previewMail?442:362,vw,vh,yaw=0,half,span,speed=0,started=false,needs=true,dirty=true,auto=false,dir=-1,marks=true,last=0,tr=null
+let W,H,dpr,zoom=windowTour?(innerWidth>innerHeight?1.7:1.5):coffeeTour14?(innerWidth>innerHeight?1.52:1.32):presentTour?(innerWidth>innerHeight&&innerHeight<500?1.11:1):birthdayTour?(innerWidth>innerHeight?1.64:1.36):previewMail?(innerWidth>innerHeight?1.54:1.25):1,cx=windowTour?guestWindow.focusX:coffeeTour14?1795:birthdayTour?1753:previewMail?1717:presentTour||innerWidth<innerHeight?824:1046,cy=windowTour?guestWindow.focusY:coffeeTour14?498:presentTour?397:birthdayTour?390:previewMail?442:362,vw,vh,yaw=0,half,span,speed=0,started=false,needs=true,dirty=true,auto=false,dir=-1,marks=true,last=0,tr=null
 const AW=2172,AH=724
 // Load the moving panorama only after the initial view. ?lite=1 always uses the animated details.
 const liteMode=new URLSearchParams(location.search).get("lite")==="1"
@@ -1193,7 +1208,7 @@ const spots=[
  ['fog',1422,259,42,64,'擦一擦窗上的雾',1428,246],['toys',1709,579,51,22,'给玩偶盖毯子',1670,589],
  ['morning',1659,365,34,19,'圣诞日的便签',1640,362],
  ['bells',1063,179,98,90,'花环上的铃铛',1073,211],['fire',1056,444,120,105,'给壁炉添柴',1105,471],
- ['moon',1400,134,55,48,'窗外的月亮',1428,146],['visit',1353,242,126,78,'窗外有谁',1303,253],
+ ['moon',1400,134,55,48,'窗外的月亮',1428,146],['visit',guestWindow.x,guestWindow.face,54,39,'右下角的窗外有谁',guestWindow.x,guestWindow.face],
  ['cane',1322,385,76,63,'糖杖小熊',1360,399],['post',1699,367,49,38,'拆开信封',1694,354],
  ['snow',1779,327,46,59,'2026 生日水晶球',1813,346],['melody',1685,523,53,58,'美乐蒂',1652,508],
  ['kuromi',1766,518,49,61,'库洛米',1814,494],['roll',1764,647,54,31,'掰开月光面包',1757,636],['cup',1846,617,67,54,'黑芝麻羊奶拿铁',1894,612],
@@ -1348,10 +1363,10 @@ function sleighBells(){
 }
 // Source rectangles in the transparent 1254px atlas. Keep the wooden rail in front.
 const visitors=[
- {name:'圣诞老人',rect:[0,0,628,613],width:59},
- {name:'小驯鹿',rect:[648,0,606,613],width:59},
- {name:'垂耳兔',rect:[0,642,640,612],width:59},
- {name:'小企鹅',rect:[677,624,577,630],width:53}
+ {name:'圣诞老人',rect:[0,0,628,613],width:79},
+ {name:'小驯鹿',rect:[648,0,606,613],width:78},
+ {name:'垂耳兔',rect:[0,642,640,612],width:80},
+ {name:'小企鹅',rect:[677,624,577,630],width:71}
 ]
 let lastGuest=-1,windowIdleAt=0
 function previousGuest(){
@@ -1382,13 +1397,13 @@ function arrival(manual){
 }
 function waitAtWindow(t){
  if(!started||document.hidden||t<visitorDue||!visitor.naturalWidth||
-    Math.abs(cx-1360)>Math.min(half*.68,148)||passage||pointers.size||tr||auto||Math.abs(speed)>1||
+    Math.abs(cx-guestWindow.focusX)>Math.min(half*.68,148)||passage||pointers.size||tr||auto||Math.abs(speed)>1||
     fxList.length||bridgeAt>=0||winter17.playing()||document.querySelector('dialog[open]')){
    windowIdleAt=0
    return
  }
- const [x,y]=proj(1309,257)
- if(Math.min(x,W-x,y,H-y)<29*H/vh){windowIdleAt=0;return}
+ const [x,y]=proj(guestWindow.x,guestWindow.face)
+ if(Math.min(x,W-x,y,H-y)<42*H/vh){windowIdleAt=0;return}
  if(!windowIdleAt)windowIdleAt=t
  if(t-windowIdleAt>2.7)arrival(false)
 }
@@ -3052,7 +3067,7 @@ function act(id){
  case 'bells':effect('bells',3.1);chime([1047,784,1047,784],.39);break
  case 'fire':focus(1054,437,1.4);effect('fire',4.55);logPop(1.55);break
  case 'cane':focus(1347,359,1.42);effect('cane',3.7);chime();say("糖杖小熊","嘘，听见了吗？有人在轻轻敲窗。",false,5400,'看看窗外  ›',()=>act('visit'));break
- case 'visit':move(1355,271,W>H?1.7:1.5,reduceMotion?.02:.72);arrival(true);break
+ case 'visit':move(guestWindow.focusX,guestWindow.focusY,W>H?1.7:1.5,reduceMotion?.02:.72);arrival(true);break
  case 'moon':startPassage('moon');break
  case 'melody':case 'kuromi':remember(id==='melody'?1:2);startPassage(id);break
  case 'post':{
@@ -3350,17 +3365,10 @@ function guest(p,visit){
  if(!visitor.naturalWidth)return
  const {rect,width,name}=visitors[visit.index]
  const h=width*rect[3]/rect[2]
- const [u,b]=proj(1309,296),s=H/vh
- // Mark the visitor only once her face is visible. Quick pans shouldn't consume a turn.
- if(!visit.seen&&p>.17&&p<.85&&!document.hidden&&u>0&&u<W&&b>0&&b<H+25*s){
-   visit.seen=true
-   lastGuest=visit.index
-   try{localStorage.setItem(memoKey+'_windowGuest',String(lastGuest))}catch{}
-   pins.visit.setAttribute('aria-label',name+'来串门了，轻点迎接下一位')
- }
- const rise=smooth(p/.19)*smooth((1-p)/.17)
- const pose=reduceMotion?0:smooth((p-.16)/.08)*smooth((.87-p)/.09)
- const q=2*pi*clamp((p-.18)/.68,0,1)
+ const [u,b]=proj(guestWindow.x,guestWindow.base),s=H/vh
+ const rise=smooth(p/.235)*smooth((1-p)/.2)
+ const pose=reduceMotion?0:smooth((p-.19)/.09)*smooth((.82-p)/.1)
+ const q=2*pi*clamp((p-.21)/.58,0,1)
  let lean=0,lift=0,slide=0
  switch(visit.index){
    case 0:lean=.064*Math.sin(2*q);lift=1.4*Math.sin(2*q);break
@@ -3368,20 +3376,29 @@ function guest(p,visit){
    case 2:lean=-.085*Math.sin(q);lift=2.2*Math.sin(1.5*q);break
    case 3:lean=.075*Math.sin(2*q);slide=1.4*Math.sin(2*q);lift=3*Math.abs(Math.sin(2*q));break
  }
+ // Emerge diagonally from behind the right jamb, keeping the hat below the crossbar.
+ const tucked=reduceMotion?0:1-rise
+ const offsetX=100*tucked+slide*pose,offsetY=43*tucked-lift*pose
+ const faceX=u+offsetX*s,faceY=b+(offsetY-.55*h)*s
+ if(!visit.seen&&p>.20&&p<.81&&!document.hidden&&faceX>0&&faceX<W&&faceY>0&&faceY<H){
+   visit.seen=true
+   lastGuest=visit.index
+   try{localStorage.setItem(memoKey+'_windowGuest',String(lastGuest))}catch{}
+   pins.visit.setAttribute('aria-label',name+'来串门了，轻点迎接下一位')
+ }
  g.save()
- cut([[1278,189],[1339.4,181],[1339.4,288.4],[1278,291.4]])
+ cut(guestWindow.glass)
  g.globalCompositeOperation='source-over'
  g.translate(u,b);g.scale(s,s)
- g.translate(slide*pose,(reduceMotion?0:(1-rise)*(h+4))-pose*lift)
- g.rotate(lean*pose)
- g.globalAlpha=(reduceMotion?rise:smooth(p/.105)*smooth((1-p)/.08))*.96
+ g.translate(offsetX,offsetY)
+ g.rotate(lean*pose-.15*tucked)
+ g.globalAlpha=(reduceMotion?rise:smooth(p/.09)*smooth((1-p)/.08))*.96
  g.drawImage(visitor,...rect,-width/2,-h,width,h)
- // Candlelight reflected off the little bell and the rabbit's star.
  if(visit.index===1||visit.index===2){
-   const x=visit.index===2?3.1:4.5,y=visit.index===2?-21:-9
+   const x=width*(visit.index===2?.051:.076),y=-h*(visit.index===2?.37:.154)
    const pulse=(.55+.45*Math.cos(q*2))*pose
-   pool(x,y,10,10,.45*pulse,'255,202,93')
-   pool(x,y,2.5,2.5,.79*pulse,'255,251,201')
+   pool(x,y,12,12,.43*pulse,'255,202,93')
+   pool(x,y,3,3,.78*pulse,'255,251,201')
  }
  g.restore()
 }
@@ -3895,11 +3912,11 @@ function keepsakes(){
    g.drawImage(biscuit,-25,-25,50,50);g.restore()
    for(let i=0;i<8;i++){g.fillStyle=i%2?'#ad682d':'#e1ae62';g.fillRect(1870+hash(80+i)*28,665+hash(i+453)*2.3,.65+hash(i+38),.81)}
  }
- if(cx+half>1275&&cx-half<1323){
+ if(cx+half>1350&&cx-half<1378){
    frostPrint=frostPrint||printOnGlass()
-   g.save();g.translate(1303,209);g.rotate(-.28)
+   g.save();g.translate(1364,309);g.rotate(-.26)
    pool(1,0,12,13,.22,'8,27,51')
-   g.globalAlpha=.67;g.drawImage(frostPrint,-10,-11.4,20,22.8)
+   g.globalAlpha=.67;g.drawImage(frostPrint,-8,-9,16,18)
    g.restore()
  }
  g.restore()
@@ -4140,7 +4157,7 @@ function paintFx(t){
  }
  const atWindow=fxList.some(a=>a.id==='visit')
  pins.visit.style.opacity=atWindow?'0':''
- if(!atWindow&&pins.visit.getAttribute('aria-label')!=='窗外有谁')pins.visit.setAttribute('aria-label','窗外有谁')
+ if(!atWindow&&pins.visit.getAttribute('aria-label')!=='右下角的窗外有谁')pins.visit.setAttribute('aria-label','右下角的窗外有谁')
  for(const a of fxList){
  let dt=t-a.t;if(dt<0)continue
  let p=dt/a.d,q=smooth(p*5)*smooth((1-p)*3.6),id=a.id
@@ -4300,7 +4317,7 @@ function loop(ts){
  if(audible)mixRoom()
  if(needs||dirty){draw();if(dirty)arrange();dirty=false}
  const showingFir=cx-half<1145&&cx+half>550
- const showDesk=(ready11&&(secret&DELIVER13)&&cx+half>1350&&cx-half<1456)||(ready11&&cx+half>511&&cx-half<583)||!!((ready11&&(secret&FINISHED_EVE))&&cx+half>1291&&cx-half<1472)||((mailOpen||settledPair)&&cx+half>1624&&cx-half<1845)||(revisit&&((cx+half>1275&&cx-half<1323)||(cx+half>1880&&cx-half<1943)))
+ const showDesk=(ready11&&(secret&DELIVER13)&&cx+half>1350&&cx-half<1456)||(ready11&&cx+half>511&&cx-half<583)||!!((ready11&&(secret&FINISHED_EVE))&&cx+half>1291&&cx-half<1472)||((mailOpen||settledPair)&&cx+half>1624&&cx-half<1845)||(revisit&&((cx+half>1350&&cx-half<1378)||(cx+half>1880&&cx-half<1943)))
  const special17=winter17.playing()||(cx+half>1250&&cx-half<1930)
  if(g&&(passage||fxList.length||music||hasFx||showingFir||showDesk||special17)){paintFx(t);winter17.paint(t);hasFx=!!(passage||fxList.length||music||showingFir||showDesk||special17)}
 }
