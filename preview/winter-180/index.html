@@ -129,6 +129,15 @@ body.lunar[data-aim="post"] #hot [data-spot="post"]{pointer-events:auto;width:58
 }
 @media(prefers-reduced-motion:reduce){#screen.live #v,#caption,#cue{transition:none}}
 
+#secret p{text-wrap:pretty}
+#sheet.large #secret p{text-wrap:balance}
+#sheet.large #secret{letter-spacing:.016em}
+@media(max-height:460px){
+ #sheet{max-height:92dvh}
+ .letter{padding:20px 28px}
+ .letter .headnote{margin-bottom:4px}
+}
+
 </style>
 <body>
 <div id="field"><div id="screen">
@@ -415,7 +424,10 @@ function guide(t){
  const a=passage
  if(!a)return
  const since=Math.max(0,t-a.t)
- const dt=reduceMotion?since*5:since
+ // Keep the two lines readable even when motion is reduced.
+ const pause=clamp(since-1.25,0,1)
+ const dt=a.toys?(reduceMotion?(since<3.48?1.24:7):since-pause)
+   :(reduceMotion?7:since)
  const r=a.from
  const moonX=1385,moonY=239,moonZ=1.58
  const finishZ=W/H>1.55?2.18:1.91
@@ -452,7 +464,7 @@ function guide(t){
 function setLetterSize(big){
  sheet.classList.toggle('large',big)
  $('size').setAttribute('aria-pressed',String(big))
- $('size').querySelector('span').textContent=big?'恢复原大':'放大阅读'
+ $('size').querySelector('span').textContent=big?'还原字号':'放大阅读'
  $('plus').style.display=big?'none':''
  sheet.scrollTop=0
 }
@@ -590,8 +602,8 @@ function pool(x,y,w,h,alpha,rgb,angle=0){
 }
 const frost='183,216,255',pearl='255,242,202'
 function threadPoint(u,who){
- const x0=who==='melody'?1687:1752
- return [lerp(x0,moonAt[0],u)+Math.sin(2*pi*u)*27,lerp(521,moonAt[1],u)-91*Math.sin(pi*u)]
+ const x0=who==='melody'?1699:1742
+ return [lerp(x0,moonAt[0],u)+Math.sin(2*pi*u)*27,lerp(554,moonAt[1],u)-91*Math.sin(pi*u)]
 }
 function silverThread(t,a){
  const u=smooth((a.dt-2.08)/3.48),arrival=smooth((a.dt-4.45)/1.06)
