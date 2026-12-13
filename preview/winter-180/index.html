@@ -274,6 +274,56 @@ body.lunar[data-aim="post"] #hot [data-spot="post"]{pointer-events:auto;width:58
 #fold6 .foldface{box-shadow:0 2px 6px #3513051c}
 #fold6 .blank:after{font-family:var(--font)}
 
+
+/* The window is the backdrop of the story. Keep the words below the moon. */
+#verses10{position:fixed;bottom:max(calc(84px + env(safe-area-inset-bottom)),11vh);left:0;right:0;opacity:0;visibility:hidden;pointer-events:none;color:#fffaeb;text-align:center;transition:opacity .45s,visibility .45s;display:flex;flex-direction:column;align-items:center;isolation:isolate;text-shadow:0 2px 6px #0c0507}
+#verses10:before{position:absolute;content:"";z-index:-1;inset:-65% 0 -44%;background:radial-gradient(ellipse at center,#100c19ed 2%,#120c1ac9 27%,#110c18a1 47%,transparent 74%)}
+#verses10.show{opacity:1;visibility:visible}
+#title10{display:flex;align-items:center;gap:13px;letter-spacing:.23em;font-weight:500;color:#ffe5ae;font-size:clamp(12px,1.63vh,14px);text-indent:.23em}
+#title10:before,#title10:after{content:"";width:42px;height:1px;background:linear-gradient(90deg,transparent,#ffdf91aa)}
+#title10:after{transform:rotate(180deg)}
+#words10{min-height:5.94em;margin:9px 0 11px;padding:0 6px;display:flex;align-items:center;justify-content:center;font-size:clamp(14px,4.1vw,19px);font-weight:400;letter-spacing:.045em;line-height:1.98;white-space:pre-line;text-wrap:balance;text-shadow:0 1px 6px #000,0 2px 12px #000c}
+#meter10{display:flex;height:5px;align-items:center;justify-content:center;gap:7px}
+#meter10 i{display:block;background:#fbe2b960;width:4px;height:4px;border-radius:7px;transition:width .35s,background-color .35s}
+#meter10 .current{width:16px;background:#ffdb90;box-shadow:0 0 10px #ffc255}
+#meter10 .past{background:#ffdb90}
+#advance10{visibility:hidden;margin-top:6px;height:43px;display:flex;gap:10px;align-items:center;padding:0 20px;color:#ffedc8;font-size:13px;letter-spacing:.14em;text-shadow:0 1px 5px #120908}
+#advance10:after{content:"";height:6px;width:6px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+#verses10.show #advance10{pointer-events:auto;visibility:visible}
+body.lunar #caption.lastLine{font-size:clamp(16px,4.56vw,21px);color:#ffeab5;bottom:22%;line-height:2;text-shadow:0 1px 8px #000,0 1px 14px #170e19;background:radial-gradient(ellipse,#1b0c13dc,transparent 73%);padding:46px 0}
+#caption.lastLine:not(.visible){transform:translate(-50%,8px)}
+#sheet:not(.large){width:min(458px,91vw)}
+#sheet .letter,#fold6 .letter{line-height:1.85}
+#sheet .letter #secret p,#fold6 .letter .copyBody p{line-break:strict;text-wrap:pretty;overflow-wrap:anywhere}
+#sheet .letter #secret p.christmas10,#fold6 .letter .copyBody p.christmas10{font-weight:600;color:#862823;margin-top:1.4em}
+.signature10{line-height:1.72;text-align:right;color:#804127;font-size:1em;letter-spacing:.065em}
+.signature10 b{display:block;font-weight:500;letter-spacing:.15em}
+.letter #done{flex-shrink:0}
+.letter footer{gap:5px}
+#sheet.large .letter footer{flex-wrap:wrap}
+#sheet.large .signature10{font-size:.86em;margin-left:auto}
+#sheet .letter .headnote,#fold6 .letter .headnote{position:sticky;top:0;z-index:3;background:linear-gradient(175deg,#fffaecf5,#fef5def2);margin:-10px -7px 14px;padding:6px 7px;border-radius:5px}
+#sheet .letter strong{font-size:clamp(17px,5vw,21px)}
+#sheet.large .letter strong{font-size:1.06em}
+@media(max-width:360px){
+ #words10{font-size:13.4px;letter-spacing:.026em}
+ .letter .signature10{font-size:13px}
+ .letter #done{padding:6px 13px}
+}
+@media(min-aspect-ratio:6/5){
+ #verses10{bottom:11%;width:100%}
+ #verses10:before{inset:-60% 5% -48%}
+ #words10{font-size:clamp(14px,2.12vh,19px)}
+}
+@media(max-height:560px) and (min-aspect-ratio:6/5){
+ #verses10{bottom:56px}
+ #title10{font-size:10px}
+ #words10{font-size:13.5px;min-height:5.1em;line-height:1.7;margin:4px 0 5px}
+ #advance10{margin:0;height:35px;font-size:12px}
+ body.lunar #caption.lastLine{bottom:16%;padding:20px 0;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){#verses10,#meter10 i{transition:none}}
+
 </style>
 <body>
 <div id="field"><div id="screen">
@@ -292,6 +342,12 @@ body.lunar[data-aim="post"] #hot [data-spot="post"]{pointer-events:auto;width:58
 <div id="note" role="status"><b id="by"></b><div id="msg"></div><button id="more" hidden></button></div>
 <div id="caption" role="status"></div>
 <button id="cue" tabindex="-1" aria-hidden="true"></button>
+<section id="verses10" aria-labelledby="title10">
+ <div id="title10">小太阳的秘密</div>
+ <p id="words10" aria-live="polite" aria-atomic="true"></p>
+ <div id="meter10" aria-hidden="true"></div>
+ <button type="button" id="advance10" disabled>下一句</button>
+</section>
 <dialog id="delivery" aria-label="正在拆开冬日来信">
  <div id="deskScene" aria-hidden="true">
    <div id="pack6"></div>
@@ -309,11 +365,19 @@ body.lunar[data-aim="post"] #hot [data-spot="post"]{pointer-events:auto;width:58
   </div>
   <strong id="salute">小面包，展信好。</strong>
   <div id="secret">
-   <p>今早发现，有一颗星星落在了窗台上。</p>
-   <p>它拍了拍身上的雪，又出发了。</p>
+   <p>其实，小太阳还有一个没有告诉月亮的秘密。</p>
+   <p>它每天都在努力让自己变得更厉害一点。</p>
+   <p>这样，等月亮下次说起有什么想看、想吃、想去的地方时，它就又多了一点把这些愿望变成现实的本领。</p>
+   <p>它想让月亮的生活里，时不时就冒出一点意料之外的小幸福。</p>
+   <p>今天有，明天有，往后好多好多天也有。</p>
+   <p>当然，它也有一点点自己的小心愿。</p>
+   <p>希望有一天，当它回头看看自己走过的路时，会发现自己已经比昨天更好了一点，也离那轮喜欢的月亮更近了一点。</p>
+   <p>哪怕每天只有一点点。</p>
+   <p class="christmas10">圣诞快乐呀，小面包。</p>
+   <p>希望这个冬天，你也有被好好温暖到。</p>
   </div>
   <figure><img alt="窝在毛毯里的美乐蒂和库洛米" src="media/pair-6fd18e595d.webp"></figure>
-  <footer><button id="done">收好信</button>叮当</footer>
+  <footer><button id="done">收好信</button><span class="signature10">你的专属小太阳 <span aria-hidden="true">☀️</span><b>叮当</b></span></footer>
  </article>
 </dialog>
 <dialog id="memory" aria-labelledby="memoryTitle">
@@ -732,53 +796,121 @@ cue.onclick=()=>{const aim=document.body.dataset.aim;if(aim)act(aim)}
 function exitPassage(){
  if(!passage){if(!sheet.open&&!delivery.open)hush(false);return}
  passage=null
+ notes10.classList.remove('show');advance10.disabled=true
+ cap.classList.remove('lastLine')
  hush(false)
  invite('','')
  cap.classList.remove('visible')
  document.body.classList.remove('lunar')
  dirty=true
 }
+// Moon story. A clock for each sentence lets the reader take the next beat early.
+const verses10=[
+ ['很久以前，月亮给太阳取了一个名字。',3.92,[72,76,79]],
+ ['叫「小太阳」。',3.34,[83,84]],
+ ['月亮不知道的是，\n被这样叫的那一天，\n小太阳自己也暖和了好久。',5.64,[79,76,74,72]],
+ ['从那以后，小太阳开始偷偷\n学习很多事情。',4.07,[69,72,76]],
+ ['学着把冬天的雪装进水晶球，',3.45,[74,77,81]],
+ ['学着让一整棵圣诞树开满星星，',3.69,[76,79,84]],
+ ['学着把远方的风景，\n搬进一扇小小的窗户里。',4.39,[81,79,76,74]],
+ ['因为月亮偶尔随口说起的愿望，\n小太阳都会记得。',4.82,[72,76,79,84]]
+]
+const notes10=$('verses10')
+const title10=$('title10')
+const meter10=$('meter10')
+const advance10=$('advance10')
+const words10=$('words10')
+let pauseAt10=-1
+function musicBox10(notes){
+ if(!audible||!ac||!bus)return
+ const pipe=[[1,1,1],[2.001,.154,.53],[3.002,.042,.45],[5.01,.011,.33]]
+ for(let i=0;i<notes.length;i++){
+   const n=notes[i],hz=440*2**((n-69)/12)
+   ring(bus,hz,i===0?.076:.061,1.98,i*.396,pipe)
+ }
+ ring(bus,440*2**((notes[0]-93)/12),.052,2.63,0,[[1,1,1],[2,.14,.67]])
+}
+function setVerse10(a,i,t){
+ if(i===verses10.length){
+   a.narrating=false;a.lightAt=t;a.dt=0;a.step='beam'
+   notes10.classList.remove('show')
+   advance10.disabled=true
+   return
+ }
+ a.i=i;a.lineAt=t
+ const [words,delay,notes]=verses10[i]
+ words10.textContent=words
+ notes10.classList.add('show')
+ advance10.disabled=false
+ advance10.textContent=i===verses10.length-1?'跟着月光走':'下一句'
+ for(let j=0;j<meter10.children.length;j++){
+   const el=meter10.children[j]
+   el.classList.toggle('current',j===i)
+   el.classList.toggle('past',j<i)
+ }
+ if(!reduceMotion)words10.animate?.([{opacity:.05,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:462,easing:'ease-out'})
+ musicBox10(notes)
+}
+function nextVerse10(){
+ const a=passage,t=tick()
+ if(!a?.narrating||a.i<0||t-a.lineAt<.28)return
+ setVerse10(a,a.i+1,t)
+}
+advance10.onclick=nextVerse10
+for(const line of verses10)meter10.append(document.createElement('i'))
 function startPassage(step){
  const toys=step!=='moon'
- const wasWaiting=cap.classList.contains('lunaLine')
- cap.classList.remove('lunaLine')
- if(!toys)hush(true)
+ cap.classList.remove('lunaLine','lastLine')
+ hush(true)
  const from={x:cx,y:cy,z:zoom}
- passage={step,from,t:tick(),toys,sounded:false}
+ passage={step,from,t:tick(),toys,sounded:false,narrating:!toys,i:-1}
  document.body.classList.add('lunar')
  if(toys){
-   cap.textContent=step==='melody'?'美乐蒂睡着以后，库洛米发现\n毛毯上落了一小截月光。':'库洛米的耳朵动了一下。\n一小截月光，从毛毯里探出了头。'
+   cap.textContent='库洛米发现，今晚的月光\n好像比平时暖和一点。'
    cap.classList.add('visible')
    chime([523.25,659.25,783.99],.24)
- }else{
-   if(!wasWaiting){moonWords();passage.showIntro=true}
  }
-}
-function moonWords(){
- cap.textContent='有些星星明知道月亮很远，\n还是每天都准时亮起来。'
- cap.classList.add('lunaLine','visible')
 }
 function scenePose(x,y,z){
  cx=x;cy=y;zoom=z;optics()
+}
+function returnToMoon10(){
+ interrupt()
+ remember(64)
+ hush(true)
+ passage={step:'dawn',dawn:true,t:tick(),from:{x:cx,y:cy,z:zoom}}
+ document.body.classList.add('lunar')
+ cap.textContent='至于明天的幸福，\n小太阳已经在准备啦。'
+ cap.classList.add('lunaLine','lastLine')
 }
 function guide(t){
  const a=passage
  if(!a)return
  const since=Math.max(0,t-a.t)
- // Keep the two lines readable even when motion is reduced.
- const pause=clamp(since-1.25,0,1)
- const dt=a.toys?(reduceMotion?(since<3.48?1.24:7):since-pause)
-   :(reduceMotion?7:since)
  const r=a.from
- const moonX=1385,moonY=239,moonZ=1.58
+ const moonX=1386,moonY=230,moonZ=1.62
  const finishZ=W/H>1.55?2.18:1.91
- const ease=(s,d)=>smooth((dt-s)/d)
  const pan=(x1,y1,z1,x2,y2,z2,u)=>scenePose(lerp(x1,x2,u),lerp(y1,y2,u),lerp(z1,z2,u))
- a.dt=dt
+ if(a.dawn){
+   const f=reduceMotion?1:smooth(since/2.28)
+   if(!a.atMoon){
+     pan(r.x,r.y,r.z,1387,204,1.91,f)
+     if(f===1)a.atMoon=true
+   }
+   a.dt=since
+   const light=reduceMotion?.1:2.13
+   a.warmth=reduceMotion?1:smooth((since-light)/2.13)
+   if(since>=light&&!a.sounded){a.sounded=true;musicBox10([72,76,79,84])}
+   cap.classList.toggle('visible',since>=light+(reduceMotion?.24:1.15)&&since<light+6.77)
+   if(since>light+7.77)exitPassage()
+   return
+ }
  if(a.toys){
-   if(dt<1.08)pan(r.x,r.y,r.z,1717,453,1.34,ease(0,1.08))
-   else if(dt<5.67||!a.settled){
-     const p=ease(2.22,3.42)
+   const dt=reduceMotion?(since<3.48?1.24:7):since-clamp(since-1.25,0,1)
+   a.dt=dt
+   if(dt<1.08)pan(r.x,r.y,r.z,1717,453,1.34,smooth(dt/1.08))
+   else if(!a.settled){
+     const p=smooth((dt-2.22)/3.42)
      pan(1717,453,1.34,moonX,moonY,moonZ,p)
      if(p>0&&p<1){cy-=34*Math.sin(p*pi);zoom-=.15*Math.sin(p*pi);optics()}
    }
@@ -786,23 +918,37 @@ function guide(t){
    if(dt>5.69&&!a.settled){
      a.settled=true
      if(!music)chime([987.77,1318.51],.23)
-     moonWords();invite('moon','轻点窗外的月亮')
+     invite('moon','轻点窗外的月亮')
    }
- }else{
-   if(a.showIntro&&since>2.84)cap.classList.remove('visible')
-   if(dt<1.1)pan(r.x,r.y,r.z,moonX,moonY,moonZ,ease(0,1.1))
-   else if(dt<5.4||!a.settled){
-     const p=ease(1.36,3.96)
-     pan(moonX,moonY,moonZ,1685,351,finishZ,p)
-     if(p>0&&p<1){zoom-=.34*Math.sin(p*pi);optics()}
-   }
-   if(dt>5.02&&!a.sounded){
-     a.sounded=true
-     moonBell()
-   }
-   if(dt>5.96&&!a.settled){a.settled=true;invite('post','轻点火漆，拆开信封')}
+   return
  }
+ if(a.narrating){
+   const reach=reduceMotion||Math.abs(r.x-moonX)<3?.08:1.16
+   if(a.i<0){
+     pan(r.x,r.y,r.z,moonX,moonY,moonZ,smooth(since/reach))
+     if(since>=reach)setVerse10(a,0,t)
+   }else if(t-a.lineAt>verses10[a.i][1])setVerse10(a,a.i+1,t)
+   a.dt=since
+   if(a.narrating)return
+ }
+ const dt=reduceMotion?7:Math.max(0,t-a.lightAt)
+ a.dt=dt
+ if(!a.settled){
+   const p=smooth((dt-1.36)/3.96)
+   pan(moonX,moonY,moonZ,1685,351,finishZ,p)
+   if(p>0&&p<1){zoom-=.34*Math.sin(p*pi);optics()}
+ }
+ if(dt>5.02&&!a.sounded){a.sounded=true;moonBell()}
+ if(dt>5.96&&!a.settled){a.settled=true;invite('post','轻点火漆，拆开信封')}
 }
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){pauseAt10=tick();return}
+ if(passage&&pauseAt10>=0){
+   const gap=tick()-pauseAt10
+   for(const key of ['t','lineAt','lightAt'])if(typeof passage[key]==='number')passage[key]+=gap
+ }
+ pauseAt10=-1
+})
 function setLetterSize(big){
  sheet.classList.toggle('large',big)
  $('size').setAttribute('aria-pressed',String(big))
@@ -917,14 +1063,19 @@ function readLetter(atDesk,arrived=false){
  const pos=atDesk?proj(...sealAt):[W*.83,H*.82]
  sheet.style.setProperty('--from-x',clamp(pos[0]-W/2,-.41*W,.41*W)+'px')
  sheet.style.setProperty('--from-y',clamp(pos[1]-H/2,-.4*H,.4*H)+'px')
+ sheet.returnValue=''
  sheet.showModal()
  sheet.scrollTop=0
  if(!arrived)rustle(.31,1,.52)
 }
-sheet.onclick=e=>{if(e.target===sheet||e.target.id==='done')sheet.close()}
+sheet.onclick=e=>{
+ if(e.target.id==='done')sheet.close('finished')
+ else if(e.target===sheet)sheet.close('dismissed')
+}
 sheet.onclose=()=>{
  hush(false)
- if(readingAtDesk)move(1710,413,1.13,1.13)
+ if(sheet.returnValue==='finished')returnToMoon10()
+ else if(readingAtDesk)move(1710,413,1.13,1.13)
 }
 $('inbox').onclick=()=>{interrupt();readLetter(false)}
 
@@ -1359,7 +1510,8 @@ function presentGlimmer9(t){
 
 
 function act(id){
- const replaySeal=passage&&!passage.toys
+ if(passage?.narrating&&(id==='moon'||id==='verse')){nextVerse10();return}
+ const replaySeal=passage?.step==='beam'
  interrupt();if(id==='roll'){move(1745,523,1.35);chime([523.25,783.99]);effect('roll',3.6);say('月光面包','今天的面包里，偷偷加了一点昨晚剩下的月光。',true,6100);return}
  pins[id]?.classList.add('visited')
  const focus=(x,y,z=1.32)=>move(x,y,Math.max(zoom,Math.min(z,Math.max(1,W/H*1.2+.98))),.84)
@@ -1842,7 +1994,97 @@ function onPaper(t,dt,k,pulse){
    starBeam(g,x+Math.cos(a)*r,y+Math.sin(a)*r*.67-19*f,1.8+hash(i+40)*3,Math.sin(f*pi)*.77,i%2?1:2)
  }
 }
+// Draw in the same 2172-by-724 coordinates as the glass and the moon.
+const suns10=[[1363,134],[1429,119],[1359,159],[1379,119],[1426,147],[1378,154],[1309,156],[1336,143],[1408,158]]
+function glints10(t,a,alpha){
+ const now=reduceMotion?0:t
+ const count=[1,2,3,4,5,6,8,9][a.i]||0
+ if(!count)return
+ const prev=[0,1,2,3,4,5,6,8][a.i]
+ const start=reduceMotion?1:smooth((t-a.lineAt)/.81)
+ g.save()
+ g.globalCompositeOperation='lighter'
+ for(let i=0;i<count;i++){
+   const [x,y]=suns10[i],b=(.55+.45*Math.cos(now*2.18+i*4.4))**3
+   const k=alpha*(i<prev?1:start)
+   const size=4.1+(i%4)*.89+3.6*b
+   pool(x,y,10+b*3,10+b*3,.37*k,'255,172,48')
+   starBeam(g,x,y,size,k*(.64+.36*b),i%3?2:1,.28*Math.sin(now+i))
+   if(i>=prev)starBeam(g,x,y,16,Math.sin(start*pi)*alpha*.84,2,.8*start)
+ }
+ const gold=smooth((a.i-1+start)/4)*alpha
+ pool(1397,137,69,52,gold*.19,'254,167,57')
+ g.restore()
+}
+function warmPane10(t,alpha){
+ if(alpha<=.001)return
+ g.save()
+ g.globalCompositeOperation='lighter'
+ const breath=reduceMotion?.4:.5+.5*Math.sin(t*1.19)
+ pool(1394,134.5,66,51,alpha*(.23+.038*breath),'255,151,39',-.19)
+ pool(1403,134.4,29,28,alpha*.185,'255,203,105')
+ pool(1387,171,46,1.7,alpha*.29,'237,158,64',-.145)
+ pool(1344.5,151,1.74,38,alpha*.23,'249,173,69',-.01)
+ pool(1372,425,79,5,alpha*.23,'255,181,71',-.024)
+ g.restore()
+}
+function curtainCall10(t,a){
+ const dt=a.dt||0
+ const dim=(reduceMotion?1:smooth(dt/1.37))*(1-smooth((dt-(reduceMotion?6.7:8.65))/.98))
+ const k=a.warmth||0,m=reduceMotion?0:t
+ g.save()
+ dusk(1388,136,.78*dim)
+ g.translate(W*.5-cx*H/vh,H*.5-cy*H/vh);g.scale(H/vh,H/vh)
+ warmPane10(m,k)
+ g.globalCompositeOperation='lighter'
+ pool(1404,134,50,49,.18*dim,pearl)
+ if(k>0){
+   const x=1368.36,y=144.48+(1-k)*6
+   const b=.5+.5*Math.sin(2.66*m),pulse=Math.sin(pi*k)
+   const r=8.1*(.42+.58*k)+pulse*.72
+   pool(x,y,42+4*b,40+4*b,.42*k,'255,144,19')
+   pool(x,y,19,19,.52*k,'255,182,48')
+   for(let i=0;i<17;i++){
+     const an=i*2*pi/17+.047*m,ray=r*(1.83+.33*Math.sin(i*3.32)+.36*pulse)
+     pool(x+Math.cos(an)*r*1.08,y+Math.sin(an)*r*1.08,ray*.6,.57,k*(.23+.13*Math.cos(m+i)),'255,200,74',an)
+   }
+   g.globalCompositeOperation='source-over'
+   g.globalAlpha=k
+   const corona=g.createRadialGradient(x-r*.19,y-r*.25,r*.05,x,y,r*1.21)
+   corona.addColorStop(0,'#fffef0');corona.addColorStop(.39,'#fff7ae')
+   corona.addColorStop(.71,'#ffdb58');corona.addColorStop(.79,'#ffb733')
+   corona.addColorStop(.86,'#ffa53a88');corona.addColorStop(1,'#ff982600')
+   g.fillStyle=corona;g.fillRect(x-r*1.3,y-r*1.3,2.6*r,2.6*r)
+   g.globalCompositeOperation='lighter'
+   starBeam(g,x,y,21,pulse*.86,2,.5*k)
+   for(let j=0;j<23;j++){
+     const angle=2*pi*hash(28+j)+m*.076
+     const d=12+hash(j+41)*13
+     starBeam(g,x+d*Math.cos(angle),y+.68*d*Math.sin(angle),2.9*hash(j+5)+1,k*(.5+.5*Math.sin(m*2+j*1.46))**4,2)
+   }
+ }
+ g.restore()
+}
+function goldOnGlass10(t){
+ if(!(secret&64)||cx+half<1291||cx-half>1472||passage?.dawn)return
+ g.save()
+ g.translate(W*.5-cx*H/vh,H*.5-cy*H/vh);g.scale(H/vh,H/vh)
+ warmPane10(t,1)
+ g.restore()
+}
+
 function paintPassage(t,a){
+ if(a.dawn){curtainCall10(t,a);return}
+ if(a.narrating){
+   g.save()
+   dusk(1388,136,.63+.26*smooth((a.dt||0)/1.48))
+   g.translate(W*.5-cx*H/vh,H*.5-cy*H/vh);g.scale(H/vh,H/vh)
+   g.globalCompositeOperation='lighter'
+   moonHalo(t,.72,.84*Math.exp(-((((a.dt||0)-.66)/.52)**2)))
+   glints10(t,a,1)
+   g.restore()
+   return
+ }
  const dt=a.dt||0
  let f=smooth((dt-1.25)/3.65)
  const arrive=smooth((dt-4.04)/.86)
@@ -1859,6 +2101,7 @@ function paintPassage(t,a){
  if(a.toys)silverThread(t,a)
  else{
    moonHalo(t,1-.46*arrive,Math.exp(-(((dt-1.19)/.56)**2)))
+   if(dt<2.22)glints10(t,a,1-smooth(dt/2.22))
    moonPanes(t,dt,f,late)
    windowLight(t,f,smooth((dt-.73)/1.18)*(1-.29*late))
    onPaper(t,dt,arrive*(1-.12*late),bright)
@@ -2274,6 +2517,7 @@ function paintFx(t){
  for(let i=0;i<19;i++){const h=(p*1.62+hash(i))%1
  spark(x+(hash(i*33)-.5)*(23+42*h),y-h*66,1.7+2*hash(i*11),q*Math.sin(pi*h),id==='cane'&&i%2)}
  }
+ goldOnGlass10(t)
  if(passage)paintPassage(t,passage)
  g.globalCompositeOperation='source-over'
 }
@@ -2314,6 +2558,8 @@ function finish(e){
  if(!down)return
  let d=down;down=null
  if(!d.moved&&e.type==='pointerup'){
+ if(passage?.narrating){nextVerse10();return}
+ if(passage?.dawn){interrupt();return}
  let id=d.id||pick(e.clientX,e.clientY)
  if(id)act(id)
  }else if(tick()-d.last>.11)speed=0
@@ -2326,6 +2572,7 @@ field.addEventListener('wheel',e=>{e.preventDefault();interrupt()
 field.ondblclick=e=>{if(!pick(e.clientX,e.clientY)){interrupt();move(cx,362,1,.52)}}
 window.addEventListener('keydown',e=>{
  if($('sheet').open||delivery.open||globe.open||parcel.open)return
+ if(passage?.narrating&&(e.key===' '||e.key==='Enter')&&e.target===document.body){e.preventDefault();nextVerse10();return}
  if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)
  if(e.key==='Home'||e.key==='Escape'){interrupt();move(1086)}
  if(e.key==='+'||e.key==='-'){interrupt();zoomAt(W/2,H/2,zoom*(e.key==='+'?1.18:.84))}
@@ -2351,7 +2598,7 @@ function loop(ts){
  if(audible)mixRoom()
  if(needs||dirty){draw();if(dirty)arrange();dirty=false}
  const showingFir=cx-half<1145&&cx+half>550
- const showDesk=((mailOpen||settledPair)&&cx+half>1624&&cx-half<1845)||(revisit&&((cx+half>1275&&cx-half<1323)||(cx+half>1880&&cx-half<1943)))
+ const showDesk=!!((secret&64)&&cx+half>1291&&cx-half<1472)||((mailOpen||settledPair)&&cx+half>1624&&cx-half<1845)||(revisit&&((cx+half>1275&&cx-half<1323)||(cx+half>1880&&cx-half<1943)))
  if(g&&(passage||fxList.length||music||hasFx||showingFir||showDesk)){paintFx(t);hasFx=!!(passage||fxList.length||music||showingFir||showDesk)}
 }
 function init(){if(started)return;started=true;remember(16);needs=true;$('start').style.opacity=0;$('start').style.pointerEvents='none';setTimeout(()=>$('start').hidden=true,670);setTimeout(()=>$('hint').style.opacity=0,previewMail||presentTour||birthdayTour?9600:6200)}
