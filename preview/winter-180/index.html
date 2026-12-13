@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover,user-scalable=no"><title>冬夜客厅 · Bread Café</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover,user-scalable=no"><title>圣诞小屋 · Bread Café</title>
 <link rel="icon" href="data:,">
 <style>
 :root{color-scheme:dark;--milk:#fff4d8;--gold:#f5cf89;--font:"Source Han Sans CN","Source Han Sans SC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
@@ -747,10 +747,16 @@ body.film17 :is(header,#inbox,#print12,#hint,#nav,#note,#hot){opacity:0!importan
   .folio17 button.focus17{grid-column:auto}
   .folio17 button,.folio17 button.focus17{min-height:clamp(78px,16dvh,113px);padding:11px}
 }
+/* Keep the full cabin name on one line beside the four phone controls. */
+.mark small:not(.test12){white-space:nowrap;letter-spacing:.15em;font-size:10px}
+@media(max-width:560px){.mark small:not(.test12){font-size:8px;letter-spacing:.095em}}
+@media(max-width:375px){.mark small:not(.test12){font-size:7px;letter-spacing:.055em}}
+@media(max-width:335px){header .mark{gap:5px}header .mark b{letter-spacing:.13em}}
+@media(min-width:770px){.mark small:not(.test12){font-size:10.5px;letter-spacing:.19em}}
 </style>
 <body>
 <div id="field"><div id="screen">
-<img id="plate" alt="面包咖啡馆的圣诞客厅" fetchpriority="high" draggable="false" src="media/poster-56101a20a3.webp">
+<img id="plate" alt="面包咖啡馆的圣诞小屋" fetchpriority="high" draggable="false" src="media/poster-56101a20a3.webp">
 <div id="motion" aria-hidden="true"><img id="embers" alt="" draggable="false" style="left:43.876611%;top:50.000000%;width:9.023941%;height:29.005525%" src="media/embers-21d803d2fa.webp">
 <img id="night" alt="" draggable="false" style="left:57.182320%;top:12.016575%;width:10.911602%;height:46.961326%" src="media/night-dd1d35c37b.webp">
 <img id="chocolate" alt="" draggable="false" style="left:81.952118%;top:66.988950%;width:4.604052%;height:14.364641%" src="media/chocolate-c9a4de1948.webp">
@@ -763,7 +769,7 @@ body.film17 :is(header,#inbox,#print12,#hint,#nav,#note,#hot){opacity:0!importan
  <img id="tray17" src="media/tray17-3ec5f46cc2.webp" alt="" draggable="false" hidden>
  <canvas id="sit17" width="810" height="942" hidden></canvas>
 </div></div><canvas id="atmos"></canvas><div id="shade"></div><div id="hot"></div></div>
-<header><a class="mark" href="./home/?v=17.2" aria-label="返回 Bread Café 主页"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>冬夜客厅</b><small>BREAD CAFÉ · 180°</small></div></a>
+<header><a class="mark" href="./home/?v=18" aria-label="返回 Bread Café 主页"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>圣诞小屋</b><small>BREAD CHRISTMAS HOME</small></div></a>
 <nav><button id="guide17" class="glass" aria-label="冬夜手册" title="冬夜手册"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5.2Q7 3.4 12 6.2Q17 3.4 21.5 5.2V19Q16.6 17.6 12 20Q7.3 17.6 2.5 19Z M12 6.3V20M16 4.9V12L18 10L19.6 11.6V4.8"/></svg></button><button id="auto" class="glass" aria-label="自动环看"></button><button id="lit" class="glass" aria-label="隐藏星光提示"></button><button id="audio" class="glass" aria-label="开启声音"></button></nav></header>
 <div id="hint">轻点圣诞树　·　左右拖动环看</div>
 <div id="nav"><button id="left" aria-label="向左看"></button><div id="rail" tabindex="0" role="slider" aria-label="转动视角" aria-valuemin="-90" aria-valuemax="90"><span id="place">壁炉旁</span><div id="ruler"><div id="needle"></div></div></div><button id="right" aria-label="向右看"></button></div>
@@ -821,11 +827,11 @@ body.film17 :is(header,#inbox,#print12,#hint,#nav,#note,#hot){opacity:0!importan
     </article>
     <div class="action13">
      <button id="fromWindow13" class="cream8">去树下看看</button>
-     <button class="minor13" id="wave13">再和圣诞老人打个招呼　›</button>
+     <button class="minor13" id="wave13">看看下一位小客人　›</button>
     </div>
    </div>
   </div>
-  <button class="close8" id="leave13" aria-label="回到客厅">×</button>
+  <button class="close8" id="leave13" aria-label="回到小屋">×</button>
  </div>
 </dialog>
 <dialog id="album12" aria-labelledby="photoTitle12">
@@ -864,9 +870,9 @@ body.film17 :is(header,#inbox,#print12,#hint,#nav,#note,#hot){opacity:0!importan
     <span><b>--</b>天</span><span><b>--</b>时</span><span><b>--</b>分</span><span><b>--</b>秒</span>
    </div>
    <p id="eveDate">北京时间　<time datetime="2026-12-24T00:00:00+08:00">2026.12.24　00:00</time></p>
-   <button class="cream8" id="eveAction" type="button">回到客厅</button>
+   <button class="cream8" id="eveAction" type="button">回到小屋</button>
   </div>
-  <button id="eveClose" type="button" class="close8" aria-label="关上信封，回到客厅">×</button>
+  <button id="eveClose" type="button" class="close8" aria-label="关上信封，回到小屋">×</button>
  </div>
 </dialog>
 <dialog id="delivery" aria-label="正在拆开冬日来信">
@@ -945,7 +951,7 @@ body.film17 :is(header,#inbox,#print12,#hint,#nav,#note,#hot){opacity:0!importan
   <canvas id="parcelStage" aria-hidden="true"></canvas>
   <button id="ribbon" disabled aria-label="拉开缎带" type="button"></button>
   <div class="take9"><button class="cream8" id="unwrap" type="button" disabled>拆开礼物</button></div>
-  <button class="close8" id="putBack" aria-label="回到客厅" type="button">×</button>
+  <button class="close8" id="putBack" aria-label="回到小屋" type="button">×</button>
  </div>
 </dialog>
 <div hidden>
@@ -953,11 +959,11 @@ body.film17 :is(header,#inbox,#print12,#hint,#nav,#note,#hot){opacity:0!importan
  <img alt="" id="toast9" data-src="media/charm-7741587d3a.webp">
 </div>
 <audio id="hearth" loop preload="none" src="media/audio-fb9519e02d.wav"></audio>
-<div id="start"><svg viewBox="0 0 40 40"><path d="M20 1 Q21 19 39 20Q21 21 20 39Q19 21 1 20Q19 19 20 1Z" fill="currentColor"/></svg><div id="loading">正在点亮客厅</div></div>
+<div id="start"><svg viewBox="0 0 40 40"><path d="M20 1 Q21 19 39 20Q21 21 20 39Q19 21 1 20Q19 19 20 1Z" fill="currentColor"/></svg><div id="loading">正在点亮小屋</div></div>
 <dialog id="atelier17" aria-labelledby="title17">
  <article id="book17">
-  <button id="prev17" class="nav17" aria-label="返回客厅手册" hidden>‹</button>
-  <button id="close17" class="nav17" aria-label="回到客厅">×</button>
+  <button id="prev17" class="nav17" aria-label="返回小屋手册" hidden>‹</button>
+  <button id="close17" class="nav17" aria-label="回到小屋">×</button>
   <small class="label17" id="label17">BREAD CAFÉ</small>
   <h2 id="title17" tabindex="-1" autofocus>冬夜手册</h2>
   <div id="work17"></div>
@@ -967,7 +973,7 @@ body.film17 :is(header,#inbox,#print12,#hint,#nav,#note,#hot){opacity:0!importan
 <script>'use strict'
 let winter17
 const $=id=>document.getElementById(id),v=$('v'),screenC=$('screen'),field=$('field'),fx=$('atmos'),g=fx.getContext('2d'),visitor=new Image(),poster=$('plate'),hearth=$('hearth')
-visitor.src='media/visitor-a0eadfa392.webp'
+visitor.src='media/guests-7a7a30686f.webp'
 const clamp=(v,l,h)=>Math.min(h,Math.max(v,l)),rad=Math.PI/180,pi=Math.PI,
 smooth=p=>(p=clamp(p,0,1),p*p*(3-2*p)),lerp=(a,b,t)=>a+(b-a)*t,tick=()=>performance.now()/1000
 const svg=p=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'
@@ -1100,13 +1106,15 @@ function serveCoffee14(){
 }
 const coffeeTour14=new URLSearchParams(location.search).get('story')==='latte'
 if(coffeeTour14)$('hint').textContent='轻点餐包或红杯子'
+const windowTour=new URLSearchParams(location.search).get('story')==='window'
+if(windowTour)$('hint').textContent='轻点左边的窗格，看看谁来了'
 const presentTour=new URLSearchParams(location.search).get('story')==='christmas'
 if(presentTour)$('hint').textContent='轻点红色礼盒，看看还有多久'
 const previewMail=new URLSearchParams(location.search).get('story')==='moon'
 const birthdayTour=new URLSearchParams(location.search).get('story')==='birthday'
 if(birthdayTour)$('hint').textContent='轻点书桌上的水晶球'
 if(previewMail)$('hint').textContent='轻点美乐蒂或库洛米'
-let W,H,dpr,zoom=coffeeTour14?(innerWidth>innerHeight?1.52:1.32):presentTour?(innerWidth>innerHeight&&innerHeight<500?1.11:1):birthdayTour?(innerWidth>innerHeight?1.64:1.36):previewMail?(innerWidth>innerHeight?1.54:1.25):1,cx=coffeeTour14?1795:birthdayTour?1753:previewMail?1717:presentTour||innerWidth<innerHeight?824:1046,cy=coffeeTour14?498:presentTour?397:birthdayTour?390:previewMail?442:362,vw,vh,yaw=0,half,span,speed=0,started=false,needs=true,dirty=true,auto=false,dir=-1,marks=true,last=0,tr=null
+let W,H,dpr,zoom=windowTour?(innerWidth>innerHeight?1.7:1.5):coffeeTour14?(innerWidth>innerHeight?1.52:1.32):presentTour?(innerWidth>innerHeight&&innerHeight<500?1.11:1):birthdayTour?(innerWidth>innerHeight?1.64:1.36):previewMail?(innerWidth>innerHeight?1.54:1.25):1,cx=windowTour?1355:coffeeTour14?1795:birthdayTour?1753:previewMail?1717:presentTour||innerWidth<innerHeight?824:1046,cy=windowTour?271:coffeeTour14?498:presentTour?397:birthdayTour?390:previewMail?442:362,vw,vh,yaw=0,half,span,speed=0,started=false,needs=true,dirty=true,auto=false,dir=-1,marks=true,last=0,tr=null
 const AW=2172,AH=724
 // Load the moving panorama only after the initial view. ?lite=1 always uses the animated details.
 const liteMode=new URLSearchParams(location.search).get("lite")==="1"
@@ -1338,14 +1346,51 @@ function sleighBells(){
    ring(listener.sleigh.input,pitches[j]*1.013,.021,.39,at+.029,silver)
  }
 }
+// Source rectangles in the transparent 1254px atlas. Keep the wooden rail in front.
+const visitors=[
+ {name:'圣诞老人',rect:[0,0,628,613],width:59},
+ {name:'小驯鹿',rect:[648,0,606,613],width:59},
+ {name:'垂耳兔',rect:[0,642,640,612],width:59},
+ {name:'小企鹅',rect:[677,624,577,630],width:53}
+]
+let lastGuest=-1,windowIdleAt=0
+function previousGuest(){
+ try{
+ const saved=Number(localStorage.getItem(memoKey+'_windowGuest')??-1)
+ if(Number.isInteger(saved)&&visitors[saved])lastGuest=saved
+ }catch{}
+}
 function arrival(manual){
- sleighBells()
- effect('visit',manual?6.3:5.65,1.03)
- visitorDue=tick()+63
- if(ready11){
-   const delay=manual?7.18:6.55
-   later(delay,()=>placeNote13(true))
+ if(!visitor.naturalWidth){
+   if(!manual)return
+   const request=eventNo
+   if(visitor.complete)visitor.src=visitor.src
+   visitor.decode().then(()=>{if(request===eventNo)arrival(true)}).catch(()=>{
+     if(request===eventNo)say('窗外','雪下得有点大，等一会儿再敲敲窗吧。')
+   })
+   return
  }
+ const index=(lastGuest+1)%visitors.length
+ const delay=manual?(reduceMotion?.02:.76):.43
+ const duration=manual?6.6:6
+ fxList=fxList.filter(a=>a.id!=='visit')
+ fxList.push({id:'visit',index,t:tick()+delay,d:duration,seen:false})
+ visitorDue=tick()+24+Math.random()*9
+ windowIdleAt=0
+ sleighBells()
+ if(ready11&&!(secret&DELIVER13))later(delay+duration-.18,()=>placeNote13(true))
+}
+function waitAtWindow(t){
+ if(!started||document.hidden||t<visitorDue||!visitor.naturalWidth||
+    Math.abs(cx-1360)>Math.min(half*.68,148)||passage||pointers.size||tr||auto||Math.abs(speed)>1||
+    fxList.length||bridgeAt>=0||winter17.playing()||document.querySelector('dialog[open]')){
+   windowIdleAt=0
+   return
+ }
+ const [x,y]=proj(1309,257)
+ if(Math.min(x,W-x,y,H-y)<29*H/vh){windowIdleAt=0;return}
+ if(!windowIdleAt)windowIdleAt=t
+ if(t-windowIdleAt>2.7)arrival(false)
 }
 function mixRoom(initial=false){
  if(!audible||!listener||document.hidden)return
@@ -1591,9 +1636,10 @@ $('audio').onclick=()=>{const now=!audible;sound(now);if(now&&!music)chime([523,
 // Separate this letter from read/dawn flags in previews before the seal.
 const READ_EVE=128,FINISHED_EVE=256
 let ready11=false
-let fxList=[],eventNo=0,notice=0,trigger=0,visitorDue=tick()+28,secret=0,old=0
+let fxList=[],eventNo=0,notice=0,trigger=0,visitorDue=0,secret=0,old=0
 const memoKey='bread_cafe180_silver_v1'
 try{secret=+localStorage.getItem(memoKey)||0}catch{}
+previousGuest()
 const revisit=!!(secret&16)
 function remember(mask){secret|=mask;try{localStorage.setItem(memoKey,secret)}catch{}
  $('inbox').classList.toggle('opened',!!(ready11&&(secret&READ_EVE)));}
@@ -1939,7 +1985,7 @@ function gateCopy16(){
 function renderGate16(){
  const gift=eve11.dataset.kind==='gift'
  $('eveClock').setAttribute('aria-label',gift?'距离拆礼物还有':'距离拆信还有')
- $('eveClose').setAttribute('aria-label',gift?'放回礼物，回到客厅':'关上信封，回到客厅')
+ $('eveClose').setAttribute('aria-label',gift?'放回礼物，回到小屋':'关上信封，回到小屋')
  $('eveTitle').textContent=ready11?'主包，平安夜快乐':gift?'给主包的圣诞礼物':'主包，平安夜见'
  if(ready11){
    $('eveLine').textContent=gift?'钟声响啦，树下的礼物都可以拆了。':'钟声响啦，信可以拆开了。'
@@ -1951,7 +1997,7 @@ function renderGate16(){
    $('eveLine').innerHTML=anchor11===null?'正在核对北京时间…':gift?
      '这只蝴蝶结，留给主包亲手解开。<br>等平安夜的钟声响起，就可以拆啦。':
      '月光已经把信送到了。<br>等平安夜的钟声一响，就能拆开啦。'
-   $('eveAction').textContent='回到客厅'
+   $('eveAction').textContent='回到小屋'
  }
 }
 function clock11(){
@@ -2877,21 +2923,6 @@ function placeNote13(show){
    say('窗台上','咦，姜饼怎么少了半块？',true,9500,'读读留下的纸条　›',()=>act('memo13'))
  }
 }
-function waveHand13(p){
- if(!ready11||reduceMotion){g.drawImage(visitor,-35.5,-31,71,65);return}
- const f=smooth((p-.15)/.12)*smooth((.85-p)/.11)
- const wave=Math.sin((p-.15)*pi*7.4)*f*.245
- // The mitten pivots about its cuff. The hat and shoulders stay behind the window frame.
- g.save();g.translate(-35.5,-31);g.scale(71/498,65/455)
- const hand=new Path2D('M55 329 Q31 311 47 276 L52 244 Q56 212 78 224 Q87 185 109 194 Q129 189 141 213 L143 252 Q165 226 181 250 Q193 263 172 304 L147 349 Q142 382 114 376 Q74 372 55 329Z')
- const rest=new Path2D(hand)
- rest.rect(0,0,498,455)
- g.save();g.clip(rest,'evenodd');g.drawImage(visitor,0,0,498,455);g.restore()
- g.save();g.clip(hand);g.drawImage(visitor,22,346,96,66,32,249,154,135);g.restore()
- g.translate(109,352);g.rotate(wave);g.translate(-109,-352)
- g.clip(hand);g.drawImage(visitor,0,0,498,455)
- g.restore()
-}
 function objects13(t){
  if(!ready11)return
  const s=H/vh
@@ -2975,6 +3006,7 @@ noel13.onclose=()=>{
 }
 
 function act(id){
+ if(id==='visit'&&fxList.some(a=>a.id==='visit'&&tick()-a.t<.89))return
  if(['sock','fog','toys','wish','morning'].includes(id)){
    if(passage?.narrating){nextVerse10();return}
    interrupt()
@@ -3020,7 +3052,7 @@ function act(id){
  case 'bells':effect('bells',3.1);chime([1047,784,1047,784],.39);break
  case 'fire':focus(1054,437,1.4);effect('fire',4.55);logPop(1.55);break
  case 'cane':focus(1347,359,1.42);effect('cane',3.7);chime();say("糖杖小熊","嘘，听见了吗？有人在轻轻敲窗。",false,5400,'看看窗外  ›',()=>act('visit'));break
- case 'visit':move(1360,274,1.28,.81);arrival(true);break
+ case 'visit':move(1355,271,W>H?1.7:1.5,reduceMotion?.02:.72);arrival(true);break
  case 'moon':startPassage('moon');break
  case 'melody':case 'kuromi':remember(id==='melody'?1:2);startPassage(id);break
  case 'post':{
@@ -3314,19 +3346,44 @@ function spark(x,y,r,a,pale=false){
 function cut(points){
  g.beginPath();points.forEach((pt,i)=>g[i?'lineTo':'moveTo'](...proj(...pt)));g.closePath();g.clip()
 }
-function guest(p){
+function guest(p,visit){
  if(!visitor.naturalWidth)return
- const progress=smooth(p*4.25)*smooth((1-p)*4.3),twinkle=Math.sin(pi*p*4)
- // The entire torso stays behind the wooden sill in the left corner.
- const x=1251+progress*(ready11?58:50)+twinkle,y=263+(1-progress)*12+Math.sin(5*pi*p)*1.1
- let [u,b]=proj(x,y),s=H/vh
+ const {rect,width,name}=visitors[visit.index]
+ const h=width*rect[3]/rect[2]
+ const [u,b]=proj(1309,296),s=H/vh
+ // Mark the visitor only once her face is visible. Quick pans shouldn't consume a turn.
+ if(!visit.seen&&p>.17&&p<.85&&!document.hidden&&u>0&&u<W&&b>0&&b<H+25*s){
+   visit.seen=true
+   lastGuest=visit.index
+   try{localStorage.setItem(memoKey+'_windowGuest',String(lastGuest))}catch{}
+   pins.visit.setAttribute('aria-label',name+'来串门了，轻点迎接下一位')
+ }
+ const rise=smooth(p/.19)*smooth((1-p)/.17)
+ const pose=reduceMotion?0:smooth((p-.16)/.08)*smooth((.87-p)/.09)
+ const q=2*pi*clamp((p-.18)/.68,0,1)
+ let lean=0,lift=0,slide=0
+ switch(visit.index){
+   case 0:lean=.064*Math.sin(2*q);lift=1.4*Math.sin(2*q);break
+   case 1:lean=.087*Math.sin(q);lift=2.8*Math.cos(2*q);break
+   case 2:lean=-.085*Math.sin(q);lift=2.2*Math.sin(1.5*q);break
+   case 3:lean=.075*Math.sin(2*q);slide=1.4*Math.sin(2*q);lift=3*Math.abs(Math.sin(2*q));break
+ }
  g.save()
  cut([[1278,189],[1339.4,181],[1339.4,288.4],[1278,291.4]])
- g.globalCompositeOperation='source-over';g.globalAlpha=.93*progress;g.translate(u,b);g.scale(s,s)
- g.rotate(twinkle*.065+.03)
- waveHand13(p)
+ g.globalCompositeOperation='source-over'
+ g.translate(u,b);g.scale(s,s)
+ g.translate(slide*pose,(reduceMotion?0:(1-rise)*(h+4))-pose*lift)
+ g.rotate(lean*pose)
+ g.globalAlpha=(reduceMotion?rise:smooth(p/.105)*smooth((1-p)/.08))*.96
+ g.drawImage(visitor,...rect,-width/2,-h,width,h)
+ // Candlelight reflected off the little bell and the rabbit's star.
+ if(visit.index===1||visit.index===2){
+   const x=visit.index===2?3.1:4.5,y=visit.index===2?-21:-9
+   const pulse=(.55+.45*Math.cos(q*2))*pose
+   pool(x,y,10,10,.45*pulse,'255,202,93')
+   pool(x,y,2.5,2.5,.79*pulse,'255,251,201')
+ }
  g.restore()
- glow(x,y,28,progress*.087,'139,187,254')
 }
 
 // Camera-space vignette keeps the face of the paper exposed as the room cools.
@@ -3803,8 +3860,8 @@ function printOnGlass(){
  const c=document.createElement('canvas');c.width=210;c.height=240
  const b=c.getContext('2d')
  b.translate(105,119)
- // Uneven condensation on the outer pane, with softer edges at the fingertips.
- const patches=[[-1,25,47,49,-.18],[-54,9,15,34,-.73],[-36,-42,11.8,40,-.205],[-7,-56,12.2,43,-.064],[21,-49,11.6,40,.132],[45,-31,9.5,30,.28]]
+ // A tiny frosted pawprint left behind on a return visit.
+ const patches=[[0,29,53,43,0],[-62,-15,19,27,-.48],[-22,-49,19,29,-.16],[22,-49,19,29,.16],[62,-15,19,27,.48]]
  for(const [px,py,rx,ry,a] of patches){
   b.save();b.translate(px,py);b.rotate(a);b.scale(rx,ry)
   const ink=b.createRadialGradient(0,0,0,0,0,1.05)
@@ -3840,9 +3897,9 @@ function keepsakes(){
  }
  if(cx+half>1275&&cx-half<1323){
    frostPrint=frostPrint||printOnGlass()
-   g.save();g.translate(1306,215);g.rotate(-.26)
-   pool(1,0,25,28,.47,'8,27,51')
-   g.globalAlpha=.97;g.drawImage(frostPrint,-21,-23.5,42,47)
+   g.save();g.translate(1303,209);g.rotate(-.28)
+   pool(1,0,12,13,.22,'8,27,51')
+   g.globalAlpha=.67;g.drawImage(frostPrint,-10,-11.4,20,22.8)
    g.restore()
  }
  g.restore()
@@ -4081,11 +4138,13 @@ function paintFx(t){
    perched9(t)
    if(!special)presentGlimmer9(t)
  }
- pins.visit.style.opacity=fxList.some(a=>a.id==='visit')?'0':''
+ const atWindow=fxList.some(a=>a.id==='visit')
+ pins.visit.style.opacity=atWindow?'0':''
+ if(!atWindow&&pins.visit.getAttribute('aria-label')!=='窗外有谁')pins.visit.setAttribute('aria-label','窗外有谁')
  for(const a of fxList){
  let dt=t-a.t;if(dt<0)continue
  let p=dt/a.d,q=smooth(p*5)*smooth((1-p)*3.6),id=a.id
- if(id==='visit'){guest(p);continue}
+ if(id==='visit'){guest(p,a);continue}
 
  if(id==='tree')continue
  if(id==='fire'){
@@ -4236,9 +4295,7 @@ function loop(ts){
  }else if(!pointers.size&&Math.abs(speed)>.6){
  cx+=speed*dt;speed*=Math.exp(-6.8*dt);optics()
  }
- if(!winter17.playing()&&!noel13.open&&!album12.open&&!passage&&!pointers.size&&!tr&&!auto&&!$('sheet').open&&!delivery.open&&!globe.open&&!parcel.open&&!eve11.open&&bridgeAt<0&&t>=visitorDue&&Math.abs(cx-1370)<Math.min(half*.66,199)&&!fxList.length){
- arrival(false)
- }
+ waitAtWindow(t)
  if(passage)guide(t)
  if(audible)mixRoom()
  if(needs||dirty){draw();if(dirty)arrange();dirty=false}
@@ -4750,7 +4807,7 @@ winter17=(()=>{
  function changeGate(){
    const kind=eve11.dataset.kind,copy=gate17[kind]
    if(!copy)return
-   $('eveClose').setAttribute('aria-label','回到客厅')
+   $('eveClose').setAttribute('aria-label','回到小屋')
    $('eveClock').setAttribute('aria-label','距离平安夜还有')
    if(!ready11)$('eveTitle').textContent=copy[0]
    if(ready11){$('eveAction').textContent=copy[2];$('eveLine').textContent='钟声响了，主包的冬夜开始了。'}
