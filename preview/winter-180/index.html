@@ -377,6 +377,53 @@ body.lunar #caption.lastLine{font-size:clamp(16px,4.56vw,21px);color:#ffeab5;bot
 }
 @media(prefers-reduced-motion:reduce){#eve11[open] .eveWrap,.evePaper:after{animation:none}}
 
+
+#screen #wool12{position:absolute;display:block;pointer-events:none;opacity:0;transition:opacity 1.5s;left:65.85635%;top:42.8%;width:29.83598%;height:55.92%;object-fit:fill}
+#screen #wool12.tucked{opacity:1}
+#inbox,#print12{bottom:calc(max(17px,env(safe-area-inset-bottom)) + 1.4vh + 5px)}
+#print12{position:fixed;left:max(11px,env(safe-area-inset-left),3.5vw);color:#ffe6ac;animation:nightIn 1.3s}
+#print12.fresh{border-color:#ffdaa673;box-shadow:0 0 15px #f3af5c69,inset 0 0 12px #d4916536}
+#print12.fresh:after{position:absolute;content:"";top:1px;right:1px;border-radius:100%;width:6px;height:6px;background:#ffe9b7;box-shadow:0 0 8px #ffab39}
+#album12{border:0;position:fixed;inset:0;max-height:100%;height:100%;max-width:100%;width:100%;margin:0;padding:0;background:transparent;color:var(--milk);overscroll-behavior:contain;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:auto}
+#album12::backdrop{background:#0e060adb;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#album12 article{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(14px,2.6dvh,32px);padding:max(62px,calc(env(safe-area-inset-top) + 50px)) 0 max(16px,calc(12px + env(safe-area-inset-bottom)));background:radial-gradient(ellipse at 45% 36%,#af5f2855,transparent 64%)}
+#album12[open] article{animation:nightIn .5s}
+.frame12{display:grid;place-items:center;border-radius:3px;background:#f2e5c7;padding:6px;box-shadow:0 9px 45px #000a,inset 0 0 4px #61381066;position:relative}
+#album12[open] .frame12{animation:develop12 1.15s cubic-bezier(.2,.67,.3,1)}
+@keyframes develop12{from{opacity:.28;transform:translateY(14px) rotate(-3deg)}to{opacity:1;transform:none}}
+#printPhoto12,#retry12{width:min(84vw,calc((100dvh - env(safe-area-inset-bottom) - env(safe-area-inset-top) - 317px)*.6666667),514px);min-width:min(65vw,188px);aspect-ratio:2/3;display:block;color:#865438;touch-action:pan-x pan-y pinch-zoom;-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
+.details12{display:flex;flex-direction:column;align-items:center}
+.details12 small{letter-spacing:.2em;font-size:10px;color:var(--gold)}
+.details12 h2{font-weight:500;font-size:clamp(21px,3.1vh,27px);letter-spacing:.19em;line-height:1.4;margin:7px 0 5px;text-indent:.19em}
+.details12 p{font-size:12px;letter-spacing:.08em;color:#eadacb;margin:0 0 15px}
+#save12{text-decoration:none;font-size:15px;letter-spacing:.12em;min-width:200px}
+#disc12,#again12{min-height:37px;font-size:13px;letter-spacing:.06em;color:#f4d197}
+#disc12{margin-top:7px}
+#again12{color:#ddcab9;font-size:12px}
+#disc12:before{content:"";display:inline-block;margin-right:8px;border:1px solid #d79154;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle,#fff1b0 16%,#a73329 19%,#a04029 33%,#430a16 36%,#93201a 76%)}
+#disc12{display:flex;align-items:center}
+#hot [data-spot=music].red12:before{background:#952421c9;border-color:#ffd086}
+body.lunar #caption.tip12{color:#fff0c7;bottom:calc(max(17px,env(safe-area-inset-bottom)) + 9vh + 107px);top:auto;padding:19px 0;font-size:clamp(15px,4.5vw,20px);letter-spacing:.056em;line-height:1.92;background:radial-gradient(ellipse,#170d14e6,transparent 74%);text-shadow:0 1px 13px #170b09,0 1px 6px #080404}
+body.lunar[data-aim=sun12] #hot [data-spot="moon"]{pointer-events:auto;width:63px;height:60px}
+body.lunar[data-aim=sun12] #cue,body.lunar[data-aim=keep12] #cue,body.lunar[data-aim=window12] #cue{background:linear-gradient(115deg,#4a1c1bd9,#2d1521eb);color:#ffdf9c;border-color:#e8ba858c}
+#hot [data-spot=moon].sun12{opacity:0}
+body.lunar #inbox,body.lunar #print12{opacity:.73}
+.mark small.test12{letter-spacing:.15em;color:#ffe0a6;font-size:10px}
+@media(max-height:550px){#print12,#inbox{bottom:10px}}
+@media(max-width:362px){#print12{left:6px;width:33px;height:33px}#inbox{right:6px}}
+@media(max-height:700px) and (orientation:portrait){
+ #album12 article{padding-top:max(53px,calc(env(safe-area-inset-top) + 39px));gap:12px}.details12 small{display:none}
+ .details12 h2{font-size:19px;margin:0 0 4px}.details12 p{margin-bottom:10px}
+ #disc12,#again12{min-height:34px}#disc12{margin-top:3px}
+}
+@media(min-aspect-ratio:6/5){
+ #album12 article{flex-direction:row;gap:6vw;padding:18px 0}
+ #printPhoto12,#retry12{width:min(38vw,57dvh,542px);min-width:0}
+}
+@media(max-height:540px){
+ body.lunar #caption.tip12{bottom:108px;padding:8px 0;line-height:1.67;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){#screen #wool12{transition:none}#album12[open] .frame12,#print12{animation:none}}
 </style>
 <body>
 <div id="field"><div id="screen">
@@ -386,7 +433,7 @@ body.lunar #caption.lastLine{font-size:clamp(16px,4.56vw,21px);color:#ffeab5;bot
 <img id="chocolate" alt="" draggable="false" style="left:81.952118%;top:66.988950%;width:4.604052%;height:14.364641%" src="media/chocolate-c9a4de1948.webp">
 <img id="wicks1" alt="" draggable="false" style="left:42.817680%;top:25.276243%;width:3.821363%;height:11.187845%" src="media/wicks1-f019f168af.webp">
 <img id="wicks2" alt="" draggable="false" style="left:52.117864%;top:27.348066%;width:2.762431%;height:9.806630%" src="media/wicks2-f979241f80.webp"></div>
-<video id="v" playsinline webkit-playsinline muted loop disablepictureinpicture preload="none" data-source="media/video-46edbb5c57.mp4"></video></div><canvas id="atmos"></canvas><div id="shade"></div><div id="hot"></div></div>
+<video id="v" playsinline webkit-playsinline muted loop disablepictureinpicture preload="none" data-source="media/video-46edbb5c57.mp4"></video><canvas id="wool12" aria-hidden="true" width="1530" height="956"></canvas></div><canvas id="atmos"></canvas><div id="shade"></div><div id="hot"></div></div>
 <header><div class="mark"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>冬夜客厅</b><small>BREAD CAFÉ · 180°</small></div></div>
 <nav><button id="auto" class="glass" aria-label="自动环看"></button><button id="lit" class="glass" aria-label="隐藏星光提示"></button><button id="audio" class="glass" aria-label="开启声音"></button></nav></header>
 <div id="hint">轻点圣诞树　·　左右拖动环看</div>
@@ -401,6 +448,26 @@ body.lunar #caption.lastLine{font-size:clamp(16px,4.56vw,21px);color:#ffeab5;bot
  <div id="meter10" aria-hidden="true"></div>
  <button type="button" id="advance10" disabled>下一句</button>
 </section>
+<button type="button" class="glass" id="print12" hidden aria-label="平安夜纪念照" title="平安夜纪念照">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-8,12,12)"><path d="M3 3.4h17v18H3zM3 17.2h17M3 14l5.5-5.1 5.4 5 3-2.5 3.1 2.8"/><circle cx="15.7" cy="7.2" r="1.35"/></g></svg>
+</button>
+<dialog id="album12" aria-labelledby="photoTitle12">
+ <article>
+  <div class="frame12">
+   <img id="printPhoto12" hidden alt="圣诞树下，两只玩偶盖着红毯，窗外是落雪的东京塔。愿你往后的每一个冬天，都有幸福如约而至。">
+   <button type="button" id="retry12" disabled>正在冲洗相片…</button>
+  </div>
+  <div class="details12">
+   <small>CHRISTMAS EVE　·　2026</small>
+   <h2 id="photoTitle12">平安夜留影</h2>
+   <p>长按照片，也可以保存到手机</p>
+   <a hidden id="save12" class="cream8" download="小面包的平安夜-20261224.jpg">保存纪念照</a>
+   <button type="button" id="disc12">播放《写给月亮的晚安曲》</button>
+   <button type="button" id="again12" hidden>重看第 25 颗星</button>
+  </div>
+  <button id="back12" class="close8" aria-label="收起纪念照">×</button>
+ </article>
+</dialog>
 <dialog id="eve11" aria-labelledby="eveTitle" aria-describedby="eveDate">
  <div class="eveWrap">
   <div class="eveArt" aria-hidden="true">
@@ -600,6 +667,7 @@ function pick(x,y){
    let d=((u-s[1])/s[3])**2+((b-s[2])/s[4])**2
    if(d<dist){dist=d;nearest=s[0]}
  }
+ if(ready11&&Math.hypot(u-1695,b-565)<23)return 'cushion12'
  if(revisit&&Math.hypot(u-1895,b-648)<23)return 'biscuit'
  if(!nearest&&Math.abs(u-1696)<88&&Math.abs(b-645)<45)nearest='roll'
  return nearest
@@ -724,8 +792,8 @@ function mixRoom(initial=false){
    ramp(source.damp.frequency,lo+(hi-lo)*near)
    ramp(source.side.pan,Math.tanh(offset/Math.max(255,half*.7))*.67)
  }
- locate(listener.fire,368,.12,1.17,710,10800)
- locate(listener.record,469,.18,1.04,830,14300)
+ locate(listener.fire,368,.12,music&&playing12?.71:1.17,710,10800)
+ locate(listener.record,469,playing12?.62:.18,1.04,playing12?3750:830,14300)
  locate(listener.tower,492,.37,1,1080,3540)
  locate(listener.sleigh,300,.43,1.06,2480,10800)
  locate(listener.fir,450,.34,1.0,1200,9400)
@@ -817,7 +885,105 @@ function cutRecord(){
  }
  return buf
 }
-function gram(){
+
+// A music-box arrangement of Silent Night in C, 6/8. Durations are eighths.
+// Render once to a sample-aligned loop, with a softer second tine for resonance.
+let midnightDisc12,playing12=false
+function lullaby12(){
+ const rate=24000,unit=8000
+ const bars=[
+  [[67,3],[69,1],[67,2]],[[64,6]],[[67,3],[69,1],[67,2]],[[64,6]],
+  [[74,4],[74,2]],[[71,6]],[[72,4],[72,2]],[[67,6]],
+  [[69,4],[69,2]],[[72,3],[71,1],[69,2]],[[67,3],[69,1],[67,2]],[[64,6]],
+  [[69,4],[69,2]],[[72,3],[71,1],[69,2]],[[67,3],[69,1],[67,2]],[[64,6]],
+  [[74,4],[74,2]],[[77,3],[74,1],[71,2]],[[72,6]],[[76,6]],
+  [[72,2],[67,2],[64,2]],[[67,3],[65,1],[62,2]],[[60,6]],[]
+ ]
+ const chords={C:[48,55,64],G:[43,55,59],F:[41,53,60],D:[47,53,62]}
+ const harmony='CCCCGGCCFFCCFFCCGDCCCGCC'
+ const n=bars.length*unit*6,buf=ac.createBuffer(2,n,rate),l=buf.getChannelData(0),r=buf.getChannelData(1)
+ function tine(offset,p,vol,d,pan,soft){
+   const omega=2*pi*440*2**((p-69)/12)/rate,start=Math.round(offset*unit)
+   const len=Math.round(rate*d),attack=soft?158:352,decay=soft?3.55:2.19
+   const left=vol*Math.sqrt(1-pan),right=vol*Math.sqrt(1+pan)
+   for(let i=0;i<len;i++){
+     const sec=i/rate,angle=omega*i,j=(start+i)%n
+     const v=(1-Math.exp(-sec*attack))*Math.exp(-sec*decay)*Math.min(1,(len-i)/(rate*.21))*
+        (Math.sin(angle)+(.25*Math.sin(2*angle)+.105*Math.sin(3*angle))*Math.exp(-sec*4)+
+        (soft?.043:.21)*Math.sin(4*angle)*Math.exp(-sec*9)+.047*Math.sin(angle*6)*Math.exp(-sec*18))
+     l[j]+=left*v;r[j]+=right*v
+   }
+ }
+ bars.forEach((notes,i)=>{
+   const [root,mid,top]=chords[harmony[i]]
+   let u=i*6
+   for(const [p,d] of notes){
+     tine(u,p+12,d===1?.207:.265,d/3+1.08,.08,false)
+     tine(u+.017,p,d===1?.097:.119,d/3+.65,-.13,true)
+     u+=d
+   }
+   if(i===23)return
+   tine(6*i,root,.127,2.1,-.31,true)
+   tine(6*i+1.09,mid,.063,1.63,-.16,true)
+   tine(6*i+2.08,top,.056,1.6,.33,true)
+   if(i<22)tine(6*i+3.16,mid,.079,1.63,-.21,true)
+   if(i%2&&i<21)tine(6*i+4.16,top+12,.041,1.63,.37,true)
+ })
+ for(const [a,lag] of [[l,4168],[r,5756]]){
+   const raw=a.slice()
+   for(let j=0;j<n;j++)a[j]+=.126*raw[(j+n-lag)%n]+.048*raw[(j+n-lag*2)%n]
+ }
+ return buf
+}
+function playDisc12(night){
+ if(!audible)sound(true)
+ if(!ac)return
+ if(music&&playing12!==night)gram()
+ if(!music)gram(night)
+ else if(!discGain)return
+ if(!music)return
+ if(night)document.body.classList.add('nocturne12')
+ else document.body.classList.remove('nocturne12')
+}
+function discMenu12(night=ready11){
+ const same=music&&playing12===night
+ if(same&&audible)gram()
+ else playDisc12(night)
+ if(!ready11){say('黑胶唱片',music?'《铃儿响叮当》 · 八音盒版':'唱片停下来啦。',false,3200);return}
+ say(night?'平安夜限定 · 写给月亮的晚安曲':'黑胶唱片',music?(night?'《平安夜》 · 八音盒版':'《铃儿响叮当》 · 八音盒版'):'唱片停下来啦。',false,7400,
+    night?'换回《铃儿响叮当》':'换上《平安夜》',()=>discMenu12(!night))
+}
+function vinyl12(t){
+ if(!ready11||cx-half>583||cx+half<510)return
+ const s=H/vh
+ g.save();g.globalCompositeOperation='source-over';g.globalAlpha=1
+ g.translate(...proj(548.65,364.6));g.scale(s,s)
+ g.rotate(-.52);g.scale(.9,1)
+ const body=g.createRadialGradient(0,0,0,0,0,24.2)
+ ;['#8e3426','#5e0a13','#3a0308','#620b12','#220305'].forEach((c,i)=>body.addColorStop(i/4,c))
+ g.fillStyle=body;g.beginPath();g.arc(0,0,24.1,0,2*pi);g.fill()
+ for(let i=8;i<=24;i+=.64){
+   g.strokeStyle=i>23.35?'#ce905589':'#ffad7a45'
+   g.lineWidth=i>23.35?.44:.15
+   g.beginPath();g.arc(0,0,i,0,2*pi);g.stroke()
+ }
+ const rot=music&&playing12&&!reduceMotion?t*.72:0
+ g.rotate(rot)
+ for(let i=0;i<2;i++){
+   for(let j=0;j<32;j++){
+     g.beginPath();const a=.016*j-.27
+     g.arc(0,0,23.85,a,a+.017);g.arc(0,0,8,a+.017,a,true);g.closePath()
+     g.fillStyle='rgba(255,190,127,'+(.52*Math.sin(pi*j/32)**2)+')';g.fill()
+   }
+   g.rotate(pi)
+ }
+ g.fillStyle='#e4ad5d';g.beginPath();g.arc(0,0,7.7,0,pi*2);g.fill()
+ g.fillStyle='#541018';g.beginPath();g.arc(0,0,6.9,0,pi*2);g.fill()
+ g.fillStyle='#ffe7a4';g.beginPath();g.arc(-.65,0,4.2,.83,5.43);g.arc(1.48,-.1,3.37,-1.35,1.35,true);g.fill()
+ g.restore()
+}
+
+function gram(night=false){
  if(music){
   music=false
   discGain.gain.setTargetAtTime(0,ac.currentTime,.034)
@@ -826,8 +992,10 @@ function gram(){
  }
  if(!audible)sound(true)
  if(!ac)return
- ac.resume();disc=disc||cutRecord()
- discSource=ac.createBufferSource();discSource.buffer=disc;discSource.loop=true
+ ac.resume();playing12=night
+ if(night)midnightDisc12=midnightDisc12||lullaby12()
+ else disc=disc||cutRecord()
+ discSource=ac.createBufferSource();discSource.buffer=night?midnightDisc12:disc;discSource.loop=true
  discGain=ac.createGain();discGain.gain.value=.92
  discSource.connect(discGain);discGain.connect(listener.record.input)
  discSource.start(ac.currentTime+.035);music=true
@@ -876,7 +1044,7 @@ function exitPassage(){
  if(!passage){if(!sheet.open&&!delivery.open)hush(false);return}
  passage=null
  notes10.classList.remove('show');advance10.disabled=true
- cap.classList.remove('lastLine')
+ cap.classList.remove('lastLine','tip12')
  hush(false)
  invite('','')
  cap.classList.remove('visible')
@@ -945,7 +1113,7 @@ function startPassage(step){
  passage={step,from,t:tick(),toys,sounded:false,narrating:!toys,i:-1}
  document.body.classList.add('lunar')
  if(toys){
-   cap.textContent='库洛米发现，今晚的月光\n好像比平时暖和一点。'
+   cap.textContent=ready11?'今晚降温了，记得盖好被子。\n还有，做个好梦。':'库洛米发现，今晚的月光\n好像比平时暖和一点。'
    cap.classList.add('visible')
    chime([523.25,659.25,783.99],.24)
  }
@@ -953,15 +1121,128 @@ function startPassage(step){
 function scenePose(x,y,z){
  cx=x;cy=y;zoom=z;optics()
 }
-function returnToMoon10(){
- interrupt()
- remember(FINISHED_EVE)
- hush(true)
- passage={step:'dawn',dawn:true,t:tick(),from:{x:cx,y:cy,z:zoom}}
+
+// The letter, tree and moon are three camera stops. Dragging returns control
+// immediately. The replay starts from the current view, including on a revisit.
+function enter12(step){
+ interrupt();hush(true)
+ passage={special12:true,step,t:tick(),from:{x:cx,y:cy,z:zoom},line:-1}
  document.body.classList.add('lunar')
- cap.textContent='至于明天的幸福，\n小太阳已经在准备啦。'
- cap.classList.add('lunaLine','lastLine')
+ cap.classList.remove('lunaLine','lastLine')
+ cap.classList.add('tip12')
+ return passage
 }
+function firstStar12(){
+ if(!ready11||!mailOpen)return
+ const a=enter12('fir12')
+ a.origin=openingPoint12||[.51,.57]
+ openingPoint12=null
+ a.travel=reduceMotion?.06:3.28
+ remember(FINISHED_EVE|8)
+ if(!reduceMotion)musicBox10([76,79,84])
+}
+function goWindow12(){
+ if(!ready11||!(secret&FINISHED_EVE))return
+ const a=enter12('window12')
+ a.travel=reduceMotion?.05:clamp(Math.abs(cx-1381)/256,.88,2.55)
+ if(!reduceMotion)chime([659.25,783.99,987.77],.25)
+}
+function goSun12(){
+ if(!ready11||!(secret&FINISHED_EVE))return
+ const a=enter12('orbit12')
+ remember(SUN_END)
+ a.index=-1;a.written=0
+}
+const ending12=[
+ ['小太阳每天都在偷偷练习一件事。',3.85,[72,76,79]],
+ ['让自己比昨天再明亮一点。',3.87,[76,79,83]],
+ ['这样，等下一次月亮\n有什么愿望的时候，',4.6,[74,77,81]],
+ ['它就能多实现一个了。',3.87,[76,79,84]]
+]
+function line12(a,i){
+ if(i>=ending12.length){
+   a.done=true
+   cap.textContent='至于明天的幸福，\n小太阳已经在准备啦。'
+   cap.classList.add('visible')
+   invite('keep12','收下平安夜的纪念照')
+   moonBell();return
+ }
+ const [words,duration,notes]=ending12[i]
+ a.index=i;a.written=tick()
+ cap.textContent=words;cap.classList.add('visible')
+ if(!reduceMotion)cap.animate?.([{opacity:.05,transform:'translate(-50%,5px)'},{opacity:1,transform:'translate(-50%,0)'}],{duration:460})
+ musicBox10(notes)
+}
+function guide12(a,t){
+ const dt=Math.max(0,t-a.t),r=a.from
+ a.dt=dt
+ function panTo(x,y,z,f){
+   const u=smooth(f)
+   scenePose(lerp(r.x,x,u),lerp(r.y,y,u),lerp(r.z,z,u)-.17*Math.sin(pi*u))
+ }
+ if(a.step==='fir12'){
+   const h=dt-a.travel
+   const z=Math.max(1,Math.min(1.13,Math.min(AH,1430*H/W)/674))
+   if(!a.settled)panTo(827,338,z,(dt-(reduceMotion?0:.35))/(a.travel-(reduceMotion?0:.35)))
+   if(h>=0&&!a.settled){
+     a.settled=true
+     if(!reduceMotion){
+       a.light={id:'tree',eve:true,t:a.t+a.travel,d:12.85,fromGift:true}
+       fxList.push(a.light);treeMusic(false)
+     }
+   }
+   if(h>(reduceMotion?.18:5.39)&&!a.crown){
+     a.crown=true;moonBell()
+     cap.textContent='今年的圣诞树，\n终于等到了最后一颗星星。'
+     cap.classList.add('visible')
+   }
+   if(h>(reduceMotion?.65:7.25)&&!a.offered){
+     a.offered=true;invite('window12','去窗边看看月亮')
+   }
+   return
+ }
+ if(a.step==='window12'){
+   if(!a.settled){
+     panTo(1384,202,1.99,dt/a.travel)
+     if(dt>=a.travel){
+       a.settled=true;invite('sun12','轻点月亮旁的金光')
+       if(!reduceMotion)tone(1318.51,2,0,.14)
+     }
+   }
+   return
+ }
+ if(a.step==='orbit12'&&!a.done){
+   if(a.index<0||t-a.written>=ending12[a.index][1])line12(a,a.index+1)
+ }
+}
+function respond12(id){
+ if(id==='keep12'){showPrint12();return true}
+ if(id==='window12'){goWindow12();return true}
+ if(id==='sun12'||(id==='moon'&&passage?.step==='window12'&&passage.settled)){goSun12();return true}
+ if(id==='moon'&&ready11&&(secret&FINISHED_EVE)&&!passage?.toys){
+   if(Math.abs(cx-1384)<24&&zoom>=1.7&&Math.abs(cy-202)<65)goSun12()
+   else goWindow12()
+   return true
+ }
+ if(id==='cushion12'&&ready11){
+   interrupt();move(1711,468,1.64,.64);effect('pair',3.5)
+   chime([523.25,659.25,783.99],.29)
+   say('小太阳抱枕','今晚降温了，记得盖好被子。还有，做个好梦。',true,7600,'去窗边看看  ›',()=>act('moon'))
+   return true
+ }
+ return false
+}
+function pressScene12(){
+ const a=passage
+ if(!a?.special12)return false
+ if(a.step==='orbit12'){
+   if(!a.done&&a.index>=0&&tick()-a.written>.4)line12(a,a.index+1)
+   else if(a.done)showPrint12()
+ }else if(a.step==='window12'&&a.settled)goSun12()
+ else if(a.offered)goWindow12()
+ return true
+}
+
 function guide(t){
  const a=passage
  if(!a)return
@@ -970,20 +1251,7 @@ function guide(t){
  const moonX=1386,moonY=230,moonZ=1.62
  const finishZ=W/H>1.55?2.18:1.91
  const pan=(x1,y1,z1,x2,y2,z2,u)=>scenePose(lerp(x1,x2,u),lerp(y1,y2,u),lerp(z1,z2,u))
- if(a.dawn){
-   const f=reduceMotion?1:smooth(since/2.28)
-   if(!a.atMoon){
-     pan(r.x,r.y,r.z,1387,204,1.91,f)
-     if(f===1)a.atMoon=true
-   }
-   a.dt=since
-   const light=reduceMotion?.1:2.13
-   a.warmth=reduceMotion?1:smooth((since-light)/2.13)
-   if(since>=light&&!a.sounded){a.sounded=true;musicBox10([72,76,79,84])}
-   cap.classList.toggle('visible',since>=light+(reduceMotion?.24:1.15)&&since<light+6.77)
-   if(since>light+7.77)exitPassage()
-   return
- }
+ if(a.special12)return guide12(a,t)
  if(a.toys){
    const dt=reduceMotion?(since<3.48?1.24:7):since-clamp(since-1.25,0,1)
    a.dt=dt
@@ -1024,7 +1292,8 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden){pauseAt10=tick();return}
  if(passage&&pauseAt10>=0){
    const gap=tick()-pauseAt10
-   for(const key of ['t','lineAt','lightAt'])if(typeof passage[key]==='number')passage[key]+=gap
+   if(passage.light)passage.light.t+=gap
+   for(const key of ['t','lineAt','lightAt','written'])if(typeof passage[key]==='number')passage[key]+=gap
  }
  pauseAt10=-1
 })
@@ -1077,7 +1346,7 @@ function clock11(){
    body.replaceWith(body.content)
    mailOpen=settledPair=!!(secret&READ_EVE)
    $('inbox').classList.toggle('opened',mailOpen)
-   labelMail11();dirty=true
+   labelMail11();activate12();dirty=true
    if(eve11.open){
      eve11.classList.remove('retry')
      eve11.classList.add('ready')
@@ -1267,12 +1536,16 @@ function readLetter(atDesk,arrived=false){
  if(!arrived)rustle(.31,1,.52)
 }
 sheet.onclick=e=>{
- if(e.target.id==='done')sheet.close('finished')
+ if(e.target.id==='done'){
+   const box=sheet.querySelector('.signature10 span').getBoundingClientRect()
+   openingPoint12=[(box.x+box.width*.5)/W,(box.y+box.height*.5)/H]
+   sheet.close('finished')
+ }
  else if(e.target===sheet)sheet.close('dismissed')
 }
 sheet.onclose=()=>{
  hush(false)
- if(sheet.returnValue==='finished')returnToMoon10()
+ if(sheet.returnValue==='finished')firstStar12()
  else if(readingAtDesk)move(1710,413,1.13,1.13)
 }
 $('inbox').onclick=()=>{interrupt();readLetter(false)}
@@ -1707,7 +1980,115 @@ function presentGlimmer9(t){
 }
 
 
+
+// The lap and blanket sit on the same projection as the movie. Keep the
+// moving cocoa, candle, bow, desk and the rim of the table unobstructed.
+const album12=$('album12'),art12=new Image(),knit12=new Image(),wool12=$('wool12')
+const SEEN_PHOTO=512, SUN_END=1024
+let source12='',openingPoint12=null
+function loadBlanket12(){
+ if(knit12.src&&!knit12.naturalWidth)return
+ knit12.onload=()=>{
+   const c=wool12.getContext('2d')
+   if(!c)return
+   const silhouette=new Path2D('M 12 492 Q 27 448 65 434 Q 83 373 103 350 Q 140 323 195 305 Q 238 270 271 290 L 292 283 Q 305 270 321 279 L 345 290 L 405 301 L 431 319 L 431 349 Q 333 355 281 381 L 246 405 L 222 458 L 229 492 Z')
+   c.save()
+   c.scale(wool12.width/765,wool12.height/478)
+   c.drawImage(knit12,0,0,765,478)
+   c.globalCompositeOperation='destination-in'
+   const mask=document.createElement('canvas')
+   mask.width=765;mask.height=478
+   const m=mask.getContext('2d')
+   m.shadowColor='black';m.shadowBlur=5;m.shadowOffsetX=1000
+   m.translate(-1000,0);m.fill(silhouette)
+   c.drawImage(mask,0,0)
+   c.restore()
+   wool12.classList.add('tucked')
+   dirty=true
+ }
+ knit12.onerror=()=>knit12.removeAttribute('src')
+ knit12.src='media/knit-9780560e02.webp'
+}
+function activate12(){
+ loadBlanket12()
+ const photo=$('print12')
+ photo.hidden=false;photo.classList.toggle('fresh',!(secret&SEEN_PHOTO))
+ pins.music.classList.add('red12')
+ pins.music.setAttribute('aria-label','写给月亮的晚安曲')
+ pins.music.querySelector('span').textContent='平安夜限定唱片'
+ if(previewMail&&!mailOpen)$('hint').textContent='轻点玩偶，或拆开右下角的信'
+ if(!art12.src){art12.decoding='async';art12.fetchPriority='low';art12.src='media/keepsake-df7a71343c.webp'}
+ const tiny=$('sheet').querySelector('figure img')
+ if(tiny)knit12.decode?.().then(()=>{tiny.src=knit12.src}).catch(()=>{})
+}
+function paintPrint12(){
+ const c=document.createElement('canvas')
+ c.width=1024;c.height=1536
+ const pen=c.getContext('2d')
+ pen.drawImage(art12,0,0,c.width,c.height)
+ const black=pen.createLinearGradient(0,1220,0,c.height)
+ black.addColorStop(0,'rgba(21,5,9,0)');black.addColorStop(.5,'rgba(31,7,11,.47)');black.addColorStop(1,'rgba(22,5,9,.76)')
+ pen.fillStyle=black;pen.fillRect(0,1220,1024,316)
+ const family=getComputedStyle(document.body).fontFamily
+ function type(s,y,size,space,color){
+   pen.font='500 '+size+'px '+family
+   pen.fillStyle=color
+   const chars=Array.from(s)
+   const length=chars.reduce((w,a)=>w+pen.measureText(a).width+space,0)-space
+   let x=(1024-length)*.5
+   for(const char of chars){
+     pen.fillText(char,x,y);x+=pen.measureText(char).width+space
+   }
+ }
+ pen.shadowBlur=6;pen.shadowColor='#14070a'
+ type('愿你往后的每一个冬天，都有幸福如约而至。',1403,36,2.8,'#fff1d1')
+ type('2026.12.24   ·   Bread Café',1470,24,4.4,'#eec790')
+ pen.fillStyle='#deb174';pen.shadowBlur=0
+ for(const x of [220,748])pen.fillRect(x,1461,56,1.4)
+ source12=c.toDataURL('image/jpeg',.975)
+ const photo=$('printPhoto12')
+ photo.src=$('save12').href=source12
+ photo.hidden=$('save12').hidden=false
+ $('retry12').hidden=true
+}
+async function preparePrint12(){
+ if(source12)return
+ const btn=$('retry12')
+ btn.textContent='正在冲洗相片…';btn.disabled=true
+ try{
+   if(!art12.naturalWidth)await art12.decode()
+   paintPrint12()
+ }catch{
+   btn.textContent='轻点重新冲洗';btn.disabled=false
+ }
+}
+$('retry12').onclick=()=>{art12.src=art12.src;preparePrint12()}
+function playbackLabel12(){
+ $('disc12').textContent=music&&playing12&&audible?'暂停晚安曲':'播放《写给月亮的晚安曲》'
+}
+function showPrint12(){
+ if(!ready11||album12.open||document.querySelector('dialog[open]'))return
+ interrupt();remember(SEEN_PHOTO)
+ $('print12').classList.remove('fresh')
+ $('again12').hidden=!(secret&FINISHED_EVE)
+ playbackLabel12()
+ album12.returnValue='';album12.showModal();album12.scrollTop=0
+ preparePrint12()
+}
+$('disc12').onclick=()=>{
+ if(music&&playing12&&audible)gram()
+ else playDisc12(true)
+ playbackLabel12()
+}
+$('print12').onclick=showPrint12
+$('back12').onclick=()=>album12.close()
+$('again12').onclick=()=>album12.close('replay')
+album12.onclose=()=>{
+ if(album12.returnValue==='replay'){openingPoint12=null;firstStar12()}
+}
+
 function act(id){
+ if(respond12(id))return
  if(passage?.narrating&&(id==='moon'||id==='verse')){nextVerse10();return}
  const replaySeal=passage?.step==='beam'
  interrupt();if(id==='roll'){move(1745,523,1.35);chime([523.25,783.99]);effect('roll',3.6);say('月光面包','今天的面包里，偷偷加了一点昨晚剩下的月光。',true,6100);return}
@@ -1715,7 +2096,7 @@ function act(id){
  const focus=(x,y,z=1.32)=>move(x,y,Math.max(zoom,Math.min(z,Math.max(1,W/H*1.2+.98))),.84)
  switch(id){
  case "door":focus(185,317,1.13);effect('door',3);chime([523,659,784,1047]);say('门铃','欢迎光临，小面包。围巾挂好，去壁炉边暖暖手吧。',false,6300,'去壁炉旁  ›',()=>act('fire'));break
- case 'music':focus(510,343);gram();say('黑胶唱片',music?'《铃儿响叮当》 · 八音盒版':'唱片停下来啦。',false,3200);break
+ case 'music':focus(510,343);discMenu12(music?playing12:ready11);break
  case 'big':case 'little':focus(502,447,1.65);effect(id,3.6);chime(id==='big'?[392,523,659]:[784,659,1047])
  say(id==='big'?'熊哥的星星':'熊妹的小秘密',id==='big'?'把帽尖的小星星借你一晚，挂到树上看看？':'窗边那只拿糖杖的，好像知道谁在敲窗。',true,6900,id==='big'?'点亮圣诞树  ›':'去窗台  ›',()=>act(id==='big'?'tree':'cane'));break
  case 'tree':lightFir();break
@@ -2226,53 +2607,158 @@ function warmPane10(t,alpha){
  pool(1372,425,79,5,alpha*.23,'255,181,71',-.024)
  g.restore()
 }
-function curtainCall10(t,a){
- const dt=a.dt||0
- const dim=(reduceMotion?1:smooth(dt/1.37))*(1-smooth((dt-(reduceMotion?6.7:8.65))/.98))
- const warmth=a.warmth||0,k=warmth*(reduceMotion?1:1-smooth((dt-8.19)/1.47)),m=reduceMotion?0:t
+
+function starShade12(t){
+ if(cx-half>893||cx+half<765)return
+ let k=(ready11&&(secret&FINISHED_EVE))?0:1
+ if(passage?.step==='fir12')k=reduceMotion?0:1-smooth((t-passage.t-passage.travel-4.83)/.62)
+ if(k<.01)return
  g.save()
- dusk(1388,136,.78*dim)
- g.translate(W*.5-cx*H/vh,H*.5-cy*H/vh);g.scale(H/vh,H/vh)
- warmPane10(m,warmth)
- g.globalCompositeOperation='lighter'
- pool(1404,134,50,49,.18*dim,pearl)
- if(k>0){
-   const x=1368.36,y=144.48+(1-k)*6
-   const b=.5+.5*Math.sin(2.66*m),pulse=Math.sin(pi*warmth)
-   const r=8.1*(.42+.58*k)+pulse*.72
-   pool(x,y,42+4*b,40+4*b,.42*k,'255,144,19')
-   pool(x,y,19,19,.52*k,'255,182,48')
-   for(let i=0;i<17;i++){
-     const an=i*2*pi/17+.047*m,ray=r*(1.83+.33*Math.sin(i*3.32)+.36*pulse)
-     pool(x+Math.cos(an)*r*1.08,y+Math.sin(an)*r*1.08,ray*.6,.57,k*(.23+.13*Math.cos(m+i)),'255,200,74',an)
-   }
-   g.globalCompositeOperation='source-over'
-   g.globalAlpha=k
-   const corona=g.createRadialGradient(x-r*.19,y-r*.25,r*.05,x,y,r*1.21)
-   corona.addColorStop(0,'#fffef0');corona.addColorStop(.39,'#fff7ae')
-   corona.addColorStop(.71,'#ffdb58');corona.addColorStop(.79,'#ffb733')
-   corona.addColorStop(.86,'#ffa53a88');corona.addColorStop(1,'#ff982600')
-   g.fillStyle=corona;g.fillRect(x-r*1.3,y-r*1.3,2.6*r,2.6*r)
+ g.globalCompositeOperation='source-over'
+ const s=H/vh
+ g.translate(...proj(832.3,89));g.scale(s,s)
+ pool(0,0,43,43,.48*k,'44,16,5')
+ g.beginPath()
+ for(let i=0;i<16;i++){
+   const a=i*pi/8,r=i%2?10.8:i%4?27:32.5
+   g.lineTo(r*Math.cos(a),r*Math.sin(a))
+ }
+ g.closePath()
+ g.fillStyle='rgba(58,28,15,'+(.63*k)+')';g.fill()
+ pool(0,0,16,16,.67*k,'77,39,20')
+ g.restore()
+}
+function beacon12(x,y,r,k,t){
+ if(k<.01)return
+ const b=.55+.45*Math.sin(t*2.66)
+ pool(x,y,r*5.8,r*5.8,k*(.39+.08*b),'255,151,25')
+ pool(x,y,r*2.6,r*2.6,.58*k,'255,190,45')
+ for(let n=0;n<16;n++){
+   const u=(n/8)*pi+t*.052
+   pool(x+Math.cos(u)*r*1.18,y+Math.sin(u)*r*1.18,r*(.83+.38*hash(n)),r*.086,k*(.28+.17*Math.sin(n*3+t*1.46)),'255,198,78',u)
+ }
+ g.save();g.globalCompositeOperation='source-over';g.globalAlpha=k
+ const light=g.createRadialGradient(x-.18*r,y-.23*r,.04*r,x,y,r)
+ light.addColorStop(0,'#fffef1');light.addColorStop(.54,'#fff7b8')
+ light.addColorStop(.82,'#ffda56');light.addColorStop(1,'#ffba34')
+ g.fillStyle=light;g.beginPath();g.arc(x,y,r,0,2*pi);g.fill();g.restore()
+}
+function sparkleTrail12(path,u,span,k,t,count,radius){
+ for(let i=0;i<count;i++){
+   const f=i/count,v=u-f*span
+   if(v<0||v>1)continue
+   const [x,y]=path(v)
+   const amp=Math.sin(pi*f)*radius
+   const a=(1-f)*k
+   const bright=.4+.6*Math.sin(i*5.4+t*2.8)**6
+   const j=x+amp*(hash(i+71)-.5),h=y+amp*(hash(i+83)-.4)+Math.sin(i*4+t*1.8)*amp*.27
+   starBeam(g,j,h,radius*(.17+hash(i+23)*.32),a*bright,i%5?1:2)
+   if(i%4===0)starBeam(g,x,y,radius*.57,.33*a,4)
+ }
+}
+function drawStar12(a,t){
+ const h=a.dt-a.travel
+ if(reduceMotion)return
+ g.save()
+ if(h<.73){
+   const u=smooth(a.dt/a.travel)
+   const from=a.origin
+   const end=proj(818,500)
+   const point=q=>[lerp(from[0]*W,end[0],q)-Math.sin(q*pi*1.4)*W*.108*Math.sin(q*pi),
+     lerp(from[1]*H,end[1],q)-Math.sin(pi*q)*H*.34+Math.sin(q*pi*3)*H*.048]
+   const [x,y]=point(u)
+   const strength=(1-smooth(h/.72))*(.65+.35*smooth(a.dt/.19))
+   g.globalCompositeOperation='source-over';g.globalAlpha=.24*Math.sin(pi*u);g.fillStyle='#0b0916'
+   g.fillRect(0,0,W,H)
    g.globalCompositeOperation='lighter'
-   starBeam(g,x,y,21,pulse*.86,2,.5*k)
-   for(let j=0;j<23;j++){
-     const angle=2*pi*hash(28+j)+m*.076
-     const d=12+hash(j+41)*13
-     starBeam(g,x+d*Math.cos(angle),y+.68*d*Math.sin(angle),2.9*hash(j+5)+1,k*(.5+.5*Math.sin(m*2+j*1.46))**4,2)
+   sparkleTrail12(point,u,.52,strength,t,116,24)
+   beacon12(x,y,Math.min(10,W*.019),strength,t)
+   starBeam(g,x,y,41,strength,2,t*.43)
+ }
+ if(h>0&&h<14){
+   g.globalCompositeOperation='lighter'
+   g.translate(...proj(0,0));g.scale(H/vh,H/vh)
+   const rise=smooth(h/5.4)
+   constellation12.forEach(({x,y},i)=>{
+     const age=rise-(i/24)*.9
+     if(age<0)return
+     const pulse=Math.exp(-((age-.039)**2)/.0018)
+     starBeam(g,x,y,11+pulse*15,(.29+pulse*.69)*smooth(age/.03)*smooth((14-h)/3),2,i*.32)
+   })
+   if(h>5.14){
+     const f=smooth((h-5.14)/.31)*smooth((14-h)/3)
+     pool(832,89,72,76,.39*f,'255,182,70')
+     starBeam(g,832,89,92,.88*f,2,.096*Math.sin(t*.63))
+     for(let j=0;j<118;j++){
+       const d=h-5.16-4.05*hash(j+101)
+       if(d<=0)continue
+       const u=d/(4+3*hash(j))
+       if(u>=1)continue
+       const x=828+(hash(j+395)-.5)*(vw+66)+Math.sin(j+u*5)*16
+       const y=vh*(u*1.22-.13)
+       starBeam(g,x,y,3+hash(j+3)*7,f*Math.sin(pi*u)*(.54+.45*Math.sin(d*3+j)**4),j%4?1:2,j)
+     }
    }
  }
  g.restore()
 }
+function track12(q){
+ const arc=[
+   [1367.7,145.2],[1324,144],[1302,224],[1358,242],
+   [1423,263],[1461,177],[1407,180],
+   [1380,182],[1351,167],[1368.5,144.4]
+ ]
+ const i=Math.min(2,Math.floor(q*3)),u=q*3-i,v=1-u
+ return [0,1].map(axis=>v**3*arc[3*i][axis]+3*v*v*u*arc[3*i+1][axis]+3*v*u*u*arc[3*i+2][axis]+u**3*arc[3*i+3][axis])
+}
+function paintOrbit12(a,t){
+ const tm=reduceMotion?0:t
+ const atWindow=a.step==='window12'
+ const raw=atWindow?0:a.done?1:(a.index+smooth((t-a.written)/ending12[a.index][1]))/4
+ const q=reduceMotion?1:clamp(raw,0,1)
+ const fade=atWindow?smooth(a.dt/a.travel):1
+ g.save();dusk(1389,162,.83*fade)
+ g.translate(...proj(0,0));g.scale(H/vh,H/vh);g.globalCompositeOperation='lighter'
+ warmPane10(tm,(.37+.63*q)*fade)
+ moonHalo(tm,.49*fade,.32*smooth((q-.68)/.28))
+ const [x,y]=track12(q)
+ const pulse=.5+.5*Math.sin(tm*2.88)
+ if(!atWindow&&!reduceMotion){
+   sparkleTrail12(track12,q,.43,(1-.55*smooth((q-.83)/.17)),tm,180,9)
+   for(let n=0;n<111;n++){
+     const h=hash(n+265)
+     if(h>q)continue
+     const [tx,ty]=track12(h)
+     starBeam(g,tx+hash(n)*6-3,ty+hash(n+90)*6-3,1.67+2*hash(n+33),(.1+.48*Math.sin(tm*1.9+n*4)**6),n%2?1:3)
+   }
+ }
+ const r=atWindow?3.05+.64*pulse:3.48+q*4.32
+ beacon12(x,y,r,fade,tm)
+ if(atWindow)starBeam(g,x,y,19+pulse*4,fade*.9,2,tm*.14)
+ if(q>.83){
+   const k=smooth((q-.83)/.17)
+   for(let i=0;i<23;i++){
+     const a=pi*2*hash(14+i)+tm*.067,r=11+16*hash(133+i)
+     starBeam(g,x+Math.cos(a)*r,y+Math.sin(a)*r*.68,1.8+hash(i+28)*3,k*(.5+.5*Math.sin(tm*2+i*1.46))**4,2)
+   }
+ }
+ g.restore()
+}
+
 function goldOnGlass10(t){
- if(!(ready11&&(secret&FINISHED_EVE))||cx+half<1291||cx-half>1472||passage?.dawn)return
+ if(!(ready11&&(secret&FINISHED_EVE))||cx+half<1291||cx-half>1472||passage)return
  g.save()
  g.translate(W*.5-cx*H/vh,H*.5-cy*H/vh);g.scale(H/vh,H/vh)
  warmPane10(t,1)
+ g.globalCompositeOperation='lighter'
+ const m=reduceMotion?0:t
+ beacon12(1368.5,144.4,secret&SUN_END?6.1:2.9,1,m)
+ if(!(secret&SUN_END))starBeam(g,1368.5,144.4,17+3*Math.sin(m*2),1,2)
  g.restore()
 }
 
 function paintPassage(t,a){
- if(a.dawn){curtainCall10(t,a);return}
+ if(a.special12){if(a.step==='fir12')drawStar12(a,t);else paintOrbit12(a,t);return}
  if(a.narrating){
    g.save()
    dusk(1388,136,.63+.26*smooth((a.dt||0)/1.48))
@@ -2329,6 +2815,11 @@ const fairy=[optical([255,154,47],false),optical([255,207,121],true),optical([25
 const beads=[[815,124],[837,113],[840,133],[821,140],[852,142],[808,117],[833,126],[822,109],[808,144],[855,151],[855,161],[817,173],[838,176],[835,150],[793,175],[814,156],[827,159],[834,167],[808,168],[845,154],[863,157],[872,195],[852,207],[824,212],[800,189],[779,211],[781,191],[865,178],[836,209],[851,187],[806,181],[844,203],[828,183],[815,183],[876,183],[872,206],[824,227],[814,247],[854,220],[841,231],[799,228],[787,217],[871,246],[767,240],[804,244],[834,239],[795,238],[778,233],[771,223],[863,222],[884,216],[875,234],[869,215],[859,249],[897,281],[848,260],[876,263],[764,258],[859,272],[887,256],[831,259],[802,260],[846,274],[781,258],[777,268],[766,249],[758,270],[770,278],[811,259],[824,280],[884,274],[786,269],[781,285],[872,288],[804,296],[857,302],[877,316],[819,302],[810,308],[882,286],[826,296],[794,293],[835,297],[769,301],[888,304],[873,297],[893,293],[758,289],[768,287],[754,311],[854,311],[912,309],[897,305],[801,347],[812,347],[892,322],[783,335],[855,335],[839,326],[882,332],[827,346],[764,329],[803,334],[897,342],[807,319],[795,328],[858,321],[742,334],[894,332],[755,323],[777,320],[873,341],[907,338],[915,330],[751,337],[745,352],[911,366],[864,383],[764,378],[892,371],[816,378],[896,361],[833,367],[902,387],[911,353],[909,380],[802,381],[881,368],[824,357],[880,380],[744,361],[788,377],[801,361],[784,368],[732,367],[743,381],[855,384],[748,370],[810,361],[778,385],[809,371],[770,392],[866,394],[915,394],[858,408],[888,415],[852,416],[872,402],[736,418],[721,398],[907,416],[922,419],[764,404],[735,391],[806,400],[777,412],[789,395],[847,402],[806,420],[823,404],[888,396],[894,407],[854,393],[839,421],[793,407],[750,390],[721,410],[815,414],[748,440],[819,453],[829,454],[848,455],[923,448],[709,454],[786,430],[863,438],[873,439],[913,451],[757,436],[887,451],[932,423],[753,424],[778,426],[901,438],[776,450],[915,442],[803,436],[841,445],[716,427],[866,429],[859,446],[798,454],[896,426],[814,427],[950,454],[950,436],[887,440],[778,459],[713,468],[874,468],[901,471],[838,476],[733,477],[865,484],[745,482],[891,469],[774,491],[910,486],[927,490],[767,469],[952,475],[715,481],[920,464],[918,490],[828,466],[961,475],[936,489],[761,476],[793,470],[933,474],[731,460],[956,466],[914,477],[945,483],[956,483],[900,483],[862,461]].map(([x,y],j)=>({x,y,rate:.95+hash(j*13)*1.19,ph:hash(j+17)*pi*2,power:.42+.58*hash(j+31),col:j%11===0?3:j%3===1?2:1}))
 const glitter=Array.from({length:205},(_,i)=>({f:hash(i*45.41+73),a:hash(i+113)*pi*2,v:hash(i+321),w:hash(i+1111)}))
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches
+const constellation12=Array.from({length:24},(_,i)=>{
+ const v=i/23,y=476-354*v,x=827+Math.cos(v*8.6*pi)*116*(1-v)**.76
+ const cost=b=>(b.x-x)**2+2.5*(b.y-y)**2
+ return beads.reduce((a,b)=>cost(a)<cost(b)?a:b)
+})
 function starBeam(g,x,y,r,k=1,col=1,rot=0){
  if(k<.018||r<=0)return
  g.globalAlpha=Math.min(1,k)
@@ -2492,7 +2983,7 @@ function firLights(t,event){
   }
  }
  let breathe=.55+.45*Math.sin(2.56*t)
- const tip=event?.fromGift?smooth((time-4.58)/.85):1
+ const tip=ready11&&(secret&FINISHED_EVE)?(event?.fromGift?smooth((time-4.58)/.85):1):0
  starBeam(g,832.4,89.1,52+7*breathe,tip*(.13+.07*breathe+crown*.22+apex*.4),0)
  starBeam(g,832.4,89.1,28+10*breathe+crown*51,tip*(.48+.36*breathe+crown*.54),2)
  if(on){
@@ -2516,8 +3007,8 @@ function firLights(t,event){
    }
   }
   if(time>4.94){
-   starBeam(g,832,89,147,apex*.86,4)
-   starBeam(g,832,89,121*apex+57,apex+crown*.54,2,pi*.25)
+   starBeam(g,832,89,147,apex*.86*tip,4)
+   starBeam(g,832,89,121*apex+57,tip*(apex+crown*.54),2,pi*.25)
    // An outward burst followed by a slow fall. Minor variations keep flecks from moving in unison.
    for(let l of glitter){
     let age=time-5.08-l.f*1.42
@@ -2645,7 +3136,7 @@ function litAfterglow(t){
    starBeam(g,b.x,b.y,8+6*b.power,.13*power,0)
    if(i%3!==0)starBeam(g,b.x,b.y,6+b.power*3,.66*power,b.col)
  }
- starBeam(g,832,89,57,.31,4);starBeam(g,832,89,46,.88,2)
+ if(ready11&&(secret&FINISHED_EVE)){starBeam(g,832,89,57,.31,4);starBeam(g,832,89,46,.88,2)}
  g.restore()
 }
 function lightFir(fromGift=false){
@@ -2715,7 +3206,7 @@ function paintFx(t){
  for(let i=0;i<19;i++){const h=(p*1.62+hash(i))%1
  spark(x+(hash(i*33)-.5)*(23+42*h),y-h*66,1.7+2*hash(i*11),q*Math.sin(pi*h),id==='cane'&&i%2)}
  }
- goldOnGlass10(t)
+ starShade12(t);vinyl12(t);goldOnGlass10(t)
  if(passage)paintPassage(t,passage)
  g.globalCompositeOperation='source-over'
 }
@@ -2757,7 +3248,7 @@ function finish(e){
  let d=down;down=null
  if(!d.moved&&e.type==='pointerup'){
  if(passage?.narrating){nextVerse10();return}
- if(passage?.dawn){interrupt();return}
+ if(pressScene12())return
  let id=d.id||pick(e.clientX,e.clientY)
  if(id)act(id)
  }else if(tick()-d.last>.11)speed=0
@@ -2769,7 +3260,8 @@ field.addEventListener('wheel',e=>{e.preventDefault();interrupt()
 },{passive:false})
 field.ondblclick=e=>{if(!pick(e.clientX,e.clientY)){interrupt();move(cx,362,1,.52)}}
 window.addEventListener('keydown',e=>{
- if($('sheet').open||delivery.open||globe.open||parcel.open||eve11.open)return
+ if(album12.open||$('sheet').open||delivery.open||globe.open||parcel.open||eve11.open)return
+ if(passage?.special12&&(e.key===' '||e.key==='Enter')&&e.target===document.body){e.preventDefault();pressScene12();return}
  if(passage?.narrating&&(e.key===' '||e.key==='Enter')&&e.target===document.body){e.preventDefault();nextVerse10();return}
  if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)
  if(e.key==='Home'||e.key==='Escape'){interrupt();move(1086)}
@@ -2789,14 +3281,14 @@ function loop(ts){
  }else if(!pointers.size&&Math.abs(speed)>.6){
  cx+=speed*dt;speed*=Math.exp(-6.8*dt);optics()
  }
- if(!passage&&!pointers.size&&!tr&&!auto&&!$('sheet').open&&!delivery.open&&!globe.open&&!parcel.open&&!eve11.open&&bridgeAt<0&&t>=visitorDue&&Math.abs(cx-1370)<Math.min(half*.66,199)&&!fxList.length){
+ if(!album12.open&&!passage&&!pointers.size&&!tr&&!auto&&!$('sheet').open&&!delivery.open&&!globe.open&&!parcel.open&&!eve11.open&&bridgeAt<0&&t>=visitorDue&&Math.abs(cx-1370)<Math.min(half*.66,199)&&!fxList.length){
  arrival(false)
  }
  if(passage)guide(t)
  if(audible)mixRoom()
  if(needs||dirty){draw();if(dirty)arrange();dirty=false}
  const showingFir=cx-half<1145&&cx+half>550
- const showDesk=!!((ready11&&(secret&FINISHED_EVE))&&cx+half>1291&&cx-half<1472)||((mailOpen||settledPair)&&cx+half>1624&&cx-half<1845)||(revisit&&((cx+half>1275&&cx-half<1323)||(cx+half>1880&&cx-half<1943)))
+ const showDesk=(ready11&&cx+half>511&&cx-half<583)||!!((ready11&&(secret&FINISHED_EVE))&&cx+half>1291&&cx-half<1472)||((mailOpen||settledPair)&&cx+half>1624&&cx-half<1845)||(revisit&&((cx+half>1275&&cx-half<1323)||(cx+half>1880&&cx-half<1943)))
  if(g&&(passage||fxList.length||music||hasFx||showingFir||showDesk)){paintFx(t);hasFx=!!(passage||fxList.length||music||showingFir||showDesk)}
 }
 function init(){if(started)return;started=true;remember(16);needs=true;$('start').style.opacity=0;$('start').style.pointerEvents='none';setTimeout(()=>$('start').hidden=true,670);setTimeout(()=>$('hint').style.opacity=0,previewMail||presentTour||birthdayTour?9600:6200)}
