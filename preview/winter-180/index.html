@@ -138,11 +138,9 @@ button:hover{color:#fff2b5}.on,.glass:hover{background:#73302abf;border-color:#f
  .verse8 p{font-size:12px}
 }
 
+#memoryTitle:focus,#wishName:focus{outline:none}
 #ball26:focus-visible,#wishCake:focus-visible{outline:none}
-#ball26:focus-visible:after,#wishCake:focus-visible:after{content:"";position:absolute;border:1px solid #ffe2ab85;border-radius:50%;inset:5% 3%;box-shadow:0 0 28px #fcda890c;pointer-events:none}
-#wishCake:focus-visible:after{inset:26% 8%}
-#ball26.print:focus-visible:after{display:none}
-@media(min-aspect-ratio:6/5){#wishCake:focus-visible:after{inset:11% 7% 11% 48%}}
+#ball26:focus-visible:after,#wishCake:focus-visible:after{content:"";position:absolute;inset:2px;pointer-events:none;border-radius:16px;box-shadow:inset 0 0 19px 2px #f6cd7666}
 @media(max-height:550px) and (min-aspect-ratio:6/5){#hint{bottom:auto;top:59px}}
 
 #hot.tree-glow button{opacity:0;transition:opacity .45s;pointer-events:none}
@@ -305,7 +303,7 @@ body.lunar[data-aim="post"] #hot [data-spot="post"]{pointer-events:auto;width:58
      <img id="art26" src="media/picture-749bbd5e5a.webp" alt="小面包在面包店吹生日蜡烛">
    </button>
    <div class="words26">
-    <h2 id="memoryTitle">东京塔下的那场雪</h2>
+    <h2 id="memoryTitle" tabindex="-1" autofocus>东京塔下的那场雪</h2>
     <p>这是小面包 2026 年生日的回忆。<br>倒计时归零时，雪还在轻轻地下。</p>
     <button id="peek26" type="button" disabled>雪花里藏着一张画</button>
     <button id="toCake" class="cream8" type="button">去蛋糕前许愿 <span aria-hidden="true">›</span></button>
@@ -317,7 +315,7 @@ body.lunar[data-aim="post"] #hot [data-spot="post"]{pointer-events:auto;width:58
  <div class="wish-scene">
   <div class="verse8">
    <small>BREAD CAFÉ　·　12 / 05</small>
-   <h2 id="wishName">小面包，许个愿吧</h2>
+   <h2 id="wishName" tabindex="-1" autofocus>小面包，许个愿吧</h2>
    <p id="wishSub" role="status">想好了，就轻点烛光。</p>
   </div>
   <button id="wishCake" aria-label="轻点蛋糕许愿">
