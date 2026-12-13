@@ -253,7 +253,7 @@ body.lunar[data-aim="post"] #hot [data-spot="post"]{pointer-events:auto;width:58
 #fold6 .letter{position:absolute;left:0;right:0;pointer-events:none}
 #fold6 .foldface:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#6e391d40,#371e0ffa);opacity:var(--bend,0)}
 #fold6 .blank{height:33.6%;top:33.2%;background:var(--rag),radial-gradient(ellipse at 32% 27%,#fffffa70,transparent 75%),linear-gradient(#faf0d9,#efdab8);box-shadow:inset 0 1px #fff6e1,0 3px 7px #43150344}
-#fold6 .blank:after{content:"小面包  亲启";position:absolute;inset:0;display:grid;place-content:center;font-family:var(--font);font-weight:500;letter-spacing:.34em;font-size:clamp(13px,3.8vw,19px);color:#772d27;text-shadow:0 1px white}
+#fold6 .blank:after{content:"主包  亲启";position:absolute;inset:0;display:grid;place-content:center;font-family:var(--font);font-weight:500;letter-spacing:.34em;font-size:clamp(13px,3.8vw,19px);color:#772d27;text-shadow:0 1px white}
 #hasten{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 3vh);right:max(4vw,16px);padding:13px 16px;color:#fff0d5;letter-spacing:.16em;text-shadow:0 1px 6px #160902;font-size:13px;border:1px solid #e4c99a55;border-radius:23px;background:#1d0f1285;transition:opacity .3s}
 #hasten:focus:not(:focus-visible){outline:none}
 #sheet.measuring{display:block;visibility:hidden;pointer-events:none;position:fixed;transform:none;animation:none}
@@ -515,9 +515,41 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
 #supper14 small:before,#supper14 small:after{content:"";width:25px;border-bottom:1px solid #f8c58078}
 #supper14 h2{margin:9px 0 7px;font-size:clamp(19px,5.5vw,24px);font-weight:600;letter-spacing:.045em}
 #supper14 p{font-size:clamp(13px,3.6vw,15px);letter-spacing:.03em;line-height:1.85;color:#f4dac2;margin:0 13px 19px;text-wrap:balance}
-#supper14 button{margin:0 auto 23px;min-width:152px;min-height:44px;font-size:14px}
-@media(max-height:550px) and (min-width:580px){#supper14[open]{display:grid;align-items:center;grid-template-columns:48% 52%;width:min(90vw,710px)}#supper14 img{height:100%;position:absolute;inset:0;width:48%}#supper14 section{grid-column:2}#supper14 h2{font-size:20px}}
+#supper14 #back14{margin:0 auto 23px;min-width:152px;min-height:44px;font-size:14px}
+@media(max-height:550px) and (min-width:500px){#supper14[open]{display:grid;align-items:center;grid-template-columns:48% 52%;width:min(90vw,710px)}#supper14 img{height:100%;position:absolute;inset:0;width:48%}#supper14 section{grid-column:2}#supper14 h2{font-size:20px}}
 @media(prefers-reduced-motion:reduce){#supper14[open]{animation:none}}
+
+#supper14 #order15{padding:1px 0 0;min-height:150px}
+#supper14 #flavour14:focus{outline:none}
+#supper14 #taste14{margin-bottom:13px;white-space:pre-line}
+#supper14 #back14{margin-top:5px}
+#still15{aspect-ratio:4/3;width:100%;overflow:hidden;position:relative;background:#2a160d;isolation:isolate}
+#supper14 #still15 img{position:static;display:block;object-fit:cover;width:100%;height:100%}
+#still15 [data-taste]{position:absolute;z-index:2;font-size:12px;display:block;min-height:44px;touch-action:manipulation;border-radius:18px}
+#still15 [data-taste=coffee]{left:2%;top:16%;width:49%;height:65%;--x:47%;--y:28%}
+#still15 [data-taste=ice]{right:1%;top:6%;width:47%;height:69%;--x:49%;--y:50%}
+#still15 [data-taste=spoon]{bottom:0;right:3%;height:24%;width:57%;--x:63%;--y:51%}
+#still15 [data-taste] i{position:absolute;left:var(--x);top:var(--y);width:21px;height:21px;transform:translate(-50%,-50%);border:1px solid #ffeac79c;background:#36160573;border-radius:50%;box-shadow:0 0 10px #efba607a;transition:opacity .4s}
+#still15 [data-taste] i:after{content:"";position:absolute;inset:3px;clip-path:polygon(50% 0,64% 35%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%);background:#fff8da}
+#still15 [data-taste] i:before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #ffeab2;animation:tinkle15 3.4s ease-out infinite}
+#still15 [data-taste=ice] i:before{animation-delay:-1.6s}
+#still15 [data-taste=spoon] i{width:15px;height:15px}
+#still15 [data-taste=spoon] i:before{animation-delay:-2.5s}
+#still15 [data-taste][aria-pressed=true] i{opacity:0}
+#still15 [data-taste] span{display:none}
+#still15.offline [data-taste] span{display:block;margin-top:44px;color:#fff2ce}
+#still15.offline #scoop14{visibility:hidden}
+#still15 .light15{position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen}
+#still15[data-flavour=coffee] .light15{background:radial-gradient(ellipse 21% 11% at 26% 34%,#ffedaca1,#ffb64055 45%,transparent)}
+#still15[data-flavour=ice] .light15{background:radial-gradient(ellipse 21% 18% at 75% 40%,#fff9db8a,#ff87b361 41%,transparent)}
+#still15[data-flavour=spoon] .light15{background:radial-gradient(ellipse 28% 8% at 69% 87%,#ffec9ab8,transparent)}
+#still15 .mote15{position:absolute;height:4px;width:4px;background:#fff2bc;box-shadow:0 0 5px #ffb547;border-radius:50%;pointer-events:none;z-index:1}
+#still15[data-flavour=ice] .mote15{width:7px;height:5px;border-radius:100% 8% 100% 31%;background:linear-gradient(120deg,#fff2d6,#ef7c95);box-shadow:0 0 4px #ff8693}
+#still15[data-flavour=coffee] .mote15{width:6px;height:17px;filter:blur(3px);background:#fff1cf7d;box-shadow:none}
+@keyframes tinkle15{0%{opacity:0;transform:scale(.9)}24%{opacity:.84}72%,100%{opacity:0;transform:scale(1.78)}}
+@media(max-width:360px){#supper14 #order15{min-height:144px}#supper14 #taste14{letter-spacing:0}}
+@media(max-height:550px) and (min-width:500px){#supper14[open]{grid-template-columns:50% 50%}#supper14 #taste14{font-size:13px}#supper14 #order15{min-height:143px}}
+@media(prefers-reduced-motion:reduce){#still15 [data-taste] i:before{animation:none}}
 </style>
 <body>
 <div id="field"><div id="screen">
@@ -528,7 +560,7 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
 <img id="wicks1" alt="" draggable="false" style="left:42.817680%;top:25.276243%;width:3.821363%;height:11.187845%" src="media/wicks1-f019f168af.webp">
 <img id="wicks2" alt="" draggable="false" style="left:52.117864%;top:27.348066%;width:2.762431%;height:9.806630%" src="media/wicks2-f979241f80.webp"></div>
 <video id="v" playsinline webkit-playsinline muted loop disablepictureinpicture preload="none" data-source="media/video-46edbb5c57.mp4"></video><canvas id="wool12" aria-hidden="true" width="1530" height="956"></canvas><canvas id="latte14" aria-hidden="true" width="560" height="230"></canvas></div><canvas id="atmos"></canvas><div id="shade"></div><div id="hot"></div></div>
-<header><a class="mark" href="./home/?v=14.1" aria-label="返回 Bread Café 主页"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>冬夜客厅</b><small>BREAD CAFÉ · 180°</small></div></a>
+<header><a class="mark" href="./home/?v=15" aria-label="返回 Bread Café 主页"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>冬夜客厅</b><small>BREAD CAFÉ · 180°</small></div></a>
 <nav><button id="auto" class="glass" aria-label="自动环看"></button><button id="lit" class="glass" aria-label="隐藏星光提示"></button><button id="audio" class="glass" aria-label="开启声音"></button></nav></header>
 <div id="hint">轻点圣诞树　·　左右拖动环看</div>
 <div id="nav"><button id="left" aria-label="向左看"></button><div id="rail" tabindex="0" role="slider" aria-label="转动视角" aria-valuemin="-90" aria-valuemax="90"><span id="place">壁炉旁</span><div id="ruler"><div id="needle"></div></div></div><button id="right" aria-label="向右看"></button></div>
@@ -557,7 +589,7 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
      <i></i>
     </button>
     <div class="action13">
-     <p id="tagline13">铃铛旁的小月亮，是留给小面包的记号。</p>
+     <p id="tagline13">铃铛旁的小月亮，是留给主包的记号。</p>
      <button class="cream8" id="unpack13">拆开礼盒</button>
     </div>
    </div>
@@ -578,7 +610,7 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
    </div>
    <div id="visitor13" hidden>
     <article class="stock13">
-     <p>小面包，平安夜快乐！</p>
+     <p>主包，平安夜快乐！</p>
      <p>牛奶很好喝，饼干也很好吃。</p>
      <p>对了，有人拜托我，把明年的好运也一起送给你。</p>
      <p class="sign13">—— 圣诞老人</p>
@@ -603,7 +635,7 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
    <small>CHRISTMAS EVE　·　2026</small>
    <h2 id="photoTitle12">平安夜留影</h2>
    <p>长按照片，也可以保存到手机</p>
-   <a hidden id="save12" class="cream8" download="小面包的平安夜-20261224.jpg">保存纪念照</a>
+   <a hidden id="save12" class="cream8" download="主包的平安夜-20261224.jpg">保存纪念照</a>
    <button type="button" id="disc12">播放《写给月亮的晚安曲》</button>
    <button type="button" id="again12" hidden>重看第 25 颗星</button>
   </div>
@@ -617,12 +649,12 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
     <div class="evePocket"><i class="side1"></i><i class="side2"></i><i class="seam"></i><i class="bottom6"></i><i class="glaze"></i></div>
     <div class="eveFlap"><i></i></div>
     <canvas id="eveWax" width="300" height="300"></canvas>
-    <span>小面包　亲启</span>
+    <span>主包　亲启</span>
    </div>
   </div>
   <div class="eveCopy">
    <small>BREAD CAFÉ　·　12 / 24</small>
-   <h2 id="eveTitle" tabindex="-1" autofocus aria-live="polite">小面包，平安夜见</h2>
+   <h2 id="eveTitle" tabindex="-1" autofocus aria-live="polite">主包，平安夜见</h2>
    <p id="eveLine">月光已经把信送到了。<br>等平安夜的钟声一响，就能拆开啦。</p>
    <div id="eveClock" role="timer" aria-label="距离拆信还有" aria-live="off">
     <span><b>--</b>天</span><span><b>--</b>时</span><span><b>--</b>分</span><span><b>--</b>秒</span>
@@ -648,7 +680,7 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
   <div class="headnote"><small>BREAD CAFÉ　/　冬日来信</small>
    <button id="size" aria-pressed="false" aria-controls="secret"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6M7 10h6"/><path id="plus" d="M10 7v6"/></svg><span>放大阅读</span></button>
   </div>
-  <template id="sealed11"><strong id="salute">小面包，展信好。</strong>
+  <template id="sealed11"><strong id="salute">主包，展信好。</strong>
   <div id="secret">
    <p>其实，小太阳还有一个没有告诉月亮的秘密。</p>
    <p>它每天都在努力让自己变得更厉害一点。</p>
@@ -658,7 +690,7 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
    <p>当然，它也有一点点自己的小心愿。</p>
    <p>希望有一天，当它回头看看自己走过的路时，会发现自己已经比昨天更好了一点，也离那轮喜欢的月亮更近了一点。</p>
    <p>哪怕每天只有一点点。</p>
-   <p class="christmas10">圣诞快乐呀，小面包。</p>
+   <p class="christmas10">圣诞快乐呀，主包。</p>
    <p>希望这个冬天，你也会收获满满的幸福。</p>
   </div>
   <figure><img alt="窝在毛毯里的美乐蒂和库洛米" src="media/pair-6fd18e595d.webp"></figure>
@@ -666,12 +698,20 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
  </article>
 </dialog>
 <dialog id="supper14" aria-labelledby="flavour14" aria-describedby="taste14">
- <img id="scoop14" alt="红杯里有一弯奶泡月亮，旁边是一小盏玫瑰莓果冰淇淋" width="1448" height="1086" data-src="media/dessert-fc4276f13c.webp">
+ <div id="still15">
+  <img id="scoop14" alt="红杯里有一弯奶泡月亮，旁边是一小盏玫瑰莓果冰淇淋" width="1448" height="1086" data-src="media/dessert-fc4276f13c.webp">
+  <button type="button" data-taste="coffee" aria-label="喝一口黑芝麻羊奶拿铁" aria-pressed="false"><i></i><span>拿铁</span></button>
+  <button type="button" data-taste="ice" aria-label="尝一勺玫瑰莓果 Gelato" aria-pressed="false"><i></i><span>冰淇淋</span></button>
+  <button type="button" data-taste="spoon" aria-label="看看小金匙下面" aria-pressed="false"><i></i><span>金匙</span></button>
+  <div class="light15" aria-hidden="true"></div>
+ </div>
  <section>
-  <small>给小面包的冬夜甜点</small>
-  <h2 id="flavour14">玫瑰莓果 Gelato</h2>
-  <p id="taste14">第一口是树莓的酸，<br>等冰淇淋化开了，才尝得到玫瑰。</p>
-  <button class="cream8" id="back14" autofocus>回到沙发</button>
+  <div id="order15" aria-live="polite" aria-atomic="true">
+   <small id="stamp15">给主包的冬夜甜点</small>
+   <h2 id="flavour14" tabindex="-1" autofocus>想先尝哪一口？</h2>
+   <p id="taste14">轻点杯里的月亮，或是那一球<br>玫瑰莓果 Gelato。</p>
+  </div>
+  <button class="cream8" id="back14">回到沙发</button>
  </section>
 </dialog>
 <dialog id="memory" aria-labelledby="memoryTitle">
@@ -680,11 +720,11 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
    <button id="ball26" aria-label="再下一场雪">
      <img id="tokyo26" src="media/tokyo-d52d1fb260.webp" alt="2026 年生日倒计时的东京塔水晶球">
      <canvas id="flakes26" width="640" height="800"></canvas>
-     <img id="art26" src="media/picture-749bbd5e5a.webp" alt="小面包在面包店吹生日蜡烛">
+     <img id="art26" src="media/picture-749bbd5e5a.webp" alt="主包在面包店吹生日蜡烛">
    </button>
    <div class="words26">
     <h2 id="memoryTitle" tabindex="-1" autofocus>东京塔下的那场雪</h2>
-    <p>这是小面包 2026 年生日的回忆。<br>倒计时归零时，雪还在轻轻地下。</p>
+    <p>这是主包 2026 年生日的回忆。<br>倒计时归零时，雪还在轻轻地下。</p>
     <button id="peek26" type="button" disabled>雪花里藏着一张画</button>
     <button id="toGift" class="cream8" type="button">去树下拆礼物 <span aria-hidden="true">›</span></button>
    </div>
@@ -695,7 +735,7 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
  <div class="wrap9">
   <div class="verse9" aria-live="polite">
     <small>BREAD CAFÉ　·　NOËL</small>
-    <h2 id="parcelTitle" tabindex="-1" autofocus>给小面包的圣诞礼物</h2>
+    <h2 id="parcelTitle" tabindex="-1" autofocus>给主包的圣诞礼物</h2>
     <p id="ribbonHint">拉一拉金色缎带，或轻点蝴蝶结。</p>
   </div>
   <canvas id="parcelStage" aria-hidden="true"></canvas>
@@ -754,9 +794,67 @@ scoop14.addEventListener('load',()=>{
  if(typeof mode13==='string'&&mode13==='book'&&page13===1&&noel13.open)showTicket13(1)
  if(source12){source12='';if(album12.open)preparePrint12()}
 })
-scoop14.addEventListener('error',()=>scoop14.hidden=true)
+scoop14.addEventListener('error',()=>{scoop14.hidden=true;$('still15').classList.add('offline')})
+scoop14.addEventListener('load',()=>$('still15').classList.remove('offline'))
 scoop14.src=scoop14.dataset.src
+let first15=''
+const lastTaste15=()=>{try{return localStorage.getItem(memoKey+'_firstTaste')||''}catch{return ''}}
+const plate15=$('still15'),table15=[...plate15.querySelectorAll('[data-taste]')]
+function card15(eyebrow,title,line){
+ $('stamp15').textContent=eyebrow
+ $('flavour14').textContent=title
+ $('taste14').textContent=line
+ if(!reduceMotion)$('order15').animate?.([{opacity:.42,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:365,easing:'ease-out'})
+}
+function setTable15(){
+ first15=''
+ for(const b of table15)b.setAttribute('aria-pressed','false')
+ delete plate15.dataset.flavour
+ const before=lastTaste15()
+ card15('给主包的冬夜甜点',before==='ice'?'今晚也先尝一勺冰？':before==='coffee'?'今晚也先喝口热的？':'想先尝哪一口？','轻点杯里的月亮，或是那一球\n玫瑰莓果 Gelato。')
+}
+function sparkle15(kind){
+ const ice=kind==='ice',hot=kind==='coffee'
+ plate15.dataset.flavour=kind
+ plate15.querySelectorAll('.mote15').forEach(m=>m.remove())
+ if(reduceMotion||!plate15.animate)return
+ plate15.querySelector('.light15').animate([{opacity:0},{opacity:1,offset:.25},{opacity:0}],{duration:1280,easing:'ease-out'})
+ for(let i=0;i<(hot?9:13);i++){
+   const m=document.createElement('i')
+   m.className='mote15';m.setAttribute('aria-hidden','true')
+   m.style.left=((ice?74:hot?25:67)+(Math.random()-.5)*(ice?27:hot?20:40))+'%'
+   m.style.top=((ice?38:hot?31:86)+(Math.random()-.5)*9)+'%'
+   plate15.appendChild(m)
+   const drift=(Math.random()-.5)*55
+   m.animate([{transform:'translate(0,0) scale(.2)',opacity:0},
+     {transform:'translate('+(-drift*.24)+'px,-12px) rotate(30deg)',opacity:.98,offset:.24},
+     {transform:'translate('+drift+'px,'+(hot?-61:ice?-49:-26)+'px) rotate('+(ice?220:15)+'deg) scale(.3)',opacity:0}],
+     {duration:880+Math.random()*620,delay:i*41,easing:'ease-out',fill:'both'}).onfinish=()=>m.remove()
+ }
+}
+function taste15(kind){
+ if(!first15&&kind!=='spoon'){
+   first15=kind
+   try{localStorage.setItem(memoKey+'_firstTaste',kind)}catch{}
+ }
+ for(const b of table15)b.setAttribute('aria-pressed',String(b.dataset.taste===kind))
+ sparkle15(kind)
+ if(kind==='coffee'){
+   tone(392,.65);tone(587.33,.58,.16)
+   card15('杯里的一弯月亮','黑芝麻羊奶拿铁','黑芝麻炒香，磨得细细的。\n羊奶本来就有点甜，没再加糖。')
+ }else if(kind==='ice'){
+   chime([783.99,987.77,1174.66],.19)
+   card15('壁炉旁的一小勺','玫瑰莓果 Gelato','先是树莓，酸酸甜甜的。\n等冰淇淋化开，才尝得到玫瑰。')
+ }else{
+   tone(1318.51,.54);tone(1975.53,.32,.085);rustle(.13,1.22,.31,.26)
+   const order=first15||lastTaste15()
+   card15('金匙下面的小纸条','主包的那份',order==='ice'?'咖啡等她吃到一半再做。\n端上来的时候，正好捂手。':order==='coffee'?'等她喝两口热的再挖冰淇淋。\n树莓记得多放两颗。':'树莓挑酸甜的，多放两颗。\n冰淇淋等她坐下再挖。')
+ }
+}
+for(const b of table15)b.onclick=()=>taste15(b.dataset.taste)
+
 function serve14(){
+ setTable15()
  interrupt()
  if(!v.paused)v.pause()
  if(scoop14.hidden){scoop14.hidden=false;scoop14.src=scoop14.dataset.src}
@@ -772,18 +870,22 @@ supper14.onclick=e=>{
 }
 supper14.onclose=()=>{startVideo();dirty=true}
 function serveBread14(plate){
- if(plate)move(1745,523,1.35)
+ if(plate)move(1754,549,1.61)
  else move(2008,385,1.25)
  chime([523.25,783.99]);effect(plate?'roll':'bread',3.6)
- say('月光面包','掰开来，黑芝麻还是热的。旁边那杯，装了一点月光。',plate,10500,'去看看那杯月光　›',()=>act('cup'))
+ say('月光面包','刚出炉的这一只，掰开才知道里面藏了什么。',plate,11000,'掰开看看　›',()=>{
+   interrupt();move(1750,584,1.85,.92);effect('roll',3.7)
+   rustle(.24,1.02,.26);rustle(.15,1.26,.19,.21)
+   say('黑芝麻餐包','芝麻馅还热着，边上那一小块烤得最香。旁边还有一杯月光。',true,11800,'看看杯子里　›',()=>act('cup'))
+ })
 }
 function serveCoffee14(){
  move(1834,551,Math.max(zoom,W>H?1.62:1.92),.96)
  effect('cup',5);tone(783.99,.57);tone(1174.66,.78,.23)
- say('黑芝麻羊奶拿铁','这杯没加糖。小面包，趁月亮还没化，先喝一口吧。',true,12000,'还有一份甜点　›',serve14)
+ say('黑芝麻羊奶拿铁','主包，趁杯里的月亮还没化，来尝一口吧。',true,15000,'拿铁和冰淇淋　›',serve14)
 }
 const coffeeTour14=new URLSearchParams(location.search).get('story')==='latte'
-if(coffeeTour14)$('hint').textContent='轻点桌上的红杯子'
+if(coffeeTour14)$('hint').textContent='轻点餐包或红杯子'
 const presentTour=new URLSearchParams(location.search).get('story')==='christmas'
 if(presentTour)$('hint').textContent='轻点树下的红色礼盒'
 const previewMail=new URLSearchParams(location.search).get('story')==='moon'
@@ -847,7 +949,7 @@ const spots=[
  ['moon',1400,134,55,48,'窗外的月亮',1428,146],['visit',1353,242,126,78,'窗外有谁',1303,253],
  ['cane',1322,385,76,63,'糖杖小熊',1360,399],['post',1699,367,49,38,'拆开信封',1694,354],
  ['snow',1779,327,46,59,'2026 生日水晶球',1813,346],['melody',1685,523,53,58,'美乐蒂',1652,508],
- ['kuromi',1766,518,49,61,'库洛米',1814,494],['cup',1846,617,67,54,'黑芝麻羊奶拿铁',1894,612],
+ ['kuromi',1766,518,49,61,'库洛米',1814,494],['roll',1764,647,54,31,'掰开月光面包',1757,636],['cup',1846,617,67,54,'黑芝麻羊奶拿铁',1894,612],
  ['extra13',879,559,52,33,'平安夜礼盒',897,550],['memo13',1397,414,29,19,'窗台上的纸条',1397,390],
  ['bread',2052,357,121,66,'刚出炉的面包',2021,370]]
 const pins={}
@@ -1593,7 +1695,7 @@ function clock11(){
    if(eve11.open){
      eve11.classList.remove('retry')
      eve11.classList.add('ready')
-     $('eveTitle').textContent='小面包，平安夜快乐'
+     $('eveTitle').textContent='主包，平安夜快乐'
      $('eveLine').textContent='钟声响啦，信可以拆开了。'
      $('eveAction').textContent='拆开信封'
      moonBell()
@@ -2096,7 +2198,7 @@ function offerParcel(){
  hand9=null;drag9=0;play9=0;dragMoved9=false;firstCue9=glowCue9=launched9=false
  state9='idle';intro9=tick();hush(true)
  parcel.classList.remove('untying','unboxed','away')
- $('parcelTitle').textContent='给小面包的圣诞礼物'
+ $('parcelTitle').textContent='给主包的圣诞礼物'
  $('ribbonHint').textContent='拉一拉金色缎带，或轻点蝴蝶结。'
  unwrap9.textContent='拆开礼物';bow9.setAttribute('aria-label','拉开缎带')
  giftControls9(false);$('putBack').disabled=false
@@ -2113,8 +2215,8 @@ function untie9(){
 }
 function showCharm9(){
  state9='open';play9=55
- $('parcelTitle').textContent='小面包，圣诞快乐'
- $('ribbonHint').textContent='今年，树上也要挂一片小面包。'
+ $('parcelTitle').textContent='主包，圣诞快乐'
+ $('ribbonHint').textContent='今年，给主包挂一枚面包挂件。'
  unwrap9.textContent='挂到圣诞树上'
  bow9.setAttribute('aria-label','把小吐司挂到圣诞树上')
  parcel.classList.remove('untying');parcel.classList.add('unboxed')
@@ -2410,7 +2512,7 @@ function printTicket13(i){
    text('✦',0,32,236,136,400,'#fff3ae','center')
  }
  b.restore()
- text('给小面包',598,271,510,42,500,'#8a5b36')
+ text('给主包',598,271,510,42,500,'#8a5b36')
  text(title,590,384,741,88,700,ink)
  rule(592,433,1314,433,'#ba8b51',2);diamond(1311,433,12,'#a77c4c')
  text(one,596,527,745,49,500,'#533020')
@@ -2431,7 +2533,7 @@ function showTicket13(n,turn=0){
  const img=$('coupon13'),save=$('save13'),[name,a,b]=gifts13[page13]
  img.alt=name+'。'+a+b+(page13===3?' 永不过期。':'')
  img.src=save.href=printTicket13(page13)
- save.download='小面包的圣诞礼物-'+name+'.png'
+ save.download='主包的圣诞礼物-'+name+'.png'
  ;[...$('dots13').children].forEach((el,j)=>el.setAttribute('aria-pressed',String(j===page13)))
  $('cap13').textContent='CHRISTMAS GIFT　·　0'+(page13+1)+' / 04'
  if(turn&&!reduceMotion){
@@ -2533,7 +2635,7 @@ function switch13(mode){
  mode13=mode
  noel13.classList.toggle('read13',mode==='memo')
  $('parcel13').hidden=mode!=='parcel';$('book13').hidden=mode!=='book';$('visitor13').hidden=mode!=='memo'
- $('heading13').textContent=mode==='memo'?'窗台上的纸条':mode==='parcel'?'树下多了一份礼物':'小面包的圣诞券'
+ $('heading13').textContent=mode==='memo'?'窗台上的纸条':mode==='parcel'?'树下多了一份礼物':'主包的圣诞券'
  $('cap13').textContent=mode==='memo'?'NORTH POLE　·　12 / 24':'BREAD CAFÉ　·　12 / 24'
  if(mode==='book')showTicket13(page13)
  if(mode==='memo')$('fromWindow13').textContent=secret&UNBOX13?'去看看圣诞券':'去树下拆礼物'
@@ -2551,7 +2653,7 @@ function enter13(which){
 function unwrap13(){
  if(!noel13.open||mode13!=='parcel'||unfold13)return
  noel13.classList.add('opening13')
- $('tagline13').textContent='小面包，四张圣诞券都在这里啦。'
+ $('tagline13').textContent='主包，四张圣诞券都在这里啦。'
  $('unpack13').textContent='取出四张券'
  rustle(.29,.82,.87);chime([659.25,783.99,987.77,1318.51],.235)
  unfold13=setTimeout(book13,reduceMotion?10:2060)
@@ -2586,11 +2688,11 @@ function act(id){
  if(respond12(id))return
  if(passage?.narrating&&(id==='moon'||id==='verse')){nextVerse10();return}
  const replaySeal=passage?.step==='beam'
- interrupt();if(id==='roll'){serveBread14(true);return}
+ interrupt();if(id==='roll'){pins.roll.classList.add('visited');serveBread14(true);return}
  if(id!=='post'||ready11)pins[id]?.classList.add('visited')
  const focus=(x,y,z=1.32)=>move(x,y,Math.max(zoom,Math.min(z,Math.max(1,W/H*1.2+.98))),.84)
  switch(id){
- case "door":focus(185,317,1.13);effect('door',3);chime([523,659,784,1047]);say('门铃','欢迎光临，小面包。围巾挂好，去壁炉边暖暖手吧。',false,6300,'去壁炉旁  ›',()=>act('fire'));break
+ case "door":focus(185,317,1.13);effect('door',3);chime([523,659,784,1047]);say('门铃','欢迎光临，主包。围巾挂好，去壁炉边暖暖手吧。',false,6300,'去壁炉旁  ›',()=>act('fire'));break
  case 'music':focus(510,343);discMenu12(music?playing12:ready11);break
  case 'big':case 'little':focus(502,447,1.65);effect(id,3.6);chime(id==='big'?[392,523,659]:[784,659,1047])
  say(id==='big'?'熊哥的星星':'熊妹的小秘密',id==='big'?'把帽尖的小星星借你一晚，挂到树上看看？':'窗边那只拿糖杖的，好像知道谁在敲窗。',true,6900,id==='big'?'点亮圣诞树  ›':'去窗台  ›',()=>act(id==='big'?'tree':'cane'));break
