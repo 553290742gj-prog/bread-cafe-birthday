@@ -550,6 +550,24 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
 @media(max-width:360px){#supper14 #order15{min-height:144px}#supper14 #taste14{letter-spacing:0}}
 @media(max-height:550px) and (min-width:500px){#supper14[open]{grid-template-columns:50% 50%}#supper14 #taste14{font-size:13px}#supper14 #order15{min-height:143px}}
 @media(prefers-reduced-motion:reduce){#still15 [data-taste] i:before{animation:none}}
+
+/* The same clock sits below the sealed letter or the wrapped present. */
+.eveGift16{display:none;position:relative;width:100%;aspect-ratio:640/500;pointer-events:none}
+#eve11[data-kind=gift] .evePaper{display:none}
+#eve11[data-kind=gift] .eveGift16{display:block}
+#eve11[data-kind=gift] .eveArt{width:min(73vw,36dvh,339px)}
+.eveGift16:before{content:"";position:absolute;bottom:0;left:9%;width:82%;height:11%;border-radius:50%;background:radial-gradient(ellipse,#12030acc,transparent 70%);filter:blur(5px)}
+#wrapped9{position:absolute;display:block;width:100%;height:auto;left:0;top:-40.5%;-webkit-user-drag:none}
+#eve11[data-kind=gift] .eveWrap{gap:clamp(14px,3.6dvh,36px);background:radial-gradient(ellipse at 50% 26%,#96471336,#55182088 40%,#210e15db 77%,#100c18f7)}
+#eve11[data-kind=gift] .eveArt:before{inset:-26%;background:radial-gradient(ellipse,#ffb94655 0,transparent 66%)}
+#eve11[data-kind=gift].ready .eveArt:before{background:radial-gradient(ellipse,#ffd994a8 0,transparent 69%)}
+#eve11[data-kind=gift].ready #wrapped9{animation:bell16 .96s ease-in-out}
+#eve11[data-kind=gift] #eveDate{margin-top:12px}
+#eve11[data-kind=gift] #eveLine{text-wrap:balance}
+@keyframes bell16{0%,100%{transform:none}28%{transform:translateY(-3%) rotate(-3deg)}55%{transform:translateY(-1.3%) rotate(2deg)}78%{transform:rotate(-1deg)}}
+@media(max-height:660px){#eve11[data-kind=gift] .eveArt{width:min(62vw,30dvh)}#eve11[data-kind=gift] .eveWrap{gap:14px}}
+@media(min-aspect-ratio:6/5){#eve11[data-kind=gift] .eveArt{width:100%}#eve11[data-kind=gift] .eveWrap{gap:3vw;background:radial-gradient(ellipse at 29% 47%,#923c144c,#34121ad6 64%,#100a17f2)}}
+@media(prefers-reduced-motion:reduce){#eve11[data-kind=gift].ready #wrapped9{animation:none}}
 </style>
 <body>
 <div id="field"><div id="screen">
@@ -560,7 +578,7 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
 <img id="wicks1" alt="" draggable="false" style="left:42.817680%;top:25.276243%;width:3.821363%;height:11.187845%" src="../media/wicks1-f019f168af.webp">
 <img id="wicks2" alt="" draggable="false" style="left:52.117864%;top:27.348066%;width:2.762431%;height:9.806630%" src="../media/wicks2-f979241f80.webp"></div>
 <video id="v" playsinline webkit-playsinline muted loop disablepictureinpicture preload="none" data-source="../media/video-46edbb5c57.mp4"></video><canvas id="wool12" aria-hidden="true" width="1530" height="956"></canvas><canvas id="latte14" aria-hidden="true" width="560" height="230"></canvas></div><canvas id="atmos"></canvas><div id="shade"></div><div id="hot"></div></div>
-<header><a class="mark" href="./home/?v=15" aria-label="返回 Bread Café 主页"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>冬夜客厅</b><small class="test12">平安夜预演 · 12/24</small></div></a>
+<header><a class="mark" href="./home/?v=16" aria-label="返回 Bread Café 主页"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>冬夜客厅</b><small class="test12">平安夜预演 · 12/24</small></div></a>
 <nav><button id="auto" class="glass" aria-label="自动环看"></button><button id="lit" class="glass" aria-label="隐藏星光提示"></button><button id="audio" class="glass" aria-label="开启声音"></button></nav></header>
 <div id="hint">轻点圣诞树　·　左右拖动环看</div>
 <div id="nav"><button id="left" aria-label="向左看"></button><div id="rail" tabindex="0" role="slider" aria-label="转动视角" aria-valuemin="-90" aria-valuemax="90"><span id="place">壁炉旁</span><div id="ruler"><div id="needle"></div></div></div><button id="right" aria-label="向右看"></button></div>
@@ -645,6 +663,7 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
 <dialog id="eve11" aria-labelledby="eveTitle" aria-describedby="eveDate">
  <div class="eveWrap">
   <div class="eveArt" aria-hidden="true">
+   <div class="eveGift16"><img alt="" id="wrapped9" src="../media/wrapped-6ca5cad378.webp" width="640" height="768"></div>
    <div class="evePaper">
     <div class="evePocket"><i class="side1"></i><i class="side2"></i><i class="seam"></i><i class="bottom6"></i><i class="glaze"></i></div>
     <div class="eveFlap"><i></i></div>
@@ -726,7 +745,7 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
     <h2 id="memoryTitle" tabindex="-1" autofocus>东京塔下的那场雪</h2>
     <p>这是主包 2026 年生日的回忆。<br>倒计时归零时，雪还在轻轻地下。</p>
     <button id="peek26" type="button" disabled>雪花里藏着一张画</button>
-    <button id="toGift" class="cream8" type="button">去树下拆礼物 <span aria-hidden="true">›</span></button>
+    <button id="toGift" class="cream8" type="button">去树下看看 <span aria-hidden="true">›</span></button>
    </div>
    <button id="return26" class="close8" aria-label="放回书桌">×</button>
  </article>
@@ -739,15 +758,14 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
     <p id="ribbonHint">拉一拉金色缎带，或轻点蝴蝶结。</p>
   </div>
   <canvas id="parcelStage" aria-hidden="true"></canvas>
-  <button id="ribbon" aria-label="拉开缎带" type="button"></button>
-  <div class="take9"><button class="cream8" id="unwrap" type="button">拆开礼物</button></div>
+  <button id="ribbon" disabled aria-label="拉开缎带" type="button"></button>
+  <div class="take9"><button class="cream8" id="unwrap" type="button" disabled>拆开礼物</button></div>
   <button class="close8" id="putBack" aria-label="回到客厅" type="button">×</button>
  </div>
 </dialog>
 <div hidden>
- <img alt="" id="wrapped9" fetchpriority="high" src="../media/wrapped-6ca5cad378.webp">
- <img alt="" id="inside9" src="../media/inside-01b734064d.webp">
- <img alt="" id="toast9" src="../media/charm-7741587d3a.webp">
+ <img alt="" id="inside9" data-src="../media/inside-01b734064d.webp">
+ <img alt="" id="toast9" data-src="../media/charm-7741587d3a.webp">
 </div>
 <audio id="hearth" loop preload="none" src="../media/audio-fb9519e02d.wav"></audio>
 <div id="start"><svg viewBox="0 0 40 40"><path d="M20 1 Q21 19 39 20Q21 21 20 39Q19 21 1 20Q19 19 20 1Z" fill="currentColor"/></svg><div id="loading">正在点亮客厅</div></div>
@@ -887,7 +905,7 @@ function serveCoffee14(){
 const coffeeTour14=new URLSearchParams(location.search).get('story')==='latte'
 if(coffeeTour14)$('hint').textContent='轻点餐包或红杯子'
 const presentTour=new URLSearchParams(location.search).get('story')==='christmas'
-if(presentTour)$('hint').textContent='轻点树下的红色礼盒'
+if(presentTour)$('hint').textContent='轻点红色礼盒，看看还有多久'
 const previewMail=new URLSearchParams(location.search).get('story')==='moon'
 const birthdayTour=new URLSearchParams(location.search).get('story')==='birthday'
 if(birthdayTour)$('hint').textContent='轻点书桌上的水晶球'
@@ -963,7 +981,7 @@ function arrange(){
  const dots=[]
  for(const [id,x,y,rx,ry,name,px,py] of spots){
    const aimed=document.body.dataset.aim===id
-   let [a,b]=aimed?proj(...(id==='moon'?moonAt:sealAt)):id==='tree'&&(secret&32)?proj(880,313):proj(px,py)
+   let [a,b]=aimed?proj(...(id==='moon'?moonAt:sealAt)):id==='tree'&&ready11&&(secret&32)?proj(880,313):proj(px,py)
    if(id==='music'&&ready11)[a,b]=proj(561,350)
    if(ready11&&secret&DELIVER13&&id==='cane'){
      const [noteX]=proj(1397,390)
@@ -1681,6 +1699,31 @@ function labelMail11(){
  pins.post.querySelector('span').textContent=label
  if(document.body.dataset.aim==='post')cue.textContent=ready11?'轻点火漆，拆开信封':'轻点火漆，查看来信'
 }
+// Share the trusted clock without carrying an open intent across dialogs.
+function labelGifts16(){
+ const label=ready11?'拆开红色礼盒':'查看圣诞礼物倒计时'
+ pins.gift.setAttribute('aria-label',label)
+ pins.gift.querySelector('span').textContent=label
+ $('toGift').firstChild.nodeValue=ready11?'去树下拆礼物 ':'去树下看看 '
+}
+function gateCopy16(){
+ const gift=eve11.dataset.kind==='gift'
+ $('eveClock').setAttribute('aria-label',gift?'距离拆礼物还有':'距离拆信还有')
+ $('eveClose').setAttribute('aria-label',gift?'放回礼物，回到客厅':'关上信封，回到客厅')
+ $('eveTitle').textContent=ready11?'主包，平安夜快乐':gift?'给主包的圣诞礼物':'主包，平安夜见'
+ if(ready11){
+   $('eveLine').textContent=gift?'钟声响啦，树下的礼物都可以拆了。':'钟声响啦，信可以拆开了。'
+   $('eveAction').textContent=gift?'去拆礼物':'拆开信封'
+ }else if(eve11.classList.contains('retry')){
+   $('eveLine').textContent='还没核对到北京时间，请联网后再试。'
+   $('eveAction').textContent='重新校时'
+ }else{
+   $('eveLine').innerHTML=anchor11===null?'正在核对北京时间…':gift?
+     '这只蝴蝶结，留给主包亲手解开。<br>等平安夜的钟声响起，就可以拆啦。':
+     '月光已经把信送到了。<br>等平安夜的钟声一响，就能拆开啦。'
+   $('eveAction').textContent='回到客厅'
+ }
+}
 function clock11(){
  clearTimeout(alarm11)
  if(ready11)return
@@ -1691,13 +1734,12 @@ function clock11(){
    body.replaceWith(body.content)
    mailOpen=settledPair=!!(secret&READ_EVE)
    $('inbox').classList.toggle('opened',mailOpen)
-   labelMail11();activate12();enableExtras13();dirty=true
+   labelMail11();labelGifts16();activate12();enableExtras13();dirty=true
+   loadTake()
    if(eve11.open){
      eve11.classList.remove('retry')
      eve11.classList.add('ready')
-     $('eveTitle').textContent='主包，平安夜快乐'
-     $('eveLine').textContent='钟声响啦，信可以拆开了。'
-     $('eveAction').textContent='拆开信封'
+     gateCopy16()
      moonBell()
    }
    return
@@ -1720,15 +1762,18 @@ function calibrate11(){
  anchor11=opening11-performance.now()-1-delay
  clock11()
 }
-function sealedNotice11(atDesk){
+function sealedNotice11(atDesk,kind='letter'){
+ if(document.querySelector('dialog[open]'))return
+ eve11.dataset.kind=kind
  fromDesk11=atDesk
  hide();hush(true)
- $('eveWax').getContext('2d').drawImage(seal,0,0)
+ if(kind==='letter')$('eveWax').getContext('2d')?.drawImage(seal,0,0)
+ gateCopy16()
  eve11.returnValue=''
  eve11.showModal()
  eve11.scrollTop=0
  clock11()
- if(anchor11===null)calibrate11()
+ if(anchor11===null&&!eve11.classList.contains('retry'))calibrate11()
 }
 $('eveAction').onclick=()=>{
  if(eve11.classList.contains('retry')){calibrate11();return}
@@ -1738,7 +1783,8 @@ $('eveClose').onclick=()=>eve11.close()
 eve11.onclose=()=>{
  hush(false);clock11()
  if(ready11&&eve11.returnValue==='unseal'){
-   if(fromDesk11)postSequence()
+   if(eve11.dataset.kind==='gift')offerParcel()
+   else if(fromDesk11)postSequence()
    else readLetter(false)
  }
 }
@@ -2003,6 +2049,9 @@ let giftClock=0, bridgeAt=-1, launched9=false, seat9=-1, takeOff9=null, glowCue9
 let intro9=0,dragMoved9=false
 const img9=im=>im?.complete&&im.naturalWidth>0
 function loadTake(){
+ if(!ready11)return
+ if(!trinket.src)trinket.src=trinket.dataset.src
+ if(!open9.src)open9.src=open9.dataset.src
  if(reduceMotion||reels9.length)return
  reels9=sheets9.map(src=>{const a=new Image();a.decoding='async';a.src=src;a.decode?.().catch(()=>{});return a})
 }
@@ -2168,7 +2217,9 @@ function giftControls9(disabled){
  bow9.disabled=disabled
 }
 function offerParcel(){
- if(parcel.open||sheet.open||globe.open||delivery.open||eve11.open)return
+ if(document.querySelector('dialog[open]'))return
+ if(!ready11){sealedNotice11(false,'gift');return}
+ pins.gift.classList.add('visited')
  loadTake()
  hand9=null;drag9=0;play9=0;dragMoved9=false;firstCue9=glowCue9=launched9=false
  state9='idle';intro9=tick();hush(true)
@@ -2181,7 +2232,7 @@ function offerParcel(){
  renderParcel9(performance.now())
 }
 function untie9(){
- if(state9!=='idle'||!parcel.open)return
+ if(!ready11||state9!=='idle'||!parcel.open)return
  hand9=null;state9='opening';start9=tick();settle9=play9
  giftControls9(true);parcel.classList.add('untying')
  if(!img9(tied9)&&tied9.complete)tied9.src=tied9.getAttribute('src')
@@ -2198,7 +2249,7 @@ function showCharm9(){
  giftControls9(false)
 }
 function hang9(){
- if(state9!=='open'||!parcel.open)return
+ if(!ready11||state9!=='open'||!parcel.open)return
  state9='depart';start9=tick();parcel.classList.add('away')
  $('putBack').disabled=true;giftControls9(true)
  chime([659.25,783.99,987.77,1318.51],.097)
@@ -2209,7 +2260,7 @@ function unseal9(){
 }
 unwrap9.onclick=unseal9
 bow9.onpointerdown=e=>{
- if(state9!=='idle'||hand9)return
+ if(!ready11||!parcel.open||state9!=='idle'||hand9)return
  hand9={id:e.pointerId,x:e.clientX,y:e.clientY}
  bow9.setPointerCapture(e.pointerId)
  drag9=0;dragMoved9=false
@@ -2257,7 +2308,7 @@ function charm9(b,x,y,w,rotation,alpha=1){
 // stay in the room's own projection at any ratio, pan or zoom.
 const firCharm9=[827.8,276.5]
 function perched9(t){
- if(!(secret&32)||bridgeAt>=0||Math.abs(cx-firCharm9[0])>half+51||!img9(trinket))return
+ if(!ready11||!(secret&32)||bridgeAt>=0||Math.abs(cx-firCharm9[0])>half+51||!img9(trinket))return
  const [x,y]=proj(...firCharm9),z=H/vh,age=seat9<0?22:Math.max(0,t-seat9)
  const swing=reduceMotion?0:.032*Math.sin(t*1.33)+.327*Math.exp(-1.38*age)*Math.sin(age*7.5)
  const w=z*39*(1+.079*Math.exp(-4*age))
@@ -2426,6 +2477,7 @@ const gifts13=[
 const stamp13=new Image(),ticketCache13=[]
 let page13=0,swipe13=null
 function printTicket13(i){
+ if(!ready11)return ''
  if(ticketCache13[i])return ticketCache13[i]
  const [title,one,two,ink,edge]=gifts13[i]
  const c=document.createElement('canvas'),W=1440,H=900
@@ -2504,6 +2556,7 @@ function printTicket13(i){
  return data
 }
 function showTicket13(n,turn=0){
+ if(!ready11)return
  page13=(n+4)%4
  const img=$('coupon13'),save=$('save13'),[name,a,b]=gifts13[page13]
  img.alt=name+'。'+a+b+(page13===3?' 永不过期。':'')
@@ -2626,7 +2679,7 @@ function enter13(which){
  switch13(which);noel13.showModal()
 }
 function unwrap13(){
- if(!noel13.open||mode13!=='parcel'||unfold13)return
+ if(!ready11||!noel13.open||mode13!=='parcel'||unfold13)return
  noel13.classList.add('opening13')
  $('tagline13').textContent='主包，四张圣诞券都在这里啦。'
  $('unpack13').textContent='取出四张券'
@@ -2634,7 +2687,7 @@ function unwrap13(){
  unfold13=setTimeout(book13,reduceMotion?10:2060)
 }
 function book13(){
- if(!unfold13)return
+ if(!ready11||!unfold13)return
  clearTimeout(unfold13);unfold13=0
  noel13.classList.remove('opening13')
  remember(UNBOX13);dirty=true
@@ -2664,7 +2717,7 @@ function act(id){
  if(passage?.narrating&&(id==='moon'||id==='verse')){nextVerse10();return}
  const replaySeal=passage?.step==='beam'
  interrupt();if(id==='roll'){pins.roll.classList.add('visited');serveBread14(true);return}
- if(id!=='post'||ready11)pins[id]?.classList.add('visited')
+ if(ready11||(id!=='post'&&id!=='gift'))pins[id]?.classList.add('visited')
  const focus=(x,y,z=1.32)=>move(x,y,Math.max(zoom,Math.min(z,Math.max(1,W/H*1.2+.98))),.84)
  switch(id){
  case "door":focus(185,317,1.13);effect('door',3);chime([523,659,784,1047]);say('门铃','欢迎光临，主包。围巾挂好，去壁炉边暖暖手吧。',false,6300,'去壁炉旁  ›',()=>act('fire'));break
@@ -3929,6 +3982,6 @@ document.addEventListener('visibilitychange',()=>{
    needs=dirty=true
  }
 })
-labelMail11();calibrate11()
+labelMail11();labelGifts16();calibrate11()
 requestAnimationFrame(loop)
 </script></body></html>
