@@ -595,6 +595,7 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
 @media(max-width:375px){header nav{gap:4px}header nav .glass{width:33px;height:33px}header{padding-left:12px;padding-right:12px}.mark small{font-size:7px;letter-spacing:.09em}.mark svg{width:25px}}
 #supper14 #orderButton17{font-size:14px;color:#ffe2a5;letter-spacing:.06em;min-height:40px;margin:0 auto 9px;border-bottom:1px solid #ffdf984d}
 #supper14 #order15{min-height:132px}
+@media (min-width:560px){#atelier17[open]{height:var(--read-height,100dvh);top:var(--read-top,0px);bottom:auto}}
 #atelier17{padding:0;max-height:100%;height:100%;width:100%;max-width:100%;inset:0;position:fixed;margin:auto;background:transparent;box-shadow:none;border:none;color:#fff1d6;overflow:auto;overscroll-behavior:contain;-webkit-backdrop-filter:none;backdrop-filter:none}
 #atelier17[open]{display:flex;padding:max(16px,env(safe-area-inset-top)) 0 max(16px,env(safe-area-inset-bottom))}
 #atelier17::backdrop{background:rgba(11,6,12,.73);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
@@ -670,6 +671,82 @@ body.film17 :is(header,#inbox,#print12,#hint,#nav,#note,#hot){opacity:0!importan
 #roomProps17 .sky17{mask-image:radial-gradient(ellipse closest-side,black 34%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse closest-side,black 34%,transparent 100%)}
 #screen #stock17{left:45.49%;width:3.44%;top:40.18%;transform:rotate(9deg)}
 @media(max-height:700px){#book17 #stillCup17{max-height:18.5dvh}#book17 fieldset{margin:10px 0}#book17 .choices17 button{min-height:39px}.folio17 button{min-height:74px}.folio17 button.focus17{min-height:72px}#book17 .folio17{gap:7px}}
+/* Tablet and split view. Measure using the CSS viewport, never the user agent. */
+@media (min-width:560px) and (min-height:500px){
+  html{-webkit-text-size-adjust:100%}
+  header{padding:calc(max(18px,3.2dvh) + env(safe-area-inset-top)) max(3vw,env(safe-area-inset-right)) 0 max(3vw,env(safe-area-inset-left))}
+  .mark{min-height:48px}
+  .mark b{font-size:21px}
+  .mark small{font-size:10.5px}
+  header nav{gap:12px}
+  .glass,#nav button,#pages13>.glass{width:48px;height:48px}
+  .glass svg,#nav button svg{width:22px;height:22px}
+  #hot button{width:46px;height:46px}
+  #hot button:before,#hot button:after{inset:11px}
+  #nav{gap:12px}
+  #rail{width:clamp(175px,27vw,292px);height:46px;gap:0;font-size:15px}
+  #hint{bottom:calc(max(17px,env(safe-area-inset-bottom)) + 2dvh + 66px);font-size:15px;line-height:1.7}
+  #print12,#inbox{bottom:calc(max(17px,env(safe-area-inset-bottom)) + 1.4vh + 5px)}
+  #sheet{width:min(80vw,555px)}
+  #sheet.large{width:min(88vw,688px)}
+  #sheet .letter,#fold6 .letter{font-size:18px;padding:34px 40px;line-height:1.88}
+  #sheet.large .letter{font-size:24px}
+  #sheet .letter #size,#sheet .letter #done,.letter .readToggle{min-height:44px;font-size:15px;padding-inline:15px}
+  .letter small{font-size:12px}
+  #eveTitle{font-size:clamp(25px,3.5dvh,34px)}
+  #eveLine{font-size:17px}
+  #eveDate{font-size:14px}
+  #eveClock{width:min(90%,366px)}
+  #eveClock span{font-size:14px}
+  #eveClock b{font-size:29px}
+  #supper14{width:min(78vw,486px);max-height:90dvh;overflow:auto}
+  #supper14 #taste14,#supper14 #orderButton17{font-size:16px}
+  #atelier17[open]{height:var(--read-height,100dvh);top:var(--read-top,0px);bottom:auto;padding:24px 0;scroll-padding:30px}
+  #book17{width:min(89vw,516px);padding:32px 30px 26px}
+  #book17 .label17{font-size:12px}
+  #book17 h2{font-size:28px;margin-bottom:21px}
+  #book17 .nav17{width:46px;height:46px;top:16px}
+  #prev17{left:16px}#close17{right:16px}
+  #book17 p,#book17 .slip17 p,#book17 .cream8,#book17 .text17,#book17 .choices17 button,#book17 .row17 button{font-size:16px}
+  #book17 legend,#book17 label,#book17 .dim17,#book17 .daily17{font-size:14px}
+  #book17 .choices17{gap:10px}
+  #book17 .choices17 button,#book17 .cream8,#book17 .row17 button,#book17 .text17{min-height:46px}
+  #book17 .row17 button{padding-inline:16px}
+  #book17 #promise17{font-size:18px;touch-action:pan-y;-webkit-user-select:text;user-select:text}
+  #atelier17[data-page=menu] #book17{width:min(91vw,590px);padding-inline:26px}
+  #book17 .folio17{gap:12px}
+  .folio17 button,.folio17 button.focus17{min-height:clamp(88px,11.8dvh,136px);padding:16px}
+  .folio17 b{font-size:18px}
+  .folio17 small{font-size:13px;line-height:1.35}
+  .folio17 button.focus17:before{background-size:cover}
+  #book17 .slip17{padding:22px 25px}
+}
+@media (min-width:780px) and (min-height:500px) and (min-aspect-ratio:1/1){
+  #atelier17[data-page=menu] #book17{width:min(90vw,870px)}
+  #book17 .folio17{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .folio17 button.focus17{grid-column:1/-1;min-height:clamp(80px,16dvh,160px)}
+  .folio17 button{min-height:clamp(102px,17.5dvh,166px)}
+  #atelier17[data-page=order] #book17{width:min(91vw,894px)}
+  #atelier17[data-page=order] #work17{display:grid;grid-template-columns:42% minmax(0,1fr);gap:12px 26px;align-items:center}
+  #atelier17[data-page=order] #stillCup17{grid-row:1/4;width:100%;height:100%;min-height:0;max-height:320px;object-position:43% 54%}
+  #atelier17[data-page=order] fieldset{grid-column:2;margin:3px 0}
+  #atelier17[data-page=order] #lineOrder17{grid-column:1;margin:0}
+  #atelier17[data-page=order] #printBill17{grid-column:2;margin:0;width:100%}
+}
+@media (min-width:560px) and (min-height:500px) and (max-height:690px){
+  #atelier17[open]{padding:14px 0}
+  #book17{padding-block:20px}
+  #book17 h2{font-size:23px;margin:2px 0 13px}
+  #book17 .row17 button,#book17 .choices17 button{min-height:44px;font-size:14px}
+  .folio17 button,.folio17 button.focus17{min-height:clamp(75px,16.2dvh,107px);padding:10px}
+  .folio17 b{font-size:16px}
+  #book17 .frame17{max-height:47dvh}
+}
+@media (min-width:560px) and (max-width:779px) and (min-height:500px) and (max-height:800px){
+  #book17 .folio17{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .folio17 button.focus17{grid-column:auto}
+  .folio17 button,.folio17 button.focus17{min-height:clamp(78px,16dvh,113px);padding:11px}
+}
 </style>
 <body>
 <div id="field"><div id="screen">
@@ -686,7 +763,7 @@ body.film17 :is(header,#inbox,#print12,#hint,#nav,#note,#hot){opacity:0!importan
  <img id="tray17" src="media/tray17-3ec5f46cc2.webp" alt="" draggable="false" hidden>
  <canvas id="sit17" width="810" height="942" hidden></canvas>
 </div></div><canvas id="atmos"></canvas><div id="shade"></div><div id="hot"></div></div>
-<header><a class="mark" href="../?v=20261214" aria-label="返回 Bread Café 主页"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>冬夜客厅</b><small>BREAD CAFÉ · 180°</small></div></a>
+<header><a class="mark" href="../?v=20261214p" aria-label="返回 Bread Café 主页"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>冬夜客厅</b><small>BREAD CAFÉ · 180°</small></div></a>
 <nav><button id="guide17" class="glass" aria-label="冬夜手册" title="冬夜手册"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5.2Q7 3.4 12 6.2Q17 3.4 21.5 5.2V19Q16.6 17.6 12 20Q7.3 17.6 2.5 19Z M12 6.3V20M16 4.9V12L18 10L19.6 11.6V4.8"/></svg></button><button id="auto" class="glass" aria-label="自动环看"></button><button id="lit" class="glass" aria-label="隐藏星光提示"></button><button id="audio" class="glass" aria-label="开启声音"></button></nav></header>
 <div id="hint">轻点圣诞树　·　左右拖动环看</div>
 <div id="nav"><button id="left" aria-label="向左看"></button><div id="rail" tabindex="0" role="slider" aria-label="转动视角" aria-valuemin="-90" aria-valuemax="90"><span id="place">壁炉旁</span><div id="ruler"><div id="needle"></div></div></div><button id="right" aria-label="向右看"></button></div>
@@ -1029,7 +1106,7 @@ const previewMail=new URLSearchParams(location.search).get('story')==='moon'
 const birthdayTour=new URLSearchParams(location.search).get('story')==='birthday'
 if(birthdayTour)$('hint').textContent='轻点书桌上的水晶球'
 if(previewMail)$('hint').textContent='轻点美乐蒂或库洛米'
-let W,H,dpr,zoom=coffeeTour14?(innerWidth>innerHeight?1.52:1.32):presentTour?(innerWidth>innerHeight?1.11:1):birthdayTour?(innerWidth>innerHeight?1.64:1.36):previewMail?(innerWidth>innerHeight?1.54:1.25):1,cx=coffeeTour14?1795:birthdayTour?1753:previewMail?1717:presentTour||innerWidth<innerHeight?824:1046,cy=coffeeTour14?498:presentTour?397:birthdayTour?390:previewMail?442:362,vw,vh,yaw=0,half,span,speed=0,started=false,needs=true,dirty=true,auto=false,dir=-1,marks=true,last=0,tr=null
+let W,H,dpr,zoom=coffeeTour14?(innerWidth>innerHeight?1.52:1.32):presentTour?(innerWidth>innerHeight&&innerHeight<500?1.11:1):birthdayTour?(innerWidth>innerHeight?1.64:1.36):previewMail?(innerWidth>innerHeight?1.54:1.25):1,cx=coffeeTour14?1795:birthdayTour?1753:previewMail?1717:presentTour||innerWidth<innerHeight?824:1046,cy=coffeeTour14?498:presentTour?397:birthdayTour?390:previewMail?442:362,vw,vh,yaw=0,half,span,speed=0,started=false,needs=true,dirty=true,auto=false,dir=-1,marks=true,last=0,tr=null
 const AW=2172,AH=724
 // Load the moving panorama only after the initial view. ?lite=1 always uses the animated details.
 const liteMode=new URLSearchParams(location.search).get("lite")==="1"
@@ -1060,13 +1137,35 @@ function draw(){
 }
 function proj(x,y){return [W/2+(x-cx)*H/vh,H/2+(y-cy)*H/vh]}
 function unproj(x,y){return [cx+(x-W/2)*vh/H,cy+(y-H/2)*vh/H]}
-addEventListener('resize',resize);resize()
+resize()
 function move(x,y=362,z=1,seconds=.92){
  speed=0;tr={t:tick(),dur:seconds,x,y,z,a:cx,b:cy,c:zoom}
 }
 const tour=[[157,'玄关'],[484,'阅读角'],[810,'圣诞树'],[1086,'壁炉旁'],[1369,'雪夜窗台'],[1714,'沙发与书桌'],[2036,'面包坊']]
+// At the ends of a wide view, the camera cannot center on the first or last prop.
+// Give each stop a distinct, reachable position inside the current panorama.
+function wideRoom(){return W>=560&&H>=500}
+function stopX(i,r=half){
+  if(i===0)return r
+  if(i===6)return AW-r
+  if(i===1)return Math.max(tour[i][0],Math.min(r+148,(r+810)/2))
+  if(i===5)return Math.min(tour[i][0],Math.max(AW-r-148,(AW-r+1369)/2))
+  return tour[i][0]
+}
+function nearestStop(){
+  let best=0
+  for(let i=1;i<tour.length;i++)if(Math.abs(cx-stopX(i))<Math.abs(cx-stopX(best)))best=i
+  return best
+}
 function go(n){
+ const previous=tr?.stop
  interrupt()
+ if(wideRoom()){
+   const next=clamp((previous??nearestStop())+n,0,tour.length-1)
+   move(stopX(next,half*zoom),362,1,.78)
+   tr.stop=next
+   return
+ }
  let aim=n===1?tour.find(a=>a[0]>cx+32):tour.slice().reverse().find(a=>a[0]<cx-32)
  let target=aim?aim[0]:n>0?AW:0; if(zoom>1&&n*(clamp(target,half*zoom,AW-half*zoom)-cx)<15){move(n>0?AW:0,362,zoom)}else move(target)
 }
@@ -1112,10 +1211,10 @@ function arrange(){
    const pin=pins[id]
    if(id==='morning'&&!winter17?.day()){pin.hidden=true;continue}
    if((id==='extra13'&&!ready11)||(id==='memo13'&&(!ready11||!(secret&DELIVER13)))){pin.hidden=true;continue}
-   pin.hidden=(!marks&&!aimed)||a<15||a>W-15||b<14||b>H-17||(!['memo13','extra13'].includes(id)&&dots.some(p=>Math.hypot(a-p[0],b-p[1])<30))
+   pin.hidden=(!marks&&!aimed)||a<(wideRoom()?23:15)||a>W-(wideRoom()?23:15)||b<14||b>H-17||(!['memo13','extra13'].includes(id)&&dots.some(p=>Math.hypot(a-p[0],b-p[1])<(wideRoom()?42:30)))
    if(!pin.hidden){dots.push([a,b]);pin.style.left=a+'px';pin.style.top=b+'px'}
  }
- $('place').textContent=tour.reduce((s,v)=>Math.abs(v[0]-cx)<Math.abs(s[0]-cx)?v:s)[1]
+ $('place').textContent=wideRoom()?tour[nearestStop()][1]:tour.reduce((s,v)=>Math.abs(v[0]-cx)<Math.abs(s[0]-cx)?v:s)[1]
  $('needle').style.left=(yaw+90)/1.8+'%';$('rail').setAttribute('aria-valuenow',Math.round(yaw));$('left').disabled=yaw< -89.94&&zoom===1;$('right').disabled=yaw>89.94&&zoom===1
 }
 function pick(x,y){
@@ -4067,6 +4166,45 @@ function finish(e){
  }else if(tick()-d.last>.11)speed=0
 }
 field.onpointerup=finish;field.onpointercancel=finish
+// Reflow on Split View and rotation, including an in-progress navigation.
+function roomResize(){
+  const pinned=wideRoom()&&zoom===1&&!auto&&!tr&&!speed?nearestStop():-1
+  const anchor=pinned>=0&&Math.abs(cx-stopX(pinned))<3?pinned:-1
+  resize()
+  if(tr?.stop!=null)tr.x=stopX(tr.stop,half*zoom)
+  if(anchor>=0){
+    cx=wideRoom()?stopX(anchor):tour[anchor][0]
+    optics();draw()
+  }
+  if(pointers.size){
+    pointers.clear();down=pinch=null;speed=0;field.classList.remove('drag')
+  }
+  dragRail=false
+}
+addEventListener('resize',roomResize)
+addEventListener('pageshow',roomResize)
+const visibleArea=window.visualViewport
+if(visibleArea){
+  let keyboardFrame=0
+  const fitInput=()=>{
+    cancelAnimationFrame(keyboardFrame)
+    keyboardFrame=requestAnimationFrame(()=>{
+      const box=$('atelier17')
+      const typing=box.open&&box.dataset.page==='wish'&&visibleArea.scale===1&&visibleArea.height<innerHeight-75
+      if(typing){
+        box.style.setProperty('--read-height',visibleArea.height+'px')
+        box.style.setProperty('--read-top',visibleArea.offsetTop+'px')
+        if(document.activeElement===$('promise17'))document.activeElement.scrollIntoView({block:'nearest'})
+      }else{
+        box.style.removeProperty('--read-height')
+        box.style.removeProperty('--read-top')
+      }
+    })
+  }
+  visibleArea.addEventListener('resize',fitInput)
+  visibleArea.addEventListener('scroll',fitInput)
+  $('atelier17').addEventListener('close',fitInput)
+}
 field.addEventListener('wheel',e=>{e.preventDefault();interrupt()
  if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){cx+=e.deltaX*vh/H;optics()}
  else zoomAt(e.clientX,e.clientY,zoom*Math.exp(-e.deltaY*.0016))

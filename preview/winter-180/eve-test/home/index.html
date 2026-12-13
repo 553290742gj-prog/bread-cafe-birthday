@@ -39,6 +39,7 @@
   .h-title{font-size:clamp(35px,5.6vw,46px);line-height:1.2}
   .cover{height:clamp(310px,36dvh,448px);margin-top:12px}
   .h-npc img{width:min(88%,calc(clamp(310px,36dvh,448px) * .91))}
+  .h-npc{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 54px),transparent calc(100% - 2px));mask-image:linear-gradient(180deg,#000 calc(100% - 54px),transparent calc(100% - 2px))}
   .board{margin:-46px 0 0;padding:16px 22px 11px}
   .b-text{font-size:16px;min-height:1.75em}
   .b-date,.bd-k{font-size:12px}
@@ -93,7 +94,6 @@
 @media (min-width:900px) and (min-aspect-ratio:10/11) and (min-height:820px){
   .home{padding-top:calc(11.5dvh + env(safe-area-inset-top))}
 }
-
 </style>
 </head>
 <body>
