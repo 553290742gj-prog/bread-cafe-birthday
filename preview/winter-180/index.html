@@ -431,6 +431,79 @@ body.lunar #inbox,body.lunar #print12{opacity:.73}
 #sheet.sending12 .signature10 span:before{content:"";position:absolute;top:50%;left:50%;width:100px;height:100px;border-radius:50%;background:radial-gradient(closest-side,#fffde7 0%,#ffe872be 12%,#ffc24138 42%,transparent 100%);animation:ignite12 .4s ease-out both}
 @keyframes ignite12{from{transform:translate(-50%,-50%) scale(.04)}to{transform:translate(-50%,-50%) scale(1)}}
 @keyframes lift12{0%,48%{opacity:1}100%{opacity:.06}}
+
+header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
+#hot [data-spot=extra13]:before,#hot [data-spot=memo13]:before{background:#6c1225ce;box-shadow:0 0 15px #ffb756;border-color:#ffdc93}
+#hot [data-spot=extra13] i,#hot [data-spot=memo13] i{background:#ffe3a2}
+#noel13{display:none;position:fixed;inset:0;border:none;margin:0;padding:0;height:100%;width:100%;max-height:100%;max-width:100%;color:#fff6e2;box-shadow:none;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;overscroll-behavior:contain;overflow:auto}
+#noel13[open]{display:block}
+#noel13::backdrop{background:#100711bd;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.scene13{min-height:100%;display:grid;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:max(57px,calc(47px + env(safe-area-inset-top))) 0 max(26px,calc(18px + env(safe-area-inset-bottom)));background:radial-gradient(ellipse at 48% 44%,#a449244f,#4f121e6b 52%,#1c0c16d6);animation:nightIn .42s both}
+#noel13.read13 .scene13{background:radial-gradient(ellipse at 49% 42%,#78654b54,#13363290 52%,#030e14db)}
+.wrap13{text-align:center;width:min(92vw,486px);position:relative;display:grid;gap:clamp(22px,4vh,39px);justify-items:center}
+.title13 small{display:flex;align-items:center;justify-content:center;gap:13px;letter-spacing:.22em;font-size:10px;font-weight:500;color:#ffdc97}
+.title13 small:before,.title13 small:after{content:"";width:32px;height:1px;background:linear-gradient(90deg,transparent,#ebc687)}
+.title13 small:after{transform:rotate(180deg)}
+#heading13{outline:0;font-size:clamp(22px,3.7vh,31px);line-height:1.45;font-weight:500;letter-spacing:.12em;margin:10px 0 0;text-indent:.12em}
+#book13,#parcel13,#visitor13{width:100%;min-width:0}
+#package13{position:relative;width:94%;margin:14px auto 32px;aspect-ratio:1.5;isolation:isolate;perspective:750px;animation:up13 .76s cubic-bezier(.16,.73,.25,1)}
+#package13 img{width:100%;height:auto;display:block;position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 19px 20px #100408a8)}
+#package13:before{content:"";position:absolute;inset:-38%;background:radial-gradient(ellipse closest-side,#ffc457ab,transparent);z-index:-1;pointer-events:none}
+#cover13{transform-origin:85% 80%}
+#interior13{opacity:0}
+#package13 i{position:absolute;width:24%;aspect-ratio:1;background:radial-gradient(closest-side,#fff4cab0,transparent);pointer-events:none;left:34%;top:25%;animation:sealGlimmer 3s infinite}
+#noel13.opening13 #interior13{animation:nightIn .35s forwards}
+#noel13.opening13 #cover13{animation:lid13 1.2s cubic-bezier(.31,.06,.18,1) both}
+#noel13.opening13 #package13 i{animation:wink13 1.24s ease-in-out both}
+@keyframes wink13{0%,100%{opacity:0}50%{transform:scale(5);opacity:.9}}
+@keyframes lid13{0%{transform:none}20%{transform:translateY(-3%) rotate(-2deg)}38%{opacity:1;transform:translateY(-9%) rotate(2deg)}100%{opacity:0;transform:translate3d(16%,-95%,155px) rotateX(26deg) rotate(13deg)}}
+@keyframes up13{from{transform:translateY(19px) rotate(-4deg);opacity:.15}to{opacity:1;transform:none}}
+.action13{display:flex;flex-direction:column;align-items:center}
+.action13 p{font-size:clamp(12px,3.5vw,15px);letter-spacing:.045em;color:#f6e3c9;line-height:1.75;max-width:98%;margin:0 0 20px}
+.action13 .cream8{min-width:190px;text-decoration:none;cursor:pointer}
+.minor13{min-height:46px;letter-spacing:.08em;color:#ffdda3;margin-top:9px;font-size:14px}
+#stage13{position:relative;isolation:isolate;animation:up13 .72s both;perspective:760px}
+#coupon13{width:100%;display:block;aspect-ratio:1.6;filter:drop-shadow(0 12px 19px #14081288);touch-action:pan-y pinch-zoom;-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
+#pages13,#dots13{display:flex;justify-content:center;align-items:center}
+#pages13{gap:16px;margin:clamp(13px,2.9vh,28px) auto}
+#pages13>.glass{width:40px;height:40px;line-height:1;font-size:23px;padding-bottom:3px}
+#dots13 button{width:34px;height:41px;color:#d4bb9b;font-size:13px;font-variant-numeric:tabular-nums}
+#dots13 button[aria-pressed=true]{color:#fff1be;background:radial-gradient(ellipse closest-side,#e1974438,transparent);text-decoration:underline;text-underline-offset:6px}
+.stock13{width:93%;position:relative;margin:0 auto 48px;padding:clamp(25px,4.6vh,41px) 8.2% 35px;background:var(--rag),linear-gradient(144deg,#fff7dc,#edd2a2);color:#543325;text-align:left;border-radius:4px;font-size:clamp(15px,4.3vw,18px);letter-spacing:.045em;line-height:1.94;box-shadow:0 14px 32px #0c0609a6;animation:up13 .7s both}
+.stock13:before{content:"";position:absolute;inset:8px;border:1px solid #a7683566;pointer-events:none}
+.stock13 p{margin:0 0 .88em}
+.stock13 p:first-child{color:#81242b;font-weight:600}
+.stock13 .sign13{text-align:right;color:#822a20;margin:0}
+#snacks13{position:absolute;left:-2%;bottom:-26px;width:41%;height:auto;filter:drop-shadow(2px 6px 6px #30120977);transform:rotate(-7deg)}
+@media(max-height:665px){
+ .scene13{padding-top:48px;padding-bottom:max(13px,env(safe-area-inset-bottom))}
+ .wrap13{gap:17px}#heading13{font-size:21px;margin-top:5px}
+ .action13 p{margin-bottom:14px}.minor13{margin-top:4px;font-size:13px}
+ .stock13{padding-top:21px;font-size:14px;padding-bottom:28px;margin-bottom:35px}
+}
+@media(min-aspect-ratio:6/5){
+ .wrap13{width:min(88vw,962px);gap:min(3.7vh,33px)}
+ #book13,#visitor13,#parcel13{display:grid;align-items:center;grid-template-columns:min(49vw,103dvh,512px) 1fr;gap:3vw}
+ #stage13,.stock13,#package13{grid-column:1;grid-row:1}
+ #package13{margin:0 auto;width:min(89%,87dvh)}
+ #pages13{grid-column:2;grid-row:1;align-self:start;margin:0 auto;gap:5px}
+ #dots13 button{width:31px}
+ #book13 .action13{padding-top:51px}
+ .action13{grid-column:2;grid-row:1}
+ .stock13{margin:0 auto min(3vh,33px)}
+ .scene13{padding:22px 0}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .scene13{padding:12px 0}.wrap13{gap:7px}
+ #heading13{font-size:18px;margin:0}.title13 small{display:none}
+ #book13,#visitor13,#parcel13{grid-template-columns:min(49vw,106dvh) 1fr}
+ .stock13{font-size:13px;line-height:1.75;padding:19px 8% 24px;margin-bottom:19px}
+ .stock13 p{margin-bottom:.64em}#snacks13{width:29%;bottom:-17px}
+ .action13 p{font-size:12px;margin:5px 0 12px;max-width:225px}.action13 .cream8{min-width:153px}
+ .minor13{font-size:12px;margin-top:4px;min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){#noel13 *{transition:none!important;animation:none!important}}
+
 </style>
 <body>
 <div id="field"><div id="screen">
@@ -441,7 +514,7 @@ body.lunar #inbox,body.lunar #print12{opacity:.73}
 <img id="wicks1" alt="" draggable="false" style="left:42.817680%;top:25.276243%;width:3.821363%;height:11.187845%" src="media/wicks1-f019f168af.webp">
 <img id="wicks2" alt="" draggable="false" style="left:52.117864%;top:27.348066%;width:2.762431%;height:9.806630%" src="media/wicks2-f979241f80.webp"></div>
 <video id="v" playsinline webkit-playsinline muted loop disablepictureinpicture preload="none" data-source="media/video-46edbb5c57.mp4"></video><canvas id="wool12" aria-hidden="true" width="1530" height="956"></canvas></div><canvas id="atmos"></canvas><div id="shade"></div><div id="hot"></div></div>
-<header><div class="mark"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>冬夜客厅</b><small>BREAD CAFÉ · 180°</small></div></div>
+<header><a class="mark" href="./home/?v=13" aria-label="返回 Bread Café 主页"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>冬夜客厅</b><small>BREAD CAFÉ · 180°</small></div></a>
 <nav><button id="auto" class="glass" aria-label="自动环看"></button><button id="lit" class="glass" aria-label="隐藏星光提示"></button><button id="audio" class="glass" aria-label="开启声音"></button></nav></header>
 <div id="hint">轻点圣诞树　·　左右拖动环看</div>
 <div id="nav"><button id="left" aria-label="向左看"></button><div id="rail" tabindex="0" role="slider" aria-label="转动视角" aria-valuemin="-90" aria-valuemax="90"><span id="place">壁炉旁</span><div id="ruler"><div id="needle"></div></div></div><button id="right" aria-label="向右看"></button></div>
@@ -458,6 +531,54 @@ body.lunar #inbox,body.lunar #print12{opacity:.73}
 <button type="button" class="glass" id="print12" hidden aria-label="平安夜纪念照" title="平安夜纪念照">
  <svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-8,12,12)"><path d="M3 3.4h17v18H3zM3 17.2h17M3 14l5.5-5.1 5.4 5 3-2.5 3.1 2.8"/><circle cx="15.7" cy="7.2" r="1.35"/></g></svg>
 </button>
+
+<dialog id="noel13" aria-labelledby="heading13">
+ <div class="scene13">
+  <div class="wrap13">
+   <div class="title13"><small id="cap13">BREAD CAFÉ　·　12 / 24</small><h2 id="heading13" aria-live="polite" autofocus tabindex="-1">树下多了一份礼物</h2></div>
+   <div id="parcel13">
+    <button id="package13" aria-label="拆开平安夜礼盒">
+     <img id="interior13" alt="" draggable="false">
+     <img id="cover13" alt="系着酒红色蝴蝶结的奶油白礼盒" draggable="false">
+     <i></i>
+    </button>
+    <div class="action13">
+     <p id="tagline13">铃铛旁的小月亮，是留给小面包的记号。</p>
+     <button class="cream8" id="unpack13">拆开礼盒</button>
+    </div>
+   </div>
+   <div id="book13" hidden>
+    <div id="stage13">
+     <img id="coupon13" alt="圣诞限定券">
+    </div>
+    <div id="pages13">
+     <button class="glass" id="prev13" aria-label="上一张券">‹</button>
+     <div id="dots13" role="group" aria-label="选择圣诞券"></div>
+     <button class="glass" id="next13" aria-label="下一张券">›</button>
+    </div>
+    <div class="action13">
+     <p>长按或保存单张，想用时发给叮当。</p>
+     <a id="save13" class="cream8" download>保存这张券</a>
+     <button class="minor13" id="toWindow13">窗边有铃声，去看看　›</button>
+    </div>
+   </div>
+   <div id="visitor13" hidden>
+    <article class="stock13">
+     <p>小面包，平安夜快乐！</p>
+     <p>牛奶很好喝，饼干也很好吃。</p>
+     <p>对了，有人拜托我，把明年的好运也一起送给你。</p>
+     <p class="sign13">—— 圣诞老人</p>
+     <img id="snacks13" alt="半块姜饼、一张纸条和没喝完的牛奶">
+    </article>
+    <div class="action13">
+     <button id="fromWindow13" class="cream8">去树下看看</button>
+     <button class="minor13" id="wave13">再和圣诞老人打个招呼　›</button>
+    </div>
+   </div>
+  </div>
+  <button class="close8" id="leave13" aria-label="回到客厅">×</button>
+ </div>
+</dialog>
 <dialog id="album12" aria-labelledby="photoTitle12">
  <article>
   <div class="frame12">
@@ -647,6 +768,7 @@ const spots=[
  ['cane',1322,385,76,63,'糖杖小熊',1360,399],['post',1699,367,49,38,'拆开信封',1694,354],
  ['snow',1779,327,46,59,'2026 生日水晶球',1813,346],['melody',1685,523,53,58,'美乐蒂',1652,508],
  ['kuromi',1766,518,49,61,'库洛米',1814,494],['cup',1846,617,67,54,'热可可',1889,599],
+ ['extra13',879,559,52,33,'平安夜礼盒',897,550],['memo13',1398,406,29,19,'窗台上的纸条',1405,405],
  ['bread',2052,357,121,66,'刚出炉的面包',2021,370]]
 const pins={}
 for(const s of spots){
@@ -662,6 +784,7 @@ function arrange(){
    let [a,b]=aimed?proj(...(id==='moon'?moonAt:sealAt)):id==='tree'&&(secret&32)?proj(880,313):proj(px,py)
    if(id==='music'&&ready11)[a,b]=proj(561,350)
    const pin=pins[id]
+   if((id==='extra13'&&!ready11)||(id==='memo13'&&(!ready11||!(secret&DELIVER13)))){pin.hidden=true;continue}
    pin.hidden=(!marks&&!aimed)||a<15||a>W-15||b<14||b>H-17||dots.some(p=>Math.hypot(a-p[0],b-p[1])<30)
    if(!pin.hidden){dots.push([a,b]);pin.style.left=a+'px';pin.style.top=b+'px'}
  }
@@ -670,8 +793,11 @@ function arrange(){
 }
 function pick(x,y){
  let [u,b]=unproj(x,y),nearest,dist=1.18
+ if(ready11&&Math.abs(u-879)<52&&Math.abs(b-559)<34)return 'extra13'
+ if(ready11&&(secret&DELIVER13)&&Math.abs(u-1398)<28&&Math.abs(b-406)<21)return 'memo13'
  if(b>484&&b<566&&u>717&&u<973)return 'gift'
  for(const s of spots){
+   if(s[0]==='memo13'||s[0]==='extra13')continue
    let d=((u-s[1])/s[3])**2+((b-s[2])/s[4])**2
    if(d<dist){dist=d;nearest=s[0]}
  }
@@ -786,6 +912,10 @@ function arrival(manual){
  sleighBells()
  effect('visit',manual?6.3:5.65,1.03)
  visitorDue=tick()+63
+ if(ready11){
+   const delay=manual?7.18:6.55
+   later(delay,()=>placeNote13(true))
+ }
 }
 function mixRoom(initial=false){
  if(!audible||!listener||document.hidden)return
@@ -1045,6 +1175,7 @@ function say(by,msg,up=false,dur=5300,label='',action=null){
  $('note').classList.add("show");notice=setTimeout(hide,dur)
 }
 function interrupt(){
+ if(ready11&&!(secret&DELIVER13)&&fxList.some(a=>a.id==='visit'&&tick()-a.t>1.2))placeNote13(false)
  bridgeAt=-1;endScore()
  eventNo++;clearTimeout(trigger);tr=null;autoMode(false);speed=0;hide();$('hint').style.opacity=0
  fxList=fxList.filter(a=>!['tree','visit','pair'].includes(a.id));$('hot').classList.remove('tree-glow')
@@ -1374,7 +1505,7 @@ function clock11(){
    body.replaceWith(body.content)
    mailOpen=settledPair=!!(secret&READ_EVE)
    $('inbox').classList.toggle('opened',mailOpen)
-   labelMail11();activate12();dirty=true
+   labelMail11();activate12();enableExtras13();dirty=true
    if(eve11.open){
      eve11.classList.remove('retry')
      eve11.classList.add('ready')
@@ -2122,7 +2253,245 @@ album12.onclose=()=>{
  if(album12.returnValue==='replay'){openingPoint12=null;firstStar12()}
 }
 
+
+// Draw at print resolution so a saved coupon is readable outside the room.
+const gifts13=[
+ ['心愿实现券','把一个小心愿告诉叮当。','力所能及的，交给我来办。','#193f42','#346754'],
+ ['跨国投喂券','今天想吃什么？','隔着海，也可以请你吃一顿。','#70212b','#a44532'],
+ ['坏心情回收券','想吐槽的时候，尽管开口。','今天的坏心情，叮当来收。','#224061','#3d7183'],
+ ['东京圣诞体验券','留给真正来东京的那个冬天。','一起去看街上的灯吧。','#572339','#913839']
+]
+const stamp13=new Image(),ticketCache13=[]
+let page13=0,swipe13=null
+function printTicket13(i){
+ if(ticketCache13[i])return ticketCache13[i]
+ const [title,one,two,ink,edge]=gifts13[i]
+ const c=document.createElement('canvas'),W=1440,H=900
+ c.width=W;c.height=H
+ const b=c.getContext('2d'),font=getComputedStyle(document.body).fontFamily
+ function rect(x,y,w,h,r){
+   b.beginPath()
+   if(b.roundRect)b.roundRect(x,y,w,h,r)
+   else b.rect(x,y,w,h)
+ }
+ function rule(x,y,x2,y2,color,weight){
+   b.beginPath();b.moveTo(x,y);b.lineTo(x2,y2);b.lineWidth=weight;b.strokeStyle=color;b.stroke()
+ }
+ function text(s,x,y,w,size,weight,color,align='left'){
+   b.font=weight+' '+size+'px '+font
+   b.fillStyle=color;b.textAlign=align;b.fillText(s,x,y,w)
+ }
+ function diamond(x,y,r,colour){
+   b.save();b.translate(x,y);b.rotate(pi/4);b.fillStyle=colour
+   b.fillRect(-r*.5,-r*.5,r,r);b.restore()
+ }
+ const gold=b.createLinearGradient(0,0,W,270)
+ ;['#d29843','#fff6bf','#dfad57','#fae6a5','#c78739'].forEach((v,j)=>gold.addColorStop(j/4,v))
+ const shade=b.createLinearGradient(0,0,W,H)
+ shade.addColorStop(0,ink);shade.addColorStop(.46,edge);shade.addColorStop(1,ink)
+ rect(0,0,W,H,51);b.fillStyle=shade;b.fill()
+ for(const [n,width] of [[24,5],[39,2]]){
+   rect(n,n,W-2*n,H-2*n,48-n/2);b.strokeStyle=gold;b.lineWidth=width;b.stroke()
+ }
+ for(let k=0;k<2850;k++){
+   b.fillStyle=k%2?'#fff4bb1b':'#2c1a191e'
+   b.fillRect(50+hash(k)*1340,45+hash(k+254)*810,1+hash(k+6)*2.5,2)
+ }
+ const cream=b.createLinearGradient(128,143,1319,669)
+ cream.addColorStop(0,'#fff9e7');cream.addColorStop(.7,'#fbecd1');cream.addColorStop(1,'#ebd1a7')
+ rect(56,152,1328,543,13);b.fillStyle=cream;b.fill()
+ rect(69,165,1302,517,8);b.strokeStyle='#c49857';b.lineWidth=2;b.stroke()
+ text('B R E A D   C A F É',85,111,473,42,600,'#fff0bf')
+ text('平 安 夜 限 定',720,110,325,43,500,'#ffedbf','center')
+ text('NO.  1224  /  0'+(i+1),1343,111,395,38,500,'#ffeec9','right')
+ for(const x of [473,968])diamond(x,95,15,gold)
+ b.save()
+ b.translate(333,424);b.rotate(-.045)
+ b.shadowColor='#44151955';b.shadowBlur=13;b.shadowOffsetY=9
+ b.fillStyle='#fffcf0';b.fillRect(-201,-201,402,402);b.shadowBlur=0;b.shadowOffsetY=0
+ for(let j=-192;j<=192;j+=24){
+   for(let side of [-1,1]){
+     b.beginPath();b.arc(j,201*side,7,0,2*pi);b.fill()
+     b.beginPath();b.arc(201*side,j,7,0,2*pi);b.fill()
+   }
+ }
+ if(stamp13.naturalWidth){
+   const w=stamp13.naturalWidth*.5,h=stamp13.naturalHeight*.5
+   b.drawImage(stamp13,(i%2)*w+5,Math.floor(i/2)*h+5,w-10,h-10,-184,-184,368,368)
+ }else{
+   b.fillStyle=ink;b.fillRect(-184,-184,368,368)
+   text('✦',0,32,236,136,400,'#fff3ae','center')
+ }
+ b.restore()
+ text('给小面包',598,271,510,42,500,'#8a5b36')
+ text(title,590,384,741,88,700,ink)
+ rule(592,433,1314,433,'#ba8b51',2);diamond(1311,433,12,'#a77c4c')
+ text(one,596,527,745,49,500,'#533020')
+ text(two,596,606,745,49,500,'#533020')
+ b.save();b.setLineDash([9,13]);rule(49,736,1391,736,'#f9df9e95',3);b.restore()
+ for(const x of [0,W]){
+   b.save();b.globalCompositeOperation='destination-out';b.fillStyle='#000';b.beginPath();b.arc(x,736,42,0,2*pi);b.fill();b.restore()
+ }
+ text('2026.12.24',88,819,390,45,500,'#fff2c9')
+ text('凭此券找叮当兑换',720,820,557,43,500,'#fff6db','center')
+ text(i===3?'永不过期':'圣诞礼物',1344,819,349,43,500,'#fff2c9','right')
+ const data=c.toDataURL('image/png')
+ if(stamp13.naturalWidth)ticketCache13[i]=data
+ return data
+}
+function showTicket13(n,turn=0){
+ page13=(n+4)%4
+ const img=$('coupon13'),save=$('save13'),[name,a,b]=gifts13[page13]
+ img.alt=name+'。'+a+b+(page13===3?' 永不过期。':'')
+ img.src=save.href=printTicket13(page13)
+ save.download='小面包的圣诞礼物-'+name+'.png'
+ ;[...$('dots13').children].forEach((el,j)=>el.setAttribute('aria-pressed',String(j===page13)))
+ $('cap13').textContent='CHRISTMAS GIFT　·　0'+(page13+1)+' / 04'
+ if(turn&&!reduceMotion){
+   img.animate?.([{opacity:.21,transform:'translateX('+turn*30+'px) rotateY('+turn*12+'deg)'},{opacity:1,transform:'none'}],{duration:380,easing:'ease-out'})
+   rustle(.17,1.27,.37)
+ }
+}
+gifts13.forEach(([name],i)=>{
+ const b=document.createElement('button')
+ b.textContent='0'+(i+1);b.setAttribute('aria-label',name)
+ b.onclick=()=>showTicket13(i,Math.sign(i-page13))
+ $('dots13').append(b)
+})
+$('prev13').onclick=()=>showTicket13(page13-1,-1)
+$('next13').onclick=()=>showTicket13(page13+1,1)
+$('stage13').onpointerdown=e=>{swipe13=[e.clientX,e.clientY]}
+$('stage13').onpointercancel=()=>{swipe13=null}
+$('stage13').onpointerup=e=>{
+ if(!swipe13)return
+ const dx=swipe13[0]-e.clientX,dy=swipe13[1]-e.clientY
+ if(Math.abs(dx)>Math.max(25,Math.abs(dy)*1.25))showTicket13(page13+Math.sign(dx),Math.sign(dx))
+ swipe13=null
+}
+
+
+// The cream parcel and the visitor's note are distinct from the original red parcel.
+const UNBOX13=2048,DELIVER13=4096,READ13=8192
+const noel13=$('noel13'),lid13=$('cover13'),inside13=$('interior13'),snacks13=$('snacks13')
+let unfold13=0,dropTime13=-100,appear13=-100,mode13=''
+function enableExtras13(){
+ appear13=tick()
+ lid13.src='media/noel13-a3e3a27b8e.webp';inside13.src='media/open13-ca3d2a1e2f.webp'
+ snacks13.src='media/crumb13-544b924a3b.webp'
+ stamp13.onload=()=>{if(mode13==='book'&&noel13.open)showTicket13(page13)}
+ stamp13.src='media/stamp13-1e32130190.webp'
+ if(secret&UNBOX13)pins.extra13.classList.add('visited')
+ if(secret&READ13)pins.memo13.classList.add('visited')
+ if(presentTour){
+   $('hint').textContent=(secret&UNBOX13)?'轻点白色礼盒，重看圣诞券':'树下多了一份白色礼物'
+   if(!passage&&!eve11.open)$('hint').style.opacity=1
+   setTimeout(()=>{$('hint').style.opacity=0},7200)
+ }
+ visitorDue=Math.min(visitorDue,tick()+7.2);dirty=true
+}
+function placeNote13(show){
+ if(!ready11)return
+ if(!(secret&DELIVER13)){
+   remember(DELIVER13);dropTime13=tick();dirty=true
+   if(show)chime([783.99,1046.5,1318.51],.17)
+ }
+ if(show&&!document.hidden&&Math.abs(cx-1380)<180&&!passage&&!document.querySelector('dialog[open]')){
+   say('窗台上','咦，姜饼怎么少了半块？',true,9500,'读读留下的纸条　›',()=>act('memo13'))
+ }
+}
+function waveHand13(p){
+ if(!ready11||reduceMotion){g.drawImage(visitor,-35.5,-31,71,65);return}
+ const f=smooth((p-.15)/.12)*smooth((.85-p)/.11)
+ const wave=Math.sin((p-.15)*pi*7.4)*f*.245
+ // The mitten pivots about its cuff. The hat and shoulders stay behind the window frame.
+ g.save();g.translate(-35.5,-31);g.scale(71/498,65/455)
+ const hand=new Path2D('M55 329 Q31 311 47 276 L52 244 Q56 212 78 224 Q87 185 109 194 Q129 189 141 213 L143 252 Q165 226 181 250 Q193 263 172 304 L147 349 Q142 382 114 376 Q74 372 55 329Z')
+ const rest=new Path2D(hand)
+ rest.rect(0,0,498,455)
+ g.save();g.clip(rest,'evenodd');g.drawImage(visitor,0,0,498,455);g.restore()
+ g.save();g.clip(hand);g.drawImage(visitor,22,346,96,66,32,249,154,135);g.restore()
+ g.translate(109,352);g.rotate(wave);g.translate(-109,-352)
+ g.clip(hand);g.drawImage(visitor,0,0,498,455)
+ g.restore()
+}
+function objects13(t){
+ if(!ready11)return
+ const s=H/vh
+ function prop(img,x,y,w,h,age,strength){
+   if(!img.naturalWidth||cx-half>x+w||cx+half<x-w)return
+   const u=reduceMotion?1:smooth(age/.8)
+   g.save();g.globalCompositeOperation='source-over';g.translate(...proj(x,y));g.scale(s,s)
+   pool(0,h*.454,w*.64,h*.185,.84*u,'23,5,3')
+   pool(0,h*.426,w*.54,h*.128,.93*u,'14,3,2')
+   g.globalAlpha=u;g.drawImage(img,-w*.5,-h*.5-(1-u)*7,w,h)
+   g.globalCompositeOperation='lighter'
+   const shine=reduceMotion?.35:(.5+.5*Math.sin(2.37*t))**5
+   starBeam(g,-w*.13,-h*.14,12+10*shine,strength*u*(.33+.64*shine),2,t*.2)
+   if(age<4&&!reduceMotion){
+     for(let i=0;i<26;i++){
+       const v=(age-hash(i)*.82)/2.3
+       if(v>0&&v<1)starBeam(g,(hash(33+i)-.5)*w,-v*h*1.18,1.6+6*hash(i+8),.81*Math.sin(pi*v),i%3?1:2)
+     }
+   }
+   g.restore()
+ }
+ prop(secret&UNBOX13&&inside13.naturalWidth?inside13:lid13,879,559,101,65,t-appear13,(secret&UNBOX13)?.24:1)
+ if(secret&DELIVER13)prop(snacks13,1398,406,53,35,t-dropTime13,(secret&READ13)?.19:1)
+}
+function switch13(mode){
+ mode13=mode
+ noel13.classList.toggle('read13',mode==='memo')
+ $('parcel13').hidden=mode!=='parcel';$('book13').hidden=mode!=='book';$('visitor13').hidden=mode!=='memo'
+ $('heading13').textContent=mode==='memo'?'窗台上的纸条':mode==='parcel'?'树下多了一份礼物':'小面包的圣诞券'
+ $('cap13').textContent=mode==='memo'?'NORTH POLE　·　12 / 24':'BREAD CAFÉ　·　12 / 24'
+ if(mode==='book')showTicket13(page13)
+ if(mode==='memo')$('fromWindow13').textContent=secret&UNBOX13?'去看看圣诞券':'去树下拆礼物'
+ noel13.scrollTop=0
+}
+function enter13(which){
+ if(!ready11||document.querySelector('dialog[open]'))return
+ if(which==='memo'&&!(secret&DELIVER13))return
+ hide();hush(true);if(!v.paused)v.pause()
+ if(which==='memo'){remember(READ13);rustle(.24,1,.67)}
+ else{chime([659.25,783.99,1046.50],.168);if(secret&UNBOX13)which='book'}
+ noel13.returnValue=''
+ switch13(which);noel13.showModal()
+}
+function unwrap13(){
+ if(!noel13.open||mode13!=='parcel'||unfold13)return
+ noel13.classList.add('opening13')
+ $('tagline13').textContent='小面包，四张圣诞券都在这里啦。'
+ $('unpack13').textContent='取出四张券'
+ rustle(.29,.82,.87);chime([659.25,783.99,987.77,1318.51],.235)
+ unfold13=setTimeout(book13,reduceMotion?10:2060)
+}
+function book13(){
+ if(!unfold13)return
+ clearTimeout(unfold13);unfold13=0
+ noel13.classList.remove('opening13')
+ remember(UNBOX13);dirty=true
+ if(!noel13.open)return
+ switch13('book');$('heading13').focus({preventScroll:true})
+}
+$('package13').onclick=$('unpack13').onclick=()=>unfold13?book13():unwrap13()
+$('toWindow13').onclick=$('wave13').onclick=()=>noel13.close('visit')
+$('fromWindow13').onclick=()=>noel13.close('extra13')
+$('leave13').onclick=()=>noel13.close()
+noel13.onkeydown=e=>{
+ if(mode13==='book'&&['ArrowRight','ArrowLeft'].includes(e.key)){
+   e.preventDefault()
+   const d=e.key==='ArrowRight'?1:-1;showTicket13(page13+d,d)
+ }
+}
+noel13.onclose=()=>{
+ book13();mode13=''
+ hush(false);startVideo()
+ if(noel13.returnValue)act(noel13.returnValue)
+ else if(Math.abs(cx-879)<48&&zoom>1.27)move(827,366,1.04,reduceMotion?.05:1.13)
+}
+
 function act(id){
+ if((id==='extra13'&&!ready11)||(id==='memo13'&&(!ready11||!(secret&DELIVER13))))return
  if(respond12(id))return
  if(passage?.narrating&&(id==='moon'||id==='verse')){nextVerse10();return}
  const replaySeal=passage?.step==='beam'
@@ -2135,6 +2504,18 @@ function act(id){
  case 'big':case 'little':focus(502,447,1.65);effect(id,3.6);chime(id==='big'?[392,523,659]:[784,659,1047])
  say(id==='big'?'熊哥的星星':'熊妹的小秘密',id==='big'?'把帽尖的小星星借你一晚，挂到树上看看？':'窗边那只拿糖杖的，好像知道谁在敲窗。',true,6900,id==='big'?'点亮圣诞树  ›':'去窗台  ›',()=>act(id==='big'?'tree':'cane'));break
  case 'tree':lightFir();break
+ case 'extra13':{
+   const duration=reduceMotion?.04:Math.abs(cx-879)>380?1.22:.65
+   move(873,510,1.68,duration)
+   tone(987.77,.91,0,.098)
+   later(duration,()=>enter13('parcel'))
+   break
+ }
+ case 'memo13':{
+   move(1386,356,1.75,reduceMotion?.03:.68)
+   later(reduceMotion?.04:.69,()=>enter13('memo'))
+   break
+ }
  case 'gift':{
    loadTake()
    const travel=reduceMotion?.06:Math.abs(cx-819)>432?1.24:.71
@@ -2446,13 +2827,13 @@ function guest(p){
  if(!visitor.naturalWidth)return
  const progress=smooth(p*4.25)*smooth((1-p)*4.3),twinkle=Math.sin(pi*p*4)
  // The entire torso stays behind the wooden sill in the left corner.
- const x=1251+progress*50+twinkle,y=263+(1-progress)*12+Math.sin(5*pi*p)*1.1
+ const x=1251+progress*(ready11?58:50)+twinkle,y=263+(1-progress)*12+Math.sin(5*pi*p)*1.1
  let [u,b]=proj(x,y),s=H/vh
  g.save()
  cut([[1278,189],[1339.4,181],[1339.4,288.4],[1278,291.4]])
  g.globalCompositeOperation='source-over';g.globalAlpha=.93*progress;g.translate(u,b);g.scale(s,s)
  g.rotate(twinkle*.065+.03)
- g.drawImage(visitor,-35.5,-31,71,65)
+ waveHand13(p)
  g.restore()
  glow(x,y,28,progress*.087,'139,187,254')
 }
@@ -3190,7 +3571,7 @@ function lightFir(fromGift=false){
 }
 
 function paintFx(t){
- g.clearRect(0,0,W,H);toyMotion(t);openedMail();keepsakes();g.globalCompositeOperation='lighter'
+ g.clearRect(0,0,W,H);toyMotion(t);openedMail();keepsakes();objects13(t);g.globalCompositeOperation='lighter'
  if(music){
    let phase=t*1.11
    glow(502,307,47,.23+.1*Math.cos(phase*6))
@@ -3300,7 +3681,7 @@ field.addEventListener('wheel',e=>{e.preventDefault();interrupt()
 },{passive:false})
 field.ondblclick=e=>{if(!pick(e.clientX,e.clientY)){interrupt();move(cx,362,1,.52)}}
 window.addEventListener('keydown',e=>{
- if(album12.open||$('sheet').open||delivery.open||globe.open||parcel.open||eve11.open)return
+ if(noel13.open||album12.open||$('sheet').open||delivery.open||globe.open||parcel.open||eve11.open)return
  if(passage?.special12&&(e.key===' '||e.key==='Enter')&&e.target===document.body){e.preventDefault();pressScene12();return}
  if(passage?.narrating&&(e.key===' '||e.key==='Enter')&&e.target===document.body){e.preventDefault();nextVerse10();return}
  if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)
@@ -3311,7 +3692,7 @@ let hasFx=false
 function loop(ts){
  requestAnimationFrame(loop);if(document.hidden)return
  const t=ts*.001,dt=Math.min(.052,t-last);last=t
- if(album12.open){if(audible)mixRoom();return}
+ if(album12.open||noel13.open){if(audible)mixRoom();return}
  if(tr){
  const f=(t-tr.t)/tr.dur,h=smooth(f)
  cx=lerp(tr.a,tr.x,h);cy=lerp(tr.b,tr.y,h);zoom=lerp(tr.c,tr.z,h);optics()
@@ -3322,14 +3703,14 @@ function loop(ts){
  }else if(!pointers.size&&Math.abs(speed)>.6){
  cx+=speed*dt;speed*=Math.exp(-6.8*dt);optics()
  }
- if(!album12.open&&!passage&&!pointers.size&&!tr&&!auto&&!$('sheet').open&&!delivery.open&&!globe.open&&!parcel.open&&!eve11.open&&bridgeAt<0&&t>=visitorDue&&Math.abs(cx-1370)<Math.min(half*.66,199)&&!fxList.length){
+ if(!noel13.open&&!album12.open&&!passage&&!pointers.size&&!tr&&!auto&&!$('sheet').open&&!delivery.open&&!globe.open&&!parcel.open&&!eve11.open&&bridgeAt<0&&t>=visitorDue&&Math.abs(cx-1370)<Math.min(half*.66,199)&&!fxList.length){
  arrival(false)
  }
  if(passage)guide(t)
  if(audible)mixRoom()
  if(needs||dirty){draw();if(dirty)arrange();dirty=false}
  const showingFir=cx-half<1145&&cx+half>550
- const showDesk=(ready11&&cx+half>511&&cx-half<583)||!!((ready11&&(secret&FINISHED_EVE))&&cx+half>1291&&cx-half<1472)||((mailOpen||settledPair)&&cx+half>1624&&cx-half<1845)||(revisit&&((cx+half>1275&&cx-half<1323)||(cx+half>1880&&cx-half<1943)))
+ const showDesk=(ready11&&(secret&DELIVER13)&&cx+half>1350&&cx-half<1456)||(ready11&&cx+half>511&&cx-half<583)||!!((ready11&&(secret&FINISHED_EVE))&&cx+half>1291&&cx-half<1472)||((mailOpen||settledPair)&&cx+half>1624&&cx-half<1845)||(revisit&&((cx+half>1275&&cx-half<1323)||(cx+half>1880&&cx-half<1943)))
  if(g&&(passage||fxList.length||music||hasFx||showingFir||showDesk)){paintFx(t);hasFx=!!(passage||fxList.length||music||showingFir||showDesk)}
 }
 function init(){if(started)return;started=true;remember(16);needs=true;$('start').style.opacity=0;$('start').style.pointerEvents='none';setTimeout(()=>$('start').hidden=true,670);setTimeout(()=>$('hint').style.opacity=0,previewMail||presentTour||birthdayTour?9600:6200)}
@@ -3356,7 +3737,7 @@ function checkFrame(){
  }catch(e){useDetails()}
 }
 function startVideo(){
- if(!canPlay()||!v.paused||document.hidden||album12.open)return
+ if(!canPlay()||!v.paused||document.hidden||album12.open||noel13.open)return // pause behind prints
  v.muted=true
  try{v.play()?.catch(useDetails)}catch{useDetails()}
 }
