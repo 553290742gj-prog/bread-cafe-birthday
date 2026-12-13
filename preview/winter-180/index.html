@@ -235,15 +235,15 @@ body.lunar[data-aim="post"] #hot [data-spot="post"]{pointer-events:auto;width:58
 #pocket6,#flap6,#fold6,#back6{position:absolute;left:50%;top:50%;transform-origin:center}
 #flap6{perspective:1300px;pointer-events:none}
 #flap6 i,#pocket6 i,#fold6 .blank{position:absolute;inset:0;display:block}
-#flap6 i{transform-origin:50% 0;clip-path:polygon(0 0,100% 0,100% 2.5%,52% 59%,50% 59.7%,48% 59%,0 2.5%);background:var(--rag),linear-gradient(157deg,#fff6db,#efd2a7 62%,#b78b59);box-shadow:inset 0 1px #fffce9}
+#flap6 i,.eveFlap i{transform-origin:50% 0;clip-path:polygon(0 0,100% 0,100% 2.5%,52% 59%,50% 59.7%,48% 59%,0 2.5%);background:var(--rag),linear-gradient(157deg,#fff6db,#efd2a7 62%,#b78b59);box-shadow:inset 0 1px #fffce9}
 #flap6 i:after{content:"";position:absolute;inset:0;background:linear-gradient(146deg,#520b0c,#8b2926 35%,#af5040 81%);clip-path:polygon(3% 1%,97% 1%,50% 55%);opacity:var(--liner,0)}
 #flap6{filter:drop-shadow(0 1px 1px #56271199)}
 #pocket6{overflow:hidden;border-radius:4px;pointer-events:none}
-#pocket6 .side1{clip-path:polygon(0 1%,59% 70%,0 100%);background:var(--rag),linear-gradient(123deg,#f8e1bb,#c49b72 57%,#fff7df)}
-#pocket6 .side2{clip-path:polygon(100% 1%,41% 70%,100% 100%);background:var(--rag),linear-gradient(246deg,#fff2d1,#d5af81 59%,#c08f66)}
-#pocket6 .bottom6{background:var(--rag),linear-gradient(170deg,#bf8f65,#ffebc3 61%,#e1bc90 100%);clip-path:polygon(0 98%,49% 48%,51% 48%,100% 98%,100% 100%,0 100%);border-bottom:1px solid #fff0cc}
-#pocket6 .seam{clip-path:polygon(0 98%,49% 47%,51% 47%,100% 98%,100% 100%,0 100%);background:linear-gradient(178deg,#3e200cdd 60%,#66381750 100%)}
-#pocket6 .glaze{background:radial-gradient(ellipse at 25% 40%,#e8f7ff70,transparent 66%);clip-path:polygon(0 1%,50% 54%,100% 1%,100% 100%,0 100%)}
+#pocket6 .side1,.evePocket .side1{clip-path:polygon(0 1%,59% 70%,0 100%);background:var(--rag),linear-gradient(123deg,#f8e1bb,#c49b72 57%,#fff7df)}
+#pocket6 .side2,.evePocket .side2{clip-path:polygon(100% 1%,41% 70%,100% 100%);background:var(--rag),linear-gradient(246deg,#fff2d1,#d5af81 59%,#c08f66)}
+#pocket6 .bottom6,.evePocket .bottom6{background:var(--rag),linear-gradient(170deg,#bf8f65,#ffebc3 61%,#e1bc90 100%);clip-path:polygon(0 98%,49% 48%,51% 48%,100% 98%,100% 100%,0 100%);border-bottom:1px solid #fff0cc}
+#pocket6 .seam,.evePocket .seam{clip-path:polygon(0 98%,49% 47%,51% 47%,100% 98%,100% 100%,0 100%);background:linear-gradient(178deg,#3e200cdd 60%,#66381750 100%)}
+#pocket6 .glaze,.evePocket .glaze{background:radial-gradient(ellipse at 25% 40%,#e8f7ff70,transparent 66%);clip-path:polygon(0 1%,50% 54%,100% 1%,100% 100%,0 100%)}
 #wax6{position:absolute;top:50%;left:50%;filter:drop-shadow(1px 4px 4px #58190d99);pointer-events:none}
 #fold6{color:#502d1c;perspective:1350px}
 #fold6 .foldface{position:absolute;left:0;right:0;height:33.45%;transform-origin:center;box-shadow:0 3px 8px #35130538;backface-visibility:hidden;overflow:hidden;background:#fffae8}
@@ -329,6 +329,54 @@ body.lunar #caption.lastLine{font-size:clamp(16px,4.56vw,21px);color:#ffeab5;bot
 #sheet.more10 .headnote small:after{content:" ↓";color:#843f1f;font-size:12px;letter-spacing:0}
 #sheet .headnote small{white-space:nowrap}
 @media(max-width:362px){#sheet .headnote small{font-size:8px;letter-spacing:.025em}#sheet .letter #size{font-size:12px;padding-inline:6px}}
+
+/* The same folded paper and wax seal stay intact until Christmas Eve. */
+#eve11{position:fixed;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;border:none;border-radius:0;margin:auto;padding:0;background:transparent;color:#fff5dc;box-shadow:none;overscroll-behavior:contain;overflow:auto;backdrop-filter:none;-webkit-backdrop-filter:none}
+#eve11::backdrop{background:rgba(14,7,15,.57);backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px)}
+.eveWrap{position:relative;isolation:isolate;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(22px,5dvh,50px);padding:max(62px,calc(env(safe-area-inset-top) + 44px)) 0 max(32px,calc(env(safe-area-inset-bottom) + 18px));background:radial-gradient(ellipse at 49% 28%,#80493157 0,#441a1e91 33%,#1a0e18da 70%,#0d0b19f7)}
+#eve11[open] .eveWrap{animation:nightIn .48s both}
+.eveArt{position:relative;width:min(73vw,38dvh,344px);margin:0 auto;flex:none}
+.eveArt:before{content:"";position:absolute;inset:-50% -14%;background:radial-gradient(ellipse at 50% 44%,#ffca6f38,transparent 67%);pointer-events:none}
+.evePaper{position:relative;aspect-ratio:1/.548;border-radius:4px;background:linear-gradient(165deg,#7b513e,#dfbc85);box-shadow:1px 23px 35px #09050a85,0 1px 3px #0d0205;transform:rotate(-4deg)}
+.evePocket,.evePocket i,.eveFlap,.eveFlap i{position:absolute;inset:0;display:block;border-radius:4px}
+.eveFlap{filter:drop-shadow(0 1px 1px #56271199)}
+.evePaper span{position:absolute;bottom:8%;left:0;width:100%;color:#794428;font-weight:500;font-size:clamp(10px,1.63vh,14px);letter-spacing:.27em;text-indent:.27em}
+#eveWax{position:absolute;width:22.5%;height:auto;left:50%;top:55.5%;transform:translate(-50%,-50%);filter:drop-shadow(1px 3px 3px #58190d88)}
+.evePaper:after{content:"";position:absolute;width:18%;aspect-ratio:1;left:45%;top:30%;background:radial-gradient(closest-side,#fff0bf9c,transparent);animation:sealGlimmer 4.7s infinite;mix-blend-mode:screen}
+@keyframes sealGlimmer{0%,70%,100%{opacity:0}84%{opacity:.64}}
+.eveCopy{width:min(93%,438px);display:flex;flex-direction:column;align-items:center}
+.eveCopy small{display:flex;align-items:center;gap:12px;font-size:clamp(10px,1.5vh,13px);font-weight:500;letter-spacing:.18em;color:#f0d099}
+.eveCopy small:before,.eveCopy small:after{content:"";background:linear-gradient(90deg,transparent,#edc887af);width:36px;height:1px}
+.eveCopy small:after{transform:rotate(180deg)}
+#eveTitle{font-size:clamp(21px,3.15vh,29px);margin:13px 0 9px;line-height:1.45;font-weight:500;letter-spacing:.085em;text-shadow:0 2px 8px #1c010557;outline:0}
+#eveLine{font-size:clamp(13px,1.75vh,16px);line-height:1.87;letter-spacing:.036em;color:#f8e8d6;margin:0}
+#eveClock{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(7px,2.3vw,13px);width:min(87%,300px);margin-top:clamp(15px,3.1vh,29px)}
+#eveClock span{display:flex;flex-flow:column;align-items:center;justify-content:center;gap:5px;border:1px solid #fbd2874f;border-radius:10px;color:#edd09b;padding:10px 0 9px;background:linear-gradient(155deg,#81313786,#36152075);font-size:12px;line-height:1.16;box-shadow:inset 0 1px 1px #f9dca510,0 5px 15px #16020423}
+#eveClock b{font-size:clamp(20px,3.16vh,27px);font-variant-numeric:tabular-nums;color:#fff1ce;font-weight:500;line-height:1.07;letter-spacing:.04em}
+#eveDate{font-size:12px;color:#e6cda7;letter-spacing:.046em;margin:14px 0 clamp(21px,4.3vh,36px);line-height:1.5}
+#eve11.ready #eveClock,#eve11.retry #eveClock{display:none}
+#eve11.ready #eveDate{margin-top:23px}
+#eve11.ready .evePaper{box-shadow:0 0 57px #ffbd6947,0 16px 26px #12050880}
+#eve11.ready .evePaper:after{opacity:.71;animation:none}
+#inbox.waiting:after{background:#38252a;border:1px solid #edc277}
+@media(max-height:645px) and (orientation:portrait){
+ .eveWrap{gap:18px;padding-top:max(46px,calc(15px + env(safe-area-inset-top)));padding-bottom:max(15px,env(safe-area-inset-bottom))}
+ .eveArt{width:min(55vw,33dvh)}
+ #eveTitle{margin:8px 0 4px}#eveDate{margin:9px 0 14px}#eveClock span{padding:7px 0}
+}
+@media(min-aspect-ratio:6/5){
+ .eveWrap{display:grid;grid-template-columns:min(38vw,55dvh,393px) min(47vw,442px);gap:4vw;padding:30px 0;background:radial-gradient(ellipse at 30% 47%,#7335227a,#1b0c16db 66%,#100a17ee)}
+ .eveArt{width:100%}.eveCopy{width:100%;max-width:100%}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .eveWrap{padding:14px 0;gap:3vw}
+ #eveClock{margin-top:13px;gap:7px;max-width:240px}#eveClock span{padding:6px 0;font-size:11px;gap:3px}
+ #eveLine{font-size:12px;line-height:1.58}#eveTitle{font-size:19px;margin:7px 0 6px}
+ #eveDate{font-size:11px;margin:9px 0 16px}.eveCopy small{font-size:9px}.eveCopy small:before,.eveCopy small:after{width:18px}
+ #eveAction{min-height:41px;font-size:13px;min-width:146px}
+}
+@media(prefers-reduced-motion:reduce){#eve11[open] .eveWrap,.evePaper:after{animation:none}}
+
 </style>
 <body>
 <div id="field"><div id="screen">
@@ -353,6 +401,29 @@ body.lunar #caption.lastLine{font-size:clamp(16px,4.56vw,21px);color:#ffeab5;bot
  <div id="meter10" aria-hidden="true"></div>
  <button type="button" id="advance10" disabled>下一句</button>
 </section>
+<dialog id="eve11" aria-labelledby="eveTitle" aria-describedby="eveDate">
+ <div class="eveWrap">
+  <div class="eveArt" aria-hidden="true">
+   <div class="evePaper">
+    <div class="evePocket"><i class="side1"></i><i class="side2"></i><i class="seam"></i><i class="bottom6"></i><i class="glaze"></i></div>
+    <div class="eveFlap"><i></i></div>
+    <canvas id="eveWax" width="300" height="300"></canvas>
+    <span>小面包　亲启</span>
+   </div>
+  </div>
+  <div class="eveCopy">
+   <small>BREAD CAFÉ　·　12 / 24</small>
+   <h2 id="eveTitle" tabindex="-1" autofocus aria-live="polite">小面包，平安夜见</h2>
+   <p id="eveLine">月光已经把信送到了。<br>等平安夜的钟声一响，就能拆开啦。</p>
+   <div id="eveClock" role="timer" aria-label="距离拆信还有" aria-live="off">
+    <span><b>--</b>天</span><span><b>--</b>时</span><span><b>--</b>分</span><span><b>--</b>秒</span>
+   </div>
+   <p id="eveDate">北京时间　<time datetime="2026-12-24T00:00:00+08:00">2026.12.24　00:00</time></p>
+   <button class="cream8" id="eveAction" type="button">回到客厅</button>
+  </div>
+  <button id="eveClose" type="button" class="close8" aria-label="关上信封，回到客厅">×</button>
+ </div>
+</dialog>
 <dialog id="delivery" aria-label="正在拆开冬日来信">
  <div id="deskScene" aria-hidden="true">
    <div id="pack6"></div>
@@ -368,7 +439,7 @@ body.lunar #caption.lastLine{font-size:clamp(16px,4.56vw,21px);color:#ffeab5;bot
   <div class="headnote"><small>BREAD CAFÉ　/　冬日来信</small>
    <button id="size" aria-pressed="false" aria-controls="secret"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6M7 10h6"/><path id="plus" d="M10 7v6"/></svg><span>放大阅读</span></button>
   </div>
-  <strong id="salute">小面包，展信好。</strong>
+  <template id="sealed11"><strong id="salute">小面包，展信好。</strong>
   <div id="secret">
    <p>其实，小太阳还有一个没有告诉月亮的秘密。</p>
    <p>它每天都在努力让自己变得更厉害一点。</p>
@@ -379,10 +450,10 @@ body.lunar #caption.lastLine{font-size:clamp(16px,4.56vw,21px);color:#ffeab5;bot
    <p>希望有一天，当它回头看看自己走过的路时，会发现自己已经比昨天更好了一点，也离那轮喜欢的月亮更近了一点。</p>
    <p>哪怕每天只有一点点。</p>
    <p class="christmas10">圣诞快乐呀，小面包。</p>
-   <p>希望这个冬天，你也有被好好温暖到。</p>
+   <p>希望这个冬天，你也会收获满满的幸福。</p>
   </div>
   <figure><img alt="窝在毛毯里的美乐蒂和库洛米" src="media/pair-6fd18e595d.webp"></figure>
-  <footer><button id="done">收好信</button><span class="signature10">你的专属小太阳 <span aria-hidden="true">☀️</span><b>叮当</b></span></footer>
+  <footer><button id="done">收好信</button><span class="signature10">你的专属小太阳 <span aria-hidden="true">☀️</span><b>叮当</b></span></footer></template>
  </article>
 </dialog>
 <dialog id="memory" aria-labelledby="memoryTitle">
@@ -663,7 +734,7 @@ function mixRoom(initial=false){
    listener.popAt=t+2.1+Math.random()*5
    if(!nightQuiet)logPop(.43+Math.random()*.57)
  }
- if(t>=listener.tollAt&&!nightQuiet&&!passage&&!delivery.open&&!sheet.open&&!globe.open&&!parcel.open&&!fxList.some(e=>e.id==='tree'||e.id==='visit')){
+ if(t>=listener.tollAt&&!nightQuiet&&!passage&&!delivery.open&&!sheet.open&&!globe.open&&!parcel.open&&!eve11.open&&!fxList.some(e=>e.id==='tree'||e.id==='visit')){
    toll();listener.tollAt=t+43+Math.random()*25
  }
  if(showBus&&t>showStop)endScore()
@@ -762,12 +833,15 @@ function gram(){
  discSource.start(ac.currentTime+.035);music=true
 }
 $('audio').onclick=()=>{const now=!audible;sound(now);if(now&&!music)chime([523,784],.21)}
+// Separate this letter from read/dawn flags in previews before the seal.
+const READ_EVE=128,FINISHED_EVE=256
+let ready11=false
 let fxList=[],eventNo=0,notice=0,trigger=0,visitorDue=tick()+28,secret=0,old=0
 const memoKey='bread_cafe180_silver_v1'
 try{secret=+localStorage.getItem(memoKey)||0}catch{}
 const revisit=!!(secret&16)
 function remember(mask){secret|=mask;try{localStorage.setItem(memoKey,secret)}catch{}
- $('inbox').classList.toggle('opened',!!(secret&4));}
+ $('inbox').classList.toggle('opened',!!(ready11&&(secret&READ_EVE)));}
 remember(0)
 function hide(){clearTimeout(notice);$('note').classList.remove("show");$('more').hidden=true}
 function say(by,msg,up=false,dur=5300,label='',action=null){
@@ -881,7 +955,7 @@ function scenePose(x,y,z){
 }
 function returnToMoon10(){
  interrupt()
- remember(64)
+ remember(FINISHED_EVE)
  hush(true)
  passage={step:'dawn',dawn:true,t:tick(),from:{x:cx,y:cy,z:zoom}}
  document.body.classList.add('lunar')
@@ -944,7 +1018,7 @@ function guide(t){
    if(p>0&&p<1){zoom-=.34*Math.sin(p*pi);optics()}
  }
  if(dt>5.02&&!a.sounded){a.sounded=true;moonBell()}
- if(dt>5.96&&!a.settled){a.settled=true;invite('post','轻点火漆，拆开信封')}
+ if(dt>5.96&&!a.settled){a.settled=true;invite('post',ready11?'轻点火漆，拆开信封':'轻点火漆，查看来信')}
 }
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){pauseAt10=tick();return}
@@ -976,7 +1050,113 @@ $('size').onclick=()=>setLetterSize(!sheet.classList.contains('large'))
 // measured at the current viewport before its upper and lower folds rotate.
 const delivery=$('delivery'),rig=$('deskScene'),wrap=$('pack6'),flap=$('flap6'),pouch=$('pocket6'),fold=$('fold6'),seal=$('wax6')
 const leaves=[0,1,2].map(i=>fold.querySelector('.section'+i))
-let ceremony=null,mailOpen=!!(secret&4)
+let ceremony=null,mailOpen=!!(ready11&&(secret&READ_EVE))
+
+// Use the Pages response date, then advance it with a monotonic clock.
+// A time zone change, a URL flag or old preview progress cannot open the letter.
+const eve11=$('eve11'),opening11=Date.parse($('eveDate').querySelector('time').dateTime)
+const eveDigits=Array.from($('eveClock').querySelectorAll('b'))
+let anchor11=null,alarm11=0,checking11=false,fromDesk11=false
+const left11=()=>anchor11===null?Infinity:opening11-(anchor11+performance.now())
+function labelMail11(){
+ const label=ready11?'拆开信封':'查看平安夜来信'
+ $('inbox').classList.toggle('waiting',!ready11)
+ $('inbox').setAttribute('aria-label',ready11?'直接读信':label)
+ $('inbox').title=ready11?'直接读信':label
+ pins.post.setAttribute('aria-label',label)
+ pins.post.querySelector('span').textContent=label
+ if(document.body.dataset.aim==='post')cue.textContent=ready11?'轻点火漆，拆开信封':'轻点火漆，查看来信'
+}
+function clock11(){
+ clearTimeout(alarm11)
+ if(ready11)return
+ const left=left11()
+ if(left<=0){
+   ready11=true
+   const body=$('sealed11')
+   body.replaceWith(body.content)
+   mailOpen=settledPair=!!(secret&READ_EVE)
+   $('inbox').classList.toggle('opened',mailOpen)
+   labelMail11();dirty=true
+   if(eve11.open){
+     eve11.classList.remove('retry')
+     eve11.classList.add('ready')
+     $('eveTitle').textContent='小面包，平安夜快乐'
+     $('eveLine').textContent='钟声响啦，信可以拆开了。'
+     $('eveAction').textContent='拆开信封'
+     moonBell()
+   }
+   return
+ }
+ if(!Number.isFinite(left))return
+ if(eve11.open){
+   const seconds=Math.ceil(left/1000)
+   const digits=[Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60]
+   eveDigits.forEach((b,i)=>{
+     const digit=String(digits[i]).padStart(2,'0')
+     if(b.textContent!==digit)b.textContent=digit
+   })
+ }
+ alarm11=setTimeout(clock11,eve11.open?left%1000+10:Math.min(left+10,2147483600))
+}
+async function calibrate11(){
+ if(ready11||checking11)return
+ checking11=true
+ eve11.classList.remove('retry')
+ if(anchor11===null){
+   $('eveLine').textContent='正在核对北京时间…'
+   $('eveAction').textContent='回到客厅'
+ }
+ for(const method of ['HEAD','GET']){
+   const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),5000)
+   try{
+     const url=new URL('./',location.href)
+     url.searchParams.set('postmark',Math.random().toString(36).slice(2))
+     const response=await fetch(url,{method,cache:'no-store',signal:ctrl.signal})
+     const when=Date.parse(response.headers.get('date')||'')
+     if(response.ok&&Number.isFinite(when)){
+       anchor11=when-performance.now()
+       break
+     }
+   }catch{}finally{clearTimeout(timeout)}
+ }
+ checking11=false
+ if(ready11)return
+ if(anchor11===null){
+   eve11.classList.add('retry')
+   $('eveLine').textContent='还没核对到开信时间，请联网后再试。'
+   $('eveAction').textContent='重新校时'
+   return
+ }
+ $('eveLine').innerHTML='月光已经把信送到了。<br>等平安夜的钟声一响，就能拆开啦。'
+ clock11()
+}
+function sealedNotice11(atDesk){
+ fromDesk11=atDesk
+ hide();hush(true)
+ $('eveWax').getContext('2d').drawImage(seal,0,0)
+ eve11.returnValue=''
+ eve11.showModal()
+ eve11.scrollTop=0
+ clock11()
+ if(anchor11===null)calibrate11()
+}
+$('eveAction').onclick=()=>{
+ if(eve11.classList.contains('retry')){calibrate11();return}
+ eve11.close(ready11?'unseal':'')
+}
+$('eveClose').onclick=()=>eve11.close()
+eve11.onclose=()=>{
+ hush(false);clock11()
+ if(ready11&&eve11.returnValue==='unseal'){
+   if(fromDesk11)postSequence()
+   else readLetter(false)
+ }
+}
+addEventListener('online',calibrate11)
+addEventListener('pageshow',e=>{if(e.persisted)calibrate11()})
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)calibrate11()})
+
 function measurePaper(){
  setLetterSize(false)
  sheet.classList.remove('arrived')
@@ -1003,7 +1183,8 @@ function fitParcel(){
  Object.assign(ceremony,page,{ew,eh})
 }
 function postSequence(){
- if(delivery.open||sheet.open||globe.open||parcel.open)return
+ if(delivery.open||sheet.open||globe.open||parcel.open||eve11.open)return
+ if(!ready11){sealedNotice11(true);return}
  if(reduceMotion){readLetter(true);return}
  hide();hush(true)
  ceremony={t0:tick(),origin:proj(...sealAt),sound:0}
@@ -1068,10 +1249,12 @@ $('hasten').onclick=showSheet
 delivery.oncancel=e=>{e.preventDefault();showSheet()}
 addEventListener('resize',()=>{if(ceremony)fitParcel()})
 function readLetter(atDesk,arrived=false){
- if(sheet.open||globe.open||parcel.open)return
+ if(sheet.open||globe.open||parcel.open||eve11.open)return
+ if(!ready11){sealedNotice11(atDesk);return}
+ pins.post.classList.add('visited')
  readingAtDesk=atDesk
  hide();hush(true)
- remember(4)
+ remember(READ_EVE)
  mailOpen=true;settledPair=true;dirty=true
  sheet.classList.toggle('arrived',arrived)
  const pos=atDesk?proj(...sealAt):[W*.83,H*.82]
@@ -1199,7 +1382,7 @@ function drawSnow(ms){
  if(!reduceMotion||!art||reveal<1)snowFrame=requestAnimationFrame(drawSnow)
 }
 function memoryOpen(){
- if(globe.open||parcel.open)return
+ if(globe.open||parcel.open||eve11.open)return
  leaveForGift=false;hush(true)
  setPrint(false);globe.showModal();shake26()
 }
@@ -1387,7 +1570,7 @@ function giftControls9(disabled){
  bow9.disabled=disabled
 }
 function offerParcel(){
- if(parcel.open||sheet.open||globe.open||delivery.open)return
+ if(parcel.open||sheet.open||globe.open||delivery.open||eve11.open)return
  loadTake()
  hand9=null;drag9=0;play9=0;dragMoved9=false;firstCue9=glowCue9=launched9=false
  state9='idle';intro9=tick();hush(true)
@@ -1461,7 +1644,7 @@ parcel.onclose=()=>{
    bridgeAt=-1;seat9=tick()
    lightFir(true)
    later(13.37,()=>{
-     if(!sheet.open&&!parcel.open&&!globe.open&&!document.hidden&&Math.abs(cx-827)<169)
+     if(!sheet.open&&!parcel.open&&!eve11.open&&!globe.open&&!document.hidden&&Math.abs(cx-827)<169)
        say('礼物上的小卡片','还有两个小家伙，已经钻进沙发上的毯子里啦。',true,6900,'去沙发看看  ›',()=>{interrupt();move(1714,458,1.21,1.34);effect('pair',3.9,.92)})
    })
  })
@@ -1528,7 +1711,7 @@ function act(id){
  if(passage?.narrating&&(id==='moon'||id==='verse')){nextVerse10();return}
  const replaySeal=passage?.step==='beam'
  interrupt();if(id==='roll'){move(1745,523,1.35);chime([523.25,783.99]);effect('roll',3.6);say('月光面包','今天的面包里，偷偷加了一点昨晚剩下的月光。',true,6100);return}
- pins[id]?.classList.add('visited')
+ if(id!=='post'||ready11)pins[id]?.classList.add('visited')
  const focus=(x,y,z=1.32)=>move(x,y,Math.max(zoom,Math.min(z,Math.max(1,W/H*1.2+.98))),.84)
  switch(id){
  case "door":focus(185,317,1.13);effect('door',3);chime([523,659,784,1047]);say('门铃','欢迎光临，小面包。围巾挂好，去壁炉边暖暖手吧。',false,6300,'去壁炉旁  ›',()=>act('fire'));break
@@ -1654,7 +1837,7 @@ paperStock()
 
 // The source plate is registered to the same camera as the movie. Each
 // moving part has its own pivot, occlusion boundary and damped spring.
-let settledPair=!!(secret&4)
+let settledPair=!!(ready11&&(secret&READ_EVE))
 const faceTrim=new Path2D('M310 839 Q305 797 372 824 L391 828 L407 838 Q454 790 481 832 L476 872 Q488 878 471 911 L477 943 L455 956 L389 972 Q331 962 333 899 L327 861Z')
 const ears=[
  [611,868,new Path2D('M591 851 Q595 843 642 840 Q658 827 667 840 Q674 855 658 862 Q636 901 620 904 Q624 870 591 851Z'),[583,818,116,102]],
@@ -2081,7 +2264,7 @@ function curtainCall10(t,a){
  g.restore()
 }
 function goldOnGlass10(t){
- if(!(secret&64)||cx+half<1291||cx-half>1472||passage?.dawn)return
+ if(!(ready11&&(secret&FINISHED_EVE))||cx+half<1291||cx-half>1472||passage?.dawn)return
  g.save()
  g.translate(W*.5-cx*H/vh,H*.5-cy*H/vh);g.scale(H/vh,H/vh)
  warmPane10(t,1)
@@ -2466,7 +2649,7 @@ function litAfterglow(t){
  g.restore()
 }
 function lightFir(fromGift=false){
- const birthday=!fromGift&&!!(secret&4)
+ const birthday=!fromGift&&!!(ready11&&(secret&READ_EVE))
  remember(8)
  const z=Math.max(1,Math.min(1.23,Math.min(AH,1430*H/W)/644))
  move(827,327,z,reduceMotion?.08:1.15)
@@ -2586,7 +2769,7 @@ field.addEventListener('wheel',e=>{e.preventDefault();interrupt()
 },{passive:false})
 field.ondblclick=e=>{if(!pick(e.clientX,e.clientY)){interrupt();move(cx,362,1,.52)}}
 window.addEventListener('keydown',e=>{
- if($('sheet').open||delivery.open||globe.open||parcel.open)return
+ if($('sheet').open||delivery.open||globe.open||parcel.open||eve11.open)return
  if(passage?.narrating&&(e.key===' '||e.key==='Enter')&&e.target===document.body){e.preventDefault();nextVerse10();return}
  if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)
  if(e.key==='Home'||e.key==='Escape'){interrupt();move(1086)}
@@ -2606,14 +2789,14 @@ function loop(ts){
  }else if(!pointers.size&&Math.abs(speed)>.6){
  cx+=speed*dt;speed*=Math.exp(-6.8*dt);optics()
  }
- if(!passage&&!pointers.size&&!tr&&!auto&&!$('sheet').open&&!delivery.open&&!globe.open&&!parcel.open&&bridgeAt<0&&t>=visitorDue&&Math.abs(cx-1370)<Math.min(half*.66,199)&&!fxList.length){
+ if(!passage&&!pointers.size&&!tr&&!auto&&!$('sheet').open&&!delivery.open&&!globe.open&&!parcel.open&&!eve11.open&&bridgeAt<0&&t>=visitorDue&&Math.abs(cx-1370)<Math.min(half*.66,199)&&!fxList.length){
  arrival(false)
  }
  if(passage)guide(t)
  if(audible)mixRoom()
  if(needs||dirty){draw();if(dirty)arrange();dirty=false}
  const showingFir=cx-half<1145&&cx+half>550
- const showDesk=!!((secret&64)&&cx+half>1291&&cx-half<1472)||((mailOpen||settledPair)&&cx+half>1624&&cx-half<1845)||(revisit&&((cx+half>1275&&cx-half<1323)||(cx+half>1880&&cx-half<1943)))
+ const showDesk=!!((ready11&&(secret&FINISHED_EVE))&&cx+half>1291&&cx-half<1472)||((mailOpen||settledPair)&&cx+half>1624&&cx-half<1845)||(revisit&&((cx+half>1275&&cx-half<1323)||(cx+half>1880&&cx-half<1943)))
  if(g&&(passage||fxList.length||music||hasFx||showingFir||showDesk)){paintFx(t);hasFx=!!(passage||fxList.length||music||showingFir||showDesk)}
 }
 function init(){if(started)return;started=true;remember(16);needs=true;$('start').style.opacity=0;$('start').style.pointerEvents='none';setTimeout(()=>$('start').hidden=true,670);setTimeout(()=>$('hint').style.opacity=0,previewMail||presentTour||birthdayTour?9600:6200)}
@@ -2664,5 +2847,6 @@ document.addEventListener('visibilitychange',()=>{
    needs=dirty=true
  }
 })
+labelMail11();calibrate11()
 requestAnimationFrame(loop)
 </script></body></html>
