@@ -1059,10 +1059,8 @@ function loadTake(){
  if(reduceMotion||reels9.length)return
  reels9=sheets9.map(src=>{const a=new Image();a.decoding='async';a.src=src;a.decode?.().catch(()=>{});return a})
 }
-if(!reduceMotion){
- if(document.readyState==='complete')loadTake()
- else window.addEventListener('load',loadTake,{once:true})
-}
+// Wait for the scene, including its motion preference, before requesting the frames.
+window.addEventListener('load',loadTake,{once:true})
 function size9(frame){
  const open=smooth((frame-5)/24),side=W/H>=1.2
  const closedW=side?Math.min(W*.561,H*1.032,1060):Math.min(W*1.089,H*.698,880)
