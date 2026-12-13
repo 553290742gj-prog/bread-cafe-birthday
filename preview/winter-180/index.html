@@ -568,6 +568,101 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
 @media(max-height:660px){#eve11[data-kind=gift] .eveArt{width:min(62vw,30dvh)}#eve11[data-kind=gift] .eveWrap{gap:14px}}
 @media(min-aspect-ratio:6/5){#eve11[data-kind=gift] .eveArt{width:100%}#eve11[data-kind=gift] .eveWrap{gap:3vw;background:radial-gradient(ellipse at 29% 47%,#923c144c,#34121ad6 64%,#100a17f2)}}
 @media(prefers-reduced-motion:reduce){#eve11[data-kind=gift].ready #wrapped9{animation:none}}
+
+/* Small tactile objects use the panorama's registration, even while video buffers. */
+#roomProps17,.wash17{position:absolute;inset:0;pointer-events:none}
+#roomProps17{--glow:.19;--night:.04;--sky:.2}
+#roomProps17 .wash17{background:linear-gradient(174deg,#0b1d4e,#141232 39%,#210821);opacity:var(--night);transition:opacity 3s}
+#roomProps17 .coals17{position:absolute;left:42.8%;width:12%;height:44%;top:42%;background:radial-gradient(closest-side,#ffcd5c,#ff711f69,transparent);mix-blend-mode:screen;opacity:var(--glow);transition:opacity 3s}
+#roomProps17 .sky17{position:absolute;left:58.7%;width:8.8%;height:46%;top:13%;border-radius:45% 30% 0 0;background:linear-gradient(165deg,#2c69c499,#717abd70 52%,#f6833040);mix-blend-mode:screen;opacity:var(--sky);transition:opacity 3s}
+#screen #stock17,#screen #tray17,#screen #star17{height:auto;filter:drop-shadow(1px 3px 2px #17060170)}
+#screen #stock17{left:45.73%;top:40.1%;width:3.32%;transform-origin:30% 8%;transform:rotate(10deg)}
+#screen #tray17{left:74.7%;top:46.9%;width:3.15%}
+#screen #star17{left:34.92%;top:43.45%;width:2.11%;transform-origin:top;animation:sway17 6s ease-in-out infinite}
+#screen #roomProps17 [hidden],#atelier17 [hidden],#film17[hidden],#prev17[hidden]{display:none!important}
+#sit17{position:absolute;left:77.83%;top:76.36%;width:1.84%;height:5.9%;filter:drop-shadow(0 3px 3px #430c06);animation:up13 .65s}
+#sound17{position:absolute;top:calc(17px + env(safe-area-inset-top));left:16px;border:1px solid #edc68c73;border-radius:80px;padding:11px 17px;color:var(--gold);font-size:13px;background:#1b0e12a8}
+#eve11:not([data-kind=letter]) .evePaper{display:none}
+#eve11[data-kind=extra13] .eveGift16,#eve11[data-kind=show] .eveGift16{display:block}
+.gateArt17{display:none;max-height:30dvh;max-width:100%;margin:auto;object-fit:contain}
+#eve11[data-kind=sock] .gateArt17.stock,#eve11[data-kind=wish] .gateArt17.star{display:block}
+#eve11[data-kind=show] .eveGift16,#eve11[data-kind=extra13] .eveGift16{margin:auto;width:min(100%,31dvh)}
+#atelier17 #book17 button:focus-visible{outline:2px solid #ffe6a1}
+#supper14 #orderButton17{min-width:0}
+@keyframes sway17{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+#guide17{color:#ffe5af;position:relative}
+#guide17.fresh17:after{content:"";position:absolute;right:1px;top:0;width:6px;height:6px;border-radius:50%;background:#ffdf8a;box-shadow:0 0 10px #ffd161}
+@media(max-width:375px){header nav{gap:4px}header nav .glass{width:33px;height:33px}header{padding-left:12px;padding-right:12px}.mark small{font-size:7px;letter-spacing:.09em}.mark svg{width:25px}}
+#supper14 #orderButton17{font-size:14px;color:#ffe2a5;letter-spacing:.06em;min-height:40px;margin:0 auto 9px;border-bottom:1px solid #ffdf984d}
+#supper14 #order15{min-height:132px}
+#atelier17{padding:0;max-height:100%;height:100%;width:100%;max-width:100%;inset:0;position:fixed;margin:auto;background:transparent;box-shadow:none;border:none;color:#fff1d6;overflow:auto;overscroll-behavior:contain;-webkit-backdrop-filter:none;backdrop-filter:none}
+#atelier17[open]{display:flex;padding:max(16px,env(safe-area-inset-top)) 0 max(16px,env(safe-area-inset-bottom))}
+#atelier17::backdrop{background:rgba(11,6,12,.73);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#book17{margin:auto;position:relative;width:min(93vw,410px);padding:29px clamp(15px,5vw,25px) 24px;border-radius:25px;text-align:center;border:1px solid #ebc4888c;box-shadow:0 20px 64px #06040b80,inset 0 0 0 5px #180e0c26,inset 0 0 0 6px #dec39126;background:radial-gradient(ellipse at 20% 0,#80503450,transparent 73%),linear-gradient(138deg,#43211e,#231115 85%);overflow:hidden;animation:nightIn .34s both}
+#atelier17[data-page=menu] #book17,#atelier17[data-page=wish] #book17,#atelier17[data-page=window] #book17{background:radial-gradient(ellipse at top,#3a514a80,transparent 68%),linear-gradient(140deg,#152e2a,#101b21)}
+#book17 .label17{font-size:10px;color:#f5cb90;letter-spacing:.21em;display:block;line-height:1.6}
+#book17 h2{font-size:clamp(21px,5.7vw,26px);letter-spacing:.105em;margin:7px 0 15px;font-weight:500;outline:none}
+#book17 p{font-size:14px;line-height:1.85;letter-spacing:.045em;text-wrap:balance;margin:12px 0;color:#f7e8d4;white-space:pre-line}
+#book17 .nav17{position:absolute;top:12px;width:41px;height:41px;background:#100d1129;border:1px solid #efce9c42;border-radius:50%;z-index:4;color:#f8d99c;font-size:23px;font-weight:300}
+#close17{right:12px}#prev17{left:12px}
+#book17 .cream8{margin:14px auto 0;width:fit-content;max-width:100%;min-width:min(176px,100%);text-decoration:none;min-height:44px;font-size:14px;letter-spacing:.07em}
+#book17 .dim17{color:#ddcba9;font-size:12px;line-height:1.65;margin:11px 0}
+#book17 .text17{background:transparent;color:#f1d18f;min-height:40px;font-size:14px;text-decoration:underline;text-decoration-color:#edc58e55;text-underline-offset:5px;margin:6px auto 0}
+#book17 .text17:disabled{opacity:.5}
+#book17 button:disabled{cursor:default}
+#book17 label,#book17 legend{text-align:left;color:#eed6ac;font-size:13px;letter-spacing:.11em}
+#book17 input,#book17 textarea{color:#412928;font:16px/1.72 var(--font);width:100%;display:block;background:#f8edd7;border:none;border-radius:9px;resize:none;padding:13px 14px;user-select:text;-webkit-user-select:text;margin:6px auto;touch-action:auto}
+#book17 fieldset{margin:15px 0;border:none;padding:0}
+#book17 legend{padding:0 0 9px}
+#book17 .choices17{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#book17 .choices17 button{font-size:13px;min-height:44px;border:1px solid #efc8934a;border-radius:12px;background:#3c1f1d44;color:#efd1b2}
+#book17 .choices17 button[aria-pressed=true]{color:#452612;background:linear-gradient(120deg,#ffe8b8,#f4c983);border-color:#ffebc2}
+#book17 .choices17 button:last-child:nth-child(2){grid-column:2/4}
+#book17 .row17{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+#book17 .row17 button{padding:0 10px;min-height:40px;border:1px solid #ffdaa15c;border-radius:18px;font-size:13px;color:#ffe4b8;background:#35201a40}
+#book17 .row17 [aria-pressed=true]{background:#8d402c}
+#book17 .folio17{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.folio17 button{position:relative;border:1px solid #e8c9874a;border-radius:14px;isolation:isolate;overflow:hidden;justify-items:start;align-content:end;text-align:left;min-height:86px;padding:13px 8px 10px 12px;background:#241810}
+.folio17 button:before,.folio17 button:after{content:"";position:absolute;inset:0;z-index:-1}
+.folio17 button:before{background:var(--pic17);opacity:.9}
+.folio17 button:after{background:linear-gradient(0deg,#170e0ef5,#1e080b80 60%,transparent)}
+.folio17 b{font-size:15px;letter-spacing:.075em;font-weight:500;text-shadow:0 1px 5px #160407}
+.folio17 small{color:#f6d398;font-size:11px;margin-top:3px;letter-spacing:.04em}
+.folio17 button.focus17{grid-column:span 2;min-height:89px}
+#book17 .slip17{position:relative;padding:18px 16px 17px;background:linear-gradient(145deg,#fff4de,#f1d4a6);color:#563124;margin:2px auto;max-width:318px;border-radius:3px;box-shadow:0 9px 27px #0c02093d;transform:rotate(-1.4deg)}
+#book17 .slip17 small{font-size:10px;letter-spacing:.18em;color:#956643}
+#book17 .slip17 p{color:#4a3025;overflow-wrap:anywhere;margin:8px 0;font-size:15px;line-height:1.85}
+#book17 .slip17 em{color:#953526;display:block;text-align:right;font-size:13px;letter-spacing:.09em;font-style:normal}
+#book17 .sock17{position:relative;width:100%;display:grid;justify-items:center}
+.sock17 img{display:block;height:min(37dvh,309px);width:auto;max-width:78%;object-fit:contain;transform-origin:25% 0;animation:sock17 6.7s ease-in-out infinite}
+.sock17.drawn17 img{height:min(22dvh,164px)}
+.sock17.drawn17 .slip17{animation:extract17 .72s both}
+@keyframes sock17{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes extract17{from{opacity:0;transform:translateY(-49px) scale(.62) rotate(7deg)}to{opacity:1;transform:rotate(-1.4deg)}}
+#book17 #wishArt17{height:min(20dvh,145px);margin:0 auto 10px;display:block;animation:sway17 6s ease-in-out infinite;transform-origin:top}
+#book17 #bill17{display:block;width:min(100%,33dvh,291px);height:auto;margin:6px auto 15px;box-shadow:0 10px 24px #15090b7a;transform:rotate(-1deg);border-radius:3px}
+#book17 #stillCup17{width:100%;max-height:23vh;object-fit:cover;border-radius:14px;display:block}
+#book17 .tray17{width:96%;max-height:29dvh;object-fit:contain}
+#book17 .paper17{padding-bottom:14px}
+#book17 #fogSheet17{position:relative;border-radius:47% 47% 9px 9px/24% 24% 8px 8px;overflow:hidden;width:min(100%,40dvh);margin:0 auto;border:4px solid #8e5435;box-shadow:0 0 0 2px #ce995e,0 0 25px #030c14;background:#132134;isolation:isolate;aspect-ratio:5/7}
+#fogSheet17 canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#fogSheet17 #mist17{transition:opacity .95s;cursor:crosshair}
+#fogSheet17.done17 #mist17{opacity:0;pointer-events:none}
+#book17 .daily17{font-size:12px;letter-spacing:.1em;color:#efd8a4}
+#film17{position:fixed;inset:0;z-index:20;display:grid;place-content:end center;pointer-events:auto;touch-action:none;background:linear-gradient(#0e050a38,transparent 18% 75%,#13071091)}
+#film17 p{font-size:clamp(16px,4.5vw,24px);letter-spacing:.14em;text-shadow:0 2px 8px #140309;margin:0 12px max(9dvh,32px);text-align:center;animation:nightIn 1.1s}
+#end17{position:absolute;top:calc(17px + env(safe-area-inset-top));right:16px;border:1px solid #edc68c73;border-radius:80px;padding:11px 17px;color:var(--gold);font-size:13px;background:#1b0e12a8}
+body.film17 :is(header,#inbox,#print12,#hint,#nav,#note,#hot){opacity:0!important;pointer-events:none!important;visibility:hidden}
+#book17 .frame17{aspect-ratio:1.55;position:relative;overflow:hidden;border-radius:12px;margin-bottom:15px;background:linear-gradient(#2d170a,#381e11);isolation:isolate}
+#book17 .frame17>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+#book17 .frame17 .blanket17{opacity:0;transition:opacity .88s,transform .88s;transform:translateY(8px);clip-path:polygon(0 105%,7% 77%,18% 69%,31% 61%,38% 56%,48% 58%,56% 65%,56% 73%,35% 81%,30% 100%)}
+#book17 .frame17.warm17 .blanket17{opacity:1;transform:none}
+#book17 .frame17 .snack17{position:absolute;inset:0;clip-path:ellipse(6.65% 3% at 63.5% 68.6%);width:100%;height:100%}
+#book17 .frame17 .steam17{position:absolute;left:62%;top:62%;width:4%;height:10%;background:radial-gradient(ellipse,#fff9dca8,transparent 70%);opacity:0}
+#book17 .frame17.hot17 .steam17{animation:curl17 2.1s ease-out infinite}
+@keyframes curl17{from{opacity:.9;transform:translateY(0)}to{opacity:0;transform:translate(11px,-44px) scale(2.1)}}
+@media(max-height:550px) and (orientation:landscape){#book17{width:min(93vw,560px)}#book17 .folio17{grid-template-columns:repeat(3,1fr)}.folio17 button{min-height:67px}#book17 .frame17{width:245px;margin:0 auto 9px}#book17 #order15{min-height:auto}}
+@media(prefers-reduced-motion:reduce){#atelier17 *,#roomProps17 *,#film17 *{animation:none!important;transition:none!important}}
 </style>
 <body>
 <div id="field"><div id="screen">
@@ -577,9 +672,15 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
 <img id="chocolate" alt="" draggable="false" style="left:81.952118%;top:66.988950%;width:4.604052%;height:14.364641%" src="media/chocolate-c9a4de1948.webp">
 <img id="wicks1" alt="" draggable="false" style="left:42.817680%;top:25.276243%;width:3.821363%;height:11.187845%" src="media/wicks1-f019f168af.webp">
 <img id="wicks2" alt="" draggable="false" style="left:52.117864%;top:27.348066%;width:2.762431%;height:9.806630%" src="media/wicks2-f979241f80.webp"></div>
-<video id="v" playsinline webkit-playsinline muted loop disablepictureinpicture preload="none" data-source="media/video-46edbb5c57.mp4"></video><canvas id="wool12" aria-hidden="true" width="1530" height="956"></canvas><canvas id="latte14" aria-hidden="true" width="560" height="230"></canvas></div><canvas id="atmos"></canvas><div id="shade"></div><div id="hot"></div></div>
-<header><a class="mark" href="./home/?v=16" aria-label="返回 Bread Café 主页"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>冬夜客厅</b><small>BREAD CAFÉ · 180°</small></div></a>
-<nav><button id="auto" class="glass" aria-label="自动环看"></button><button id="lit" class="glass" aria-label="隐藏星光提示"></button><button id="audio" class="glass" aria-label="开启声音"></button></nav></header>
+<video id="v" playsinline webkit-playsinline muted loop disablepictureinpicture preload="none" data-source="media/video-46edbb5c57.mp4"></video><canvas id="wool12" aria-hidden="true" width="1530" height="956"></canvas><canvas id="latte14" aria-hidden="true" width="560" height="230"></canvas><div id="roomProps17" aria-hidden="true">
+ <div class="wash17"></div><div class="sky17"></div><div class="coals17"></div>
+ <img id="stock17" src="media/stocking17-d1dabcf547.webp" alt="" draggable="false">
+ <img id="star17" src="media/star17-409d108c7c.webp" alt="" draggable="false" hidden>
+ <img id="tray17" src="media/tray17-3ec5f46cc2.webp" alt="" draggable="false" hidden>
+ <canvas id="sit17" width="810" height="942" hidden></canvas>
+</div></div><canvas id="atmos"></canvas><div id="shade"></div><div id="hot"></div></div>
+<header><a class="mark" href="./home/?v=17" aria-label="返回 Bread Café 主页"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>冬夜客厅</b><small>BREAD CAFÉ · 180°</small></div></a>
+<nav><button id="guide17" class="glass" aria-label="冬夜手册" title="冬夜手册"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5.2Q7 3.4 12 6.2Q17 3.4 21.5 5.2V19Q16.6 17.6 12 20Q7.3 17.6 2.5 19Z M12 6.3V20M16 4.9V12L18 10L19.6 11.6V4.8"/></svg></button><button id="auto" class="glass" aria-label="自动环看"></button><button id="lit" class="glass" aria-label="隐藏星光提示"></button><button id="audio" class="glass" aria-label="开启声音"></button></nav></header>
 <div id="hint">轻点圣诞树　·　左右拖动环看</div>
 <div id="nav"><button id="left" aria-label="向左看"></button><div id="rail" tabindex="0" role="slider" aria-label="转动视角" aria-valuemin="-90" aria-valuemax="90"><span id="place">壁炉旁</span><div id="ruler"><div id="needle"></div></div></div><button id="right" aria-label="向右看"></button></div>
 <button id="inbox" class="glass" aria-label="直接读信"></button>
@@ -663,7 +764,7 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
 <dialog id="eve11" aria-labelledby="eveTitle" aria-describedby="eveDate">
  <div class="eveWrap">
   <div class="eveArt" aria-hidden="true">
-   <div class="eveGift16"><img alt="" id="wrapped9" src="media/wrapped-6ca5cad378.webp" width="640" height="768"></div>
+   <img class="gateArt17 stock" src="media/stocking17-d1dabcf547.webp" alt=""><img class="gateArt17 star" src="media/star17-409d108c7c.webp" alt=""><div class="eveGift16"><img alt="" id="wrapped9" src="media/wrapped-6ca5cad378.webp" width="640" height="768"></div>
    <div class="evePaper">
     <div class="evePocket"><i class="side1"></i><i class="side2"></i><i class="seam"></i><i class="bottom6"></i><i class="glaze"></i></div>
     <div class="eveFlap"><i></i></div>
@@ -730,7 +831,7 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
    <h2 id="flavour14" tabindex="-1" autofocus>想先尝哪一口？</h2>
    <p id="taste14">轻点杯里的月亮，或是那一球<br>玫瑰莓果 Gelato。</p>
   </div>
-  <button class="cream8" id="back14">回到沙发</button>
+  <button id="orderButton17">给自己点一份　›</button><button class="cream8" id="back14">回到沙发</button>
  </section>
 </dialog>
 <dialog id="memory" aria-labelledby="memoryTitle">
@@ -769,7 +870,18 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
 </div>
 <audio id="hearth" loop preload="none" src="media/audio-fb9519e02d.wav"></audio>
 <div id="start"><svg viewBox="0 0 40 40"><path d="M20 1 Q21 19 39 20Q21 21 20 39Q19 21 1 20Q19 19 20 1Z" fill="currentColor"/></svg><div id="loading">正在点亮客厅</div></div>
+<dialog id="atelier17" aria-labelledby="title17">
+ <article id="book17">
+  <button id="prev17" class="nav17" aria-label="返回客厅手册" hidden>‹</button>
+  <button id="close17" class="nav17" aria-label="回到客厅">×</button>
+  <small class="label17" id="label17">BREAD CAFÉ</small>
+  <h2 id="title17" tabindex="-1" autofocus>冬夜手册</h2>
+  <div id="work17"></div>
+ </article>
+</dialog>
+<div id="film17" hidden><p id="line17" aria-live="polite"></p><button id="sound17">打开声音</button><button id="end17" type="button">跳过　›</button></div>
 <script>'use strict'
+let winter17
 const $=id=>document.getElementById(id),v=$('v'),screenC=$('screen'),field=$('field'),fx=$('atmos'),g=fx.getContext('2d'),visitor=new Image(),poster=$('plate'),hearth=$('hearth')
 visitor.src='media/visitor-a0eadfa392.webp'
 const clamp=(v,l,h)=>Math.min(h,Math.max(v,l)),rad=Math.PI/180,pi=Math.PI,
@@ -876,7 +988,7 @@ function serve14(){
  interrupt()
  if(!v.paused)v.pause()
  if(scoop14.hidden){scoop14.hidden=false;scoop14.src=scoop14.dataset.src}
- supper14.showModal()
+ supper14.returnValue='';supper14.showModal()
  supper14.scrollTop=0
  chime([659.25,783.99,987.77])
 }
@@ -886,7 +998,7 @@ supper14.onclick=e=>{
  const r=supper14.getBoundingClientRect()
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)supper14.close()
 }
-supper14.onclose=()=>{startVideo();dirty=true}
+supper14.onclose=()=>{if(supper14.returnValue==='order')winter17.route('order');else startVideo();dirty=true}
 function serveBread14(plate){
  if(plate)move(1754,549,1.61)
  else move(2008,385,1.25)
@@ -963,6 +1075,9 @@ const spots=[
  ['door',126,262,114,214,'门上的花环',146,305],['music',503,321,95,77,'留声机',546,364],
  ['big',453,457,49,50,'熊哥',432,423],['little',542,464,50,50,'熊妹',561,424],
  ['tree',824,292,136,245,'点亮圣诞树',829,276],['gift',852,521,139,57,'树下的圣诞礼物',816,514],
+ ['sock',1017,350,43,59,'壁炉边的圣诞袜',1028,362],['wish',781,339,34,35,'在树上许愿',771,345],
+ ['fog',1422,259,42,64,'擦一擦窗上的雾',1428,246],['toys',1709,579,51,22,'给玩偶盖毯子',1670,589],
+ ['morning',1659,365,34,19,'圣诞日的便签',1640,362],
  ['bells',1063,179,98,90,'花环上的铃铛',1073,211],['fire',1056,444,120,105,'给壁炉添柴',1105,471],
  ['moon',1400,134,55,48,'窗外的月亮',1428,146],['visit',1353,242,126,78,'窗外有谁',1303,253],
  ['cane',1322,385,76,63,'糖杖小熊',1360,399],['post',1699,367,49,38,'拆开信封',1694,354],
@@ -988,6 +1103,7 @@ function arrange(){
      a=Math.min(a,noteX-38)
    }
    const pin=pins[id]
+   if(id==='morning'&&!winter17?.day()){pin.hidden=true;continue}
    if((id==='extra13'&&!ready11)||(id==='memo13'&&(!ready11||!(secret&DELIVER13)))){pin.hidden=true;continue}
    pin.hidden=(!marks&&!aimed)||a<15||a>W-15||b<14||b>H-17||(!['memo13','extra13'].includes(id)&&dots.some(p=>Math.hypot(a-p[0],b-p[1])<30))
    if(!pin.hidden){dots.push([a,b]);pin.style.left=a+'px';pin.style.top=b+'px'}
@@ -999,8 +1115,12 @@ function pick(x,y){
  let [u,b]=unproj(x,y),nearest,dist=1.18
  if(ready11&&Math.abs(u-879)<52&&Math.abs(b-559)<34)return 'extra13'
  if(ready11&&(secret&DELIVER13)&&Math.abs(u-1397)<29&&Math.abs(b-414)<21)return 'memo13'
+ if(!passage&&Math.hypot((u-781)/32,(b-339)/34)<1)return 'wish'
+ if(Math.abs(u-1017)<39&&Math.abs(b-349)<51)return 'sock'
+ if(winter17?.day()&&Math.abs(u-1657)<31&&Math.abs(b-366)<18)return 'morning'
  if(b>484&&b<566&&u>717&&u<973)return 'gift'
  for(const s of spots){
+   if(s[0]==='morning'&&!winter17?.day())continue
    if(s[0]==='memo13'||s[0]==='extra13')continue
    let d=((u-s[1])/s[3])**2+((b-s[2])/s[4])**2
    if(d<dist){dist=d;nearest=s[0]}
@@ -1135,7 +1255,7 @@ function mixRoom(initial=false){
    ramp(source.side.pan,Math.tanh(offset/Math.max(255,half*.7))*.67)
  }
  locate(listener.fire,368,.12,music&&playing12?.71:1.17,710,10800)
- locate(listener.record,469,playing12?.62:.18,1.04,playing12?3750:830,14300)
+ locate(listener.record,469,playing12?.62:.18,winter17?.late()?.74:1.04,playing12?3750:830,winter17?.late()?6900:14300)
  locate(listener.tower,492,.37,1,1080,3540)
  locate(listener.sleigh,300,.43,1.06,2480,10800)
  locate(listener.fir,450,.34,1.0,1200,9400)
@@ -1357,7 +1477,7 @@ function gram(night=false){
  if(night)midnightDisc12=midnightDisc12||lullaby12()
  else disc=disc||cutRecord()
  discSource=ac.createBufferSource();discSource.buffer=night?midnightDisc12:disc;discSource.loop=true
- discGain=ac.createGain();discGain.gain.value=.92
+ discGain=ac.createGain();discGain.gain.value=winter17?.late()?.57:.92
  discSource.connect(discGain);discGain.connect(listener.record.input)
  discSource.start(ac.currentTime+.035);music=true
 }
@@ -1707,6 +1827,10 @@ function labelGifts16(){
  $('toGift').firstChild.nodeValue=ready11?'去树下拆礼物 ':'去树下看看 '
 }
 function gateCopy16(){
+ renderGate16()
+ winter17?.changeGate()
+}
+function renderGate16(){
  const gift=eve11.dataset.kind==='gift'
  $('eveClock').setAttribute('aria-label',gift?'距离拆礼物还有':'距离拆信还有')
  $('eveClose').setAttribute('aria-label',gift?'放回礼物，回到客厅':'关上信封，回到客厅')
@@ -1742,9 +1866,11 @@ function clock11(){
      gateCopy16()
      moonBell()
    }
+   winter17.unlocked()
    return
  }
  if(!Number.isFinite(left))return
+ if(!winter17?.startedClock)winter17?.sync()
  if(eve11.open){
    const seconds=Math.ceil(left/1000)
    const digits=[Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60]
@@ -1756,7 +1882,7 @@ function clock11(){
  alarm11=setTimeout(clock11,eve11.open?left%1000+10:Math.min(left+10,2147483600))
 }
 async function calibrate11(){
- if(ready11||checking11)return
+ if(checking11)return
  checking11=true
  eve11.classList.remove('retry')
  if(anchor11===null)gateCopy16()
@@ -1774,7 +1900,7 @@ async function calibrate11(){
    }catch{}finally{clearTimeout(timeout)}
  }
  checking11=false
- if(ready11)return
+ if(ready11){winter17?.sync();return}
  if(anchor11===null){
    eve11.classList.add('retry')
    gateCopy16()
@@ -1802,9 +1928,11 @@ $('eveAction').onclick=()=>{
 }
 $('eveClose').onclick=()=>eve11.close()
 eve11.onclose=()=>{
+ if(eve11.returnValue==='film')return
  hush(false);clock11()
  if(ready11&&eve11.returnValue==='unseal'){
    if(eve11.dataset.kind==='gift')offerParcel()
+   else if(eve11.dataset.kind!=='letter')winter17.route(eve11.dataset.kind)
    else if(fromDesk11)postSequence()
    else readLetter(false)
  }
@@ -2384,6 +2512,7 @@ const album12=$('album12'),art12=new Image(),knit12=new Image(),wool12=$('wool12
 const SEEN_PHOTO=512, SUN_END=1024
 let source12='',openingPoint12=null
 function loadBlanket12(){
+ if(knit12.naturalWidth&&wool12.classList.contains('tucked'))return
  if(knit12.src&&!knit12.naturalWidth)return
  knit12.onload=()=>{
    const c=wool12.getContext('2d')
@@ -2400,7 +2529,7 @@ function loadBlanket12(){
    m.translate(-1000,0);m.fill(silhouette)
    c.drawImage(mask,0,0)
    c.restore()
-   wool12.classList.add('tucked')
+   wool12.classList.toggle('tucked',winter17?.covered()??true)
    dirty=true
  }
  knit12.onerror=()=>knit12.removeAttribute('src')
@@ -2733,6 +2862,13 @@ noel13.onclose=()=>{
 }
 
 function act(id){
+ if(['sock','fog','toys','wish','morning'].includes(id)){
+   if(passage?.narrating){nextVerse10();return}
+   interrupt()
+   const [x,y,z]={sock:[1040,356,1.37],fog:[1375,274,1.62],toys:[1726,496,1.5],wish:[810,354,1.2],morning:[1683,357,1.58]}[id]
+   const time=reduceMotion?.02:.61
+   move(x,y,z,time);later(time+.025,()=>winter17.route(id));return
+ }
  if((id==='extra13'&&!ready11)||(id==='memo13'&&(!ready11||!(secret&DELIVER13))))return
  if(respond12(id))return
  if(passage?.narrating&&(id==='moon'||id==='verse')){nextVerse10();return}
@@ -2742,7 +2878,7 @@ function act(id){
  const focus=(x,y,z=1.32)=>move(x,y,Math.max(zoom,Math.min(z,Math.max(1,W/H*1.2+.98))),.84)
  switch(id){
  case "door":focus(185,317,1.13);effect('door',3);chime([523,659,784,1047]);say('门铃','欢迎光临，主包。围巾挂好，去壁炉边暖暖手吧。',false,6300,'去壁炉旁  ›',()=>act('fire'));break
- case 'music':focus(510,343);discMenu12(music?playing12:ready11);break
+ case 'music':focus(510,343);discMenu12(music?playing12:ready11&&(!winter17.day()||winter17.late()));break
  case 'big':case 'little':focus(502,447,1.65);effect(id,3.6);chime(id==='big'?[392,523,659]:[784,659,1047])
  say(id==='big'?'熊哥的星星':'熊妹的小秘密',id==='big'?'把帽尖的小星星借你一晚，挂到树上看看？':'窗边那只拿糖杖的，好像知道谁在敲窗。',true,6900,id==='big'?'点亮圣诞树  ›':'去窗台  ›',()=>act(id==='big'?'tree':'cane'));break
  case 'tree':lightFir();break
@@ -3923,6 +4059,8 @@ field.addEventListener('wheel',e=>{e.preventDefault();interrupt()
 },{passive:false})
 field.ondblclick=e=>{if(!pick(e.clientX,e.clientY)){interrupt();move(cx,362,1,.52)}}
 window.addEventListener('keydown',e=>{
+ if(winter17?.playing()){if(e.key==='Escape')winter17.endShow();return}
+ if(winter17?.inside())return
  if(supper14.open||noel13.open||album12.open||$('sheet').open||delivery.open||globe.open||parcel.open||eve11.open)return
  if(passage?.special12&&(e.key===' '||e.key==='Enter')&&e.target===document.body){e.preventDefault();pressScene12();return}
  if(passage?.narrating&&(e.key===' '||e.key==='Enter')&&e.target===document.body){e.preventDefault();nextVerse10();return}
@@ -3934,7 +4072,8 @@ let hasFx=false
 function loop(ts){
  requestAnimationFrame(loop);if(document.hidden)return
  const t=ts*.001,dt=Math.min(.052,t-last);last=t
- if(supper14.open||album12.open||noel13.open){if(audible)mixRoom();return}
+ if(winter17?.inside()||supper14.open||album12.open||noel13.open){if(audible)mixRoom();return}
+ if(winter17.playing())winter17.performance17(t)
  if(tr){
  const f=(t-tr.t)/tr.dur,h=smooth(f)
  cx=lerp(tr.a,tr.x,h);cy=lerp(tr.b,tr.y,h);zoom=lerp(tr.c,tr.z,h);optics()
@@ -3945,7 +4084,7 @@ function loop(ts){
  }else if(!pointers.size&&Math.abs(speed)>.6){
  cx+=speed*dt;speed*=Math.exp(-6.8*dt);optics()
  }
- if(!noel13.open&&!album12.open&&!passage&&!pointers.size&&!tr&&!auto&&!$('sheet').open&&!delivery.open&&!globe.open&&!parcel.open&&!eve11.open&&bridgeAt<0&&t>=visitorDue&&Math.abs(cx-1370)<Math.min(half*.66,199)&&!fxList.length){
+ if(!winter17.playing()&&!noel13.open&&!album12.open&&!passage&&!pointers.size&&!tr&&!auto&&!$('sheet').open&&!delivery.open&&!globe.open&&!parcel.open&&!eve11.open&&bridgeAt<0&&t>=visitorDue&&Math.abs(cx-1370)<Math.min(half*.66,199)&&!fxList.length){
  arrival(false)
  }
  if(passage)guide(t)
@@ -3953,7 +4092,8 @@ function loop(ts){
  if(needs||dirty){draw();if(dirty)arrange();dirty=false}
  const showingFir=cx-half<1145&&cx+half>550
  const showDesk=(ready11&&(secret&DELIVER13)&&cx+half>1350&&cx-half<1456)||(ready11&&cx+half>511&&cx-half<583)||!!((ready11&&(secret&FINISHED_EVE))&&cx+half>1291&&cx-half<1472)||((mailOpen||settledPair)&&cx+half>1624&&cx-half<1845)||(revisit&&((cx+half>1275&&cx-half<1323)||(cx+half>1880&&cx-half<1943)))
- if(g&&(passage||fxList.length||music||hasFx||showingFir||showDesk)){paintFx(t);hasFx=!!(passage||fxList.length||music||showingFir||showDesk)}
+ const special17=winter17.playing()||(cx+half>1250&&cx-half<1930)
+ if(g&&(passage||fxList.length||music||hasFx||showingFir||showDesk||special17)){paintFx(t);winter17.paint(t);hasFx=!!(passage||fxList.length||music||showingFir||showDesk||special17)}
 }
 function init(){if(started)return;started=true;remember(16);needs=true;$('start').style.opacity=0;$('start').style.pointerEvents='none';setTimeout(()=>$('start').hidden=true,670);setTimeout(()=>$('hint').style.opacity=0,coffeeTour14||previewMail||presentTour||birthdayTour?9600:6200)}
 // The room is usable as soon as the photo loads. Video has no say in whether the UI unlocks.
@@ -3979,7 +4119,7 @@ function checkFrame(){
  }catch(e){useDetails()}
 }
 function startVideo(){
- if(!canPlay()||!v.paused||document.hidden||supper14.open||album12.open||noel13.open)return // pause behind prints
+ if(!canPlay()||!v.paused||document.hidden||winter17?.inside()||supper14.open||album12.open||noel13.open)return // pause behind prints
  v.muted=true
  try{v.play()?.catch(useDetails)}catch{useDetails()}
 }
@@ -4003,6 +4143,462 @@ document.addEventListener('visibilitychange',()=>{
    needs=dirty=true
  }
 })
+
+// Winter room additions share the same time source and projection as the original hotspots.
+winter17=(()=>{
+ const dialog=$('atelier17'),work=$('work17'),title=$('title17'),prev=$('prev17'),props=$('roomProps17')
+ const params=new URLSearchParams(location.search)
+ const dayAfter=opening11+86400000
+ const get=(k,d='')=>{try{return localStorage.getItem(memoKey+'_17_'+k)??d}catch{return d}}
+ const save=(k,v)=>{try{localStorage.setItem(memoKey+'_17_'+k,String(v));return true}catch{return false}}
+ const getNow=()=>anchor11===null?null:anchor11+performance.now()
+ const here=()=>new Date((getNow()||opening11)+28800000)
+ const pad=n=>String(n).padStart(2,'0')
+ let day=false,showing=null,returned='',clockTimer=0,phase='',wasWaiting=false
+ let noteIndex=Number(get('slip',-1)),wish=get('wish'),tucked=get('blanket')==='1',warmCup=get('drink')==='1'
+ let stage='menu',after=null,ink=null,windowDrawing=false,delay=0
+ const press=(id,fn)=>{$(id).onclick=fn}
+ const button=(id,label,cl='cream8')=>'<button type="button" class="'+cl+'" id="'+id+'">'+label+'</button>'
+ function page(key,label,heading,inner){
+   stage=key;dialog.dataset.page=key
+   $('label17').textContent=label;title.textContent=heading;prev.hidden=key==='menu'
+   work.innerHTML=inner
+   if(!dialog.open){interrupt();if(!v.paused)v.pause();dialog.showModal()}
+   dialog.scrollTop=0
+   title.focus({preventScroll:true})
+ }
+ function closeThen(fn=null){after=fn;dialog.close()}
+ dialog.onclose=()=>{
+   const what=after;after=null;ink=null
+   if(!dialog.open){startVideo();dirty=true;if(what)what()}
+ }
+ dialog.onclick=e=>{if(e.target===dialog)closeThen()}
+ press('close17',()=>closeThen());press('prev17',()=>menu())
+ press('guide17',()=>{save('guide',1);$('guide17').classList.remove('fresh17');menu()})
+ if(!get('guide'))$('guide17').classList.add('fresh17')
+ function menu(){
+   const cards=[
+    ['show','平安夜的钟声',ready11?'重看零点亮灯':'12 月 24 日零点',824,239],
+    ['sock','壁炉边的袜子',ready11?'抽一张纸条':'平安夜开启',1047,345],
+    ['order','冬夜点单','做一份专属小票',1840,615],
+    ['fog','窗上的雾','用指尖擦一擦',1370,218],
+    ['toys','沙发上的朋友','盖毯子 · 看月亮',1730,508],
+    ['wish','树上的星星',ready11?wish?'展开我的愿望':'写下一个愿望':'平安夜许愿',806,350],
+    ['morning','圣诞日的便签',day?'书桌上有杯热的':'12 月 25 日送达',1657,339],
+    ['gift','树下的礼盒',ready11?'拆开红色礼盒':'查看倒计时',824,518],
+    ['extra13','白色礼盒',ready11?'四张圣诞券':'平安夜开启',904,544]
+   ]
+   if(day)cards.unshift(...cards.splice(6,1))
+   page('menu','BREAD CAFÉ　·　'+(day?'12 / 25':ready11?'12 / 24':'WINTER'),'冬夜手册','<div class="folio17">'+cards.map(([id,name,tip,x,y],i)=>{
+     const sx=i===0?37:19,sz=i===0?5.4:10
+     const cover=id==='order'?'url("media/dessert-fc4276f13c.webp") center 53%/cover':'url("media/poster-56101a20a3.webp") '+((x*sz-1086)/(2172*(sz-1))*100).toFixed(2)+'% '+clamp((y-72)/590*100,1,100).toFixed(2)+'%/'+(sz*100)+'% auto'
+     return '<button data-go="'+id+'" class="'+(!i?'focus17':'')+'" style=\'--pic17:'+cover+'\'><b>'+name+'</b><small>'+tip+'</small></button>'
+   }).join('')+'</div><p class="dim17" id="hour17"></p>')
+   $('hour17').textContent=getNow()?'北京时间　'+pad(here().getUTCHours())+':'+pad(here().getUTCMinutes())+'　·　'+phase:'正在核对北京时间'
+   work.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>route(b.dataset.go))
+ }
+ function route(k){
+   if(showing)return
+   if(k==='morning'&&!day){
+     page('delivery','DECEMBER　·　25','圣诞日见','<p>书桌上留了一小块空位。<br>等到圣诞节，那里会多一份早安。</p><p class="dim17">北京时间　2026.12.25　00:00</p>'+button('menuAgain17','翻回手册'))
+     press('menuAgain17',menu);return
+   }
+   if(['sock','wish','show','extra13'].includes(k)&&!ready11){
+      const gate=()=>{interrupt();sealedNotice11(false,k)}
+      if(dialog.open)closeThen(gate);else gate()
+      return
+   }
+   if(k==='show'||k==='extra13'||k==='gift'){
+     const launch=()=>k==='show'?startShow():act(k)
+     if(dialog.open)closeThen(launch);else launch()
+     return
+   }
+   const open={sock:stocking,order:orderPage,fog:windowPage,toys:toyPage,wish:wishPage,morning:morningPage}
+   if(open[k])open[k]()
+ }
+ const slips=[
+   '主包的那杯，黑芝麻要现磨。\n杯子也先烫一烫，多暖一会儿。',
+   '冰淇淋留到最后一刻再挖。\n等窗外下雪，就能一边看雪一边吃冰了。',
+   '今天烤面包的时候，\n有一只鼓成了小太阳的样子。\n先替你留起来了。',
+   '窗边那个位置，\n刚好能看见月亮，也刚好靠着暖气。',
+   '想出门的时候，祝你一路晴天。\n想窝着的时候，愿被子刚好晒过太阳。',
+   '有一颗树莓特别酸。\n先尝它，下一口就会特别甜。',
+   '今晚把闹钟往后拨一点吧。\n面包可以晚点出炉，主包也可以。'
+ ]
+ function stocking(){
+   page('sock','HEARTH　·　12 / 24','壁炉边的圣诞袜','<div class="sock17" id="drawSock17"><img src="media/stocking17-d1dabcf547.webp" alt="饰有金线月牙和铜铃的酒红针织袜"><div id="letterSock17" role="status" aria-live="polite"></div></div><p class="dim17" id="tipSock17">轻点铜铃，听听里面藏了什么。</p>'+button('pull17','抽一张纸条'))
+   function draw(){
+     noteIndex=(noteIndex+1)%slips.length;save('slip',noteIndex);rustle(.31,1.13,.42);chime([987.77,1318.51],.13)
+     $('drawSock17').classList.add('drawn17')
+     $('letterSock17').innerHTML='<div class="slip17"><small>BREAD CAFÉ　 /　'+pad(noteIndex+1)+'</small><p></p><em>—— 叮当</em></div>'
+     $('letterSock17').querySelector('p').textContent=slips[noteIndex]
+     $('tipSock17').textContent=pad(noteIndex+1)+'　/　'+pad(slips.length)
+     $('pull17').textContent=noteIndex===slips.length-1?'从头再看':'再抽一张'
+   }
+   press('pull17',draw);$('drawSock17').querySelector('img').onclick=draw
+ }
+ const blend=['黑芝麻','玫瑰','莓果'],types=['羊奶拿铁','温羊奶','Gelato'],toppings=['原味','树莓','玫瑰花瓣']
+ let picks=get('order','0,0,0').split(',').map(Number)
+ if(picks.length!==3||!picks.every(i=>[0,1,2].includes(i)))picks=[0,0,0]
+ const orderName=()=>blend[picks[0]]+(picks[1]===2?' ':'')+types[picks[1]]
+ function orderPage(){
+   const options=[blend,types,toppings].map((names,n)=>'<fieldset><legend>0'+(n+1)+'　'+['先选一味','做成什么','最后一点点'][n]+'</legend><div class="choices17">'+names.map((name,i)=>'<button data-pick="'+n+i+'" aria-pressed="'+(picks[n]===i)+'">'+name+'</button>').join('')+'</div></fieldset>').join('')
+   page('order','BREAD CAFÉ　·　ORDER','主包的冬夜特供','<img id="stillCup17" src="media/dessert-fc4276f13c.webp" alt="月牙拿铁与树莓冰淇淋">'+options+'<p class="dim17" aria-live="polite" id="lineOrder17"></p>'+button('printBill17','打印我的小票'))
+   const refresh=()=>{
+     $('lineOrder17').textContent=orderName()+'　·　'+(picks[2]?'加'+toppings[picks[2]]:'不加配料')+'　·　不另加糖'
+     work.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',String(picks[+b.dataset.pick[0]]===+b.dataset.pick[1])))
+   }
+   refresh()
+   work.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{picks[+b.dataset.pick[0]]=+b.dataset.pick[1];refresh();tone([523.25,659.25,783.99][+b.dataset.pick[1]],.3)})
+   press('printBill17',()=>{save('order',picks);bill()})
+ }
+ function bill(){
+   const special=orderName(),extra=picks[2]?'加'+toppings[picks[2]]:'保留原味'
+   const date=here(),stamp=getNow()?date.getUTCFullYear()+'.'+pad(date.getUTCMonth()+1)+'.'+pad(date.getUTCDate())+'　'+pad(date.getUTCHours())+':'+pad(date.getUTCMinutes()):'BREAD CAFÉ　·　WINTER'
+   const aside=picks[1]===2?'等主包坐下再挖。':picks[0]===0?'芝麻先炒香，再慢慢磨细。':picks[0]===1?'玫瑰只放一点，刚好闻得到。':'树莓要挑酸酸甜甜的。'
+   page('bill','BREAD CAFÉ　·　THANK YOU','给主包留的那份','<img id="bill17" alt="主包点的'+special+'，'+extra+'"><a id="saveBill17" class="cream8" download="主包的冬夜小票.png">保存小票</a>'+button('againBill17','再点一份','text17'))
+   const c=document.createElement('canvas');c.width=860;c.height=1290
+   const p=c.getContext('2d'),font=getComputedStyle(document.body).fontFamily
+   const pen=(s,x,y,f,weight=500,color='#472b21',align='center')=>{p.font=weight+' '+f+'px '+font;p.textAlign=align;p.fillStyle=color;p.fillText(s,x,y,704)}
+   p.fillStyle='#fff3d9';p.fillRect(0,0,860,1290)
+   for(let i=0;i<19000;i++){p.fillStyle=i%2?'#ad79331a':'#7348280a';p.fillRect(hash(i+18)*860,hash(i+81)*1290,2,2)}
+   p.strokeStyle='#955327';p.lineWidth=2;p.strokeRect(30,30,800,1230)
+   for(const y of [292,754,1004]){p.setLineDash([10,12]);p.beginPath();p.moveTo(76,y);p.lineTo(784,y);p.stroke()}
+   pen('B R E A D   C A F É',430,118,58,700,'#852d27')
+   pen('冬  夜  特  供   /   主  包',430,197,39)
+   pen(stamp,430,253,29)
+   pen('01',90,394,41,500,'#87442f','left');pen(special,185,394,55,700,'#472b21','left')
+   ;[['配料',extra],['甜度','不另加糖'],['座位','窗边 · 能看到月亮的位置']].forEach(([k,v],i)=>{
+     pen(k,90,503+91*i,38,400,'#866044','left');pen(v,770,503+91*i,39,600,'#36251d','right')
+   })
+   pen('厨房留字',430,843,33,500,'#a2412e')
+   pen(aside,430,932,43)
+   pen('本次招待',92,1116,44,700,'#1d4a3d','left');pen('叮当请客',768,1116,51,700,'#1d4a3d','right')
+   pen('下 一 次 ， 也 给 你 留 着 老 位 置 。',430,1203,28)
+   $('bill17').src=$('saveBill17').href=c.toDataURL('image/png')
+   if(!reduceMotion)$('bill17').animate?.([{clipPath:'inset(0 0 97% 0)'},{clipPath:'inset(0)'}],{duration:990,easing:'ease-out'})
+   rustle(.28,.78,.68);tone(783.99,.61,.63)
+   press('againBill17',orderPage)
+ }
+
+ function windowPage(){
+   page('window','WINTER　·　GLASS','窗上起雾了','<div id="fogSheet17"><canvas id="pane17" width="600" height="840"></canvas><canvas id="mist17" width="600" height="840" aria-label="在玻璃上滑动，擦出窗外的祝福"></canvas></div><p id="fogText17" role="status">用手指擦一擦，雾里藏了几句话。</p><div class="row17">'+button('clear17','帮我擦开','')+button('write17','在雾上写字','')+button('reset17','再起一层雾','')+'</div>')
+   const box=$('fogSheet17'),front=$('mist17'),back=$('pane17').getContext('2d'),p=front.getContext('2d')
+   let last=null,seen=new Set(),drawing=false
+   const text=day?['主包，圣诞快乐。','愿往后的冬天，','都有你喜欢的风景。']:['主包，愿下次落雪时，','你正站在','一直想去的地方。']
+   function pane(){
+     back.drawImage(poster,2512,189,430,602,0,0,600,840)
+     const shade=back.createLinearGradient(0,0,0,840)
+     shade.addColorStop(0,'#05152700');shade.addColorStop(.52,'#0813297c');shade.addColorStop(.88,'#06132b95')
+     back.fillStyle=shade;back.fillRect(0,0,600,840)
+     back.fillStyle='#fffbe6'
+     for(let i=0;i<185;i++){back.globalAlpha=hash(i+980)*.75;back.beginPath();back.arc(hash(i+175)*600,hash(i+667)*840,1+hash(i+14)*3,0,2*pi);back.fill()}
+     back.globalAlpha=1
+     if(!drawing){
+       back.save();back.font='500 40px '+getComputedStyle(document.body).fontFamily;back.textAlign='center';back.shadowBlur=11;back.shadowColor='#05091a'
+       text.forEach((s,i)=>back.fillText(s,300,371+i*89));back.restore()
+     }
+   }
+   function mist(free){
+     last=null;seen.clear();drawing=free;box.classList.remove('done17')
+     pane()
+     $('fogText17').textContent=free?'用指尖写字，或画一颗星星。':'用手指擦一擦，雾里藏了几句话。'
+     $('clear17').textContent=free?'清空重写':'帮我擦开'
+     $('write17').setAttribute('aria-pressed',String(free))
+     p.globalCompositeOperation='source-over'
+     const fog=p.createLinearGradient(0,0,220,840)
+     fog.addColorStop(0,'#c1d7e2');fog.addColorStop(.46,'#8baabf');fog.addColorStop(1,'#93a3b5')
+     p.fillStyle=fog;p.fillRect(0,0,600,840)
+     if('filter' in p){
+       p.save();p.filter='blur(18px)';p.globalAlpha=.47;p.drawImage(poster,2512,189,430,602,-16,-16,632,872);p.restore()
+     }
+     for(let i=0;i<8600;i++){
+       let x=hash(i+83)*600,y=hash(i+491)*840,r=hash(i+315)**7*3+.55
+       p.fillStyle=i%2?'#f2ffff31':'#2b47662e';p.fillRect(x,y,r,r)
+       if(i%25===0){p.fillStyle='#14355346';p.beginPath();p.ellipse(x,y,r*1.6,r*2,0,0,2*pi);p.fill();p.fillStyle='#edf9ffab';p.fillRect(x-r*.6,y+r*.63,r,r*.64)}
+     }
+     p.globalCompositeOperation='destination-out'
+     if(!free)swipe(280,378,48)
+   }
+   function swipe(x,y,r){
+     const grad=p.createRadialGradient(x,y,1,x,y,r)
+     grad.addColorStop(0,'#000');grad.addColorStop(.72,'#000');grad.addColorStop(1,'transparent')
+     p.fillStyle=grad;p.fillRect(x-r,y-r,r*2,r*2)
+   }
+   function show(){
+     if(drawing){mist(true);return}
+     if(box.classList.contains('done17'))return
+     box.classList.add('done17');last=null;chime([659.25,783.99,987.77])
+     $('fogText17').textContent=text.join('')
+   }
+   function drag(e){
+     const rect=front.getBoundingClientRect(),x=(e.clientX-rect.left)*600/rect.width,y=(e.clientY-rect.top)*840/rect.height
+     const a=last||{x,y},n=Math.ceil(Math.hypot(x-a.x,y-a.y)/(drawing?6:19))||1
+     for(let j=1;j<=n;j++){
+       const at=lerp(a.x,x,j/n),bt=lerp(a.y,y,j/n)
+       swipe(at,bt,drawing?15:86)
+       if(at>0&&bt>0&&bt<840&&at<600)seen.add(Math.floor(at/60)+Math.floor(bt/60)*10)
+     }
+     last={x,y,id:e.pointerId}
+     if(!drawing&&seen.size>=21)show()
+   }
+   front.onpointerdown=e=>{if(e.isPrimary){front.setPointerCapture(e.pointerId);last=null;drag(e)}}
+   front.onpointermove=e=>{if(last?.id===e.pointerId)drag(e)}
+   front.onpointercancel=front.onpointerup=()=>last=null
+   press('clear17',show);press('write17',()=>mist(true));press('reset17',()=>mist(false))
+   mist(false)
+ }
+ function toyPage(){
+   const cover=()=>tucked||ready11&&!get('blanket')
+   page('toys','SOFA　·　MOONLIGHT','沙发上的朋友','<div class="frame17" id="friends17"><img src="media/pair-6fd18e595d.webp" alt="靠在一起的两只玩偶"><img class="blanket17" src="media/knit-9780560e02.webp" alt=""><canvas class="snack17" id="snack17" width="765" height="478"></canvas><i class="steam17"></i></div><p id="say17" role="status"></p><div class="row17">'+button('tuck17','盖好毯子','')+button('sip17','递一杯热饮','')+'</div>'+button('moon17','一起看月亮　›'))
+   const table=$('snack17').getContext('2d')
+   table.drawImage(rim14,428,311,114,37)
+   function state(text){
+     $('friends17').classList.toggle('warm17',cover());$('friends17').classList.toggle('hot17',warmCup)
+     $('say17').textContent=text
+     $('tuck17').textContent=cover()?'把毯子叠好':'给它们盖毯子'
+     $('sip17').textContent=warmCup?'把杯子放回桌上':'递一杯热饮'
+   }
+   state(cover()?'毯子底下，露出了一点小太阳的光。':'壁炉暖起来了。它们还往一起挤了挤。')
+   press('tuck17',()=>{
+     tucked=!cover();save('blanket',tucked?1:0)
+     if(tucked)loadBlanket12()
+     wool12.classList.toggle('tucked',tucked&&!!knit12.naturalWidth)
+     rustle(.24,.88,.46)
+     state(tucked?'毯子分了一人一半，刚好把小太阳留在中间。':'毯子叠在手边，想盖的时候再拿。')
+   })
+   press('sip17',()=>{
+     warmCup=!warmCup;save('drink',warmCup?1:0);setCup()
+     chime([587.33,783.99]);state(warmCup?'一杯刚热好的羊奶。先暖手，等一等再喝。':'杯子放好啦。月亮还在窗外等着呢。')
+   })
+   press('moon17',()=>closeThen(()=>{interrupt();move(1711,480,1.62,.73);later(.79,()=>startPassage('melody'))}))
+ }
+ function setCup(){
+   const c=$('sit17')
+   c.hidden=!warmCup
+   if(!warmCup||!scoop14.naturalWidth)return
+   const p=c.getContext('2d')
+   p.save();p.clearRect(0,0,810,942)
+   p.beginPath();p.moveTo(83,340);p.bezierCurveTo(114,217,595,200,634,341);p.lineTo(649,423)
+   p.bezierCurveTo(800,303,842,596,603,652);p.lineTo(567,831);p.bezierCurveTo(545,965,224,939,190,842);p.closePath()
+   p.moveTo(635,480);p.bezierCurveTo(759,371,774,564,614,602);p.closePath()
+   p.clip('evenodd');p.drawImage(scoop14,0,0);p.restore()
+ }
+ scoop14.addEventListener('load',setCup);setCup()
+ function wishPage(edit=false){
+   if(!ready11)return
+   const paper='<img id="wishArt17" src="media/star17-409d108c7c.webp" alt="系着红丝带的金色纸星星">'
+   if(wish&&!edit){
+     page('wish','WISH　·　12 / 24','留在树上的愿望',paper+'<div class="slip17"><small>主包的星星</small><p id="savedWish17"></p></div>'+button('seeStar17','去树上看看')+button('editStar17','重新写','text17'))
+     $('savedWish17').textContent=wish
+     press('editStar17',()=>wishPage(true));press('seeStar17',()=>closeThen(()=>move(812,332,1.85,.92)))
+     return
+   }
+   page('wish','WISH　·　12 / 24','把愿望折成星星',paper+'<label for="promise17">写给未来的自己</label><textarea id="promise17" rows="3" maxlength="120" placeholder="希望下一个冬天……"></textarea><p class="dim17" id="private17">只存在这个浏览器里，不会发送给别人。</p>'+button('fold17','折好，挂到树上'))
+   const input=$('promise17')
+   input.value=wish
+   press('fold17',()=>{
+     const note=input.value.trim()
+     if(!note){input.focus();$('private17').textContent='写下一点想实现的事吧。';return}
+     if(!save('wish',note)){$('private17').textContent='浏览器无法保存，请先把愿望复制下来。';return}
+     wish=note;input.blur();$('fold17').disabled=true;rustle(.25,.97,.55)
+     if(!reduceMotion){
+       input.animate?.([{transform:'none'},{transform:'scaleY(.08) rotate(-7deg)',opacity:.15}],{duration:615,fill:'forwards'})
+       $('wishArt17').animate?.([{transform:'translateY(85px) scale(.1) rotate(-140deg)',opacity:0},{transform:'none',opacity:1}],{delay:240,duration:615,fill:'both'})
+     }
+     setTimeout(()=>{
+       pinWish()
+       if(!dialog.open||stage!=='wish')return
+       closeThen(()=>{
+         move(807,323,1.66,reduceMotion?.1:1.19)
+         chime([523.25,659.25,783.99,1046.5],.22)
+         if(!reduceMotion)$('star17').animate?.([{transform:'translate(15%,250%) scale(2) rotate(-26deg)',opacity:0},{transform:'none',opacity:1}],{duration:1530,easing:'ease-out'})
+         later(1.5,()=>say('主包的星星','愿望挂好啦。下次回来，点这颗星星就能读到。',false,6300))
+       })
+     },reduceMotion?0:930)
+   })
+ }
+ function pinWish(){
+   $('star17').hidden=!ready11||!wish
+   pins.wish.setAttribute('aria-label',wish&&ready11?'展开许愿星':'在树上许愿')
+   pins.wish.querySelector('span').textContent=pins.wish.getAttribute('aria-label')
+   dirty=true
+ }
+ function morningPage(){
+   if(!day)return
+   save('morning',1);$('guide17').classList.remove('fresh17')
+   const greeting=here().getUTCHours()<12?'主包，早呀。':'主包，圣诞快乐。'
+   const first=get('first')||lastTaste15()
+   const food=get('order')?orderName():(first==='ice'?'玫瑰莓果 Gelato':'黑芝麻羊奶拿铁')
+   const line=food.includes('Gelato')?'今天的'+food+'，等你坐下再挖。':'今天的第一杯'+food+'，也给你留好了。'
+   const tree=wish?'昨晚折的那颗星星，还挂在树上。':'昨晚的星星，还在树上闪着光。'
+   page('morning','CHRISTMAS　·　12 / 25','今天也为你营业','<img class="tray17" src="media/tray17-3ec5f46cc2.webp" alt="月牙咖啡与画了小太阳的便签"><div class="slip17 paper17"><p id="hello17"></p><em>叮当　·　12 月 25 日</em></div>'+button('today17',wish?'去看看那颗星星':'去窗边看看'))
+   $('hello17').textContent=greeting+'\n'+tree+'\n'+line+(greeting.includes('早呀')?'\n圣诞快乐。':'')
+   rustle(.26,1,.46)
+   press('today17',()=>closeThen(()=>{if(wish)move(807,332,1.58,1.4);else act('fog')}))
+ }
+
+ function sync(){
+   const now=getNow();if(!now)return
+   clearTimeout(clockTimer)
+   const h=here().getUTCHours(),deep=h>=22||h<5,am=h>=5&&h<11
+   phase=deep?'炉火夜话':am?'清晨微光':h<17?'冬日午后':'华灯初上'
+   props.style.setProperty('--night',deep?.205:am?.01:h<17?.026:.095)
+   props.style.setProperty('--glow',deep?.435:am?.125:h<17?.17:.31)
+   props.style.setProperty('--sky',deep?.08:am?.94:h<17?.68:.32)
+   props.firstElementChild.style.background=am?'linear-gradient(140deg,#ffcb74b3,#ce91584d)':''
+   if(am)props.style.setProperty('--night','.18')
+   props.querySelector('.sky17').style.background=am?'linear-gradient(175deg,#f2b477a1,#809fda58,#eb918569)':''
+   const nextDay=ready11&&now>=dayAfter
+   if(day!==nextDay){
+     day=nextDay;$('tray17').hidden=!day;dirty=true
+     if(day&&!get('morning')){
+       $('guide17').classList.add('fresh17')
+       if(!passage&&!document.querySelector('dialog[open]')){
+         $('hint').textContent='书桌上多了一张早安便签';$('hint').style.opacity='1'
+         setTimeout(()=>{$('hint').style.opacity=0},9800)
+         if(presentTour&&!secretReturning17)move(1684,374,1.34,reduceMotion?.01:1.78)
+       }
+     }
+     if(dialog.open&&stage==='menu')menu()
+   }
+   if(!ready11&&now<opening11)wasWaiting=true
+   if(music&&discGain&&!nightQuiet&&!showBus)discGain.gain.setTargetAtTime(deep?.57:.92,ac.currentTime,.82)
+   if(deep&&!get('blanket')&&!ready11)loadBlanket12()
+   if(!deep&&!ready11&&!get('blanket'))wool12.classList.remove('tucked')
+   clockTimer=setTimeout(sync,Math.min(60000-(now%60000)+40,Math.max(100,dayAfter-now+20)>100?dayAfter-now+20:61000))
+ }
+ const late=()=>phase==='炉火夜话'
+ function unlocked(){
+   const crossed=wasWaiting
+   sync();pinWish()
+   if(dialog.open&&stage==='menu')menu()
+   if(crossed&&!day&&left11()>-90000){
+     if(!document.hidden&&!passage&&!document.querySelector('dialog[open]:not(#eve11)')){
+        startShow()
+     }else{
+       $('guide17').classList.add('fresh17')
+       if(dialog.open&&stage==='menu')menu()
+     }
+   }
+ }
+ function startShow(){
+   if(!ready11||showing)return
+   const gate=eve11.open
+   if(gate)eve11.close('film')
+   interrupt();hush(true)
+   const t=tick()
+   showing={t,gate,bell:false,light:false,last:0}
+   $('film17').hidden=false
+   document.body.classList.add('film17')
+   $('end17').focus({preventScroll:true})
+   $('line17').textContent='十二点，雪落下来了。'
+   if(audible&&listener)toll()
+   if(reduceMotion)move(827,350,1,.08)
+   else move(1369,267,1.63,1.34)
+   $('sound17').textContent=audible?'静音':'打开声音'
+ }
+ function endShow(){
+   if(!showing)return
+   const gate=showing.gate
+   showing=null;tr=null;speed=0;endScore()
+   fxList=fxList.filter(a=>!a.film)
+   $('hot').classList.remove('tree-glow');$('film17').hidden=true
+   document.body.classList.remove('film17')
+   remember(8);dirty=true
+   move(827,363,1,reduceMotion?.08:.84)
+   if(gate){
+     eve11.returnValue='';gateCopy16();eve11.showModal();eve11.scrollTop=0
+   }else{
+     hush(false)
+     say('平安夜快乐，主包','树下的礼物都可以拆啦。',true,6500,'去树下　›',()=>act('gift'))
+   }
+ }
+ function performance17(t){
+   const f=showing;if(!f)return
+   const elapsed=t-f.t
+   if(elapsed>(reduceMotion?4.1:14.6)){endShow();return}
+   if(elapsed>2.74&&!f.bell){
+     f.bell=true
+     if(!reduceMotion)move(824,358,Math.min(1.08,Math.max(1,AW*H/W/930)),2.47)
+     $('line17').textContent='一盏，一盏，亮到树梢。'
+     moonBell()
+   }
+   if(!reduceMotion&&elapsed>4.62&&!f.light){
+     f.light=true;effect('tree',10.04)
+     Object.assign(fxList.find(a=>a.id==='tree'),{fromGift:true,film:true})
+     treeMusic(false)
+   }
+   if((elapsed>10.7||reduceMotion&&elapsed>2.1)&&!f.last){
+     f.last=1
+     $('line17').textContent='主包，平安夜快乐。'
+     if(!reduceMotion)move(845,438,1.29,2.85)
+     chime([523.25,659.25,783.99,1046.5],.26)
+   }
+ }
+ function paint(t){
+   if(!showing&&!day&&(!ready11||!wish)&&!warmCup&&cx-half>1500)return
+   const s=H/vh
+   g.save();g.translate(W/2-cx*s,H/2-cy*s);g.scale(s,s)
+   const dt=showing?t-showing.t:0
+   if(cx+half>1260&&cx-half<1480&&!reduceMotion){
+     g.save();g.beginPath()
+     g.moveTo(1279,289);g.lineTo(1279,186);g.quadraticCurveTo(1275,98,1438,93);g.lineTo(1461,274);g.lineTo(1461,351);g.lineTo(1387,362);g.lineTo(1351,310);g.lineTo(1304,315);g.lineTo(1304,356);g.lineTo(1279,356);g.closePath();g.clip()
+     g.fillStyle='#fff9e3';g.globalCompositeOperation='source-over'
+     for(let j=0;j<(showing?225:35);j++){
+       const k=hash(38+j),y=96+((t*(.055+k*.09)+hash(716+j))%1)*270
+       const x=1276+191*hash(j+886)+Math.sin(t*1.42+j*.57+y*.027)*(2+k*8)
+       if(Math.abs(x-1344)<3||Math.abs(y-289)<3)continue
+       g.globalAlpha=(.14+k*.75)*smooth((y-93)/40)
+       g.beginPath();g.arc(x,y,.34+k*(showing?1.34:.61),0,2*pi);g.fill()
+     }
+     g.restore()
+   }
+   g.globalCompositeOperation='lighter';g.globalAlpha=1
+   if(showing){
+     const z=smooth((dt-2.53)/2.87),x=1405-z*576,y=131+z*401-161*Math.sin(z*pi)
+     if(dt<6.74){
+       for(let j=0;j<38;j++){
+         const a=clamp(z-j*.0036,0,1)
+         starBeam(g,1405-a*576,131+a*401-161*Math.sin(a*pi)+Math.sin(j*4+dt*6)*4,(1-j/39)*6,.36*(1-j/39),2)
+       }
+       starBeam(g,x,y,39,.8,2,t)
+     }
+     const light=smooth((dt-4.5)/1.7)*smooth((14.6-dt)/2.1)
+     if(light>0){
+       const r=g.createLinearGradient(1171,45,851,542)
+       r.addColorStop(0,'#b5dfff00');r.addColorStop(.94,'#c9dfed50');r.addColorStop(1,'#fff3cf00')
+       g.fillStyle=r;g.globalAlpha=light
+       g.beginPath();g.moveTo(1257,23);g.lineTo(1399,50);g.lineTo(920,556);g.lineTo(736,565);g.closePath();g.fill()
+       starBeam(g,824,512,110,.29*light,2);starBeam(g,886,536,47,.55*light,2)
+       for(let i=0;i<72;i++){let z=(hash(i)+dt*(.09+hash(i+9)*.12))%1
+         starBeam(g,795+hash(i+5)*125+467*z,550-496*z,2.1+hash(i)*4,light*.63*Math.sin(pi*z),2,t)}
+     }
+   }
+   if(ready11&&wish)starBeam(g,781,340,19,.25+.15*Math.sin(t),2)
+   if(warmCup)for(let i=0;i<12;i++){
+     let z=(i/12+t*.43)%1;starBeam(g,1709+Math.sin(z*6+i)*3,566-20*z,6,.036*Math.sin(pi*z),0)
+   }
+   if(day)starBeam(g,1666,359,14,.33+.24*Math.sin(t*2),2)
+   g.restore()
+ }
+ press('end17',endShow)
+ press('sound17',()=>{sound(!audible);if(audible){toll();moonBell()}$('sound17').textContent=audible?'静音':'打开声音'})
+ press('orderButton17',()=>supper14.close('order'))
+ const secretReturning17=!!get('morning')
+ const gate17={sock:['壁炉边的圣诞袜','铜铃下面藏着几张小纸条。<br>平安夜再来抽一张吧。','抽一张纸条'],wish:['留一颗星星给主包','等平安夜的树灯亮了，<br>就能把愿望挂上树梢。','写下愿望'],show:['平安夜的钟声','钟声响起时，往窗外看。<br>有一束月光，正往树下走。','重看亮灯'],extra13:['树下的白色礼盒','圣诞老人还在路上。<br>白色礼盒会在平安夜送到。','去拆白色礼盒']}
+ function changeGate(){
+   const kind=eve11.dataset.kind,copy=gate17[kind]
+   if(!copy)return
+   $('eveClose').setAttribute('aria-label','回到客厅')
+   $('eveClock').setAttribute('aria-label','距离平安夜还有')
+   if(!ready11)$('eveTitle').textContent=copy[0]
+   if(ready11){$('eveAction').textContent=copy[2];$('eveLine').textContent='钟声响了，主包的冬夜开始了。'}
+   else if(anchor11!==null)$('eveLine').innerHTML=copy[1]
+ }
+ return {sync,unlocked,route,changeGate,paint,performance17,late,endShow,inside:()=>dialog.open,playing:()=>!!showing,day:()=>day,covered:()=>get('blanket')!=='0',hasWish:()=>!!wish}
+})()
+
 labelMail11();labelGifts16();calibrate11()
 requestAnimationFrame(loop)
 </script></body></html>
