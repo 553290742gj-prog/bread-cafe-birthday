@@ -1,0 +1,494 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover,user-scalable=no"><title>冬夜客厅 · Bread Café</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--milk:#fff4d8;--gold:#f5cf89;--font:"Source Han Sans CN","Source Han Sans SC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+body,html{width:100%;height:100%;margin:0;overflow:hidden;background:#120907;color:var(--milk);font-family:var(--font)}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:transparent;padding:0;display:grid;place-items:center}button:focus-visible{outline:2px solid #ffde9d;outline-offset:3px}button:active{scale:.94}
+#field,#atmos,#shade,#hot,#start{position:fixed;inset:0;width:100%;height:100%}
+#field{touch-action:none;cursor:grab;overflow:hidden}#field.drag{cursor:grabbing}#screen,#atmos,#hot,#shade{pointer-events:none}
+#shade{background:linear-gradient(#0d0402ad,transparent 18%, transparent 75%,#17060421 85%,#0e0301bf),linear-gradient(90deg,#15090525,transparent 10%,transparent 90%,#15090525)}
+#screen{position:absolute;top:0;left:0;width:max(300vh,100vw);height:max(100vh,33.33334vw);transform:translate(calc((100vw - 100%)/2),calc((100vh - 100%)/2));transform-origin:top left;overflow:hidden;isolation:isolate}
+#screen img,#v,#motion{position:absolute;display:block;width:100%;height:100%;top:0;left:0;object-fit:fill;-webkit-user-drag:none;max-width:none;pointer-events:none}
+#motion img{-webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+#v{opacity:0;background:transparent;transition:none}
+#screen.live #v{opacity:1}
+#screen.live #motion{visibility:hidden}
+#screen #v[hidden]{display:none}
+#screen:not(.live) #motion:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 7% 20% at 48.4% 62%,#ffad5140,transparent),radial-gradient(ellipse 4% 6% at 48.4% 75%,#ffc8763a,transparent);animation:warmth 2.1s linear infinite;pointer-events:none}
+@keyframes warmth{0%,100%{opacity:.21}12%{opacity:.72}27%{opacity:.28}38%{opacity:.86}50%{opacity:.51}72%{opacity:.96}86%{opacity:.39}}
+header{pointer-events:none;position:fixed;left:0;top:0;width:100%;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + clamp(16px,3.8vh,35px)) max(21px,env(safe-area-inset-right),3.5vw) 0 max(20px,env(safe-area-inset-left),3.5vw)}
+header nav{pointer-events:auto;display:flex;gap:9px}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.mark{display:flex;gap:12px;align-items:center;text-shadow:0 2px 8px #150704,0 1px 4px #100}
+.mark svg{height:38px;width:38px;stroke:var(--gold);stroke-width:1.3;filter:drop-shadow(0 2px 7px #321)}
+.mark b,.mark small{display:block}.mark b{font-weight:500;letter-spacing:.19em;font-size:19px}.mark small{font-size:9px;letter-spacing:.25em;margin-top:4px;color:#ffe3b1}
+.glass,#nav,dialog{background:linear-gradient(145deg,#311917a6,#1c1111c9);box-shadow:inset 0 1px 1px #ffe9b115,0 4px 20px #17050338;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid #f7d4a342}
+.glass{border-radius:50%;width:43px;height:43px;transition:background .25s}
+button:hover{color:#fff2b5}.on,.glass:hover{background:#73302abf;border-color:#f4cf8cbd;color:#ffe2ab}
+#nav{position:fixed;bottom:calc(max(17px,env(safe-area-inset-bottom)) + 1.4vh);left:50%;transform:translateX(-50%);border-radius:31px;display:flex;align-items:center;justify-content:space-between;padding:4px;gap:7px}
+#nav button{width:42px;height:42px;border-radius:50%}#nav button:hover{background:#ffffff12}#nav button:disabled{opacity:.3}#rail{display:grid;width:clamp(120px,31vw,172px);gap:2px;cursor:pointer;touch-action:none;place-items:center;font-size:13px;letter-spacing:.18em}
+#ruler{height:10px;width:100%;position:relative}#ruler:before{position:absolute;top:2px;content:"";height:5px;width:100%;background:repeating-linear-gradient(90deg,#f4d49e80 0px,#f4d49e80 1px,transparent 1px,transparent 5%);mask-image:linear-gradient(90deg,#0005,#000 13% 87%,#0005)}
+#needle{position:absolute;width:6px;height:6px;translate:-50% 1.5px;transform:rotate(45deg);background:#ffdc99;box-shadow:0 0 7px #ffb752}
+#hint{position:fixed;bottom:calc(max(17px,env(safe-area-inset-bottom)) + 2vh + 59px);left:50%;transform:translateX(-50%);text-align:center;font-size:12px;letter-spacing:.1em;text-shadow:0 1px 6px black,0 1px 10px black;white-space:nowrap;transition:opacity .6s;pointer-events:none}
+#hot button{position:absolute;width:36px;height:36px;pointer-events:auto;touch-action:none;transform:translate(-50%,-50%);border-radius:50%}
+#hot button i{pointer-events:none;width:13px;height:13px;background:#fff7da;clip-path:polygon(50% 0,63% 35%,100% 50%,63% 65%,50% 100%,37% 65%,0 50%,37% 35%);position:absolute;box-shadow:0 0 10px #ffc766}
+#hot button:before,#hot button:after{content:"";position:absolute;inset:7px;border:1px solid #ffefcbba;border-radius:50%;box-shadow:0 0 10px #ffc34477,inset 0 0 6px #ffce5642;background:#3b1e0a42}
+#hot button:after{animation:breathe 3.4s infinite;animation-delay:var(--delay);background:none}
+#hot button.visited:before{border-color:#ffdb944f;background:#4118064f}
+#hot button.visited:after{animation:none;opacity:0}
+#hot button span{position:absolute;bottom:calc(100% + 4px);padding:5px 11px;background:#1b0904e6;color:#fff5df;border-radius:5px;font-size:12px;letter-spacing:1px;white-space:nowrap;opacity:0;transition:opacity .2s}
+#hot button:focus-visible span{opacity:1}@media(hover:hover){#hot button:hover span{opacity:1}#hot button:hover:before{background:#98501ca3;border-color:#fff}}
+@keyframes breathe{0%{transform:scale(.85);opacity:.8}65%,100%{transform:scale(1.8);opacity:0}}
+#hot{transition:opacity .35s}#hot.hidden{opacity:0}#hot.hidden button{pointer-events:none}
+#note{position:fixed;left:50%;width:min(87vw,387px);bottom:calc(89px + max(14px,env(safe-area-inset-bottom)));text-align:center;transform:translate(-50%,18px);border-radius:18px;opacity:0;pointer-events:none;padding:16px 25px 17px;transition:opacity .35s,transform .4s;background:linear-gradient(125deg,#361914e6,#241415e8);border:1px solid #f8d5a04d;box-shadow:0 8px 18px #0d030338;line-height:1.82;font-size:15px;letter-spacing:.04em;text-wrap:pretty}
+#note.up{bottom:auto;top:max(calc(86px + env(safe-area-inset-top)),15vh)}#note b{display:block;color:var(--gold);letter-spacing:.2em;font-weight:500;margin-bottom:4px;font-size:12px}
+#note.show{opacity:1;transform:translate(-50%,0)}#note #more{font-size:13px;margin:11px auto 0;color:#f8d190;border-bottom:1px solid #edc38770;letter-spacing:.06em;padding:0 1px 3px}
+#note.show #more{pointer-events:auto}
+[hidden]{display:none!important}
+#start{display:grid;place-content:center;background:#170c08d9;z-index:12;text-align:center;font-size:14px;color:var(--gold);letter-spacing:3px;transition:opacity .6s;cursor:pointer}
+#start svg{width:44px;height:44px;animation:breathe 2.3s infinite;margin:0 auto 27px}
+#sheet{margin:auto;padding:0;width:min(395px,89vw);background:linear-gradient(120deg,#fff8e9,#f2e4cb);color:#502d1c;border:1px solid #e7c697;border-radius:5px;max-height:84dvh;overflow:auto;box-shadow:0 20px 80px #120201aa}
+#sheet:before{content:"";position:absolute;inset:9px;border:1px solid #b88a424f;pointer-events:none}
+#sheet::backdrop{background:#120605a8;backdrop-filter:blur(6px)}
+#sheet[open]{animation:in .45s both}@keyframes in{from{transform:translateY(33px) rotate(-3deg);opacity:0}to{transform:translateY(0) rotate(0);opacity:1}}
+.letter{padding:32px 32px 34px;letter-spacing:.05em;font-size:15px;line-height:2.05}
+.letter strong{font-size:21px;color:#7c2527;font-weight:600;letter-spacing:.08em}.letter p{margin:18px 0}
+.letter small{display:block;font-size:9px;color:#947244;letter-spacing:.24em;margin-bottom:6px}.letter footer{display:flex;justify-content:space-between;align-items:center;color:#74312d}
+.letter button{background:#772a27;color:#fff3da;border-radius:33px;font-size:14px;padding:5px 20px}
+.letter figure{margin:21px auto 19px;position:relative;overflow:hidden;transform:rotate(-3deg);width:168px;height:96px;box-shadow:0 4px 12px #70390d42;border:4px solid #fffaf2;border-bottom-width:10px}.letter img{width:230%;position:absolute;top:-79%;left:-53%}
+#inbox{position:fixed;bottom:calc(max(17px,env(safe-area-inset-bottom)) + 1.4vh + 5px);right:max(19px,3.6vw);color:var(--gold)}#inbox:after{content:"";background:#ffdb95;box-shadow:0 0 9px orange;width:7px;height:7px;position:absolute;top:1px;right:2px;border-radius:50%}
+#inbox.opened:after{display:none}
+@media(max-width:540px){.mark{gap:8px}.mark svg{width:31px}.mark b{font-size:16px}.mark small{font-size:7.7px}header nav{gap:6px}.glass{width:37px;height:37px}svg{width:18px;height:18px}#nav button{width:38px;height:38px}#nav{gap:2px}}
+@media(max-height:550px){header{padding-top:10px}.glass{width:35px;height:35px}#nav{bottom:8px;scale:.9;transform-origin:left bottom}#hint{bottom:57px}#note{bottom:64px;padding:11px 20px;font-size:13px}#note.up{top:54px}#hot button{height:30px;width:30px}#hot button:before,#hot button:after{inset:6px}#hot button i{height:10px;width:10px}.mark b{font-size:15px}#inbox{bottom:10px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+<body>
+<div id="field"><div id="screen">
+<img id="plate" alt="面包咖啡馆的圣诞客厅" fetchpriority="high" draggable="false" src="media/poster-d22ad9f096.webp">
+<div id="motion" aria-hidden="true"><img id="embers" alt="" draggable="false" style="left:43.876611%;top:50.000000%;width:9.023941%;height:29.005525%" src="media/embers-bafe1c7a3e.webp">
+<img id="night" alt="" draggable="false" style="left:57.182320%;top:12.016575%;width:10.911602%;height:46.961326%" src="media/night-d2b81a050a.webp">
+<img id="chocolate" alt="" draggable="false" style="left:81.952118%;top:66.988950%;width:4.604052%;height:14.364641%" src="media/chocolate-2bf70566fe.webp">
+<img id="wicks1" alt="" draggable="false" style="left:42.817680%;top:25.276243%;width:3.821363%;height:11.187845%" src="media/wicks1-a40ea498be.webp">
+<img id="wicks2" alt="" draggable="false" style="left:52.117864%;top:27.348066%;width:2.762431%;height:9.806630%" src="media/wicks2-cdf4989056.webp"></div>
+<video id="v" playsinline webkit-playsinline muted loop disablepictureinpicture preload="none" data-source="media/video-0c3ca7e5c9.mp4"></video></div><canvas id="atmos"></canvas><div id="shade"></div><div id="hot"></div></div>
+<header><div class="mark"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>冬夜客厅</b><small>BREAD CAFÉ · 180°</small></div></div>
+<nav><button id="auto" class="glass" aria-label="自动环看"></button><button id="lit" class="glass" aria-label="隐藏星光提示"></button><button id="audio" class="glass" aria-label="开启声音"></button></nav></header>
+<div id="hint">左右拖动环看　·　轻点星光探索</div>
+<div id="nav"><button id="left" aria-label="向左看"></button><div id="rail" tabindex="0" role="slider" aria-label="转动视角" aria-valuemin="-90" aria-valuemax="90"><span id="place">壁炉旁</span><div id="ruler"><div id="needle"></div></div></div><button id="right" aria-label="向右看"></button></div>
+<button id="inbox" class="glass" hidden aria-label="去书桌看信"></button>
+<div id="note" role="status"><b id="by"></b><div id="msg"></div><button id="more" hidden></button></div>
+<dialog id="sheet"><article class="letter"><small>BREAD CAFÉ　 /　 TO THE MOON</small><strong>小面包，见字如面。</strong><p>那天你问我，<br>“谁给你的底气说出这些话！”</p><p>我说“不说啦！！”<br>其实还有半句。</p><p id="secret"></p><figure><img alt="靠在一起的美乐蒂与库洛米" src="media/pair-6fd18e595d.webp"></figure><footer><button id="done">收好信</button>叮当</footer></article></dialog>
+<audio id="hearth" loop preload="none" src="media/audio-fb9519e02d.wav"></audio>
+<div id="start"><svg viewBox="0 0 40 40"><path d="M20 1 Q21 19 39 20Q21 21 20 39Q19 21 1 20Q19 19 20 1Z" fill="currentColor"/></svg><div id="loading">正在点亮客厅</div></div>
+<script>'use strict'
+const $=id=>document.getElementById(id),v=$('v'),screenC=$('screen'),field=$('field'),fx=$('atmos'),g=fx.getContext('2d'),visitor=new Image(),poster=$('plate'),hearth=$('hearth')
+visitor.src='media/visitor-a0eadfa392.webp'
+const clamp=(v,l,h)=>Math.min(h,Math.max(v,l)),rad=Math.PI/180,pi=Math.PI,
+smooth=p=>(p=clamp(p,0,1),p*p*(3-2*p)),lerp=(a,b,t)=>a+(b-a)*t,tick=()=>performance.now()/1000
+const svg=p=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'
+const icons={
+ auto:'<path d="M6 9C-1 11 1 17 12 17S25 11 18 9M15 14l-3 3 3 3"/><path d="M10 4l6 4-6 4Z"/>',
+ stop:'<path d="M9 5v14M15 5v14" stroke-width="3"/>',
+ light:'<path d="M10 2Q10 12 2 12Q10 12 10 22Q10 12 18 12Q10 12 10 2ZM19 2v6M16 5h6M19 16v4M17 18h4"/>',
+ off:'<path d="M3 3l18 18M10 2L9 6m-3 5-4 1q8 1 8 10 0-4 2-6M18 4v6M15 7h6"/>',
+ vol:'<path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 6q6 6 0 12"/>',
+ mute:'<path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/>',
+ left:'<path d="M14 6l-6 6 6 6"/>',right:'<path d="M10 6l6 6-6 6"/>',mail:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6l9 7 9-7"/>'}
+function icon(id,k,title){const b=$(id);b.innerHTML=svg(icons[k]);b.title=title||b.getAttribute('aria-label');b.setAttribute('aria-label',b.title)}
+icon('auto','auto');icon('lit','light');icon('audio','mute');icon('left','left');icon('right','right');icon('inbox','mail')
+let W,H,dpr,zoom=1,cx=1086,cy=362,vw,vh,yaw=0,half,span,speed=0,started=false,needs=true,dirty=true,auto=false,dir=-1,marks=true,last=0,tr=null
+const AW=2172,AH=724
+// Load the moving panorama only after the initial view. ?lite=1 always uses the animated details.
+const liteMode=new URLSearchParams(location.search).get("lite")==="1"
+if(!liteMode){v.muted=true;v.src=v.dataset.source}
+const hasMovie=!!v.getAttribute('src'), canPlay=()=>hasMovie&&!v.error
+// Still, animated details and video share the same scene transform. Hotspots are in that same coordinate system.
+function optics(){
+ vh=Math.min(AH,1430*H/W)/zoom
+ vw=vh*W/H
+ half=vw/2;span=AW-vw;cx=clamp(cx,half,AW-half);cy=clamp(cy,vh/2,AH-vh/2);yaw=180*(cx-AW/2)/span
+ dirty=true
+}
+let imageWidth=0,imageHeight=0
+function resize(){
+ W=Math.max(1,innerWidth);H=Math.max(1,innerHeight);dpr=Math.min(2,devicePixelRatio||1,2250/Math.max(W,H))
+ fx.width=Math.round(W*dpr);fx.height=Math.round(H*dpr)
+ if(g)g.setTransform(dpr,0,0,dpr,0,0)
+ optics();draw()
+}
+function draw(){
+ const scale=H/vh,x=W/2-cx*scale,y=H/2-cy*scale
+ if(imageWidth!==AW*scale||imageHeight!==AH*scale){
+   imageWidth=AW*scale;imageHeight=AH*scale
+   screenC.style.width=imageWidth+'px';screenC.style.height=imageHeight+'px'
+ }
+ screenC.style.transform='translate('+x+'px,'+y+'px)'
+ needs=false
+}
+function proj(x,y){return [W/2+(x-cx)*H/vh,H/2+(y-cy)*H/vh]}
+function unproj(x,y){return [cx+(x-W/2)*vh/H,cy+(y-H/2)*vh/H]}
+addEventListener('resize',resize);resize()
+function move(x,y=362,z=1,seconds=.92){
+ speed=0;tr={t:tick(),dur:seconds,x,y,z,a:cx,b:cy,c:zoom}
+}
+const tour=[[157,'玄关'],[484,'阅读角'],[810,'圣诞树'],[1086,'壁炉旁'],[1369,'雪夜窗台'],[1714,'沙发与书桌'],[2036,'面包坊']]
+function go(n){
+ interrupt()
+ let aim=n===1?tour.find(a=>a[0]>cx+32):tour.slice().reverse().find(a=>a[0]<cx-32)
+ let target=aim?aim[0]:n>0?AW:0; if(zoom>1&&n*(clamp(target,half*zoom,AW-half*zoom)-cx)<15){move(n>0?AW:0,362,zoom)}else move(target)
+}
+$('left').onclick=()=>go(-1);$('right').onclick=()=>go(1)
+function autoMode(on){auto=on;icon("auto",on?'stop':'auto',on?'暂停环看':'自动环看');$('auto').classList.toggle("on",on)}
+$('auto').onclick=()=>{if(auto){autoMode(false);return}interrupt();dir=cx>1086?1:-1;autoMode(true);if(zoom>1)move(cx,362)}
+$('lit').onclick=()=>{marks=!marks;icon('lit',marks?'light':'off',marks?'隐藏星光提示':'显示星光提示');$('hot').classList.toggle('hidden',!marks);dirty=true}
+let dragRail=false
+function onRail(e){if(!dragRail)return;const r=$('rail').getBoundingClientRect();cx=half+clamp((e.clientX-r.x)/r.width,0,1)*span;optics()}
+$('rail').onpointerdown=e=>{interrupt();dragRail=true;$('rail').setPointerCapture(e.pointerId);onRail(e)}
+$('rail').onpointermove=onRail;$('rail').onpointerup=$('rail').onpointercancel=()=>dragRail=false
+const spots=[
+ ['door',126,262,114,214,'门上的花环',146,305],['music',503,321,95,77,'留声机',546,364],
+ ['big',453,457,49,50,'熊哥',432,423],['little',542,464,50,50,'熊妹',561,424],
+ ['tree',817,311,122,211,'点亮圣诞树',828,268],['gift',852,521,139,57,'树下的礼物',816,514],
+ ['bells',1063,179,98,90,'花环上的铃铛',1073,211],['fire',1056,444,120,105,'给壁炉添柴',1105,471],
+ ['moon',1400,134,55,48,'窗外的月亮',1428,146],['visit',1370,242,123,69,'窗外有谁',1390,255],
+ ['cane',1322,385,76,63,'糖杖小熊',1360,399],['post',1699,367,49,38,'拆开信封',1694,354],
+ ['snow',1777,336,39,47,'摇一摇水晶球',1803,355],['melody',1685,523,53,58,'美乐蒂',1652,508],
+ ['kuromi',1766,518,49,61,'库洛米',1814,494],['cup',1846,617,67,54,'热可可',1889,599],
+ ['bread',2052,357,121,66,'刚出炉的面包',2021,370]]
+const pins={}
+for(const s of spots){
+ const [id,x,y,rx,ry,name]=s,b=document.createElement('button');pins[id]=b;b.dataset.spot=id;b.setAttribute('aria-label',name)
+ b.innerHTML='<i></i><span>'+name+'</span>';b.style.setProperty('--delay',(-x%23)*.13+'s')
+ b.addEventListener('click',e=>{if(e.detail===0)act(id)})
+ $('hot').append(b)
+}
+function arrange(){
+ const dots=[]
+ for(const [id,x,y,rx,ry,name,px,py] of spots){
+   let [a,b]=proj(px,py)
+   const pin=pins[id]
+   pin.hidden=!marks||a<15||a>W-15||b<14||b>H-17||dots.some(p=>Math.hypot(a-p[0],b-p[1])<30)
+   if(!pin.hidden){dots.push([a,b]);pin.style.left=a+'px';pin.style.top=b+'px'}
+ }
+ $('place').textContent=tour.reduce((s,v)=>Math.abs(v[0]-cx)<Math.abs(s[0]-cx)?v:s)[1]
+ $('needle').style.left=(yaw+90)/1.8+'%';$('rail').setAttribute('aria-valuenow',Math.round(yaw));$('left').disabled=yaw< -89.94&&zoom===1;$('right').disabled=yaw>89.94&&zoom===1
+}
+function pick(x,y){
+ let [u,b]=unproj(x,y),nearest,dist=1.18
+ for(const s of spots){
+   let d=((u-s[1])/s[3])**2+((b-s[2])/s[4])**2
+   if(d<dist){dist=d;nearest=s[0]}
+ }
+ if(!nearest&&Math.abs(u-1696)<88&&Math.abs(b-645)<45)nearest='bread'
+ return nearest
+}
+let ac,bus,music=false,audible=false,songTimer,idx=0
+function sound(on){
+ if(on&&!ac&& (window.AudioContext||window.webkitAudioContext)){
+ ac=new(window.AudioContext||window.webkitAudioContext)();bus=ac.createGain();bus.connect(ac.destination)
+ }
+ audible=on;if(ac){if(on)ac.resume();bus.gain.setTargetAtTime(on?.47:0,ac.currentTime,.05)}
+ if(on){try{hearth.volume=.7}catch{};hearth.play().catch(()=>{})}else hearth.pause();startVideo();icon('audio',on?'vol':'mute',on?'静音':'开启声音')
+}
+function tone(hz,d=1,delay=0,vol=.22){
+ if(!ac||!audible||!hz)return
+ for(let [mul,amp] of [[1,1],[2,.157],[3.003,.04]]){const o=ac.createOscillator(),ampNode=ac.createGain(),t=ac.currentTime+delay
+ o.frequency.value=hz*mul;o.connect(ampNode);ampNode.connect(bus);ampNode.gain.setValueAtTime(.0001,t);ampNode.gain.exponentialRampToValueAtTime(amp*vol,t+.021);ampNode.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.03)}
+}
+const chime=(notes=[660,988,1320],step=.14)=>notes.forEach((n,i)=>tone(n,1.4,i*step,.14))
+function gram(){
+ music=!music;clearTimeout(songTimer);if(!music)return
+ if(!audible)sound(true)
+ let song=[4,4,4,0,4,4,4,0,4,6,1,2,3,0,0,0,5,5,5,5,5,4,4,4,4,3,3,4,3,0,6,0,4,4,4,0,4,4,4,0,4,6,1,2,3,0,0,0,5,5,5,5,5,4,4,4,6,6,5,3,1,0,0,0]
+ idx=0
+ const next=()=>{if(!music)return
+ if(!document.hidden){tone([0,523,587,659,698,784,880][song[idx]],1.23,0,.14);if(idx%4===0)tone([261,261,261,261,349,261,294,196,261,261,261,261,349,261,196,261][idx/4],1.9,0,.085);idx=(idx+1)%song.length}
+ songTimer=setTimeout(next,363)}
+ next()
+}
+$('audio').onclick=()=>{const now=!audible;sound(now);if(now&&!music)chime([523,784],.21)}
+let fxList=[],eventNo=0,notice=0,trigger=0,visitorDue=tick()+28,secret=0,old=0
+const memoKey='bread_cafe180_moon_v4'
+try{secret=+localStorage.getItem(memoKey)||0}catch{}
+function remember(mask){secret|=mask;try{localStorage.setItem(memoKey,secret)}catch{}
+ $('inbox').hidden=(secret&3)!==3;$('inbox').classList.toggle('opened',!!(secret&4));}
+remember(0)
+function hide(){clearTimeout(notice);$('note').classList.remove("show");$('more').hidden=true}
+function say(by,msg,up=false,dur=5300,label='',action=null){
+ hide();$('by').textContent=by;$('msg').textContent=msg;$('note').classList.toggle("up",up)
+ $('more').hidden=!action;$('more').textContent=label;$('more').onclick=action
+ $('note').classList.add("show");notice=setTimeout(hide,dur)
+}
+function interrupt(){
+ eventNo++;clearTimeout(trigger);tr=null;autoMode(false);speed=0;hide();$('hint').style.opacity=0
+ fxList=fxList.filter(a=>a.id!=='journey')
+ startVideo()
+}
+function later(s,fn){let id=eventNo;trigger=setTimeout(()=>{if(eventNo===id)fn()},s*1000)}
+function effect(id,d=3,delay=0){fxList=fxList.filter(x=>x.id!==id);fxList.push({id,t:tick()+delay,d})}
+function readLetter(){
+ hide();let ok=(secret&3)===3
+ $('secret').textContent=ok?'反正我不会放弃奔向月球（主包）的！':'这半句，藏在沙发上那两个小家伙那里。等你问过它们，再回来拆一次信吧。'
+ if(ok)remember(4)
+ $('sheet').showModal();chime([392,523,659,784],.165)
+}
+$('sheet').onclick=e=>{if(e.target.id==='sheet'||e.target.id==='done')$('sheet').close()}
+$('sheet').onclose=()=>{if((secret&3)!==3){move(1715,483,1.43);effect('pair',4)}else {move(1707,435,1.1);effect('pair',3)}}
+$('inbox').onclick=()=>act("post")
+function clue(who,what,up){
+ const both=(secret&3)===3
+ say(who,what,up,10000,both?'去读书桌上的信  ›':(secret&1?'听听库洛米怎么说  ›':'去找美乐蒂  ›'),()=>act(both?'post':(secret&1?'kuromi':'melody')))
+}
+function act(id){
+ interrupt();pins[id]?.classList.add('visited')
+ const focus=(x,y,z=1.32)=>move(x,y,Math.max(zoom,Math.min(z,Math.max(1,W/H*1.2+.98))),.84)
+ switch(id){
+ case "door":focus(185,317,1.13);effect('door',3);chime([523,659,784,1047]);say('门铃','欢迎光临，小面包。围巾挂好，去壁炉边暖暖手吧。',false,6300,'去壁炉旁  ›',()=>act('fire'));break
+ case 'music':focus(510,343);gram();say('黑胶唱片',music?'《铃儿响叮当》 · 八音盒版':'唱片停下来啦。',false,3200);break
+ case 'big':case 'little':focus(502,447,1.65);effect(id,3.6);chime(id==='big'?[392,523,659]:[784,659,1047])
+ say(id==='big'?'熊哥的星星':'熊妹的小秘密',id==='big'?'把帽尖的小星星借你一晚，挂到树上看看？':'窗边那只拿糖杖的，好像知道谁在敲窗。',true,6900,id==='big'?'点亮圣诞树  ›':'去窗台  ›',()=>act(id==='big'?'tree':'cane'));break
+ case 'tree':move(817,362,1.02);effect("tree",5);chime([392,523,659,784,1047,1319],.23);break
+ case 'gift':effect('gift',3);chime();say('礼物上的小卡片','有两个小家伙早就拆完礼物，钻到沙发的毯子里去了。',true,8000,'去沙发看看  ›',()=>{interrupt();move(1714,458,1.21,1.34);effect('pair',3.9,.92)});break
+ case 'bells':effect('bells',3.1);chime([1047,784,1047,784],.39);break
+ case 'fire':focus(1054,437,1.4);effect('fire',4.55);tone(124,.45,0,.09);break
+ case 'cane':focus(1347,359,1.42);effect('cane',3.7);chime();say("糖杖小熊","嘘，听见了吗？有人在轻轻敲窗。",false,5400,'看看窗外  ›',()=>act('visit'));break
+ case 'visit':move(1360,274,1.37,.81);effect('visit',5.55,.37);visitorDue=tick()+61;chime([440,659,880,1319],.24);break
+ case 'moon':move(1373,241,1.5,.94);effect('moon',6.2);chime([587,880,1175]);say('月光来信','你看，今晚月亮也来窗边过圣诞了。',false,6400,'去找沙发上的小家伙  ›',()=>{interrupt();move(1715,457,1.32);effect('pair',3.8)});break
+ case 'melody':remember(1);move(1718,453,1.38,.87);chime([659,988,1319]);effect('melody',5);clue('美乐蒂  ·  叮当眼里的小面包','其实主包对我来说也像月亮，单是看看美丽的月光就已经无比心旷神怡了。',true);break
+ case 'kuromi':remember(2);move(1718,425,1.24,.6);effect('journey',3.65,.58);effect('moon',4.9,3.11);chime([392,523,587,784,988,1175,1568],.42)
+ later(3.62,()=>clue('库洛米  ·  叮当','就像 To the Moon 一样，就算知道目的地遥遥无期，也会义无反顾地为之努力的。',false));break
+ case 'post':move(1714,370,1.51,.75);effect('post',1.4);later(.81,readLetter);break
+ case 'snow':move(1776,345,1.77,.87);effect('snow',6.6);chime([988,1319,1760,1976],.15);break
+ case 'cup':focus(1818,513,1.38);effect('cup',4);tone(811,.6);tone(1289,.8,.23);say('热可可','给小面包的这杯，多加了三颗棉花糖。',true,4300);break
+ case 'bread':move(2008,385,1.25);chime([523,784]);effect('bread',3.5);say('今夜限定','面包出炉啦。下一次的圣诞没准就是一起过的啦。',false,5300);break
+ }
+}
+const hash=i=>{let s=Math.sin(i*81.387+47)*178.93;return s-Math.floor(s)}
+function glow(x,y,r,a,color='255,187,79'){
+ if(a<.003)return
+ let [u,w]=proj(x,y);r*=H/vh
+ if(u<-r||u>W+r)return
+ let grad=g.createRadialGradient(u,w,0,u,w,r)
+ grad.addColorStop(0,'rgba('+color+','+Math.min(a,1)+')');grad.addColorStop(.48,'rgba('+color+','+a*.32+')');grad.addColorStop(1,'rgba('+color+',0)')
+ g.fillStyle=grad;g.fillRect(u-r,w-r,2*r,2*r)
+}
+function spark(x,y,r,a,pale=false){
+ if(a<.015)return
+ let [u,w]=proj(x,y)
+ if(u<-30||u>W+30)return
+ glow(x,y,r*2.8,a*.32,pale?'168,218,255':'255,188,64')
+ let R=r*H/vh;g.fillStyle=pale?'#ebfaff':'#ffedb4';g.globalAlpha=Math.min(1,a)
+ g.beginPath();g.moveTo(u-R,w);g.quadraticCurveTo(u,w,u,w-1.36*R);g.quadraticCurveTo(u,w,u+R,w);g.quadraticCurveTo(u,w,u,w+1.36*R);g.quadraticCurveTo(u,w,u-R,w);g.fill();g.globalAlpha=1
+}
+function cut(points){
+ g.beginPath();points.forEach((pt,i)=>g[i?'lineTo':'moveTo'](...proj(...pt)));g.closePath();g.clip()
+}
+function guest(p){
+ if(!visitor.naturalWidth)return
+ let progress=smooth(p*4)*smooth((1-p)*4.5),twinkle=Math.sin(pi*p*4)
+ let x=1397+237*(1-progress)+twinkle*2,y=257+46*(1-progress)+1.6*twinkle,scale=1.47*H/vh
+ let [u,b]=proj(x,y)
+ g.save()
+ cut([[1279,174],[1284,151],[1307,132],[1338,119],[1378,104],[1405,100],[1434,101],[1445,157],[1454,205],[1464,238],[1464,395],[1454,395],[1449,354],[1432,339],[1417,354],[1414,396],[1385,397],[1370,378],[1350,378],[1353,346],[1343,339],[1334,339],[1321,327],[1303,336],[1294,355],[1278,355]])
+ g.beginPath()
+ for(const pts of [
+ [[1277,106],[1340,104],[1340,173],[1277,182]],
+ [[1348,95],[1467,95],[1467,155],[1348,172]],
+ [[1277,188],[1340,179],[1340,288],[1277,291]],
+ [[1348,178],[1467,161],[1467,280],[1348,286]],
+ [[1277,298],[1340,295],[1340,361],[1277,361]],
+ [[1348,294],[1467,288],[1467,359],[1348,361]],
+ [[1348,367],[1467,366],[1467,412],[1348,412]]
+ ]){
+   pts.forEach((p,i)=>g[i?'lineTo':'moveTo'](...proj(...p)));g.closePath()
+ }
+ g.clip();g.globalCompositeOperation='source-over';g.globalAlpha=progress*.93
+ g.translate(u,b);g.rotate(.025*twinkle-.042);g.drawImage(visitor,-120*scale,-104*scale,238*scale,218*scale)
+ g.restore();glow(x,y,94,progress*.09,'135,185,249')
+}
+function journey(p){
+ let b=smooth((p-.06)/.82)
+ zoom=lerp(1.24,1.39,b);cx=lerp(1718,1366,b);cy=lerp(422,243,b);optics()
+}
+function paintFx(t){
+ g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter'
+ if(music){
+   let phase=t*1.11
+   glow(502,307,47,.23+.1*Math.cos(phase*6))
+   for(let j=0;j<5;j++){let h=(phase*.39+j/5)%1
+    let [x,y]=proj(495-50*h+Math.sin(7*h+j)*13,305-h*112)
+    g.fillStyle='#ffe6a2';g.globalAlpha=.78*Math.sin(pi*h);g.font=(13+6*h)*H/vh+'px Georgia';g.fillText(j%2?'♪':'♫',x,y)}
+   g.globalAlpha=1
+ }
+ fxList=fxList.filter(a=>t-a.t<a.d)
+ pins.visit.style.opacity=fxList.some(a=>a.id==='visit')?'0':''
+ for(const a of fxList){
+ let dt=t-a.t;if(dt<0)continue
+ let p=dt/a.d,q=smooth(p*5)*smooth((1-p)*3.6),id=a.id
+ if(id==='visit'){guest(p);continue}
+ if(id==='journey'){
+  let f=smooth((p-.07)/.83)
+  for(let j=34;j>=0;j--){
+    let h=f-j*.0078;if(h<0)continue
+    let x=1765-362*h+32*Math.sin(h*pi*2)+j*.21*Math.sin(j*29+t*2),y=513-379*h-112*Math.sin(pi*h)+j*.22*Math.sin(t*5+j)
+    if(!j)glow(x,y,38,q*.58)
+    spark(x,y,j===0?11:1.3+1.2*hash(j),q*(1-j/35),j%2===0)
+  }continue
+ }
+ if(id==='tree'){
+   let yy=496-412*smooth(p*1.5)
+   glow(823,yy,135,q*.35)
+   for(let i=0;i<84;i++){
+    let y=100+hash(i)*390,x=827+(hash(i-883)-.5)*(y-30)*.48,w=smooth((y-yy+50)/58)
+    spark(x,y,2.2+hash(i+9)*4.4,w*q*(.59+.41*Math.sin(t*5+i)))}
+    spark(831,88,28,q*smooth(p*4-1.75));continue
+ }
+ if(id==='fire'){
+    glow(1052,448,149,q*(.32+.06*Math.sin(t*9)));glow(1055,540,70,q*.24)
+    for(let i=0;i<61;i++){let l=(hash(i)+dt*(.49+.35*hash(i+5)))%1
+     let x=1053+(hash(i+1)-.5)*86+15*l*Math.sin(7*l+i)
+     let y=462-l*(57+96*hash(i+105))
+     glow(x,y,1.5+hash(i+44)*2.5,q*Math.sin(l*pi),'255,132,46')
+    }continue
+ }
+ if(id==='moon'){glow(1403,133,89,q*.49,'208,228,255')
+  for(let j=0;j<8;j++){let th=t*.38+j*3.2,r=34+14*Math.cos(j*1.5+t*.3);spark(1403+Math.cos(th)*r,133+Math.sin(th)*r*.59,3.8,q*(.48+.4*Math.sin(j*4+t*2)),true)}continue
+ }
+ if(id==='snow'){
+  glow(1777,333,50,.44*q,'209,235,255')
+  for(let j=0;j<87;j++){
+    let u=(hash(j)+dt*(.22+hash(j+7)*.27))%1,dy=(u-.5)*51,dx=Math.sqrt(Math.max(0,26**2-dy*dy))*.85*Math.sin(j+dt*(2.5+hash(j+1)))
+    spark(1777+dx,333+dy,hash(j+33)*1.55+.3,q*Math.sin(pi*u),true)
+  }continue
+ }
+ if(id==='cup'){
+  glow(1837,585,43,q*.33)
+  for(let j=0;j<22;j++){let f=(dt*.42+j/22)%1;glow(1839+f*13*Math.sin(f*8+dt),581-100*f,7+f*8,q*.06*Math.sin(f*pi),'255,240,230')}
+  continue
+ }
+ const pts={big:[438,423],little:[562,426],cane:[1358,385],bells:[1072,174],door:[112,236],gift:[851,504],pair:[1722,501],melody:[1658,501],bread:[2045,369],post:[1700,367]}
+ const [x,y]=pts[id]||[1085,400]
+ glow(x,y,58,q*(.41+.14*Math.sin(t*6)))
+ if(id==='bells'){for(const xx of [1061,1087]){
+ let [l,b]=proj(xx,y)
+ for(let j=0;j<3;j++){let h=(dt*1.02+j/3)%1;g.strokeStyle='rgba(255,217,149,'+.7*Math.sin(h*pi)*q+')';g.lineWidth=1.3;g.beginPath();g.arc(l,b,(h*42+9)*H/vh,pi*.25,pi*.75);g.stroke()}}}
+ for(let i=0;i<19;i++){const h=(p*1.62+hash(i))%1
+ spark(x+(hash(i*33)-.5)*(23+42*h),y-h*66,1.7+2*hash(i*11),q*Math.sin(pi*h),id==='cane'&&i%2)}
+ }
+ g.globalCompositeOperation='source-over'
+}
+let pointers=new Map(),down=null,pinch=null
+function gap(){let [a,b]=[...pointers.values()];return Math.hypot(a.x-b.x,a.y-b.y)}
+function zoomAt(x,y,z){
+ let [u,j]=unproj(x,y);zoom=clamp(z,1,2.4);optics();let [nx,ny]=unproj(x,y)
+ cx+=u-nx;cy+=j-ny;optics()
+}
+field.onpointerdown=e=>{
+ if(e.button!==0||!started)return
+ e.preventDefault();interrupt()
+ field.setPointerCapture(e.pointerId)
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+ if(pointers.size===1){
+ down={x:e.clientX,y:e.clientY,u:e.clientX,w:e.clientY,last:tick(),id:e.target.closest('button')?.dataset.spot,moved:false}
+ }else{pinch={d:Math.max(1,gap()),z:zoom};down=null}
+}
+field.onpointermove=e=>{
+ if(!pointers.has(e.pointerId)){
+ if(e.pointerType==='mouse')field.style.cursor=pick(e.clientX,e.clientY)?'pointer':'grab'
+ return}
+ const x=e.clientX,y=e.clientY
+ pointers.set(e.pointerId,{x,y})
+ if(pinch&&pointers.size===2){
+ const [a,b]=[...pointers.values()];zoomAt((a.x+b.x)/2,(a.y+b.y)/2,pinch.z*gap()/pinch.d);return}
+ if(!down)return
+ if(!down.moved&&Math.hypot(x-down.x,y-down.y)>6){down.moved=true;field.classList.add('drag')}
+ if(down.moved){
+ let now=tick(),dx=(down.u-x)*vh/H
+ speed=.52*speed+.48*clamp(dx/Math.max(.012,now-down.last),-1200,1200)
+ cx+=dx;cy+=(down.w-y)*vh/H;optics();down.u=x;down.w=y;down.last=now
+ }
+}
+function finish(e){
+ pointers.delete(e.pointerId);field.classList.remove('drag')
+ if(!pointers.size)pinch=null
+ if(!down)return
+ let d=down;down=null
+ if(!d.moved&&e.type==='pointerup'){
+ let id=d.id||pick(e.clientX,e.clientY)
+ if(id)act(id)
+ }else if(tick()-d.last>.11)speed=0
+}
+field.onpointerup=finish;field.onpointercancel=finish
+field.addEventListener('wheel',e=>{e.preventDefault();interrupt()
+ if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){cx+=e.deltaX*vh/H;optics()}
+ else zoomAt(e.clientX,e.clientY,zoom*Math.exp(-e.deltaY*.0016))
+},{passive:false})
+field.ondblclick=e=>{if(!pick(e.clientX,e.clientY)){interrupt();move(cx,362,1,.52)}}
+window.addEventListener('keydown',e=>{
+ if($('sheet').open)return
+ if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)
+ if(e.key==='Home'||e.key==='Escape'){interrupt();move(1086)}
+ if(e.key==='+'||e.key==='-'){interrupt();zoomAt(W/2,H/2,zoom*(e.key==='+'?1.18:.84))}
+})
+let hasFx=false
+function loop(ts){
+ requestAnimationFrame(loop);if(document.hidden)return
+ const t=ts*.001,dt=Math.min(.052,t-last);last=t
+ if(tr){
+ const f=(t-tr.t)/tr.dur,h=smooth(f)
+ cx=lerp(tr.a,tr.x,h);cy=lerp(tr.b,tr.y,h);zoom=lerp(tr.c,tr.z,h);optics()
+ if(f>=1)tr=null
+ }else if(auto){
+ cx+=dir*dt*89;optics()
+ if(Math.abs(yaw)>89.97)dir=yaw>0?-1:1
+ }else if(!pointers.size&&Math.abs(speed)>.6){
+ cx+=speed*dt;speed*=Math.exp(-6.8*dt);optics()
+ }
+ if(!pointers.size&&!tr&&!auto&&!$('sheet').open&&t>=visitorDue&&Math.abs(cx-1370)<Math.min(half*.66,199)&&!fxList.length){
+ effect('visit',5.1);visitorDue=t+63
+ }
+ for(const a of fxList)if(a.id==='journey'&&t>=a.t&&t<a.t+a.d)journey((t-a.t)/a.d)
+ if(needs||dirty){draw();if(dirty)arrange();dirty=false}
+ if(g&&(fxList.length||music||hasFx)){paintFx(t);hasFx=!!(fxList.length||music)}
+}
+function init(){if(started)return;started=true;needs=true;$('start').style.opacity=0;$('start').style.pointerEvents='none';setTimeout(()=>$('start').hidden=true,670);setTimeout(()=>$('hint').style.opacity=0,6200)}
+// The room is usable as soon as the photo loads. Video has no say in whether the UI unlocks.
+function reveal(){if(poster.naturalWidth>0||screenC.classList.contains('live')) init()}
+poster.addEventListener('load',reveal)
+poster.addEventListener('error',()=>{$('loading').textContent='正在加载备用画面'})
+reveal()
+let probe=null,prevTime=-1,steady=0,lastFrame=0
+function useDetails(){
+ screenC.classList.remove('live');steady=0;prevTime=-1
+}
+function checkFrame(){
+ if(!canPlay()||v.paused||v.readyState<2||!v.videoWidth||document.hidden){useDetails();return}
+ if(v.currentTime===prevTime){if(tick()-lastFrame>1.25)useDetails();return}
+ prevTime=v.currentTime;lastFrame=tick()
+ try{
+  if(!probe){let p=document.createElement('canvas');p.width=32;p.height=12;probe=p.getContext('2d',{willReadFrequently:true})}
+  probe.clearRect(0,0,32,12);probe.drawImage(v,0,0,32,12)
+  let pixels=probe.getImageData(0,0,32,12).data,warm=0
+  for(let i=0;i<pixels.length;i+=4)if(pixels[i]>55&&pixels[i]>pixels[i+2]+8&&pixels[i+1]>16)warm++
+  if(warm<60){useDetails();return}
+  if(++steady>=2){screenC.classList.add('live');reveal()}
+ }catch(e){useDetails()}
+}
+function startVideo(){
+ if(!canPlay()||!v.paused||document.hidden)return
+ v.muted=true
+ try{v.play()?.catch(useDetails)}catch{useDetails()}
+}
+if(hasMovie){
+ for(let event of ['error','pause','emptied','waiting','abort'])v.addEventListener(event,useDetails)
+ v.addEventListener('playing',()=>{checkFrame();setTimeout(checkFrame,120)})
+ setInterval(checkFrame,550)
+ if(poster.complete)startVideo()
+ else poster.addEventListener('load',startVideo,{once:true})
+ setTimeout(startVideo,2400)
+}
+$('start').onclick=()=>{reveal();startVideo()}
+setTimeout(()=>{if(!started)init()},2100)
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(hasMovie)v.pause();hearth.pause();ac?.suspend()}else{startVideo();if(audible){ac?.resume();hearth.play().catch(()=>{})}needs=dirty=true}})
+requestAnimationFrame(loop)
+</script></body></html>
