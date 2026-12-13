@@ -302,7 +302,7 @@ body.lunar #caption.lastLine{font-size:clamp(16px,4.56vw,21px);color:#ffeab5;bot
 .letter footer{gap:5px}
 #sheet.large .letter footer{flex-wrap:wrap}
 #sheet.large .signature10{font-size:.86em;margin-left:auto}
-#sheet .letter .headnote,#fold6 .letter .headnote{position:sticky;top:0;z-index:3;background:linear-gradient(175deg,#fffaecf5,#fef5def2);margin:-10px -7px 14px;padding:6px 7px;border-radius:5px}
+#sheet .letter .headnote,#fold6 .letter .headnote{position:sticky;top:0;z-index:3;background:linear-gradient(175deg,#fffaec,#fef5de);margin:-10px -7px 14px;padding:6px 7px;border-radius:5px}
 #sheet .letter strong{font-size:clamp(17px,5vw,21px)}
 #sheet.large .letter strong{font-size:1.06em}
 @media(max-width:360px){
@@ -324,6 +324,11 @@ body.lunar #caption.lastLine{font-size:clamp(16px,4.56vw,21px);color:#ffeab5;bot
 }
 @media(prefers-reduced-motion:reduce){#verses10,#meter10 i{transition:none}}
 
+#sheet .letter .headnote{border-radius:0 0 5px 5px;box-shadow:0 2px 4px #9e783613}
+#sheet .headnote:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;transform-origin:left center;transform:scaleX(var(--read10,0));background:linear-gradient(90deg,#b96d3c,#c9a569);border-radius:2px;transition:transform .15s}
+#sheet.more10 .headnote small:after{content:" ↓";color:#843f1f;font-size:12px;letter-spacing:0}
+#sheet .headnote small{white-space:nowrap}
+@media(max-width:362px){#sheet .headnote small{font-size:8px;letter-spacing:.025em}#sheet .letter #size{font-size:12px;padding-inline:6px}}
 </style>
 <body>
 <div id="field"><div id="screen">
@@ -949,12 +954,21 @@ document.addEventListener('visibilitychange',()=>{
  }
  pauseAt10=-1
 })
+function measureReading10(){
+ if(!sheet.open)return
+ const h=sheet.scrollHeight-sheet.clientHeight
+ sheet.classList.toggle('more10',h-sheet.scrollTop>6)
+ sheet.style.setProperty('--read10',h>1?clamp((sheet.scrollTop+sheet.clientHeight)/sheet.scrollHeight,0,1):0)
+}
+sheet.addEventListener('scroll',measureReading10,{passive:true})
+addEventListener('resize',measureReading10)
 function setLetterSize(big){
  sheet.classList.toggle('large',big)
  $('size').setAttribute('aria-pressed',String(big))
  $('size').querySelector('span').textContent=big?'还原字号':'放大阅读'
  $('plus').style.display=big?'none':''
  sheet.scrollTop=0
+ measureReading10()
 }
 $('size').onclick=()=>setLetterSize(!sheet.classList.contains('large'))
 
@@ -1066,6 +1080,7 @@ function readLetter(atDesk,arrived=false){
  sheet.returnValue=''
  sheet.showModal()
  sheet.scrollTop=0
+ measureReading10()
  if(!arrived)rustle(.31,1,.52)
 }
 sheet.onclick=e=>{
@@ -2031,16 +2046,16 @@ function warmPane10(t,alpha){
 function curtainCall10(t,a){
  const dt=a.dt||0
  const dim=(reduceMotion?1:smooth(dt/1.37))*(1-smooth((dt-(reduceMotion?6.7:8.65))/.98))
- const k=a.warmth||0,m=reduceMotion?0:t
+ const warmth=a.warmth||0,k=warmth*(reduceMotion?1:1-smooth((dt-8.19)/1.47)),m=reduceMotion?0:t
  g.save()
  dusk(1388,136,.78*dim)
  g.translate(W*.5-cx*H/vh,H*.5-cy*H/vh);g.scale(H/vh,H/vh)
- warmPane10(m,k)
+ warmPane10(m,warmth)
  g.globalCompositeOperation='lighter'
  pool(1404,134,50,49,.18*dim,pearl)
  if(k>0){
    const x=1368.36,y=144.48+(1-k)*6
-   const b=.5+.5*Math.sin(2.66*m),pulse=Math.sin(pi*k)
+   const b=.5+.5*Math.sin(2.66*m),pulse=Math.sin(pi*warmth)
    const r=8.1*(.42+.58*k)+pulse*.72
    pool(x,y,42+4*b,40+4*b,.42*k,'255,144,19')
    pool(x,y,19,19,.52*k,'255,182,48')
