@@ -30,7 +30,71 @@
  #winterDoor:after{content:"";position:absolute;top:0;bottom:0;left:-65%;width:43%;background:linear-gradient(110deg,transparent 32%,#ffefc420 50%,transparent 68%);animation:gleam13 8s 1s infinite;pointer-events:none}
  @keyframes gleam13{0%{left:-65%}32%,100%{left:140%}}
  @media(prefers-reduced-motion:reduce){#winterDoor:after{animation:none}}
- </style>
+ /* Tablet layout also follows the available width in Split View. */
+@media (min-width:520px) and (min-height:500px){
+  html{-webkit-text-size-adjust:100%}
+  .home{max-width:626px;padding:calc(78px + env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+  .h-lights{position:absolute;left:0;top:calc(env(safe-area-inset-top) - 12px);width:100%;height:78px;object-fit:fill}
+  .h-kicker{font-size:12px}
+  .h-title{font-size:clamp(35px,5.6vw,46px);line-height:1.2}
+  .cover{height:clamp(310px,36dvh,448px);margin-top:12px}
+  .h-npc img{width:min(88%,calc(clamp(310px,36dvh,448px) * .91))}
+  .board{margin:-46px 0 0;padding:16px 22px 11px}
+  .b-text{font-size:16px;min-height:1.75em}
+  .b-date,.bd-k{font-size:12px}
+  #winterTreat{font-size:14px;min-height:44px}
+  .sec-t{font-size:13px;margin:22px 0 14px}
+  .tile,.hero{padding:17px}
+  .hero-go{display:flex;align-items:center;justify-content:center;min-width:72px;min-height:44px}
+  .hero-txt b{font-size:23px}
+  .hero-txt small,.hero-txt em,.tile small{font-size:13px}
+  .t-art{height:105px}
+  .sheet{align-items:center;padding:24px}
+  .sheet-card{max-width:605px;border-radius:24px;max-height:86dvh;padding:22px 24px 26px}
+  .sheet-card.small{max-width:440px}
+  .sheet-card .x,.cp-use{min-width:44px;min-height:44px}
+  .sheet-card .arch{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .v-wrap{max-width:min(72vw,460px)}
+}
+@media (min-width:670px) and (min-height:500px){
+  .home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;max-width:808px}
+  .top,.sec-t,.tiles,#shelfLocked,.h-foot{grid-column:1/-1}
+  .board{max-width:560px;margin-inline:auto}
+  .cover-cap{right:9%}
+  #winterDoor{margin-bottom:0}
+  .hero{height:clamp(178px,18dvh,235px)}
+  .hero-txt b{font-size:clamp(19px,2.72vw,23px)}
+  .hero-txt em{font-size:12px}
+  .hero-go{padding:7px 12px;right:12px;bottom:13px;min-width:64px}
+  .tiles{gap:18px;margin-top:16px}
+  .t-art{height:clamp(105px,12dvh,150px)}
+}
+@media (min-width:900px) and (min-aspect-ratio:10/11) and (min-height:500px){
+  .home{max-width:1220px;grid-template-columns:minmax(0, .93fr) minmax(0,1.07fr);column-gap:clamp(32px,5vw,80px);align-items:center;padding:calc(clamp(70px,9dvh,94px) + env(safe-area-inset-top)) max(4.8vw,env(safe-area-inset-right)) calc(26px + env(safe-area-inset-bottom)) max(4.8vw,env(safe-area-inset-left))}
+  .top{grid-column:1;grid-row:1/6;align-self:center}
+  .h-title{font-size:clamp(36px,3.9vw,49px)}
+  .cover{height:clamp(284px,47dvh,475px);margin-top:17px}
+  .h-npc img{width:min(96%,calc(clamp(284px,47dvh,475px) * .91))}
+  .cover-cap{right:0;top:12px}
+  .board{margin-top:-38px}
+  .b-text{font-size:clamp(15px,1.37vw,17px);line-height:1.75}
+  .sec-t,#winterDoor,#shelf,.tiles,#shelfLocked{grid-column:2;min-width:0}
+  .sec-t{margin:0 0 14px}
+  .hero{height:clamp(148px,22dvh,224px);padding:19px 21px}
+  .hero-txt b{font-size:clamp(22px,2vw,27px)}
+  .hero-txt small,.hero-txt em{font-size:14px}
+  .hero-go{min-width:79px;right:18px;bottom:18px}
+  #winterDoor{margin-bottom:14px}
+  .tiles{gap:14px;margin-top:14px}
+  .tile{padding:12px 14px}
+  .t-art{height:clamp(76px,12dvh,132px)}
+  .h-foot{grid-column:1/-1}
+}
+@media (min-width:900px) and (min-aspect-ratio:10/11) and (min-height:820px){
+  .home{padding-top:calc(11.5dvh + env(safe-area-inset-top))}
+}
+
+</style>
 </head>
 <body>
 <div class="h-bg" aria-hidden="true"></div>
@@ -53,13 +117,13 @@
     <div class="board">
       <p class="bd-k">TODAY'S SPECIAL</p>
       <p class="b-date" id="bDate"></p>
-      <p class="b-text" id="bText"></p><a id="winterTreat" href="preview/winter-180/?story=latte&amp;v=17.1">去尝冬夜甜点　›</a>
+      <p class="b-text" id="bText"></p><a id="winterTreat" href="preview/winter-180/?story=latte&amp;v=17.2">去尝冬夜甜点　›</a>
     </div>
   </header>
 
   <!-- 菜单 -->
   <p class="sec-t"><span>MENU · 今日菜单</span></p>
-  <a id="winterDoor" class="hero" href="preview/winter-180/?story=christmas&amp;v=17.1" style="--img:url('preview/winter-180/media/hearth13-4c7a601fe8.webp')" aria-label="进入冬夜客厅">
+  <a id="winterDoor" class="hero" href="preview/winter-180/?story=christmas&amp;v=17.2" style="--img:url('preview/winter-180/media/hearth13-4c7a601fe8.webp')" aria-label="进入冬夜客厅">
     <span class="hero-tag">2026.12.24</span>
     <span class="hero-txt"><b>冬夜客厅</b><small>平安夜特别营业 · 180° 环看</small><em>圣诞礼物 · 平安夜零点开封</em></span>
     <span class="hero-go">进屋 ›</span>
