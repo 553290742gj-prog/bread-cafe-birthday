@@ -345,7 +345,7 @@ function pick(x,y){
    let d=((u-s[1])/s[3])**2+((b-s[2])/s[4])**2
    if(d<dist){dist=d;nearest=s[0]}
  }
- if(revisit&&Math.hypot(u-1908,b-646)<23)return 'biscuit'
+ if(revisit&&Math.hypot(u-1895,b-648)<23)return 'biscuit'
  if(!nearest&&Math.abs(u-1696)<88&&Math.abs(b-645)<45)nearest='roll'
  return nearest
 }
@@ -1398,8 +1398,8 @@ function bakeStar(){
    b.save();b.translate(j*.4,j)
    b.fillStyle=j>14?'#5e240e':j>2?'#a0491d':'#fed085';b.fill(p);b.restore()
  }
- const warm=b.createLinearGradient(-84,-117,40,129)
- ;['#f8ba64','#e19a49','#b9682b','#74310c'].forEach((v,i)=>warm.addColorStop(i/3,v))
+ const warm=b.createLinearGradient(-86,-125,33,119)
+ ;['#f8c68a','#d5843b','#a45c27','#592507'].forEach((v,i)=>warm.addColorStop(i/3,v))
  b.fillStyle=warm;b.fill(p)
  b.save();b.clip(p)
  for(let i=0;i<14900;i++){
@@ -1420,6 +1420,16 @@ function bakeStar(){
  for(const [y,w,color] of [[4,11,'#733411a3'],[2,9,'#d6a577'],[0,8,'#f7dfb8'],[-1,4,'#fff7db']]){
    b.save();b.translate(0,y);b.strokeStyle=color;b.lineWidth=w;b.stroke(ice);b.restore()
  }
+ // Match the warm lamp and the shadow under the mug's handle.
+ const light=b.createLinearGradient(-105,-75,84,90)
+ light.addColorStop(0,'#551b0d55');light.addColorStop(.54,'#f3a95705');light.addColorStop(.83,'#73340743');light.addColorStop(1,'#48160470')
+ b.fillStyle=light;b.fill(p)
+ b.save();b.clip(p)
+ for(let i=0;i<2600;i++){
+   b.fillStyle=i%2?'#fff5d93d':'#571f1038'
+   b.fillRect(hash(i+122)*286-143,hash(i+931)*286-143,1.1,1.2)
+ }
+ b.restore()
  return c
 }
 function printOnGlass(){
@@ -1431,7 +1441,7 @@ function printOnGlass(){
  for(const [px,py,rx,ry,a] of patches){
   b.save();b.translate(px,py);b.rotate(a);b.scale(rx,ry)
   const ink=b.createRadialGradient(0,0,0,0,0,1.05)
-  ink.addColorStop(0,'#d7f4ff69');ink.addColorStop(.62,'#e1f6ffa3');ink.addColorStop(.81,'#e5f7ffb3');ink.addColorStop(1,'#e4f9ff00')
+  ink.addColorStop(0,'#e7f7ff9c');ink.addColorStop(.62,'#eeffffdb');ink.addColorStop(.81,'#e5f7ffed');ink.addColorStop(1,'#e4f9ff00')
   b.fillStyle=ink;b.fillRect(-1.1,-1.1,2.2,2.2);b.restore()
  }
  const image=b.getImageData(0,0,c.width,c.height),d=image.data
@@ -1454,16 +1464,18 @@ function keepsakes(){
  g.translate(W/2-cx*s,H/2-cy*s);g.scale(s,s)
  if(cx+half>1880&&cx-half<1943){
    biscuit=biscuit||bakeStar()
-   pool(1910,666,30,5.9,.93,'42,11,2')
-   g.save();g.translate(1907.8,645.8);g.transform(1,-.04,.12,.91,0,0);g.rotate(.175)
+   pool(1897,663.6,27.5,6,.95,'37,11,3',-.13)
+   pool(1892,661,21,6.1,.76,'42,10,2',-.19)
+   pool(1891,648,21,16,.57,'41,9,0')
+   g.save();g.translate(1895,647.7);g.transform(.97,-.08,.2,.82,0,0);g.rotate(.084)
    g.drawImage(biscuit,-25,-25,50,50);g.restore()
-   for(let i=0;i<8;i++){g.fillStyle=i%2?'#ad682d':'#e1ae62';g.fillRect(1884+hash(80+i)*28,665+hash(i+453)*3,.65+hash(i+38),.81)}
+   for(let i=0;i<8;i++){g.fillStyle=i%2?'#ad682d':'#e1ae62';g.fillRect(1870+hash(80+i)*28,665+hash(i+453)*2.3,.65+hash(i+38),.81)}
  }
  if(cx+half>1275&&cx-half<1323){
    frostPrint=frostPrint||printOnGlass()
-   g.save();g.translate(1298,260);g.rotate(-.25)
-   pool(1,0,24,27,.19,'212,238,255')
-   g.globalAlpha=.85;g.drawImage(frostPrint,-17,-19,34,39)
+   g.save();g.translate(1306,215);g.rotate(-.26)
+   pool(1,0,25,28,.47,'8,27,51')
+   g.globalAlpha=.97;g.drawImage(frostPrint,-21,-23.5,42,47)
    g.restore()
  }
  g.restore()
@@ -1715,7 +1727,7 @@ function paintFx(t){
   for(let j=0;j<22;j++){let f=(dt*.42+j/22)%1;glow(1839+f*13*Math.sin(f*8+dt),581-100*f,7+f*8,q*.06*Math.sin(f*pi),'255,240,230')}
   continue
  }
- const pts={biscuit:[1909,646],big:[438,423],little:[562,426],cane:[1358,385],bells:[1072,174],door:[112,236],gift:[851,504],pair:[1722,501],melody:[1658,501],bread:[2045,369],roll:[1750,643],post:[1700,367]}
+ const pts={biscuit:[1895,648],big:[438,423],little:[562,426],cane:[1358,385],bells:[1072,174],door:[112,236],gift:[851,504],pair:[1722,501],melody:[1658,501],bread:[2045,369],roll:[1750,643],post:[1700,367]}
  const [x,y]=pts[id]||[1085,400]
  glow(x,y,58,q*(.41+.14*Math.sin(t*6)))
  if(id==='bells'){for(const xx of [1061,1087]){
