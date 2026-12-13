@@ -83,6 +83,52 @@ button:hover{color:#fff2b5}.on,.glass:hover{background:#73302abf;border-color:#f
 #hot.tree-glow button{opacity:0;transition:opacity .45s;pointer-events:none}
 #hot button[data-spot="tree"]:not(.visited):before{border-color:#ffdc92;background:#A9641a7a;box-shadow:0 0 18px #ffd45d}
 
+/* The room remains interactive through both shots. */
+#screen.live #v{transition:opacity .72s ease}
+#inbox{right:max(11px,env(safe-area-inset-right),3.5vw)}
+#hot button{transition:opacity .43s}
+header,#nav,#inbox{transition:opacity .52s}
+body.lunar header,body.lunar #nav{opacity:.61}
+body.lunar #hot button{opacity:0;pointer-events:none}
+body.lunar[data-aim="moon"] #hot [data-spot="moon"],
+body.lunar[data-aim="post"] #hot [data-spot="post"]{pointer-events:auto;width:58px;height:56px}
+#caption,#cue{position:fixed;left:50%;transform:translate(-50%,7px);opacity:0;pointer-events:none;transition:opacity .6s,transform .6s;text-align:center}
+#caption{top:calc(max(68px,12vh) + env(safe-area-inset-top));width:100%;padding:26px 0;font-size:clamp(14px,1.9vh,17px);line-height:1.95;letter-spacing:.075em;text-shadow:0 2px 8px #170906,0 1px 4px #0e0402;color:#fff5df;white-space:pre-line;background:radial-gradient(ellipse at center,#150e17b8,transparent 71%)}
+#cue{bottom:calc(max(17px,env(safe-area-inset-bottom)) + 9vh + 56px);min-height:46px;padding:9px 21px;border-radius:30px;line-height:1.6;white-space:nowrap;font-size:14px;letter-spacing:.14em;background:linear-gradient(110deg,#161a2dc9,#241e29bf);border:1px solid #e4edff57;color:#fff8e9;box-shadow:0 5px 25px #10050855,0 0 22px #c0deff1f;display:flex;gap:12px;align-items:center;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);text-shadow:0 1px 3px #1b1520}
+#cue:before,#cue:after{content:"";width:5px;height:5px;transform:rotate(45deg);box-shadow:0 0 7px #d6ecff;background:#dfeaff}
+#cue.visible,#caption.visible{opacity:1;transform:translate(-50%,0)}
+#cue.visible{pointer-events:auto}
+#cue:focus-visible{outline:1px solid #cde9ff}
+#sheet[open]{animation:unseal .72s cubic-bezier(.18,.8,.23,1) both}
+@keyframes unseal{
+ 0%{transform:translate(var(--from-x,0px),var(--from-y,8px)) scale(.21) rotate(-3deg);clip-path:inset(34% 0 34%);opacity:0}
+ 24%{opacity:1;clip-path:inset(32% 0 32%)}
+ 82%,100%{clip-path:inset(0);opacity:1;transform:translate(0,0) scale(1)}
+}
+#sheet{max-height:87vh;max-height:87dvh;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b18859 transparent}
+#sheet:before{display:none}
+.letter{position:relative;min-height:100%;padding:clamp(23px,6.6vw,32px);background:linear-gradient(170deg,#fffef573,transparent 55%),repeating-linear-gradient(89deg,#7f583208 0 1px,transparent 1px 4px)}
+.letter:before{content:"";position:absolute;inset:8px;border:1px solid #b88a424f;pointer-events:none}
+.letter .headnote{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:14px}
+.letter small{margin:0;font-size:10px;letter-spacing:.14em}
+.letter #size{display:flex;align-items:center;gap:5px;font-size:13px;color:#74312d;padding:5px 9px;background:#fff6e14a;border:1px solid #a9784a59;min-height:37px;white-space:nowrap}
+#size svg{width:16px;height:16px}
+#sheet.large{width:min(610px,93vw)}
+#sheet.large .letter{font-size:clamp(20px,5.7vw,24px);line-height:1.85;letter-spacing:.025em}
+#sheet.large .letter strong{font-size:1.15em}
+#sheet.large .letter figure{width:208px;height:119px}
+.letter footer{margin-top:20px}
+.letter #done{min-height:42px}
+@media(max-height:550px){
+ #caption{top:12vh;line-height:1.75;font-size:13px;padding:10px}
+ #cue{bottom:65px;font-size:13px;min-height:39px;padding:6px 16px}
+}
+@media(max-width:354px){
+ #inbox{right:6px;width:33px;height:33px}#rail{width:102px}#nav button{width:34px}
+ .letter small{letter-spacing:.06em;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){#screen.live #v,#caption,#cue{transition:none}}
+
 </style>
 <body>
 <div id="field"><div id="screen">
@@ -97,9 +143,25 @@ button:hover{color:#fff2b5}.on,.glass:hover{background:#73302abf;border-color:#f
 <nav><button id="auto" class="glass" aria-label="自动环看"></button><button id="lit" class="glass" aria-label="隐藏星光提示"></button><button id="audio" class="glass" aria-label="开启声音"></button></nav></header>
 <div id="hint">轻点圣诞树　·　左右拖动环看</div>
 <div id="nav"><button id="left" aria-label="向左看"></button><div id="rail" tabindex="0" role="slider" aria-label="转动视角" aria-valuemin="-90" aria-valuemax="90"><span id="place">壁炉旁</span><div id="ruler"><div id="needle"></div></div></div><button id="right" aria-label="向右看"></button></div>
-<button id="inbox" class="glass" hidden aria-label="去书桌看信"></button>
+<button id="inbox" class="glass" aria-label="直接读信"></button>
 <div id="note" role="status"><b id="by"></b><div id="msg"></div><button id="more" hidden></button></div>
-<dialog id="sheet"><article class="letter"><small>BREAD CAFÉ　 /　 冬日来信</small><strong id="salute"></strong><div id="secret"></div><figure><img alt="窝在毛毯里的美乐蒂和库洛米" src="media/pair-6fd18e595d.webp"></figure><footer><button id="done">收好信</button>叮当</footer></article></dialog>
+<div id="caption" role="status"></div>
+<button id="cue" tabindex="-1" aria-hidden="true"></button>
+<dialog id="sheet" aria-labelledby="salute">
+ <article class="letter">
+  <div class="headnote"><small>BREAD CAFÉ　/　冬日来信</small>
+   <button id="size" aria-pressed="false" aria-controls="secret"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6M7 10h6"/><path id="plus" d="M10 7v6"/></svg><span>放大阅读</span></button>
+  </div>
+  <strong id="salute">小面包，展信好。</strong>
+  <div id="secret">
+   <p>今早扫雪时，发现那根银线一直牵到了钟楼顶上。</p>
+   <p>一颗星星坐在那儿，晃着两条腿看月亮。</p>
+   <p>离月亮还远着呢。可它看了一会儿，又低下头，把鞋带系紧了。</p>
+  </div>
+  <figure><img alt="窝在毛毯里的美乐蒂和库洛米" src="media/pair-6fd18e595d.webp"></figure>
+  <footer><button id="done">收好信</button>叮当</footer>
+ </article>
+</dialog>
 <dialog id="memory" aria-labelledby="memoryTitle">
  <article class="winter-card">
    <div class="date26">2026　·　12　·　05</div>
@@ -128,7 +190,9 @@ const icons={
  left:'<path d="M14 6l-6 6 6 6"/>',right:'<path d="M10 6l6 6-6 6"/>',mail:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6l9 7 9-7"/>'}
 function icon(id,k,title){const b=$(id);b.innerHTML=svg(icons[k]);b.title=title||b.getAttribute('aria-label');b.setAttribute('aria-label',b.title)}
 icon('auto','auto');icon('lit','light');icon('audio','mute');icon('left','left');icon('right','right');icon('inbox','mail')
-let W,H,dpr,zoom=1,cx=innerWidth<innerHeight?827:1046,cy=362,vw,vh,yaw=0,half,span,speed=0,started=false,needs=true,dirty=true,auto=false,dir=-1,marks=true,last=0,tr=null
+const previewMail=new URLSearchParams(location.search).get('story')==='moon'
+if(previewMail)$('hint').textContent='轻点美乐蒂或库洛米'
+let W,H,dpr,zoom=previewMail?(innerWidth>innerHeight?1.54:1.25):1,cx=previewMail?1717:innerWidth<innerHeight?827:1046,cy=previewMail?442:362,vw,vh,yaw=0,half,span,speed=0,started=false,needs=true,dirty=true,auto=false,dir=-1,marks=true,last=0,tr=null
 const AW=2172,AH=724
 // Load the moving panorama only after the initial view. ?lite=1 always uses the animated details.
 const liteMode=new URLSearchParams(location.search).get("lite")==="1"
@@ -197,9 +261,10 @@ for(const s of spots){
 function arrange(){
  const dots=[]
  for(const [id,x,y,rx,ry,name,px,py] of spots){
-   let [a,b]=proj(px,py)
+   const aimed=document.body.dataset.aim===id
+   let [a,b]=aimed?proj(...(id==='moon'?moonAt:sealAt)):proj(px,py)
    const pin=pins[id]
-   pin.hidden=!marks||a<15||a>W-15||b<14||b>H-17||dots.some(p=>Math.hypot(a-p[0],b-p[1])<30)
+   pin.hidden=(!marks&&!aimed)||a<15||a>W-15||b<14||b>H-17||dots.some(p=>Math.hypot(a-p[0],b-p[1])<30)
    if(!pin.hidden){dots.push([a,b]);pin.style.left=a+'px';pin.style.top=b+'px'}
  }
  $('place').textContent=tour.reduce((s,v)=>Math.abs(v[0]-cx)<Math.abs(s[0]-cx)?v:s)[1]
@@ -292,7 +357,7 @@ let fxList=[],eventNo=0,notice=0,trigger=0,visitorDue=tick()+28,secret=0,old=0
 const memoKey='bread_cafe180_silver_v1'
 try{secret=+localStorage.getItem(memoKey)||0}catch{}
 function remember(mask){secret|=mask;try{localStorage.setItem(memoKey,secret)}catch{}
- $('inbox').hidden=(secret&3)!==3;$('inbox').classList.toggle('opened',!!(secret&4));}
+ $('inbox').classList.toggle('opened',!!(secret&4));}
 remember(0)
 function hide(){clearTimeout(notice);$('note').classList.remove("show");$('more').hidden=true}
 function say(by,msg,up=false,dur=5300,label='',action=null){
@@ -302,24 +367,112 @@ function say(by,msg,up=false,dur=5300,label='',action=null){
 }
 function interrupt(){
  eventNo++;clearTimeout(trigger);tr=null;autoMode(false);speed=0;hide();$('hint').style.opacity=0
- fxList=fxList.filter(a=>!['journey','tree','visit'].includes(a.id));$('hot').classList.remove('tree-glow')
- startVideo()
+ fxList=fxList.filter(a=>!['tree','visit','pair'].includes(a.id));$('hot').classList.remove('tree-glow')
+ exitPassage();startVideo()
 }
 function later(s,fn){let id=eventNo;trigger=setTimeout(()=>{if(eventNo===id)fn()},s*1000)}
 function effect(id,d=3,delay=0){fxList=fxList.filter(x=>x.id!==id);fxList.push({id,t:tick()+delay,d})}
-function readLetter(){
- hide();const ok=(secret&3)===3
- $('salute').textContent=ok?'小面包，展信好。':'信封里掉出了一根银线'
- $('secret').innerHTML=ok?
- '<p>今早扫雪时，发现那根银线一直牵到了钟楼顶上。</p><p>一颗星星坐在那儿，晃着两条腿看月亮。</p><p>离月亮还远着呢。可它看了一会儿，又低下头，把鞋带系紧了。</p>':
- '<p>顺着银线找过去，另一头藏在沙发的毛毯里。</p><p>先去听听美乐蒂和库洛米的小故事，再来拆信吧。</p>'
- $('done').textContent=ok?'收好信':'去沙发看看'
- if(ok)remember(4)
- $('sheet').showModal();chime([391.995,523.251,659.255,783.991],.165)
+
+// All landmarks are in the panorama's 2172 x 724 coordinate system.
+const moonAt=[1404,134.3], sealAt=[1700.65,367.1]
+let passage=null,readingAtDesk=false
+const cue=$('cue'),cap=$('caption'),sheet=$('sheet')
+function invite(aim,label){
+ if(document.body.dataset.aim===aim)return
+ document.body.dataset.aim=aim
+ cue.textContent=label||''
+ cue.classList.toggle('visible',!!label)
+ cue.setAttribute('aria-hidden',label?'false':'true')
+ cue.tabIndex=label?0:-1
+ dirty=true
 }
-$('sheet').onclick=e=>{if(e.target.id==='sheet'||e.target.id==='done')$('sheet').close()}
-$('sheet').onclose=()=>{if((secret&3)!==3){move(1715,483,1.43);effect('pair',4)}else {move(1707,435,1.1);effect('pair',3)}}
-$('inbox').onclick=()=>act("post")
+cue.onclick=()=>{const aim=document.body.dataset.aim;if(aim)act(aim)}
+function exitPassage(){
+ if(!passage)return
+ passage=null
+ invite('','')
+ cap.classList.remove('visible')
+ document.body.classList.remove('lunar')
+ dirty=true
+}
+function startPassage(step){
+ const toys=step!=='moon'
+ const from={x:cx,y:cy,z:zoom}
+ passage={step,from,t:tick(),toys,sounded:false}
+ document.body.classList.add('lunar')
+ if(toys){
+   cap.textContent=step==='melody'?'美乐蒂把窗帘留了一指宽。\n库洛米在毛毯上捡到了一根银线。':'库洛米轻轻拉了拉那根银线。\n美乐蒂指了指窗外。'
+   cap.classList.add('visible')
+   chime([523.25,659.25,783.99],.24)
+ }else{
+   chime([587.33,880,1174.66],.31)
+ }
+}
+function scenePose(x,y,z){
+ cx=x;cy=y;zoom=z;optics()
+}
+function guide(t){
+ const a=passage
+ if(!a)return
+ const since=Math.max(0,t-a.t)
+ const dt=reduceMotion?since*5:since
+ const r=a.from
+ const moonX=1385,moonY=239,moonZ=1.58
+ const finishZ=W/H>1.55?2.18:1.91
+ const ease=(s,d)=>smooth((dt-s)/d)
+ const pan=(x1,y1,z1,x2,y2,z2,u)=>scenePose(lerp(x1,x2,u),lerp(y1,y2,u),lerp(z1,z2,u))
+ a.dt=dt
+ if(a.toys){
+   if(dt<1.08)pan(r.x,r.y,r.z,1717,453,1.34,ease(0,1.08))
+   else if(dt<5.67||!a.settled){
+     const p=ease(2.22,3.42)
+     pan(1717,453,1.34,moonX,moonY,moonZ,p)
+     if(p>0&&p<1){cy-=34*Math.sin(p*pi);zoom-=.15*Math.sin(p*pi);optics()}
+   }
+   if(dt>2.46)cap.classList.remove('visible')
+   if(dt>5.69&&!a.settled){
+     a.settled=true
+     if(!music)chime([987.77,1318.51],.23)
+     invite('moon','轻点窗外的月亮')
+   }
+ }else{
+   if(dt<1.1)pan(r.x,r.y,r.z,moonX,moonY,moonZ,ease(0,1.1))
+   else if(dt<5.4||!a.settled){
+     const p=ease(1.36,3.96)
+     pan(moonX,moonY,moonZ,1685,351,finishZ,p)
+     if(p>0&&p<1){zoom-=.34*Math.sin(p*pi);optics()}
+   }
+   if(dt>5.02&&!a.sounded){
+     a.sounded=true
+     if(!music)chime([783.99,987.77,1567.98],.15)
+   }
+   if(dt>5.96&&!a.settled){a.settled=true;invite('post','轻点火漆，拆开信封')}
+ }
+}
+function setLetterSize(big){
+ sheet.classList.toggle('large',big)
+ $('size').setAttribute('aria-pressed',String(big))
+ $('size').querySelector('span').textContent=big?'恢复原大':'放大阅读'
+ $('plus').style.display=big?'none':''
+ sheet.scrollTop=0
+}
+$('size').onclick=()=>setLetterSize(!sheet.classList.contains('large'))
+function readLetter(atDesk){
+ if(sheet.open||globe.open)return
+ readingAtDesk=atDesk
+ hide()
+ remember(4)
+ const pos=atDesk?proj(...sealAt):[W*.83,H*.82]
+ sheet.style.setProperty('--from-x',clamp(pos[0]-W/2,-.41*W,.41*W)+'px')
+ sheet.style.setProperty('--from-y',clamp(pos[1]-H/2,-.4*H,.4*H)+'px')
+ sheet.showModal()
+ sheet.scrollTop=0
+ if(!music)chime([392,523.25,659.25,783.99],.155)
+}
+sheet.onclick=e=>{if(e.target===sheet||e.target.id==='done')sheet.close()}
+sheet.onclose=()=>{if(readingAtDesk)move(1710,413,1.11,.96)}
+$('inbox').onclick=()=>{interrupt();readLetter(false)}
+
 const globe=$('memory'),snowPen=$('flakes26').getContext('2d')
 let memoryTick=0,nextShake=0,flakeSet=[]
 function shake26(){
@@ -351,10 +504,7 @@ function memoryOpen(){
 $('ball26').onclick=shake26
 globe.onclick=e=>{if(e.target===globe||e.target.id==='return26')globe.close()}
 globe.onclose=()=>move(1717,384,1.05,.88)
-function clue(who,what,up){
- const both=(secret&3)===3
- say(who,what,up,10000,both?'去读书桌上的信  ›':(secret&1?'去找库洛米  ›':'去找美乐蒂  ›'),()=>act(both?'post':(secret&1?'kuromi':'melody')))
-}
+
 function act(id){
  interrupt();if(id==='roll'){move(1745,523,1.35);chime([523.25,783.99]);effect('roll',3.6);say('月光面包','面包师把昨晚剩下的一点月光揉进了面团。掰开看看，里面还暖着。',true,6100);return}
  pins[id]?.classList.add('visited')
@@ -370,11 +520,15 @@ function act(id){
  case 'fire':focus(1054,437,1.4);effect('fire',4.55);tone(124,.45,0,.09);break
  case 'cane':focus(1347,359,1.42);effect('cane',3.7);chime();say("糖杖小熊","嘘，听见了吗？有人在轻轻敲窗。",false,5400,'看看窗外  ›',()=>act('visit'));break
  case 'visit':move(1360,274,1.28,.81);effect('visit',6.3,.37);visitorDue=tick()+61;chime([440,659,880,1319],.24);break
- case 'moon':move(1373,241,1.5,.94);effect('moon',6.2);chime([587,880,1175]);say('月光来信','你看，今晚月亮也来窗边过圣诞了。',false,6400,'去找沙发上的小家伙  ›',()=>{interrupt();move(1715,457,1.32);effect('pair',3.8)});break
- case 'melody':remember(1);move(1718,453,1.38,.87);chime([659,988,1319]);effect('melody',5);clue('美乐蒂的窗帘','美乐蒂把窗帘留了一指宽。到了半夜，毛毯上就多了一根银线。',true);break
- case 'kuromi':remember(2);move(1718,425,1.24,.6);effect('journey',3.65,.58);effect('moon',4.9,3.11);chime([392,523,587,784,988,1175,1568],.42)
- later(3.62,()=>clue('库洛米的线轴','库洛米松开了手里的线轴。一颗小星星顺着银线，晃晃悠悠地爬上了屋檐。',false));break
- case 'post':move(1714,370,1.51,.75);effect('post',1.4);later(.81,readLetter);break
+ case 'moon':startPassage('moon');break
+ case 'melody':case 'kuromi':remember(id==='melody'?1:2);startPassage(id);break
+ case 'post':{
+   const here=Math.abs(cx-1700)<48&&Math.abs(cy-367)<50&&zoom>1.73
+   if(!here)move(1685,351,1.86,.73)
+   later(here?.08:.75,()=>readLetter(true))
+   break
+ }
+
  case 'snow':move(1779,330,1.51,.66);effect('snow',1.06);later(.57,memoryOpen);break
  case 'cup':focus(1818,513,1.38);effect('cup',4);tone(811,.6);tone(1289,.8,.23);say('热可可','给小面包的这杯，多加了三颗棉花糖。',true,4300);break
  case 'bread':move(2008,385,1.25);chime([523,784]);effect('bread',3.5);say('月光面包','面包师把昨晚剩下的一点月光揉进了面团。掰开看看，里面还暖着。',false,5300);break
@@ -414,10 +568,180 @@ function guest(p){
  g.restore()
  glow(x,y,28,progress*.087,'139,187,254')
 }
-function journey(p){
- let b=smooth((p-.06)/.82)
- zoom=lerp(1.24,1.39,b);cx=lerp(1718,1366,b);cy=lerp(422,243,b);optics()
+
+// Camera-space vignette keeps the face of the paper exposed as the room cools.
+function dusk(x,y,k){
+ if(k<=.001)return
+ const [u,w]=proj(x,y),r=Math.max(W*.68,H*.64)
+ const dim=g.createRadialGradient(u,w,0,u,w,r)
+ dim.addColorStop(0,'rgba(12,17,38,.035)')
+ dim.addColorStop(.32,'rgba(13,19,41,.31)')
+ dim.addColorStop(.76,'rgba(9,14,32,.64)')
+ dim.addColorStop(1,'rgba(8,11,24,.81)')
+ g.globalCompositeOperation='source-over';g.globalAlpha=k;g.fillStyle=dim
+ g.fillRect(0,0,W,H)
 }
+function pool(x,y,w,h,alpha,rgb,angle=0){
+ if(alpha<.003)return
+ g.save();g.translate(x,y);g.rotate(angle);g.scale(w,h)
+ const halo=g.createRadialGradient(0,0,0,0,0,1)
+ for(const [pos,o] of [[0,1],[.31,.67],[.63,.23],[1,0]])halo.addColorStop(pos,'rgba('+rgb+','+o+')')
+ g.fillStyle=halo;g.globalAlpha=clamp(alpha,0,1);g.fillRect(-1,-1,2,2);g.restore()
+}
+const frost='183,216,255',pearl='255,242,202'
+function threadPoint(u,who){
+ const x0=who==='melody'?1687:1752
+ return [lerp(x0,moonAt[0],u)+Math.sin(2*pi*u)*27,lerp(521,moonAt[1],u)-91*Math.sin(pi*u)]
+}
+function silverThread(t,a){
+ const u=smooth((a.dt-2.08)/3.48),arrival=smooth((a.dt-4.45)/1.06)
+ const strength=smooth(a.dt/.8)*(1-smooth((a.dt-5.41)/.7))
+ if(strength>0){
+   const [x,y]=threadPoint(u,a.step)
+   pool(1714,524,71,29,.13*strength*(1-u),pearl)
+   pool(x,y,24,24,.47*strength,frost)
+   starBeam(g,x,y,16,.94*strength,2,t*.4)
+   if(u>0){
+     for(let i=0;i<84;i++){
+       let v=u-i*.00365
+       if(v<0)break
+       let [l,b]=threadPoint(v,a.step),fade=(1-i/84)**1.7*strength
+       starBeam(g,l,b,3.4,.55*fade,4)
+       if(i%2===0)starBeam(g,l+Math.cos(2*t+i*11)*i*.1,b+Math.sin(2*t+i*5)*i*.13,1+hash(i+24)*5,fade,3)
+     }
+   }else{
+     for(let j=0;j<21;j++){
+       let f=(hash(j)+t*.37)%1
+       starBeam(g,1715-46*Math.cos(j*1.24),546-58*f-9*hash(j+72),2+hash(j)*6,strength*.72*Math.sin(pi*f),j%2?1:3)
+     }
+   }
+ }
+ moonHalo(t,arrival,.86*Math.exp(-(((a.dt-5.6)/.53)**2)))
+}
+function moonHalo(t,k,pulse){
+ const [x,y]=moonAt
+ pool(x,y,85,83,k*(.29+.045*Math.sin(2*t))+.1*pulse,frost)
+ pool(x,y,36,36,k*.11+.32*pulse,'252,248,237')
+ for(let j=0;j<24;j++){
+   const th=hash(j+93)*2*pi+t*.093,r=23+18*hash(j+67)
+   const twinkle=(.5+.5*Math.sin(t*1.69+j))**5
+   starBeam(g,x+Math.cos(th)*r,y+Math.sin(th)*r*.89,2+hash(j+83)*5,k*twinkle*.74,3)
+ }
+ starBeam(g,x+12.6,y+12.7,14+26*pulse,.47*k+.5*pulse,2,t*.08)
+}
+// A tapered shaft of light. Its uneven penumbra, fine shafts and dust stay in
+// room space when the camera moves. A feathered leading edge travels down it.
+let shaft=null,veil=null
+function makeShaft(){
+ const w=680,h=248,c=document.createElement('canvas')
+ c.width=w;c.height=h
+ const b=c.getContext('2d'),a=b.createImageData(w,h)
+ for(let i=0;i<w;i++){
+   const u=i/w,width=10+37*u
+   const fade=smooth(u/.095)*(1-smooth((u-.89)/.11))
+   for(let j=0;j<h;j++){
+     const q=(j-h*.5)/h*164/width
+     const striation=.84+.12*Math.cos(13*q+.7)+.06*Math.sin(q*36)+.024*Math.cos(q*91)
+     const soft=.41*Math.exp(-q*q*1.24)+.15*Math.exp(-q*q*3.9)+.115*Math.exp(-((q+.29)**2)*160)
+     const alpha=fade*soft*striation*(.93-.24*u)
+     let ix=(j*w+i)*4
+     a.data[ix]=173+38*Math.exp(-q*q*5);a.data[ix+1]=210+20*Math.exp(-q*q*5);a.data[ix+2]=255;a.data[ix+3]=255*alpha
+   }
+ }
+ b.putImageData(a,0,0);shaft=c
+ const mask=document.createElement('canvas');mask.width=w;mask.height=h;veil=mask.getContext('2d')
+}
+function windowLight(t,f,k){
+ if(k<.008)return
+ if(!shaft)makeShaft()
+ const dx=sealAt[0]-moonAt[0],dy=sealAt[1]-moonAt[1],len=Math.hypot(dx,dy)
+ const span=len+19,front=f*len
+ let tex=shaft
+ if(f<1){
+   const edge=(f*len+f*58)*shaft.width/span
+   veil.globalCompositeOperation='copy';veil.drawImage(shaft,0,0)
+   veil.globalCompositeOperation='destination-in'
+   let mask=veil.createLinearGradient(edge-96,0,edge+34,0)
+   mask.addColorStop(0,'white');mask.addColorStop(1,'transparent')
+   veil.fillStyle=mask;veil.fillRect(0,0,shaft.width,shaft.height);tex=veil.canvas
+ }
+ g.save();g.translate(...moonAt);g.rotate(Math.atan2(dy,dx))
+ g.globalAlpha=.84*k;g.drawImage(tex,0,-82,span,164)
+ // A bright fold of light advances through the suspended dust.
+ const travel=k*(1-smooth((f-.87)/.13))
+ pool(front,0,63,15,travel*.23,frost)
+ pool(front,-1,30,4.5,travel*.39,'226,239,255')
+ for(let j=0;j<180;j++){
+   const u=hash(j*1.471+19)
+   const x=9+u*(len-9)+2.6*Math.sin(t*.76+j)
+   const y=(hash(j+432)-.5)*(24+66*u)+3*Math.sin(t*.92+j*29)
+   const a=smooth((front-x+9)/22)*k
+   if(a<.005)continue
+   const m=.5+.5*Math.sin(t*(1.15+hash(j+4))+j*.83)
+   let r=.61+hash(j+434)*1.72
+   starBeam(g,x,y,r,a*(.1+.66*m*m),j%4===0?4:3)
+   if(j%6===0)starBeam(g,x,y,r*3.1,a*(m**6)*.78,j%12===0?2:3,.18)
+ }
+ g.restore()
+}
+function onPaper(t,dt,k,pulse){
+ if(k<=.001)return
+ const [x,y]=sealAt
+ // A low reflection in the varnish below the envelope.
+ pool(x-10,382,86,10,.29*k,frost)
+ pool(x-5,384,52,2.2,.36*k,'223,237,255')
+ pool(x+11,388,67,4,.18*k,frost)
+ pool(x-11,y-5,69,34,.28*k,frost,.36)
+ // Mask the sweep to the real, slightly skewed paper and leave the wax red.
+ g.save()
+ g.beginPath();g.moveTo(1681.2,354.65);g.lineTo(1728.3,354.92);g.lineTo(1720.8,379.23);g.lineTo(1673.64,378.35);g.closePath()
+ g.moveTo(x+4.5,y);g.ellipse(x,y,4.5,3.92,-.33,0,pi*2)
+ g.clip('evenodd')
+ g.fillStyle='#ddecff';g.globalAlpha=k*.26;g.fillRect(1672,354,59,26)
+ const sweep=1662+79*smooth((dt-4.12)/1.58)
+ pool(sweep,367,9,42,.61*k,'239,248,255',.33)
+ g.lineWidth=.57;g.lineCap='round';g.strokeStyle='#fffbdf';g.globalAlpha=.86*k
+ g.beginPath();g.moveTo(1681.5,355.3);g.lineTo(1698.7,367);g.lineTo(1727.1,355.85)
+ g.moveTo(1673.6,378.35);g.lineTo(1681.2,354.65);g.lineTo(1728.3,354.92);g.stroke()
+ g.restore()
+ // One glint on the upper lip of the wax, followed by a quiet pool of light.
+ g.save()
+ g.lineWidth=.6;g.globalAlpha=.68*k;g.strokeStyle='#ffe1ab'
+ g.beginPath();g.ellipse(x,y,4.2,3.53,-.55,pi*1.16,pi*1.88);g.stroke()
+ g.restore()
+ pool(x-1.4,y-2,15,14,.55*pulse,pearl)
+ starBeam(g,x-1.4,y-2,12+21*pulse,.18*k+.78*pulse,2,.15*dt)
+ starBeam(g,x-1.4,y-2,14*pulse,pulse,1,-.21*dt)
+ for(let i=0;i<39;i++){
+   const f=(dt-5.03-.38*hash(i+11))/(1.23+hash(i+26))
+   if(f<=0||f>=1)continue
+   const a=pi*2*hash(i+12),r=(9+35*hash(i+99))*(1-(1-f)**3)
+   starBeam(g,x+Math.cos(a)*r,y+Math.sin(a)*r*.67-19*f,1.8+hash(i+40)*3,Math.sin(f*pi)*.77,i%2?1:2)
+ }
+}
+function paintPassage(t,a){
+ const dt=a.dt||0
+ let f=smooth((dt-1.25)/3.65)
+ const arrive=smooth((dt-4.04)/.86)
+ const late=smooth((dt-5.46)/1.6)
+ const bright=Math.exp(-(((dt-5.18)/.38)**2))
+ g.save()
+ if(a.toys){
+   const [x,y]=threadPoint(smooth((dt-2.08)/3.48),a.step)
+   dusk(x,y,.56*smooth(dt/.83))
+ }else{
+   dusk(lerp(moonAt[0],sealAt[0],f),lerp(moonAt[1],sealAt[1],f),.47+.49*smooth(dt/1.46)-.16*late)
+ }
+ g.translate(W*.5-cx*H/vh,H*.5-cy*H/vh);g.scale(H/vh,H/vh)
+ if(a.toys)silverThread(t,a)
+ else{
+   moonHalo(t,1-.46*arrive,Math.exp(-(((dt-1.19)/.56)**2)))
+   windowLight(t,f,smooth((dt-.73)/1.18)*(1-.29*late))
+   onPaper(t,dt,arrive*(1-.12*late),bright)
+ }
+ g.restore()
+}
+
 // Pre-baked diffraction profiles for additive lights. The particle field is evaluated in the room's coordinates.
 function optical(color,tip){
  const s=document.createElement('canvas'),r=64;s.width=s.height=2*r
@@ -560,15 +884,7 @@ function paintFx(t){
  let dt=t-a.t;if(dt<0)continue
  let p=dt/a.d,q=smooth(p*5)*smooth((1-p)*3.6),id=a.id
  if(id==='visit'){guest(p);continue}
- if(id==='journey'){
-  let f=smooth((p-.07)/.83)
-  for(let j=34;j>=0;j--){
-    let h=f-j*.0078;if(h<0)continue
-    let x=1765-362*h+32*Math.sin(h*pi*2)+j*.21*Math.sin(j*29+t*2),y=513-379*h-112*Math.sin(pi*h)+j*.22*Math.sin(t*5+j)
-    if(!j)glow(x,y,38,q*.58)
-    spark(x,y,j===0?11:1.3+1.2*hash(j),q*(1-j/35),j%2===0)
-  }continue
- }
+
  if(id==='tree')continue
  if(id==='fire'){
     glow(1052,448,149,q*(.32+.06*Math.sin(t*9)));glow(1055,540,70,q*.24)
@@ -578,9 +894,7 @@ function paintFx(t){
      glow(x,y,1.5+hash(i+44)*2.5,q*Math.sin(l*pi),'255,132,46')
     }continue
  }
- if(id==='moon'){glow(1403,133,89,q*.49,'208,228,255')
-  for(let j=0;j<8;j++){let th=t*.38+j*3.2,r=34+14*Math.cos(j*1.5+t*.3);spark(1403+Math.cos(th)*r,133+Math.sin(th)*r*.59,3.8,q*(.48+.4*Math.sin(j*4+t*2)),true)}continue
- }
+
  if(id==='snow'){
   glow(1779,316,50,.44*q,'209,235,255')
   for(let j=0;j<87;j++){
@@ -602,6 +916,7 @@ function paintFx(t){
  for(let i=0;i<19;i++){const h=(p*1.62+hash(i))%1
  spark(x+(hash(i*33)-.5)*(23+42*h),y-h*66,1.7+2*hash(i*11),q*Math.sin(pi*h),id==='cane'&&i%2)}
  }
+ if(passage)paintPassage(t,passage)
  g.globalCompositeOperation='source-over'
 }
 let pointers=new Map(),down=null,pinch=null
@@ -612,7 +927,7 @@ function zoomAt(x,y,z){
 }
 field.onpointerdown=e=>{
  if(e.button!==0||!started)return
- e.preventDefault();interrupt()
+ e.preventDefault();if(!passage||pointers.size)interrupt()
  field.setPointerCapture(e.pointerId)
  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
  if(pointers.size===1){
@@ -628,7 +943,7 @@ field.onpointermove=e=>{
  if(pinch&&pointers.size===2){
  const [a,b]=[...pointers.values()];zoomAt((a.x+b.x)/2,(a.y+b.y)/2,pinch.z*gap()/pinch.d);return}
  if(!down)return
- if(!down.moved&&Math.hypot(x-down.x,y-down.y)>6){down.moved=true;field.classList.add('drag')}
+ if(!down.moved&&Math.hypot(x-down.x,y-down.y)>6){down.moved=true;if(passage)interrupt();field.classList.add('drag')}
  if(down.moved){
  let now=tick(),dx=(down.u-x)*vh/H
  speed=.52*speed+.48*clamp(dx/Math.max(.012,now-down.last),-1200,1200)
@@ -671,15 +986,15 @@ function loop(ts){
  }else if(!pointers.size&&Math.abs(speed)>.6){
  cx+=speed*dt;speed*=Math.exp(-6.8*dt);optics()
  }
- if(!pointers.size&&!tr&&!auto&&!$('sheet').open&&!globe.open&&t>=visitorDue&&Math.abs(cx-1370)<Math.min(half*.66,199)&&!fxList.length){
+ if(!passage&&!pointers.size&&!tr&&!auto&&!$('sheet').open&&!globe.open&&t>=visitorDue&&Math.abs(cx-1370)<Math.min(half*.66,199)&&!fxList.length){
  effect('visit',5.1);visitorDue=t+63
  }
- for(const a of fxList)if(a.id==='journey'&&t>=a.t&&t<a.t+a.d)journey((t-a.t)/a.d)
+ if(passage)guide(t)
  if(needs||dirty){draw();if(dirty)arrange();dirty=false}
  const showingFir=cx-half<1110&&cx+half>550
- if(g&&(fxList.length||music||hasFx||showingFir)){paintFx(t);hasFx=!!(fxList.length||music||showingFir)}
+ if(g&&(passage||fxList.length||music||hasFx||showingFir)){paintFx(t);hasFx=!!(passage||fxList.length||music||showingFir)}
 }
-function init(){if(started)return;started=true;needs=true;$('start').style.opacity=0;$('start').style.pointerEvents='none';setTimeout(()=>$('start').hidden=true,670);setTimeout(()=>$('hint').style.opacity=0,6200)}
+function init(){if(started)return;started=true;needs=true;$('start').style.opacity=0;$('start').style.pointerEvents='none';setTimeout(()=>$('start').hidden=true,670);setTimeout(()=>$('hint').style.opacity=0,previewMail?9600:6200)}
 // The room is usable as soon as the photo loads. Video has no say in whether the UI unlocks.
 function reveal(){if(poster.naturalWidth>0||screenC.classList.contains('live')) init()}
 poster.addEventListener('load',reveal)
