@@ -462,7 +462,7 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
 .action13 p{font-size:clamp(12px,3.5vw,15px);letter-spacing:.045em;color:#f6e3c9;line-height:1.75;max-width:98%;margin:0 0 20px}
 .action13 .cream8{min-width:190px;text-decoration:none;cursor:pointer}
 .minor13{min-height:46px;letter-spacing:.08em;color:#ffdda3;margin-top:9px;font-size:14px}
-#stage13{position:relative;isolation:isolate;animation:up13 .72s both;perspective:760px}
+#stage13{position:relative;touch-action:pan-y pinch-zoom;isolation:isolate;animation:up13 .72s both;perspective:760px}
 #coupon13{width:100%;display:block;aspect-ratio:1.6;filter:drop-shadow(0 12px 19px #14081288);touch-action:pan-y pinch-zoom;-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
 #pages13,#dots13{display:flex;justify-content:center;align-items:center}
 #pages13{gap:16px;margin:clamp(13px,2.9vh,28px) auto}
@@ -514,7 +514,7 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
 <img id="wicks1" alt="" draggable="false" style="left:42.817680%;top:25.276243%;width:3.821363%;height:11.187845%" src="media/wicks1-f019f168af.webp">
 <img id="wicks2" alt="" draggable="false" style="left:52.117864%;top:27.348066%;width:2.762431%;height:9.806630%" src="media/wicks2-f979241f80.webp"></div>
 <video id="v" playsinline webkit-playsinline muted loop disablepictureinpicture preload="none" data-source="media/video-46edbb5c57.mp4"></video><canvas id="wool12" aria-hidden="true" width="1530" height="956"></canvas></div><canvas id="atmos"></canvas><div id="shade"></div><div id="hot"></div></div>
-<header><a class="mark" href="./home/?v=13" aria-label="返回 Bread Café 主页"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>冬夜客厅</b><small>BREAD CAFÉ · 180°</small></div></a>
+<header><a class="mark" href="./home/?v=13.1" aria-label="返回 Bread Café 主页"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>冬夜客厅</b><small>BREAD CAFÉ · 180°</small></div></a>
 <nav><button id="auto" class="glass" aria-label="自动环看"></button><button id="lit" class="glass" aria-label="隐藏星光提示"></button><button id="audio" class="glass" aria-label="开启声音"></button></nav></header>
 <div id="hint">轻点圣诞树　·　左右拖动环看</div>
 <div id="nav"><button id="left" aria-label="向左看"></button><div id="rail" tabindex="0" role="slider" aria-label="转动视角" aria-valuemin="-90" aria-valuemax="90"><span id="place">壁炉旁</span><div id="ruler"><div id="needle"></div></div></div><button id="right" aria-label="向右看"></button></div>
@@ -549,7 +549,7 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
    </div>
    <div id="book13" hidden>
     <div id="stage13">
-     <img id="coupon13" alt="圣诞限定券">
+     <img id="coupon13" draggable="false" alt="圣诞限定券">
     </div>
     <div id="pages13">
      <button class="glass" id="prev13" aria-label="上一张券">‹</button>
@@ -768,7 +768,7 @@ const spots=[
  ['cane',1322,385,76,63,'糖杖小熊',1360,399],['post',1699,367,49,38,'拆开信封',1694,354],
  ['snow',1779,327,46,59,'2026 生日水晶球',1813,346],['melody',1685,523,53,58,'美乐蒂',1652,508],
  ['kuromi',1766,518,49,61,'库洛米',1814,494],['cup',1846,617,67,54,'热可可',1889,599],
- ['extra13',879,559,52,33,'平安夜礼盒',897,550],['memo13',1398,406,29,19,'窗台上的纸条',1405,405],
+ ['extra13',879,559,52,33,'平安夜礼盒',897,550],['memo13',1397,414,29,19,'窗台上的纸条',1397,390],
  ['bread',2052,357,121,66,'刚出炉的面包',2021,370]]
 const pins={}
 for(const s of spots){
@@ -783,9 +783,13 @@ function arrange(){
    const aimed=document.body.dataset.aim===id
    let [a,b]=aimed?proj(...(id==='moon'?moonAt:sealAt)):id==='tree'&&(secret&32)?proj(880,313):proj(px,py)
    if(id==='music'&&ready11)[a,b]=proj(561,350)
+   if(ready11&&secret&DELIVER13&&id==='cane'){
+     const [noteX]=proj(1397,390)
+     a=Math.min(a,noteX-38)
+   }
    const pin=pins[id]
    if((id==='extra13'&&!ready11)||(id==='memo13'&&(!ready11||!(secret&DELIVER13)))){pin.hidden=true;continue}
-   pin.hidden=(!marks&&!aimed)||a<15||a>W-15||b<14||b>H-17||dots.some(p=>Math.hypot(a-p[0],b-p[1])<30)
+   pin.hidden=(!marks&&!aimed)||a<15||a>W-15||b<14||b>H-17||(!['memo13','extra13'].includes(id)&&dots.some(p=>Math.hypot(a-p[0],b-p[1])<30))
    if(!pin.hidden){dots.push([a,b]);pin.style.left=a+'px';pin.style.top=b+'px'}
  }
  $('place').textContent=tour.reduce((s,v)=>Math.abs(v[0]-cx)<Math.abs(s[0]-cx)?v:s)[1]
@@ -794,7 +798,7 @@ function arrange(){
 function pick(x,y){
  let [u,b]=unproj(x,y),nearest,dist=1.18
  if(ready11&&Math.abs(u-879)<52&&Math.abs(b-559)<34)return 'extra13'
- if(ready11&&(secret&DELIVER13)&&Math.abs(u-1398)<28&&Math.abs(b-406)<21)return 'memo13'
+ if(ready11&&(secret&DELIVER13)&&Math.abs(u-1397)<29&&Math.abs(b-414)<21)return 'memo13'
  if(b>484&&b<566&&u>717&&u<973)return 'gift'
  for(const s of spots){
    if(s[0]==='memo13'||s[0]==='extra13')continue
@@ -2360,7 +2364,11 @@ gifts13.forEach(([name],i)=>{
 })
 $('prev13').onclick=()=>showTicket13(page13-1,-1)
 $('next13').onclick=()=>showTicket13(page13+1,1)
-$('stage13').onpointerdown=e=>{swipe13=[e.clientX,e.clientY]}
+$('stage13').onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0){swipe13=null;return}
+ swipe13=[e.clientX,e.clientY]
+ if(e.pointerType==='mouse')$('stage13').setPointerCapture(e.pointerId)
+}
 $('stage13').onpointercancel=()=>{swipe13=null}
 $('stage13').onpointerup=e=>{
  if(!swipe13)return
@@ -2436,7 +2444,7 @@ function objects13(t){
    g.restore()
  }
  prop(secret&UNBOX13&&inside13.naturalWidth?inside13:lid13,879,559,101,65,t-appear13,(secret&UNBOX13)?.24:1)
- if(secret&DELIVER13)prop(snacks13,1398,406,53,35,t-dropTime13,(secret&READ13)?.19:1)
+ if(secret&DELIVER13)prop(snacks13,1397,414,53,35,t-dropTime13,(secret&READ13)?.19:1)
 }
 function switch13(mode){
  mode13=mode
