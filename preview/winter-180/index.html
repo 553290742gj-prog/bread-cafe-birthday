@@ -424,6 +424,13 @@ body.lunar #inbox,body.lunar #print12{opacity:.73}
  body.lunar #caption.tip12{bottom:108px;padding:8px 0;line-height:1.67;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){#screen #wool12{transition:none}#album12[open] .frame12,#print12{animation:none}}
+
+.signature10 span{display:inline-block;position:relative}
+#sheet[open].sending12{animation:lift12 .48s ease both;pointer-events:none}
+#sheet.sending12::backdrop{animation:lift12 .46s ease both}
+#sheet.sending12 .signature10 span:before{content:"";position:absolute;top:50%;left:50%;width:100px;height:100px;border-radius:50%;background:radial-gradient(closest-side,#fffde7 0%,#ffe872be 12%,#ffc24138 42%,transparent 100%);animation:ignite12 .4s ease-out both}
+@keyframes ignite12{from{transform:translate(-50%,-50%) scale(.04)}to{transform:translate(-50%,-50%) scale(1)}}
+@keyframes lift12{0%,48%{opacity:1}100%{opacity:.06}}
 </style>
 <body>
 <div id="field"><div id="screen">
@@ -653,6 +660,7 @@ function arrange(){
  for(const [id,x,y,rx,ry,name,px,py] of spots){
    const aimed=document.body.dataset.aim===id
    let [a,b]=aimed?proj(...(id==='moon'?moonAt:sealAt)):id==='tree'&&(secret&32)?proj(880,313):proj(px,py)
+   if(id==='music'&&ready11)[a,b]=proj(561,350)
    const pin=pins[id]
    pin.hidden=(!marks&&!aimed)||a<15||a>W-15||b<14||b>H-17||dots.some(p=>Math.hypot(a-p[0],b-p[1])<30)
    if(!pin.hidden){dots.push([a,b]);pin.style.left=a+'px';pin.style.top=b+'px'}
@@ -1132,6 +1140,7 @@ function enter12(step){
  cap.classList.add('tip12')
  return passage
 }
+function treeZoom12(){return Math.max(1,Math.min(1.13,Math.min(AH,1430*H/W)/674))}
 function firstStar12(){
  if(!ready11||!mailOpen)return
  const a=enter12('fir12')
@@ -1182,7 +1191,7 @@ function guide12(a,t){
  }
  if(a.step==='fir12'){
    const h=dt-a.travel
-   const z=Math.max(1,Math.min(1.13,Math.min(AH,1430*H/W)/674))
+   const z=treeZoom12()
    if(!a.settled)panTo(827,338,z,(dt-(reduceMotion?0:.35))/(a.travel-(reduceMotion?0:.35)))
    if(h>=0&&!a.settled){
      a.settled=true
@@ -1203,7 +1212,7 @@ function guide12(a,t){
  }
  if(a.step==='window12'){
    if(!a.settled){
-     panTo(1384,202,1.99,dt/a.travel)
+     panTo(1384,202,Math.min(1.99,724*W/(160*H)),dt/a.travel)
      if(dt>=a.travel){
        a.settled=true;invite('sun12','轻点月亮旁的金光')
        if(!reduceMotion)tone(1318.51,2,0,.14)
@@ -1535,15 +1544,20 @@ function readLetter(atDesk,arrived=false){
  measureReading10()
  if(!arrived)rustle(.31,1,.52)
 }
+let liftTimer12=0
 sheet.onclick=e=>{
+ if(liftTimer12)return
  if(e.target.id==='done'){
    const box=sheet.querySelector('.signature10 span').getBoundingClientRect()
    openingPoint12=[(box.x+box.width*.5)/W,(box.y+box.height*.5)/H]
-   sheet.close('finished')
+   if(reduceMotion){sheet.close('finished');return}
+   sheet.classList.add('sending12')
+   liftTimer12=setTimeout(()=>{if(sheet.open)sheet.close('finished')},469)
  }
  else if(e.target===sheet)sheet.close('dismissed')
 }
 sheet.onclose=()=>{
+ clearTimeout(liftTimer12);liftTimer12=0;sheet.classList.remove('sending12')
  hush(false)
  if(sheet.returnValue==='finished')firstStar12()
  else if(readingAtDesk)move(1710,413,1.13,1.13)
@@ -2663,17 +2677,20 @@ function drawStar12(a,t){
  if(h<.73){
    const u=smooth(a.dt/a.travel)
    const from=a.origin
-   const end=proj(818,500)
-   const point=q=>[lerp(from[0]*W,end[0],q)-Math.sin(q*pi*1.4)*W*.108*Math.sin(q*pi),
-     lerp(from[1]*H,end[1],q)-Math.sin(pi*q)*H*.34+Math.sin(q*pi*3)*H*.048]
+   // Aim at the base in the destination view. Its current projection can be
+   // well outside the phone until the pan has finished.
+   const targetH=Math.min(AH,1430*H/W)/treeZoom12()
+   const end=[W*.5-9*H/targetH,H*.5+(500-Math.max(338,targetH/2))*H/targetH]
+   const point=q=>[lerp(from[0]*W,end[0],q)-Math.sin(q*pi*1.4)*W*.23*Math.sin(q*pi),
+     lerp(from[1]*H,end[1],q)-Math.sin(pi*q)*H*.39+Math.sin(q*pi*3)*H*.051]
    const [x,y]=point(u)
    const strength=(1-smooth(h/.72))*(.65+.35*smooth(a.dt/.19))
    g.globalCompositeOperation='source-over';g.globalAlpha=.24*Math.sin(pi*u);g.fillStyle='#0b0916'
    g.fillRect(0,0,W,H)
    g.globalCompositeOperation='lighter'
-   sparkleTrail12(point,u,.52,strength,t,116,24)
+   sparkleTrail12(point,u,.39,strength,t,155,22)
    beacon12(x,y,Math.min(10,W*.019),strength,t)
-   starBeam(g,x,y,41,strength,2,t*.43)
+   starBeam(g,x,y,53,strength,2,t*.43)
  }
  if(h>0&&h<14){
    g.globalCompositeOperation='lighter'
