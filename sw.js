@@ -1,8 +1,14 @@
 /* Bread Café offline cache.
  * Bump VERSION whenever site files change so phones pick up the new copy. */
-const VERSION = "bread-v3";
+const VERSION = "bread-v4";
 const CORE = [
-  "./", "index.html", "home.css", "home.js", "home-config.js", "manifest.webmanifest", "assets/img/xiaomianbao.webp",
+  "./", "index.html", "home.css", "home.js", "home-config.js", "manifest.webmanifest", "assets/img/xiaomianbao.webp", "assets/img/xmas_cabin.webp",
+  "xmas/", "xmas/index.html", "xmas/cabin.css", "xmas/cabin.js", "xmas/config.js",
+  "xmas/lib/three.module.min.js", "xmas/lib/three.core.min.js",
+  "xmas/lib/jsm/postprocessing/EffectComposer.js", "xmas/lib/jsm/postprocessing/RenderPass.js", "xmas/lib/jsm/postprocessing/UnrealBloomPass.js",
+  "xmas/lib/jsm/postprocessing/OutputPass.js", "xmas/lib/jsm/postprocessing/ShaderPass.js", "xmas/lib/jsm/postprocessing/MaskPass.js", "xmas/lib/jsm/postprocessing/Pass.js",
+  "xmas/lib/jsm/shaders/CopyShader.js", "xmas/lib/jsm/shaders/LuminosityHighPassShader.js", "xmas/lib/jsm/shaders/OutputShader.js",
+  "xmas/lib/jsm/geometries/RoundedBoxGeometry.js",
   "2026/", "2026/index.html", "2026/style.css", "2026/app.js", "2026/config.js",
   "2026/assets/img/cafe_bg.webp",
   "2026/assets/img/cake.webp",
@@ -114,7 +120,7 @@ self.addEventListener("fetch", e => {
       if (r.ok) c.put(req, r.clone());
       return r;
     } catch (err) {
-      return (await c.match(req, { ignoreSearch: true })) || (req.mode === "navigate" ? (url.pathname.includes("/2026/") ? c.match("2026/index.html") : c.match("index.html")) : Response.error());
+      return (await c.match(req, { ignoreSearch: true })) || (req.mode === "navigate" ? (url.pathname.includes("/2026/") ? c.match("2026/index.html") : url.pathname.includes("/xmas/") ? c.match("xmas/index.html") : c.match("index.html")) : Response.error());
     }
   })());
 });

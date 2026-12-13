@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>小面包的圣诞小屋 · Bread Café</title>
+<meta name="theme-color" content="#07080f">
+<link rel="icon" type="image/png" href="../2026/assets/img/icon-64.png">
+<link rel="apple-touch-icon" href="../2026/assets/img/icon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cabin.css">
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<!-- 顶部 -->
+<header class="top">
+  <a class="home" href="../" aria-label="回到店门口">⌂</a>
+  <div class="ttl"><b id="ttl">小面包的圣诞小屋</b><small id="days"></small></div>
+</header>
+
+<!-- 她说话的气泡 -->
+<p class="bubble" id="bubble" hidden></p>
+
+<!-- 底部控制条 -->
+<nav class="bar" id="bar">
+  <button data-k="lights"><i>✨</i><b>彩灯</b><small id="sLights"></small></button>
+  <button data-k="decor"><i>🎄</i><b>装饰</b><small>挂饰品</small></button>
+  <button data-k="fire"><i>🔥</i><b>壁炉</b><small id="sFire"></small></button>
+  <button data-k="weather"><i>❄️</i><b>窗外</b><small id="sWeather"></small></button>
+  <button data-k="music"><i>🎵</i><b>音乐</b><small id="sMusic"></small></button>
+  <button data-k="view"><i>🧭</i><b>视角</b><small id="sView">全景</small></button>
+</nav>
+
+<!-- 音乐面板 -->
+<div class="mpanel" id="mpanel" hidden>
+  <span id="song">—</span>
+  <button id="next" aria-label="下一首">下一首 ›</button>
+  <input id="vol" type="range" min="0" max="1" step="0.01" aria-label="音量">
+</div>
+
+<!-- 装饰托盘 -->
+<div class="tray" id="tray" hidden>
+  <p class="tray-tip">选一个饰品，再点圣诞树挂上去</p>
+  <div class="tray-row" id="trayRow"></div>
+  <div class="tray-btns"><button id="undo">撤回</button><button id="clear">清空</button><button id="done" class="gold">挂好啦</button></div>
+</div>
+
+<!-- 卡片 -->
+<section class="sheet" id="card" hidden>
+  <div class="card">
+    <p class="card-k">MERRY CHRISTMAS</p>
+    <h2 id="cardT"></h2>
+    <p id="cardB"></p>
+    <button class="gold" data-close>收下啦</button>
+  </div>
+</section>
+
+<!-- 看照片 -->
+<section class="sheet lb" id="lb" hidden>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+</section>
+
+<div class="toast" id="toast" hidden></div>
+
+<!-- 进门 -->
+<div class="door" id="door">
+  <div class="door-in">
+    <p class="door-k">BREAD CAFÉ · CHRISTMAS</p>
+    <h1>小面包的<br>圣诞小屋</h1>
+    <p class="door-sub" id="doorSub">小屋生火中…</p>
+    <div class="door-bar"><i id="doorFill"></i></div>
+    <button class="gold" id="enter" disabled>推门进屋</button>
+    <p class="door-tip">建议打开声音 · 竖屏横屏都可以</p>
+  </div>
+</div>
+
+<script src="../2026/config.js"></script>
+<script src="config.js"></script>
+<script type="module" src="cabin.js"></script>
+</body>
+</html>

@@ -170,6 +170,10 @@ a.m-item{text-decoration:none;color:inherit}
 .hero-txt em{display:inline-block;margin-top:8px;font-style:normal;font-size:11.5px;color:var(--gold);letter-spacing:.05em}
 .hero-go{position:absolute;right:14px;bottom:16px;padding:7px 14px;border-radius:999px;background:linear-gradient(180deg,#f3d58f,#d9a94a);color:#4a2a10;font-size:13px;font-weight:900;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 
+.hero.cabin{height:150px;margin-top:12px;background:linear-gradient(180deg,rgba(10,13,30,0) 30%,rgba(10,13,30,.9)),var(--img) center 45%/cover}
+.hero.cabin .hero-tag{background:rgba(29,82,54,.92)}
+.hero.cabin .hero-txt{max-width:calc(100% - 82px)}
+
 /* two tiles */
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:12px 12px 14px;border-radius:18px;border:0;text-align:left;cursor:pointer;

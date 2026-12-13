@@ -130,6 +130,18 @@
   }
   renderShelf();
 
+  // Christmas cabin card: countdown / greetings / what she has done there
+  (() => {
+    const el = $("#cabinSub"); if (!el) return;
+    const m = today.getMonth(), d = today.getDate(), X = store.get("xmas", null);
+    let t = "点进去看看";
+    if (m === 11 && d < 24) t = `距离圣诞还有 ${25 - d} 天`;
+    else if (m === 11 && d === 24) t = "平安夜快乐 · 今晚会有客人来";
+    else if ((m === 11 && d >= 25) || m === 0) t = X && X.santa ? "圣诞快乐 · 壁炉边的礼物已经拆啦" : "圣诞快乐 · 屋里好像有人来过";
+    if (X && !(m === 11 && d >= 24) && m !== 0) { const n = (X.orn || []).length, g = Object.keys(X.gifts || {}).length; t += ` · 树上 ${n} 个饰品${g ? ` · 拆了 ${g} 份礼物` : ""}`; }
+    el.textContent = t;
+  })();
+
   /* ---------- sheets ---------- */
   const openSheet = id => { $("#" + id).hidden = false; document.body.style.overflow = "hidden"; };
   const closeSheet = el => { el.hidden = true; if (!$$(".sheet").some(s => !s.hidden)) document.body.style.overflow = ""; };
