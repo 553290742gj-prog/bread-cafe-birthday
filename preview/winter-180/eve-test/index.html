@@ -55,7 +55,7 @@ button:hover{color:#fff2b5}.on,.glass:hover{background:#73302abf;border-color:#f
 .letter strong{font-size:21px;color:#7c2527;font-weight:600;letter-spacing:.08em}.letter p{margin:14px 0}
 .letter small{display:block;font-size:9px;color:#947244;letter-spacing:.24em;margin-bottom:6px}.letter footer{display:flex;justify-content:space-between;align-items:center;color:#74312d}
 .letter button{background:#772a27;color:#fff3da;border-radius:33px;font-size:14px;padding:5px 20px}
-.letter figure{margin:21px auto 19px;position:relative;overflow:hidden;transform:rotate(-3deg);width:168px;height:96px;box-shadow:0 4px 12px #70390d42;border:4px solid #fffaf2;border-bottom-width:10px}.letter img{width:230%;position:absolute;top:-79%;left:-53%}
+.letter figure{margin:21px auto 19px;position:relative;overflow:hidden;transform:rotate(-3deg);width:168px;height:96px;box-shadow:0 4px 12px #70390d42;border:4px solid #fffaf2;border-bottom-width:10px}.letter img{width:240%;position:absolute;top:-79%;left:-58%}
 #inbox{position:fixed;bottom:calc(max(17px,env(safe-area-inset-bottom)) + 1.4vh + 5px);right:max(19px,3.6vw);color:var(--gold)}#inbox:after{content:"";background:#ffdb95;box-shadow:0 0 9px orange;width:7px;height:7px;position:absolute;top:1px;right:2px;border-radius:50%}
 #inbox.opened:after{display:none}
 @media(max-width:540px){.mark{gap:8px}.mark svg{width:31px}.mark b{font-size:16px}.mark small{font-size:7.7px}header nav{gap:6px}.glass{width:37px;height:37px}svg{width:18px;height:18px}#nav button{width:38px;height:38px}#nav{gap:2px}}
@@ -504,6 +504,20 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
 }
 @media(prefers-reduced-motion:reduce){#noel13 *{transition:none!important;animation:none!important}}
 
+
+/* Keep the cup rim registered to the panorama at any scale, including while video starts. */
+#latte14{position:absolute;pointer-events:none;left:82.7255985%;top:79.5027624%;width:4.0239411%;height:3.3701657%;border-radius:50%;background:radial-gradient(ellipse closest-side,#a17e66 48%,#916644 87%,#d79865 98%)}
+#supper14{position:fixed;margin:auto;inset:0;text-align:center;width:min(88vw,420px);max-width:none;max-height:90vh;max-height:90dvh;padding:0;overflow:auto;overscroll-behavior:contain;border-radius:22px;background:linear-gradient(160deg,#54251e,#271113 82%);color:var(--milk);border:1px solid #f6ca8c99;box-shadow:0 20px 70px #0b0406ac}
+#supper14::backdrop{background:#110805b8;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+#supper14[open]{animation:nightIn .42s ease-out}
+#supper14 img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#371917}
+#supper14 small{display:flex;align-items:center;gap:12px;justify-content:center;letter-spacing:.23em;color:#efcc91;font-size:11px;margin:23px auto 0}
+#supper14 small:before,#supper14 small:after{content:"";width:25px;border-bottom:1px solid #f8c58078}
+#supper14 h2{margin:9px 0 7px;font-size:clamp(19px,5.5vw,24px);font-weight:600;letter-spacing:.045em}
+#supper14 p{font-size:clamp(13px,3.6vw,15px);letter-spacing:.03em;line-height:1.85;color:#f4dac2;margin:0 13px 19px;text-wrap:balance}
+#supper14 button{margin:0 auto 23px;min-width:152px;min-height:44px;font-size:14px}
+@media(max-height:550px) and (min-width:580px){#supper14[open]{display:grid;align-items:center;grid-template-columns:48% 52%;width:min(90vw,710px)}#supper14 img{height:100%;position:absolute;inset:0;width:48%}#supper14 section{grid-column:2}#supper14 h2{font-size:20px}}
+@media(prefers-reduced-motion:reduce){#supper14[open]{animation:none}}
 </style>
 <body>
 <div id="field"><div id="screen">
@@ -513,8 +527,8 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
 <img id="chocolate" alt="" draggable="false" style="left:81.952118%;top:66.988950%;width:4.604052%;height:14.364641%" src="../media/chocolate-c9a4de1948.webp">
 <img id="wicks1" alt="" draggable="false" style="left:42.817680%;top:25.276243%;width:3.821363%;height:11.187845%" src="../media/wicks1-f019f168af.webp">
 <img id="wicks2" alt="" draggable="false" style="left:52.117864%;top:27.348066%;width:2.762431%;height:9.806630%" src="../media/wicks2-f979241f80.webp"></div>
-<video id="v" playsinline webkit-playsinline muted loop disablepictureinpicture preload="none" data-source="../media/video-46edbb5c57.mp4"></video><canvas id="wool12" aria-hidden="true" width="1530" height="956"></canvas></div><canvas id="atmos"></canvas><div id="shade"></div><div id="hot"></div></div>
-<header><a class="mark" href="./home/?v=13.1" aria-label="返回 Bread Café 主页"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>冬夜客厅</b><small class="test12">平安夜预演 · 12/24</small></div></a>
+<video id="v" playsinline webkit-playsinline muted loop disablepictureinpicture preload="none" data-source="../media/video-46edbb5c57.mp4"></video><canvas id="wool12" aria-hidden="true" width="1530" height="956"></canvas><canvas id="latte14" aria-hidden="true" width="560" height="230"></canvas></div><canvas id="atmos"></canvas><div id="shade"></div><div id="hot"></div></div>
+<header><a class="mark" href="./home/?v=14" aria-label="返回 Bread Café 主页"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>冬夜客厅</b><small class="test12">平安夜预演 · 12/24</small></div></a>
 <nav><button id="auto" class="glass" aria-label="自动环看"></button><button id="lit" class="glass" aria-label="隐藏星光提示"></button><button id="audio" class="glass" aria-label="开启声音"></button></nav></header>
 <div id="hint">轻点圣诞树　·　左右拖动环看</div>
 <div id="nav"><button id="left" aria-label="向左看"></button><div id="rail" tabindex="0" role="slider" aria-label="转动视角" aria-valuemin="-90" aria-valuemax="90"><span id="place">壁炉旁</span><div id="ruler"><div id="needle"></div></div></div><button id="right" aria-label="向右看"></button></div>
@@ -651,6 +665,15 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
   <footer><button id="done">收好信</button><span class="signature10">你的专属小太阳 <span aria-hidden="true">☀️</span><b>叮当</b></span></footer></template>
  </article>
 </dialog>
+<dialog id="supper14" aria-labelledby="flavour14" aria-describedby="taste14">
+ <img id="scoop14" alt="红杯里有一弯奶泡月亮，旁边是一小盏玫瑰莓果冰淇淋" width="1448" height="1086" data-src="../media/dessert-fc4276f13c.webp">
+ <section>
+  <small>给小面包的冬夜甜点</small>
+  <h2 id="flavour14">玫瑰莓果 Gelato</h2>
+  <p id="taste14">第一口是树莓的酸，<br>等冰淇淋化开了，才尝得到玫瑰。</p>
+  <button class="cream8" id="back14" autofocus>回到沙发</button>
+ </section>
+</dialog>
 <dialog id="memory" aria-labelledby="memoryTitle">
  <article class="winter-card">
    <div class="date26">2026　·　12　·　05</div>
@@ -704,13 +727,70 @@ const icons={
  left:'<path d="M14 6l-6 6 6 6"/>',right:'<path d="M10 6l6 6-6 6"/>',mail:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6l9 7 9-7"/>'}
 function icon(id,k,title){const b=$(id);b.innerHTML=svg(icons[k]);b.title=title||b.getAttribute('aria-label');b.setAttribute('aria-label',b.title)}
 icon('auto','auto');icon('lit','light');icon('audio','mute');icon('left','left');icon('right','right');icon('inbox','mail')
+const supper14=$('supper14'),scoop14=$('scoop14')
+// One small texture in scene coordinates, shared by the moving room and the printable card.
+const rim14=$('latte14')
+function pour14(){
+ const p=rim14.getContext('2d')
+ if(!p)return
+ p.save()
+ p.beginPath();p.ellipse(280,115,280,115,0,0,Math.PI*2);p.clip()
+ if(scoop14.naturalWidth){
+   p.drawImage(scoop14,80,244,560,230,0,0,560,230)
+ }else{
+   const foam=p.createRadialGradient(280,88,10,280,113,212)
+   foam.addColorStop(0,'#b59179');foam.addColorStop(1,'#83543a')
+   p.fillStyle=foam;p.fillRect(0,0,560,230)
+   p.strokeStyle='#edba80';p.lineWidth=13;p.stroke()
+   p.fillStyle='#fff2d4';p.beginPath();p.moveTo(201,137)
+   p.bezierCurveTo(303,171,379,95,312,65)
+   p.bezierCurveTo(423,91,319,216,201,137);p.fill()
+ }
+ p.restore()
+}
+pour14()
+scoop14.addEventListener('load',()=>{
+ pour14()
+ if(typeof mode13==='string'&&mode13==='book'&&page13===1&&noel13.open)showTicket13(1)
+ if(source12){source12='';if(album12.open)preparePrint12()}
+})
+scoop14.addEventListener('error',()=>scoop14.hidden=true)
+scoop14.src=scoop14.dataset.src
+function serve14(){
+ interrupt()
+ if(!v.paused)v.pause()
+ if(scoop14.hidden){scoop14.hidden=false;scoop14.src=scoop14.dataset.src}
+ supper14.showModal()
+ supper14.scrollTop=0
+ chime([659.25,783.99,987.77])
+}
+$('back14').onclick=()=>supper14.close()
+supper14.onclick=e=>{
+ if(e.target!==supper14)return
+ const r=supper14.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)supper14.close()
+}
+supper14.onclose=()=>{startVideo();dirty=true}
+function serveBread14(plate){
+ if(plate)move(1745,523,1.35)
+ else move(2008,385,1.25)
+ chime([523.25,783.99]);effect(plate?'roll':'bread',3.6)
+ say('月光面包','掰开来，黑芝麻还是热的。旁边那杯，装了一点月光。',plate,10500,'去看看那杯月光　›',()=>act('cup'))
+}
+function serveCoffee14(){
+ move(1834,551,Math.max(zoom,W>H?1.62:1.92),.96)
+ effect('cup',5);tone(783.99,.57);tone(1174.66,.78,.23)
+ say('黑芝麻羊奶拿铁','这杯没加糖。小面包，趁月亮还没化，先喝一口吧。',true,12000,'还有一份甜点　›',serve14)
+}
+const coffeeTour14=new URLSearchParams(location.search).get('story')==='latte'
+if(coffeeTour14)$('hint').textContent='轻点桌上的红杯子'
 const presentTour=new URLSearchParams(location.search).get('story')==='christmas'
 if(presentTour)$('hint').textContent='轻点树下的红色礼盒'
 const previewMail=new URLSearchParams(location.search).get('story')==='moon'
 const birthdayTour=new URLSearchParams(location.search).get('story')==='birthday'
 if(birthdayTour)$('hint').textContent='轻点书桌上的水晶球'
 if(previewMail)$('hint').textContent='轻点美乐蒂或库洛米'
-let W,H,dpr,zoom=presentTour?(innerWidth>innerHeight?1.11:1):birthdayTour?(innerWidth>innerHeight?1.64:1.36):previewMail?(innerWidth>innerHeight?1.54:1.25):1,cx=birthdayTour?1753:previewMail?1717:presentTour||innerWidth<innerHeight?824:1046,cy=presentTour?397:birthdayTour?390:previewMail?442:362,vw,vh,yaw=0,half,span,speed=0,started=false,needs=true,dirty=true,auto=false,dir=-1,marks=true,last=0,tr=null
+let W,H,dpr,zoom=coffeeTour14?(innerWidth>innerHeight?1.52:1.32):presentTour?(innerWidth>innerHeight?1.11:1):birthdayTour?(innerWidth>innerHeight?1.64:1.36):previewMail?(innerWidth>innerHeight?1.54:1.25):1,cx=coffeeTour14?1795:birthdayTour?1753:previewMail?1717:presentTour||innerWidth<innerHeight?824:1046,cy=coffeeTour14?498:presentTour?397:birthdayTour?390:previewMail?442:362,vw,vh,yaw=0,half,span,speed=0,started=false,needs=true,dirty=true,auto=false,dir=-1,marks=true,last=0,tr=null
 const AW=2172,AH=724
 // Load the moving panorama only after the initial view. ?lite=1 always uses the animated details.
 const liteMode=new URLSearchParams(location.search).get("lite")==="1"
@@ -767,7 +847,7 @@ const spots=[
  ['moon',1400,134,55,48,'窗外的月亮',1428,146],['visit',1353,242,126,78,'窗外有谁',1303,253],
  ['cane',1322,385,76,63,'糖杖小熊',1360,399],['post',1699,367,49,38,'拆开信封',1694,354],
  ['snow',1779,327,46,59,'2026 生日水晶球',1813,346],['melody',1685,523,53,58,'美乐蒂',1652,508],
- ['kuromi',1766,518,49,61,'库洛米',1814,494],['cup',1846,617,67,54,'热可可',1889,599],
+ ['kuromi',1766,518,49,61,'库洛米',1814,494],['cup',1846,617,67,54,'黑芝麻羊奶拿铁',1894,612],
  ['extra13',879,559,52,33,'平安夜礼盒',897,550],['memo13',1397,414,29,19,'窗台上的纸条',1397,390],
  ['bread',2052,357,121,66,'刚出炉的面包',2021,370]]
 const pins={}
@@ -2169,6 +2249,7 @@ function paintPrint12(){
  c.width=1024;c.height=1536
  const pen=c.getContext('2d')
  pen.drawImage(art12,0,0,c.width,c.height)
+ pen.drawImage(rim14,682.6,1028.8,184,59.3)
  const black=pen.createLinearGradient(0,1220,0,c.height)
  black.addColorStop(0,'rgba(21,5,9,0)');black.addColorStop(.5,'rgba(31,7,11,.47)');black.addColorStop(1,'rgba(22,5,9,.76)')
  pen.fillStyle=black;pen.fillRect(0,1220,1024,316)
@@ -2236,7 +2317,7 @@ album12.onclose=()=>{
 // Draw at print resolution so a saved coupon is readable outside the room.
 const gifts13=[
  ['心愿实现券','把一个小心愿告诉叮当。','力所能及的，交给我来办。','#193f42','#346754'],
- ['跨国投喂券','今天想吃什么？','隔着海，也可以请你吃一顿。','#70212b','#a44532'],
+ ['跨国投喂券','今天想吃什么，由你来点。','隔着海，也可以请你吃一顿。','#70212b','#a44532'],
  ['坏心情回收券','想吐槽的时候，尽管开口。','今天的坏心情，叮当来收。','#224061','#3d7183'],
  ['东京圣诞体验券','留给真正来东京的那个冬天。','一起去看街上的灯吧。','#572339','#913839']
 ]
@@ -2294,7 +2375,9 @@ function printTicket13(i){
      b.beginPath();b.arc(201*side,j,7,0,2*pi);b.fill()
    }
  }
- if(stamp13.naturalWidth){
+ if(i===1&&scoop14.naturalWidth){
+   b.drawImage(scoop14,145,0,1086,1086,-184,-184,368,368)
+ }else if(i!==1&&stamp13.naturalWidth){
    const w=stamp13.naturalWidth*.5,h=stamp13.naturalHeight*.5
    b.drawImage(stamp13,(i%2)*w+5,Math.floor(i/2)*h+5,w-10,h-10,-184,-184,368,368)
  }else{
@@ -2315,7 +2398,7 @@ function printTicket13(i){
  text('凭此券找叮当兑换',720,820,557,43,500,'#fff6db','center')
  text(i===3?'永不过期':'圣诞礼物',1344,819,349,43,500,'#fff2c9','right')
  const data=c.toDataURL('image/png')
- if(stamp13.naturalWidth)ticketCache13[i]=data
+ if(i===1?scoop14.naturalWidth:stamp13.naturalWidth)ticketCache13[i]=data
  return data
 }
 function showTicket13(n,turn=0){
@@ -2478,7 +2561,7 @@ function act(id){
  if(respond12(id))return
  if(passage?.narrating&&(id==='moon'||id==='verse')){nextVerse10();return}
  const replaySeal=passage?.step==='beam'
- interrupt();if(id==='roll'){move(1745,523,1.35);chime([523.25,783.99]);effect('roll',3.6);say('月光面包','今天的面包里，偷偷加了一点昨晚剩下的月光。',true,6100);return}
+ interrupt();if(id==='roll'){serveBread14(true);return}
  if(id!=='post'||ready11)pins[id]?.classList.add('visited')
  const focus=(x,y,z=1.32)=>move(x,y,Math.max(zoom,Math.min(z,Math.max(1,W/H*1.2+.98))),.84)
  switch(id){
@@ -2526,8 +2609,8 @@ function act(id){
 
  case 'snow':move(1779,330,1.51,.66);effect('snow',1.06);later(.57,memoryOpen);break
  case 'biscuit':move(1880,576,1.88);effect('biscuit',3.6);chime([783.99,1046.5],.18);say('星星饼干','原来落在窗台上的那颗星星，今天又来啦。',true,5300);break
- case 'cup':focus(revisit?1866:1818,548,revisit?1.56:1.38);effect('cup',4);tone(811,.6);tone(1289,.8,.23);say('热可可','给小面包的这杯，多加了三颗棉花糖。',true,4300);break
- case 'bread':move(2008,385,1.25);chime([523,784]);effect('bread',3.5);say('月光面包','今天的面包里，偷偷加了一点昨晚剩下的月光。',false,5300);break
+ case 'cup':serveCoffee14();break
+ case 'bread':serveBread14(false);break
  }
 }
 const hash=i=>{let s=Math.sin(i*81.387+47)*178.93;return s-Math.floor(s)}
@@ -3664,7 +3747,7 @@ field.addEventListener('wheel',e=>{e.preventDefault();interrupt()
 },{passive:false})
 field.ondblclick=e=>{if(!pick(e.clientX,e.clientY)){interrupt();move(cx,362,1,.52)}}
 window.addEventListener('keydown',e=>{
- if(noel13.open||album12.open||$('sheet').open||delivery.open||globe.open||parcel.open||eve11.open)return
+ if(supper14.open||noel13.open||album12.open||$('sheet').open||delivery.open||globe.open||parcel.open||eve11.open)return
  if(passage?.special12&&(e.key===' '||e.key==='Enter')&&e.target===document.body){e.preventDefault();pressScene12();return}
  if(passage?.narrating&&(e.key===' '||e.key==='Enter')&&e.target===document.body){e.preventDefault();nextVerse10();return}
  if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)
@@ -3675,7 +3758,7 @@ let hasFx=false
 function loop(ts){
  requestAnimationFrame(loop);if(document.hidden)return
  const t=ts*.001,dt=Math.min(.052,t-last);last=t
- if(album12.open||noel13.open){if(audible)mixRoom();return}
+ if(supper14.open||album12.open||noel13.open){if(audible)mixRoom();return}
  if(tr){
  const f=(t-tr.t)/tr.dur,h=smooth(f)
  cx=lerp(tr.a,tr.x,h);cy=lerp(tr.b,tr.y,h);zoom=lerp(tr.c,tr.z,h);optics()
@@ -3696,7 +3779,7 @@ function loop(ts){
  const showDesk=(ready11&&(secret&DELIVER13)&&cx+half>1350&&cx-half<1456)||(ready11&&cx+half>511&&cx-half<583)||!!((ready11&&(secret&FINISHED_EVE))&&cx+half>1291&&cx-half<1472)||((mailOpen||settledPair)&&cx+half>1624&&cx-half<1845)||(revisit&&((cx+half>1275&&cx-half<1323)||(cx+half>1880&&cx-half<1943)))
  if(g&&(passage||fxList.length||music||hasFx||showingFir||showDesk)){paintFx(t);hasFx=!!(passage||fxList.length||music||showingFir||showDesk)}
 }
-function init(){if(started)return;started=true;remember(16);needs=true;$('start').style.opacity=0;$('start').style.pointerEvents='none';setTimeout(()=>$('start').hidden=true,670);setTimeout(()=>$('hint').style.opacity=0,previewMail||presentTour||birthdayTour?9600:6200)}
+function init(){if(started)return;started=true;remember(16);needs=true;$('start').style.opacity=0;$('start').style.pointerEvents='none';setTimeout(()=>$('start').hidden=true,670);setTimeout(()=>$('hint').style.opacity=0,coffeeTour14||previewMail||presentTour||birthdayTour?9600:6200)}
 // The room is usable as soon as the photo loads. Video has no say in whether the UI unlocks.
 function reveal(){if(poster.naturalWidth>0||screenC.classList.contains('live')) init()}
 poster.addEventListener('load',reveal)
@@ -3720,7 +3803,7 @@ function checkFrame(){
  }catch(e){useDetails()}
 }
 function startVideo(){
- if(!canPlay()||!v.paused||document.hidden||album12.open||noel13.open)return // pause behind prints
+ if(!canPlay()||!v.paused||document.hidden||supper14.open||album12.open||noel13.open)return // pause behind prints
  v.muted=true
  try{v.play()?.catch(useDetails)}catch{useDetails()}
 }
