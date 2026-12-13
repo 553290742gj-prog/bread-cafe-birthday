@@ -175,11 +175,19 @@ body.lunar[data-aim="post"] #hot [data-spot="post"]{pointer-events:auto;width:58
 #sheet.arrived[open]{animation:none}
 #sheet::backdrop{background:rgba(11,7,16,.51);-webkit-backdrop-filter:blur(6px)}
 #sheet .letter,#fold6 .letter{background:var(--rag),linear-gradient(171deg,#fff9ec,#f7ecd5 68%,#ead8b6)}
-#sheet .letter:after,#fold6 .letter:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(179.91deg,transparent 29%,#a97c4e11 33.0%,#88531e27 33.3%,#fffffc96 33.46%,transparent 34.4%,transparent 62%,#6b451615 66.53%,#fffdfa96 66.74%,transparent 68%),linear-gradient(154deg,#c0e2ff30,transparent 55%)}
+#sheet .letter:after,#fold6 .letter:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(179.91deg,transparent 29%,#a97c4e11 33.0%,#88531e13 33.3%,#fffdfb45 33.46%,transparent 34.4%,transparent 62%,#6b451615 66.53%,#fffdfa4f 66.74%,transparent 68%),linear-gradient(154deg,#c0e2ff30,transparent 55%)}
 #fold6 .readToggle{display:flex;align-items:center;gap:5px;font-size:13px;color:#74312d;padding:5px 9px;background:#fff6e14a;border:1px solid #a9784a59;min-height:37px;white-space:nowrap}
 #fold6 .readToggle svg{width:16px;height:16px}#fold6 footer button{min-height:42px}
 #caption.lunaLine{top:auto;bottom:calc(10vh + max(17px,env(safe-area-inset-bottom)) + 105px);font-size:clamp(13px,1.85vh,17px);color:#f5f6ff}
 @media(max-height:520px){#caption.lunaLine{bottom:108px;font-size:13px;padding:12px}#hasten{bottom:7px;padding:8px 13px}}
+
+#hot button span{pointer-events:none}
+.letter figure,.letter p,.letter strong,.letter .headnote,.letter footer{position:relative;z-index:1}
+#sheet .letter:after,#fold6 .letter:after{opacity:.67}
+#sheet .letter #secret p,#fold6 .letter p{margin:11px 0 14px}
+#sheet .letter #secret p:first-child,#fold6 .letter .copyBody p:first-child{margin-top:21px}
+#fold6 .foldface{box-shadow:0 2px 6px #3513051c}
+#fold6 .blank:after{font-family:var(--font)}
 
 </style>
 <body>
@@ -547,6 +555,7 @@ function measurePaper(){
  fold.style.width=w+'px';fold.style.height=h+'px'
  leaves.forEach((leaf,i)=>{
    const letter=sheet.querySelector('.letter').cloneNode(true)
+   letter.querySelector('#secret').classList.add('copyBody')
    letter.querySelector('#size').classList.add('readToggle')
    letter.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'))
    letter.querySelectorAll('button').forEach(el=>{el.tabIndex=-1;el.disabled=true})
@@ -903,27 +912,51 @@ function paneTexture(){
  b.putImageData(p,0,0);lattice=c
  return c
 }
+
+// Precompute light falloff separately for the wall, the hutch, the writing
+// surface and the shallow drawer. The curtain and chair are in the foreground.
+const panes=[]
+function projectPane(i,x,y,w,h,pose,width,height,feather){
+ const c=document.createElement('canvas');c.width=w*2;c.height=h*2
+ const b=c.getContext('2d');b.scale(2,2);b.translate(-x,-y);b.transform(...pose)
+ b.drawImage(paneTexture(),-width/2,-height/2,width,height)
+ const data=b.getImageData(0,0,c.width,c.height)
+ const p=data.data
+ for(let row=0;row<c.height;row++){
+   const v=row*.5
+   const vy=smooth(v/feather)*smooth((h-v)/feather)
+   for(let col=0;col<c.width;col++){
+     const u=col*.5,xx=x+u,yy=y+v
+     const vx=smooth(u/56)*smooth((w-u)/44)
+     let shade=1
+     if(!i)shade*=.06+.94*smooth((xx-1454)/59)
+     // The desk lamp, ball and velvet chair sit in front of the light.
+     const dLamp=((xx-1643)/44)**2+((yy-293)/23)**2
+     const dGlobe=((xx-1779)/39)**2+((yy-327)/54)**2
+     shade*=(.18+.82*smooth((dLamp-.13)/.94))*(.08+.92*smooth((dGlobe-.36)/.66))
+     if(i>0)shade*=.04+.96*smooth((xx-1609)/34)
+     p[(row*c.width+col)*4+3]*=vx*vy*shade
+   }
+ }
+ b.putImageData(data,0,0)
+ panes[i]={c,x,y,w,h}
+}
 function moonPanes(t,dt,f,late){
  const wall=smooth((f-.16)/.42),desk=smooth((f-.61)/.32)
  if(wall<.002)return
- const img=paneTexture()
- function project(boundary,x,y,xx,xy,yx,yy,w,h,k){
-   if(k<.002)return
-   g.save()
-   g.clip(new Path2D(boundary))
-   g.globalAlpha=k
-   g.transform(xx,xy,yx,yy,x,y)
-   g.drawImage(img,-w/2,-h/2,w,h)
-   g.restore()
+ if(!panes.length){
+   projectPane(0,1429,59,421,286,[.98,-.14,.42,.93,1582,241],344,224,51)
+   projectPane(1,1553,322,290,61,[.98,-.15,.38,.91,1676,349],251,127,12)
+   projectPane(2,1553,376,283,23,[1,-.07,-1.03,.43,1689,384],260,113,5)
+   projectPane(3,1553,393,281,43,[1,-.075,.41,.91,1667,408],259,77,19)
  }
- const drift=13*(1-f)
- project('M1454 66 H1838 V329 H1454Z',1582-drift,241,.98,-.14,.42,.93,349,217,.28*wall*(1-.47*late))
- project('M1564 329 H1841 V379 H1564Z',1676-drift,349,.98,-.15,.38,.91,251,127,.36*desk*(1-.26*late))
- project('M1562 379 H1847 L1835 397 H1560Z',1689-drift,384,1,-.07,-1.03,.43,260,113,.44*desk*(1-.18*late))
- project('M1561 397 H1834 L1806 426 H1558Z',1667-drift,408,1,-.075,.41,.91,259,77,.22*desk*(1-.35*late))
- // In the cool reflection a brighter band travels along the brass pull.
- pool(1644,325,9,39,desk*.17,'186,224,255')
- pool(1641,298,37,7,desk*.24,'198,227,255')
+ const strength=[.25*wall*(1-.53*late),.28*desk*(1-.35*late),.36*desk*(1-.32*late),.16*desk*(1-.45*late)]
+ for(let i=0;i<panes.length;i++){
+   const {c,x,y,w,h}=panes[i]
+   g.globalAlpha=strength[i];g.drawImage(c,x-9*(1-f),y,w,h)
+ }
+ pool(1644,325,9,39,desk*.11,'186,224,255')
+ pool(1641,298,37,7,desk*.16,'198,227,255')
  g.globalAlpha=1
 }
 function silverInlay(dt,u,strength){
