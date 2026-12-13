@@ -897,7 +897,7 @@ function cutRecord(){
 // A music-box arrangement of Silent Night in C, 6/8. Durations are eighths.
 // Render once to a sample-aligned loop, with a softer second tine for resonance.
 let midnightDisc12,playing12=false
-function lullaby12(){
+function renderTines12(){
  const rate=24000,unit=8000
  const bars=[
   [[67,3],[69,1],[67,2]],[[64,6]],[[67,3],[69,1],[67,2]],[[64,6]],
@@ -909,7 +909,7 @@ function lullaby12(){
  ]
  const chords={C:[48,55,64],G:[43,55,59],F:[41,53,60],D:[47,53,62]}
  const harmony='CCCCGGCCFFCCFFCCGDCCCGCC'
- const n=bars.length*unit*6,buf=ac.createBuffer(2,n,rate),l=buf.getChannelData(0),r=buf.getChannelData(1)
+ const n=bars.length*unit*6,l=new Float32Array(n),r=new Float32Array(n)
  function tine(offset,p,vol,d,pan,soft){
    const omega=2*pi*440*2**((p-69)/12)/rate,start=Math.round(offset*unit)
    const len=Math.round(rate*d),attack=soft?158:352,decay=soft?3.55:2.19
@@ -941,6 +941,28 @@ function lullaby12(){
    const raw=a.slice()
    for(let j=0;j<n;j++)a[j]+=.126*raw[(j+n-lag)%n]+.048*raw[(j+n-lag*2)%n]
  }
+ return [l,r]
+}
+let samples12
+function primeDisc12(){
+ // Do the long part of the work off the UI thread. No AudioContext or
+ // playback is started until the listener taps a control.
+ if(!window.Worker)return
+ let url,job
+ const stop=()=>{job?.terminate();if(url)URL.revokeObjectURL(url)}
+ try{
+   const src=renderTines12.toString()+';const pair=renderTines12();postMessage(pair,pair.map(x=>x.buffer))'
+   url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}))
+   job=new Worker(url)
+   job.onmessage=e=>{if(!midnightDisc12)samples12=e.data;stop()}
+   job.onerror=e=>{e.preventDefault();stop()}
+ }catch{stop()}
+}
+function lullaby12(){
+ const [left,right]=samples12||renderTines12()
+ const buf=ac.createBuffer(2,left.length,24000)
+ buf.getChannelData(0).set(left);buf.getChannelData(1).set(right)
+ samples12=null
  return buf
 }
 function playDisc12(night){
@@ -948,10 +970,7 @@ function playDisc12(night){
  if(!ac)return
  if(music&&playing12!==night)gram()
  if(!music)gram(night)
- else if(!discGain)return
- if(!music)return
- if(night)document.body.classList.add('nocturne12')
- else document.body.classList.remove('nocturne12')
+
 }
 function discMenu12(night=ready11){
  const same=music&&playing12===night
@@ -2024,7 +2043,7 @@ function loadBlanket12(){
  knit12.src='media/knit-9780560e02.webp'
 }
 function activate12(){
- loadBlanket12()
+ loadBlanket12();primeDisc12()
  const photo=$('print12')
  photo.hidden=false;photo.classList.toggle('fresh',!(secret&SEEN_PHOTO))
  pins.music.classList.add('red12')
@@ -2087,6 +2106,7 @@ function showPrint12(){
  $('again12').hidden=!(secret&FINISHED_EVE)
  playbackLabel12()
  album12.returnValue='';album12.showModal();album12.scrollTop=0
+ if(!v.paused)v.pause()
  preparePrint12()
 }
 $('disc12').onclick=()=>{
@@ -2098,6 +2118,7 @@ $('print12').onclick=showPrint12
 $('back12').onclick=()=>album12.close()
 $('again12').onclick=()=>album12.close('replay')
 album12.onclose=()=>{
+ startVideo()
  if(album12.returnValue==='replay'){openingPoint12=null;firstStar12()}
 }
 
@@ -2832,11 +2853,13 @@ const fairy=[optical([255,154,47],false),optical([255,207,121],true),optical([25
 const beads=[[815,124],[837,113],[840,133],[821,140],[852,142],[808,117],[833,126],[822,109],[808,144],[855,151],[855,161],[817,173],[838,176],[835,150],[793,175],[814,156],[827,159],[834,167],[808,168],[845,154],[863,157],[872,195],[852,207],[824,212],[800,189],[779,211],[781,191],[865,178],[836,209],[851,187],[806,181],[844,203],[828,183],[815,183],[876,183],[872,206],[824,227],[814,247],[854,220],[841,231],[799,228],[787,217],[871,246],[767,240],[804,244],[834,239],[795,238],[778,233],[771,223],[863,222],[884,216],[875,234],[869,215],[859,249],[897,281],[848,260],[876,263],[764,258],[859,272],[887,256],[831,259],[802,260],[846,274],[781,258],[777,268],[766,249],[758,270],[770,278],[811,259],[824,280],[884,274],[786,269],[781,285],[872,288],[804,296],[857,302],[877,316],[819,302],[810,308],[882,286],[826,296],[794,293],[835,297],[769,301],[888,304],[873,297],[893,293],[758,289],[768,287],[754,311],[854,311],[912,309],[897,305],[801,347],[812,347],[892,322],[783,335],[855,335],[839,326],[882,332],[827,346],[764,329],[803,334],[897,342],[807,319],[795,328],[858,321],[742,334],[894,332],[755,323],[777,320],[873,341],[907,338],[915,330],[751,337],[745,352],[911,366],[864,383],[764,378],[892,371],[816,378],[896,361],[833,367],[902,387],[911,353],[909,380],[802,381],[881,368],[824,357],[880,380],[744,361],[788,377],[801,361],[784,368],[732,367],[743,381],[855,384],[748,370],[810,361],[778,385],[809,371],[770,392],[866,394],[915,394],[858,408],[888,415],[852,416],[872,402],[736,418],[721,398],[907,416],[922,419],[764,404],[735,391],[806,400],[777,412],[789,395],[847,402],[806,420],[823,404],[888,396],[894,407],[854,393],[839,421],[793,407],[750,390],[721,410],[815,414],[748,440],[819,453],[829,454],[848,455],[923,448],[709,454],[786,430],[863,438],[873,439],[913,451],[757,436],[887,451],[932,423],[753,424],[778,426],[901,438],[776,450],[915,442],[803,436],[841,445],[716,427],[866,429],[859,446],[798,454],[896,426],[814,427],[950,454],[950,436],[887,440],[778,459],[713,468],[874,468],[901,471],[838,476],[733,477],[865,484],[745,482],[891,469],[774,491],[910,486],[927,490],[767,469],[952,475],[715,481],[920,464],[918,490],[828,466],[961,475],[936,489],[761,476],[793,470],[933,474],[731,460],[956,466],[914,477],[945,483],[956,483],[900,483],[862,461]].map(([x,y],j)=>({x,y,rate:.95+hash(j*13)*1.19,ph:hash(j+17)*pi*2,power:.42+.58*hash(j+31),col:j%11===0?3:j%3===1?2:1}))
 const glitter=Array.from({length:205},(_,i)=>({f:hash(i*45.41+73),a:hash(i+113)*pi*2,v:hash(i+321),w:hash(i+1111)}))
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches
-const constellation12=Array.from({length:24},(_,i)=>{
+const constellation12=[]
+for(let i=0;i<24;i++){
  const v=i/23,y=476-354*v,x=827+Math.cos(v*8.6*pi)*116*(1-v)**.76
  const cost=b=>(b.x-x)**2+2.5*(b.y-y)**2
- return beads.reduce((a,b)=>cost(a)<cost(b)?a:b)
-})
+ const remaining=beads.filter(b=>!constellation12.some(a=>a.x===b.x&&a.y===b.y))
+ constellation12.push(remaining.reduce((a,b)=>cost(a)<cost(b)?a:b))
+}
 function starBeam(g,x,y,r,k=1,col=1,rot=0){
  if(k<.018||r<=0)return
  g.globalAlpha=Math.min(1,k)
@@ -3288,6 +3311,7 @@ let hasFx=false
 function loop(ts){
  requestAnimationFrame(loop);if(document.hidden)return
  const t=ts*.001,dt=Math.min(.052,t-last);last=t
+ if(album12.open){if(audible)mixRoom();return}
  if(tr){
  const f=(t-tr.t)/tr.dur,h=smooth(f)
  cx=lerp(tr.a,tr.x,h);cy=lerp(tr.b,tr.y,h);zoom=lerp(tr.c,tr.z,h);optics()
@@ -3332,7 +3356,7 @@ function checkFrame(){
  }catch(e){useDetails()}
 }
 function startVideo(){
- if(!canPlay()||!v.paused||document.hidden)return
+ if(!canPlay()||!v.paused||document.hidden||album12.open)return
  v.muted=true
  try{v.play()?.catch(useDetails)}catch{useDetails()}
 }
