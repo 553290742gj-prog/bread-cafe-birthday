@@ -51,8 +51,8 @@ button:hover{color:#fff2b5}.on,.glass:hover{background:#73302abf;border-color:#f
 #sheet:before{content:"";position:absolute;inset:9px;border:1px solid #b88a424f;pointer-events:none}
 #sheet::backdrop{background:#120605a8;backdrop-filter:blur(6px)}
 #sheet[open]{animation:in .45s both}@keyframes in{from{transform:translateY(33px) rotate(-3deg);opacity:0}to{transform:translateY(0) rotate(0);opacity:1}}
-.letter{padding:32px 32px 34px;letter-spacing:.05em;font-size:15px;line-height:2.05}
-.letter strong{font-size:21px;color:#7c2527;font-weight:600;letter-spacing:.08em}.letter p{margin:18px 0}
+.letter{padding:32px 32px 34px;letter-spacing:.035em;font-size:15px;line-height:1.9}
+.letter strong{font-size:21px;color:#7c2527;font-weight:600;letter-spacing:.08em}.letter p{margin:14px 0}
 .letter small{display:block;font-size:9px;color:#947244;letter-spacing:.24em;margin-bottom:6px}.letter footer{display:flex;justify-content:space-between;align-items:center;color:#74312d}
 .letter button{background:#772a27;color:#fff3da;border-radius:33px;font-size:14px;padding:5px 20px}
 .letter figure{margin:21px auto 19px;position:relative;overflow:hidden;transform:rotate(-3deg);width:168px;height:96px;box-shadow:0 4px 12px #70390d42;border:4px solid #fffaf2;border-bottom-width:10px}.letter img{width:230%;position:absolute;top:-79%;left:-53%}
@@ -61,23 +61,55 @@ button:hover{color:#fff2b5}.on,.glass:hover{background:#73302abf;border-color:#f
 @media(max-width:540px){.mark{gap:8px}.mark svg{width:31px}.mark b{font-size:16px}.mark small{font-size:7.7px}header nav{gap:6px}.glass{width:37px;height:37px}svg{width:18px;height:18px}#nav button{width:38px;height:38px}#nav{gap:2px}}
 @media(max-height:550px){header{padding-top:10px}.glass{width:35px;height:35px}#nav{bottom:8px;scale:.9;transform-origin:left bottom}#hint{bottom:57px}#note{bottom:64px;padding:11px 20px;font-size:13px}#note.up{top:54px}#hot button{height:30px;width:30px}#hot button:before,#hot button:after{inset:6px}#hot button i{height:10px;width:10px}.mark b{font-size:15px}#inbox{bottom:10px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+#memory{margin:auto;padding:0;border:none;background:transparent;color:#fff2d2;box-shadow:none;overflow:visible;width:min(96vw,540px);max-height:98dvh}
+#memory::backdrop{background:radial-gradient(ellipse at 50% 43%,#213350db,#070f1def 72%,#140d10f5);backdrop-filter:blur(6px)}
+.winter-card{text-align:center;display:flex;align-items:center;justify-content:center;flex-flow:column;width:100%;max-height:96dvh}
+#memory[open] .winter-card{animation:memopen .57s cubic-bezier(.22,.58,.21,1) both}
+@keyframes memopen{from{opacity:0;transform:translateY(35px) scale(.88)}to{opacity:1;transform:none}}
+.date26{color:var(--gold);font-size:13px;letter-spacing:.15em;padding:0 0 2px}
+#ball26{display:block;position:relative;width:min(83vw,42dvh,398px);aspect-ratio:4/5;transform-origin:50% 86%;background:radial-gradient(ellipse at 50% 46%,#84bffc42 0%,transparent 67%)}
+#ball26 canvas,#ball26 img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.winter-card small{font-size:12px;letter-spacing:.1em;color:#c5d7ee}
+.winter-card h2{font-size:clamp(18px,3.3vh,25px);font-weight:500;letter-spacing:.13em;margin:clamp(10px,3vh,26px) 0 8px}
+.winter-card p{margin:0;line-height:1.95;font-size:14px;letter-spacing:.035em;color:#fff9f0}
+#return26{background:#f2ce8c;color:#3b2617;padding:11px 28px;font-size:14px;border-radius:30px;margin-top:clamp(14px,3vh,26px);letter-spacing:.12em}
+@media(max-height:540px) and (orientation:landscape){
+ .winter-card{display:grid;grid-template-columns:46% 54%;column-gap:12px}
+ #ball26{width:min(41vw,62dvh,244px);grid-row:1/6;grid-column:1}
+ .winter-card>*:not(#ball26){grid-column:2;justify-self:center}
+ .winter-card small{order:4;margin-top:9px}#return26{order:5}
+}
+#hot.tree-glow button{opacity:0;transition:opacity .45s;pointer-events:none}
+#hot button[data-spot="tree"]:not(.visited):before{border-color:#ffdc92;background:#A9641a7a;box-shadow:0 0 18px #ffd45d}
+
 </style>
 <body>
 <div id="field"><div id="screen">
-<img id="plate" alt="面包咖啡馆的圣诞客厅" fetchpriority="high" draggable="false" src="media/poster-d22ad9f096.webp">
-<div id="motion" aria-hidden="true"><img id="embers" alt="" draggable="false" style="left:43.876611%;top:50.000000%;width:9.023941%;height:29.005525%" src="media/embers-bafe1c7a3e.webp">
-<img id="night" alt="" draggable="false" style="left:57.182320%;top:12.016575%;width:10.911602%;height:46.961326%" src="media/night-d2b81a050a.webp">
-<img id="chocolate" alt="" draggable="false" style="left:81.952118%;top:66.988950%;width:4.604052%;height:14.364641%" src="media/chocolate-2bf70566fe.webp">
-<img id="wicks1" alt="" draggable="false" style="left:42.817680%;top:25.276243%;width:3.821363%;height:11.187845%" src="media/wicks1-a40ea498be.webp">
-<img id="wicks2" alt="" draggable="false" style="left:52.117864%;top:27.348066%;width:2.762431%;height:9.806630%" src="media/wicks2-cdf4989056.webp"></div>
-<video id="v" playsinline webkit-playsinline muted loop disablepictureinpicture preload="none" data-source="media/video-0c3ca7e5c9.mp4"></video></div><canvas id="atmos"></canvas><div id="shade"></div><div id="hot"></div></div>
+<img id="plate" alt="面包咖啡馆的圣诞客厅" fetchpriority="high" draggable="false" src="media/poster-56101a20a3.webp">
+<div id="motion" aria-hidden="true"><img id="embers" alt="" draggable="false" style="left:43.876611%;top:50.000000%;width:9.023941%;height:29.005525%" src="media/embers-21d803d2fa.webp">
+<img id="night" alt="" draggable="false" style="left:57.182320%;top:12.016575%;width:10.911602%;height:46.961326%" src="media/night-dd1d35c37b.webp">
+<img id="chocolate" alt="" draggable="false" style="left:81.952118%;top:66.988950%;width:4.604052%;height:14.364641%" src="media/chocolate-c9a4de1948.webp">
+<img id="wicks1" alt="" draggable="false" style="left:42.817680%;top:25.276243%;width:3.821363%;height:11.187845%" src="media/wicks1-f019f168af.webp">
+<img id="wicks2" alt="" draggable="false" style="left:52.117864%;top:27.348066%;width:2.762431%;height:9.806630%" src="media/wicks2-f979241f80.webp"></div>
+<video id="v" playsinline webkit-playsinline muted loop disablepictureinpicture preload="none" data-source="media/video-46edbb5c57.mp4"></video></div><canvas id="atmos"></canvas><div id="shade"></div><div id="hot"></div></div>
 <header><div class="mark"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>冬夜客厅</b><small>BREAD CAFÉ · 180°</small></div></div>
 <nav><button id="auto" class="glass" aria-label="自动环看"></button><button id="lit" class="glass" aria-label="隐藏星光提示"></button><button id="audio" class="glass" aria-label="开启声音"></button></nav></header>
-<div id="hint">左右拖动环看　·　轻点星光探索</div>
+<div id="hint">轻点圣诞树　·　左右拖动环看</div>
 <div id="nav"><button id="left" aria-label="向左看"></button><div id="rail" tabindex="0" role="slider" aria-label="转动视角" aria-valuemin="-90" aria-valuemax="90"><span id="place">壁炉旁</span><div id="ruler"><div id="needle"></div></div></div><button id="right" aria-label="向右看"></button></div>
 <button id="inbox" class="glass" hidden aria-label="去书桌看信"></button>
 <div id="note" role="status"><b id="by"></b><div id="msg"></div><button id="more" hidden></button></div>
-<dialog id="sheet"><article class="letter"><small>BREAD CAFÉ　 /　 TO THE MOON</small><strong>小面包，见字如面。</strong><p>那天你问我，<br>“谁给你的底气说出这些话！”</p><p>我说“不说啦！！”<br>其实还有半句。</p><p id="secret"></p><figure><img alt="靠在一起的美乐蒂与库洛米" src="media/pair-6fd18e595d.webp"></figure><footer><button id="done">收好信</button>叮当</footer></article></dialog>
+<dialog id="sheet"><article class="letter"><small>BREAD CAFÉ　 /　 冬日来信</small><strong id="salute"></strong><div id="secret"></div><figure><img alt="窝在毛毯里的美乐蒂和库洛米" src="media/pair-6fd18e595d.webp"></figure><footer><button id="done">收好信</button>叮当</footer></article></dialog>
+<dialog id="memory" aria-labelledby="memoryTitle">
+ <article class="winter-card">
+   <div class="date26">2026　·　12　·　05</div>
+   <button id="ball26" aria-label="再摇一次水晶球"><img src="media/tokyo-d52d1fb260.webp" alt="2026 年生日倒计时用的东京塔水晶球"><canvas id="flakes26" width="640" height="800"></canvas></button>
+   <small>轻点水晶球，让雪再下一次</small>
+   <h2 id="memoryTitle">东京塔下的那场雪</h2>
+   <p>这是小面包 2026 年生日的回忆。<br>倒计时归零时，雪还在轻轻地下。</p>
+   <button id="return26">放回书桌</button>
+ </article>
+</dialog>
 <audio id="hearth" loop preload="none" src="media/audio-fb9519e02d.wav"></audio>
 <div id="start"><svg viewBox="0 0 40 40"><path d="M20 1 Q21 19 39 20Q21 21 20 39Q19 21 1 20Q19 19 20 1Z" fill="currentColor"/></svg><div id="loading">正在点亮客厅</div></div>
 <script>'use strict'
@@ -96,7 +128,7 @@ const icons={
  left:'<path d="M14 6l-6 6 6 6"/>',right:'<path d="M10 6l6 6-6 6"/>',mail:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6l9 7 9-7"/>'}
 function icon(id,k,title){const b=$(id);b.innerHTML=svg(icons[k]);b.title=title||b.getAttribute('aria-label');b.setAttribute('aria-label',b.title)}
 icon('auto','auto');icon('lit','light');icon('audio','mute');icon('left','left');icon('right','right');icon('inbox','mail')
-let W,H,dpr,zoom=1,cx=1086,cy=362,vw,vh,yaw=0,half,span,speed=0,started=false,needs=true,dirty=true,auto=false,dir=-1,marks=true,last=0,tr=null
+let W,H,dpr,zoom=1,cx=innerWidth<innerHeight?827:1046,cy=362,vw,vh,yaw=0,half,span,speed=0,started=false,needs=true,dirty=true,auto=false,dir=-1,marks=true,last=0,tr=null
 const AW=2172,AH=724
 // Load the moving panorama only after the initial view. ?lite=1 always uses the animated details.
 const liteMode=new URLSearchParams(location.search).get("lite")==="1"
@@ -148,11 +180,11 @@ $('rail').onpointermove=onRail;$('rail').onpointerup=$('rail').onpointercancel=(
 const spots=[
  ['door',126,262,114,214,'门上的花环',146,305],['music',503,321,95,77,'留声机',546,364],
  ['big',453,457,49,50,'熊哥',432,423],['little',542,464,50,50,'熊妹',561,424],
- ['tree',817,311,122,211,'点亮圣诞树',828,268],['gift',852,521,139,57,'树下的礼物',816,514],
+ ['tree',824,292,136,245,'点亮圣诞树',829,276],['gift',852,521,139,57,'树下的礼物',816,514],
  ['bells',1063,179,98,90,'花环上的铃铛',1073,211],['fire',1056,444,120,105,'给壁炉添柴',1105,471],
- ['moon',1400,134,55,48,'窗外的月亮',1428,146],['visit',1370,242,123,69,'窗外有谁',1390,255],
+ ['moon',1400,134,55,48,'窗外的月亮',1428,146],['visit',1353,242,126,78,'窗外有谁',1303,253],
  ['cane',1322,385,76,63,'糖杖小熊',1360,399],['post',1699,367,49,38,'拆开信封',1694,354],
- ['snow',1777,336,39,47,'摇一摇水晶球',1803,355],['melody',1685,523,53,58,'美乐蒂',1652,508],
+ ['snow',1779,327,46,59,'2026 生日水晶球',1813,346],['melody',1685,523,53,58,'美乐蒂',1652,508],
  ['kuromi',1766,518,49,61,'库洛米',1814,494],['cup',1846,617,67,54,'热可可',1889,599],
  ['bread',2052,357,121,66,'刚出炉的面包',2021,370]]
 const pins={}
@@ -179,10 +211,10 @@ function pick(x,y){
    let d=((u-s[1])/s[3])**2+((b-s[2])/s[4])**2
    if(d<dist){dist=d;nearest=s[0]}
  }
- if(!nearest&&Math.abs(u-1696)<88&&Math.abs(b-645)<45)nearest='bread'
+ if(!nearest&&Math.abs(u-1696)<88&&Math.abs(b-645)<45)nearest='roll'
  return nearest
 }
-let ac,bus,music=false,audible=false,songTimer,idx=0
+let ac,bus,music=false,audible=false
 function sound(on){
  if(on&&!ac&& (window.AudioContext||window.webkitAudioContext)){
  ac=new(window.AudioContext||window.webkitAudioContext)();bus=ac.createGain();bus.connect(ac.destination)
@@ -196,19 +228,68 @@ function tone(hz,d=1,delay=0,vol=.22){
  o.frequency.value=hz*mul;o.connect(ampNode);ampNode.connect(bus);ampNode.gain.setValueAtTime(.0001,t);ampNode.gain.exponentialRampToValueAtTime(amp*vol,t+.021);ampNode.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.03)}
 }
 const chime=(notes=[660,988,1320],step=.14)=>notes.forEach((n,i)=>tone(n,1.4,i*step,.14))
+// Jingle Bells refrain, C major. Each row is two quarter notes at 96 bpm.
+// The sound is pre-rendered once. AudioBufferSourceNode loops at a sample boundary.
+let disc,discSource,discGain
+function cutRecord(){
+ const sr=24000,step=7500,total=step*64,buf=ac.createBuffer(2,total,sr)
+ const L=buf.getChannelData(0),R=buf.getChannelData(1)
+ const melody=['EEE-','EEE-','EGCD','E---','FFFF','FEEE','EDDE','D-G-',
+               'EEE-','EEE-','EGCD','E---','FFFF','FEEE','GGFD','C---'].join('')
+ const key={C:72,D:74,E:76,F:77,G:79}
+ const chord=[[48,55,64],[48,55,64],[48,55,64],[48,55,64],
+ [41,57,60],[48,55,64],[43,55,59],[43,59,62],
+ [48,55,64],[48,55,64],[48,55,64],[48,55,64],
+ [41,57,60],[48,55,64],[43,59,65],[48,55,64]]
+ function pluck(pos,pitch,gain,len,pan,treble){
+  const hz=440*2**((pitch-69)/12),omega=2*Math.PI*hz/sr
+  const start=Math.round(step*pos),count=Math.ceil(len*sr)
+  const l=gain*Math.sqrt(1-pan),r=gain*Math.sqrt(pan)
+  for(let i=0;i<count;i++){
+    const t=i/sr,phase=omega*i
+    let note=(1-Math.exp(-t*(treble?450:155)))*Math.exp(-(treble?3.5:2.9)*t)*Math.min(1,(count-i)/(.08*sr))
+    note*=Math.sin(phase)+.29*Math.exp(-t*4)*Math.sin(phase*2)+.127*Math.exp(-t*7.7)*Math.sin(phase*3)+
+     (treble?.23:.06)*Math.exp(-t*7)*Math.sin(phase*4)+.053*Math.exp(-t*18)*Math.sin(phase*6)
+    const j=(start+i)%total
+    L[j]+=note*l;R[j]+=note*r
+  }
+ }
+ for(let i=0;i<64;i++){
+  if(melody[i]==='-')continue
+  let tail=1;while(melody[i+tail]==='-')tail++
+  const vol=[.34,.26,.315,.24][i%4]*(tail>1?1.07:1)
+  pluck(i,key[melody[i]],vol,.22+tail*.3125,.48+((i%5)-2)*.025,true)
+  if(i%4===0||i===27||i===56)pluck(i+.01,key[melody[i]]+12,.038,.63,.57,true)
+ }
+ chord.forEach(([root,third,top],bar)=>{
+  pluck(bar*4,root,.17,1.41,.39,false)
+  pluck(bar*4+1.94,third,.079,.86,.42,false)
+  pluck(bar*4+2.02,top,.069,.94,.57,false)
+ })
+ for(const [channel,delay,gain] of [[L,1119,.11],[R,1595,.109],[L,3567,.052],[R,4380,.052]]){
+  let raw=channel.slice()
+  for(let i=0;i<total;i++)channel[i]+=gain*raw[(total+i-delay)%total]
+ }
+ return buf
+}
 function gram(){
- music=!music;clearTimeout(songTimer);if(!music)return
+ if(music){
+  music=false
+  discGain.gain.setTargetAtTime(0,ac.currentTime,.034)
+  discSource.stop(ac.currentTime+.25)
+  return
+ }
  if(!audible)sound(true)
- let song=[4,4,4,0,4,4,4,0,4,6,1,2,3,0,0,0,5,5,5,5,5,4,4,4,4,3,3,4,3,0,6,0,4,4,4,0,4,4,4,0,4,6,1,2,3,0,0,0,5,5,5,5,5,4,4,4,6,6,5,3,1,0,0,0]
- idx=0
- const next=()=>{if(!music)return
- if(!document.hidden){tone([0,523,587,659,698,784,880][song[idx]],1.23,0,.14);if(idx%4===0)tone([261,261,261,261,349,261,294,196,261,261,261,261,349,261,196,261][idx/4],1.9,0,.085);idx=(idx+1)%song.length}
- songTimer=setTimeout(next,363)}
- next()
+ if(!ac)return
+ ac.resume();disc=disc||cutRecord()
+ discSource=ac.createBufferSource();discSource.buffer=disc;discSource.loop=true
+ discGain=ac.createGain();discGain.gain.value=.92
+ discSource.connect(discGain);discGain.connect(bus)
+ discSource.start(ac.currentTime+.035);music=true
 }
 $('audio').onclick=()=>{const now=!audible;sound(now);if(now&&!music)chime([523,784],.21)}
 let fxList=[],eventNo=0,notice=0,trigger=0,visitorDue=tick()+28,secret=0,old=0
-const memoKey='bread_cafe180_moon_v4'
+const memoKey='bread_cafe180_silver_v1'
 try{secret=+localStorage.getItem(memoKey)||0}catch{}
 function remember(mask){secret|=mask;try{localStorage.setItem(memoKey,secret)}catch{}
  $('inbox').hidden=(secret&3)!==3;$('inbox').classList.toggle('opened',!!(secret&4));}
@@ -221,46 +302,82 @@ function say(by,msg,up=false,dur=5300,label='',action=null){
 }
 function interrupt(){
  eventNo++;clearTimeout(trigger);tr=null;autoMode(false);speed=0;hide();$('hint').style.opacity=0
- fxList=fxList.filter(a=>a.id!=='journey')
+ fxList=fxList.filter(a=>!['journey','tree','visit'].includes(a.id));$('hot').classList.remove('tree-glow')
  startVideo()
 }
 function later(s,fn){let id=eventNo;trigger=setTimeout(()=>{if(eventNo===id)fn()},s*1000)}
 function effect(id,d=3,delay=0){fxList=fxList.filter(x=>x.id!==id);fxList.push({id,t:tick()+delay,d})}
 function readLetter(){
- hide();let ok=(secret&3)===3
- $('secret').textContent=ok?'反正我不会放弃奔向月球（主包）的！':'这半句，藏在沙发上那两个小家伙那里。等你问过它们，再回来拆一次信吧。'
+ hide();const ok=(secret&3)===3
+ $('salute').textContent=ok?'小面包，展信好。':'信封里掉出了一根银线'
+ $('secret').innerHTML=ok?
+ '<p>今早扫雪时，发现那根银线一直牵到了钟楼顶上。</p><p>一颗星星坐在那儿，晃着两条腿看月亮。</p><p>离月亮还远着呢。可它看了一会儿，又低下头，把鞋带系紧了。</p>':
+ '<p>顺着银线找过去，另一头藏在沙发的毛毯里。</p><p>先去听听美乐蒂和库洛米的小故事，再来拆信吧。</p>'
+ $('done').textContent=ok?'收好信':'去沙发看看'
  if(ok)remember(4)
- $('sheet').showModal();chime([392,523,659,784],.165)
+ $('sheet').showModal();chime([391.995,523.251,659.255,783.991],.165)
 }
 $('sheet').onclick=e=>{if(e.target.id==='sheet'||e.target.id==='done')$('sheet').close()}
 $('sheet').onclose=()=>{if((secret&3)!==3){move(1715,483,1.43);effect('pair',4)}else {move(1707,435,1.1);effect('pair',3)}}
 $('inbox').onclick=()=>act("post")
+const globe=$('memory'),snowPen=$('flakes26').getContext('2d')
+let memoryTick=0,nextShake=0,flakeSet=[]
+function shake26(){
+ nextShake=tick();chime([784,1046.5,1318.51,1568],.14)
+ $('ball26').animate?.([{transform:'rotate(0)'},{transform:'rotate(-6deg)'},{transform:'rotate(5deg)'},{transform:'rotate(-3deg)'},{transform:'rotate(1deg)'},{transform:'rotate(0deg)'}],{duration:730,easing:'ease-in-out'})
+}
+function flurry26(t){
+ if(!globe.open||!snowPen)return
+ let c=snowPen,dt=clamp(t-memoryTick,0,.042),wind=Math.exp(-1.35*Math.max(0,t-nextShake));memoryTick=t
+ c.clearRect(0,0,640,800);c.save()
+ c.beginPath();c.ellipse(319,294,234,246,0,0,pi*2);c.clip()
+ c.beginPath();c.rect(80,45,479,452);c.clip()
+ for(const f of flakeSet){
+  let swirl=wind*(f.s+155)
+  f.x+=dt*(Math.cos(t*1.38+f.a)*f.r*6-(f.y-285)*wind*1.55)
+  f.y+=dt*(f.s+Math.sin(t+f.a)*4+(f.x-319)*wind*1.56-swirl*.27)
+  if(f.y>498||f.y<31||f.x<72||f.x>567){f.x=97+445*Math.random();f.y=f.y<31?84:45}
+  c.globalAlpha=f.opacity*clamp((497-f.y)/27,0,1)
+  c.beginPath();c.arc(f.x,f.y,f.r,0,pi*2);c.fillStyle='#f5fcff';c.fill()
+ }
+ c.restore()
+ requestAnimationFrame(t=>flurry26(t/1000))
+}
+function memoryOpen(){
+ if(globe.open)return
+ flakeSet=Array.from({length:265},(_,j)=>({x:87+462*hash(j*3),y:47+443*hash(991+j),a:6*hash(211+j),r:.64+hash(801+j)**2*2.42,s:24+64*hash(j+3),opacity:.25+.71*hash(j-4)}))
+ globe.showModal();memoryTick=tick();shake26();flurry26(memoryTick)
+}
+$('ball26').onclick=shake26
+globe.onclick=e=>{if(e.target===globe||e.target.id==='return26')globe.close()}
+globe.onclose=()=>move(1717,384,1.05,.88)
 function clue(who,what,up){
  const both=(secret&3)===3
- say(who,what,up,10000,both?'去读书桌上的信  ›':(secret&1?'听听库洛米怎么说  ›':'去找美乐蒂  ›'),()=>act(both?'post':(secret&1?'kuromi':'melody')))
+ say(who,what,up,10000,both?'去读书桌上的信  ›':(secret&1?'去找库洛米  ›':'去找美乐蒂  ›'),()=>act(both?'post':(secret&1?'kuromi':'melody')))
 }
 function act(id){
- interrupt();pins[id]?.classList.add('visited')
+ interrupt();if(id==='roll'){move(1745,523,1.35);chime([523.25,783.99]);effect('roll',3.6);say('月光面包','面包师把昨晚剩下的一点月光揉进了面团。掰开看看，里面还暖着。',true,6100);return}
+ pins[id]?.classList.add('visited')
  const focus=(x,y,z=1.32)=>move(x,y,Math.max(zoom,Math.min(z,Math.max(1,W/H*1.2+.98))),.84)
  switch(id){
  case "door":focus(185,317,1.13);effect('door',3);chime([523,659,784,1047]);say('门铃','欢迎光临，小面包。围巾挂好，去壁炉边暖暖手吧。',false,6300,'去壁炉旁  ›',()=>act('fire'));break
  case 'music':focus(510,343);gram();say('黑胶唱片',music?'《铃儿响叮当》 · 八音盒版':'唱片停下来啦。',false,3200);break
  case 'big':case 'little':focus(502,447,1.65);effect(id,3.6);chime(id==='big'?[392,523,659]:[784,659,1047])
  say(id==='big'?'熊哥的星星':'熊妹的小秘密',id==='big'?'把帽尖的小星星借你一晚，挂到树上看看？':'窗边那只拿糖杖的，好像知道谁在敲窗。',true,6900,id==='big'?'点亮圣诞树  ›':'去窗台  ›',()=>act(id==='big'?'tree':'cane'));break
- case 'tree':move(817,362,1.02);effect("tree",5);chime([392,523,659,784,1047,1319],.23);break
+ case 'tree':lightFir();break
  case 'gift':effect('gift',3);chime();say('礼物上的小卡片','有两个小家伙早就拆完礼物，钻到沙发的毯子里去了。',true,8000,'去沙发看看  ›',()=>{interrupt();move(1714,458,1.21,1.34);effect('pair',3.9,.92)});break
  case 'bells':effect('bells',3.1);chime([1047,784,1047,784],.39);break
  case 'fire':focus(1054,437,1.4);effect('fire',4.55);tone(124,.45,0,.09);break
  case 'cane':focus(1347,359,1.42);effect('cane',3.7);chime();say("糖杖小熊","嘘，听见了吗？有人在轻轻敲窗。",false,5400,'看看窗外  ›',()=>act('visit'));break
- case 'visit':move(1360,274,1.37,.81);effect('visit',5.55,.37);visitorDue=tick()+61;chime([440,659,880,1319],.24);break
+ case 'visit':move(1360,274,1.28,.81);effect('visit',6.3,.37);visitorDue=tick()+61;chime([440,659,880,1319],.24);break
  case 'moon':move(1373,241,1.5,.94);effect('moon',6.2);chime([587,880,1175]);say('月光来信','你看，今晚月亮也来窗边过圣诞了。',false,6400,'去找沙发上的小家伙  ›',()=>{interrupt();move(1715,457,1.32);effect('pair',3.8)});break
- case 'melody':remember(1);move(1718,453,1.38,.87);chime([659,988,1319]);effect('melody',5);clue('美乐蒂  ·  叮当眼里的小面包','其实主包对我来说也像月亮，单是看看美丽的月光就已经无比心旷神怡了。',true);break
+ case 'melody':remember(1);move(1718,453,1.38,.87);chime([659,988,1319]);effect('melody',5);clue('美乐蒂的窗帘','美乐蒂把窗帘留了一指宽。到了半夜，毛毯上就多了一根银线。',true);break
  case 'kuromi':remember(2);move(1718,425,1.24,.6);effect('journey',3.65,.58);effect('moon',4.9,3.11);chime([392,523,587,784,988,1175,1568],.42)
- later(3.62,()=>clue('库洛米  ·  叮当','就像 To the Moon 一样，就算知道目的地遥遥无期，也会义无反顾地为之努力的。',false));break
+ later(3.62,()=>clue('库洛米的线轴','库洛米松开了手里的线轴。一颗小星星顺着银线，晃晃悠悠地爬上了屋檐。',false));break
  case 'post':move(1714,370,1.51,.75);effect('post',1.4);later(.81,readLetter);break
- case 'snow':move(1776,345,1.77,.87);effect('snow',6.6);chime([988,1319,1760,1976],.15);break
+ case 'snow':move(1779,330,1.51,.66);effect('snow',1.06);later(.57,memoryOpen);break
  case 'cup':focus(1818,513,1.38);effect('cup',4);tone(811,.6);tone(1289,.8,.23);say('热可可','给小面包的这杯，多加了三颗棉花糖。',true,4300);break
- case 'bread':move(2008,385,1.25);chime([523,784]);effect('bread',3.5);say('今夜限定','面包出炉啦。下一次的圣诞没准就是一起过的啦。',false,5300);break
+ case 'bread':move(2008,385,1.25);chime([523,784]);effect('bread',3.5);say('月光面包','面包师把昨晚剩下的一点月光揉进了面团。掰开看看，里面还暖着。',false,5300);break
  }
 }
 const hash=i=>{let s=Math.sin(i*81.387+47)*178.93;return s-Math.floor(s)}
@@ -285,31 +402,145 @@ function cut(points){
 }
 function guest(p){
  if(!visitor.naturalWidth)return
- let progress=smooth(p*4)*smooth((1-p)*4.5),twinkle=Math.sin(pi*p*4)
- let x=1397+237*(1-progress)+twinkle*2,y=257+46*(1-progress)+1.6*twinkle,scale=1.47*H/vh
- let [u,b]=proj(x,y)
+ const progress=smooth(p*4.25)*smooth((1-p)*4.3),twinkle=Math.sin(pi*p*4)
+ // The entire torso stays behind the wooden sill in the left corner.
+ const x=1251+progress*50+twinkle,y=263+(1-progress)*12+Math.sin(5*pi*p)*1.1
+ let [u,b]=proj(x,y),s=H/vh
  g.save()
- cut([[1279,174],[1284,151],[1307,132],[1338,119],[1378,104],[1405,100],[1434,101],[1445,157],[1454,205],[1464,238],[1464,395],[1454,395],[1449,354],[1432,339],[1417,354],[1414,396],[1385,397],[1370,378],[1350,378],[1353,346],[1343,339],[1334,339],[1321,327],[1303,336],[1294,355],[1278,355]])
- g.beginPath()
- for(const pts of [
- [[1277,106],[1340,104],[1340,173],[1277,182]],
- [[1348,95],[1467,95],[1467,155],[1348,172]],
- [[1277,188],[1340,179],[1340,288],[1277,291]],
- [[1348,178],[1467,161],[1467,280],[1348,286]],
- [[1277,298],[1340,295],[1340,361],[1277,361]],
- [[1348,294],[1467,288],[1467,359],[1348,361]],
- [[1348,367],[1467,366],[1467,412],[1348,412]]
- ]){
-   pts.forEach((p,i)=>g[i?'lineTo':'moveTo'](...proj(...p)));g.closePath()
- }
- g.clip();g.globalCompositeOperation='source-over';g.globalAlpha=progress*.93
- g.translate(u,b);g.rotate(.025*twinkle-.042);g.drawImage(visitor,-120*scale,-104*scale,238*scale,218*scale)
- g.restore();glow(x,y,94,progress*.09,'135,185,249')
+ cut([[1278,189],[1339.4,181],[1339.4,288.4],[1278,291.4]])
+ g.globalCompositeOperation='source-over';g.globalAlpha=.93*progress;g.translate(u,b);g.scale(s,s)
+ g.rotate(twinkle*.065+.03)
+ g.drawImage(visitor,-35.5,-31,71,65)
+ g.restore()
+ glow(x,y,28,progress*.087,'139,187,254')
 }
 function journey(p){
  let b=smooth((p-.06)/.82)
  zoom=lerp(1.24,1.39,b);cx=lerp(1718,1366,b);cy=lerp(422,243,b);optics()
 }
+// Pre-baked diffraction profiles for additive lights. The particle field is evaluated in the room's coordinates.
+function optical(color,tip){
+ const s=document.createElement('canvas'),r=64;s.width=s.height=2*r
+ const b=s.getContext('2d'),p=b.createImageData(r*2,r*2)
+ for(let y=-r;y<r;y++)for(let x=-r;x<r;x++){
+   const i=((y+r)*2*r+x+r)*4,u=(x+.5)/r,w=(y+.5)/r,q=u*u+w*w
+   let e
+   if(tip){
+    const h=Math.sqrt(q),m=Math.min(Math.abs(u),Math.abs(w)),d=.7071*Math.min(Math.abs(u+w),Math.abs(u-w))
+    e=(Math.exp(-m*109)*Math.exp(-3.24*h)*1.37+Math.exp(-d*121)*Math.exp(-5.86*h)*.81+
+      Math.exp(-q*343)*1.8+.155*Math.exp(-q*16))*(1-smooth((h-.72)/.28))
+   }else e=Math.exp(-q*8)*.72+.28*Math.exp(-q*36)
+   let core=smooth((e-.4)*1.6)
+   for(let k=0;k<3;k++)p.data[i+k]=lerp(color[k],255,core)
+   p.data[i+3]=Math.min(255,255*e)
+ }
+ b.putImageData(p,0,0);return s
+}
+const fairy=[optical([255,154,47],false),optical([255,207,121],true),optical([255,245,217],true),optical([192,220,255],true),optical([255,219,141],false)]
+const beads=[[815,124],[837,113],[840,133],[821,140],[852,142],[808,117],[833,126],[822,109],[808,144],[855,151],[855,161],[817,173],[838,176],[835,150],[793,175],[814,156],[827,159],[834,167],[808,168],[845,154],[863,157],[872,195],[852,207],[824,212],[800,189],[779,211],[781,191],[865,178],[836,209],[851,187],[806,181],[844,203],[828,183],[815,183],[876,183],[872,206],[824,227],[814,247],[854,220],[841,231],[799,228],[787,217],[871,246],[767,240],[804,244],[834,239],[795,238],[778,233],[771,223],[863,222],[884,216],[875,234],[869,215],[859,249],[897,281],[848,260],[876,263],[764,258],[859,272],[887,256],[831,259],[802,260],[846,274],[781,258],[777,268],[766,249],[758,270],[770,278],[811,259],[824,280],[884,274],[786,269],[781,285],[872,288],[804,296],[857,302],[877,316],[819,302],[810,308],[882,286],[826,296],[794,293],[835,297],[769,301],[888,304],[873,297],[893,293],[758,289],[768,287],[754,311],[854,311],[912,309],[897,305],[801,347],[812,347],[892,322],[783,335],[855,335],[839,326],[882,332],[827,346],[764,329],[803,334],[897,342],[807,319],[795,328],[858,321],[742,334],[894,332],[755,323],[777,320],[873,341],[907,338],[915,330],[751,337],[745,352],[911,366],[864,383],[764,378],[892,371],[816,378],[896,361],[833,367],[902,387],[911,353],[909,380],[802,381],[881,368],[824,357],[880,380],[744,361],[788,377],[801,361],[784,368],[732,367],[743,381],[855,384],[748,370],[810,361],[778,385],[809,371],[770,392],[866,394],[915,394],[858,408],[888,415],[852,416],[872,402],[736,418],[721,398],[907,416],[922,419],[764,404],[735,391],[806,400],[777,412],[789,395],[847,402],[806,420],[823,404],[888,396],[894,407],[854,393],[839,421],[793,407],[750,390],[721,410],[815,414],[748,440],[819,453],[829,454],[848,455],[923,448],[709,454],[786,430],[863,438],[873,439],[913,451],[757,436],[887,451],[932,423],[753,424],[778,426],[901,438],[776,450],[915,442],[803,436],[841,445],[716,427],[866,429],[859,446],[798,454],[896,426],[814,427],[950,454],[950,436],[887,440],[778,459],[713,468],[874,468],[901,471],[838,476],[733,477],[865,484],[745,482],[891,469],[774,491],[910,486],[927,490],[767,469],[952,475],[715,481],[920,464],[918,490],[828,466],[961,475],[936,489],[761,476],[793,470],[933,474],[731,460],[956,466],[914,477],[945,483],[956,483],[900,483],[862,461]].map(([x,y],j)=>({x,y,rate:.95+hash(j*13)*1.19,ph:hash(j+17)*pi*2,power:.42+.58*hash(j+31),col:j%11===0?3:j%3===1?2:1}))
+const glitter=Array.from({length:205},(_,i)=>({f:hash(i*45.41+73),a:hash(i+113)*pi*2,v:hash(i+321),w:hash(i+1111)}))
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches
+function starBeam(g,x,y,r,k=1,col=1,rot=0){
+ if(k<.018||r<=0)return
+ g.globalAlpha=Math.min(1,k)
+ if(rot){g.save();g.translate(x,y);g.rotate(rot);g.drawImage(fairy[col],-r,-r,r*2,r*2);g.restore()}
+ else g.drawImage(fairy[col],x-r,y-r,r*2,r*2)
+}
+function firLights(t,event){
+ if(cx-half>1125||cx+half<531)return
+ const time=event?t-event.t:-1
+ const on=time>0
+ const rise=smooth(time/5.4),fade=on?smooth((event.d-time)/2.18):0
+ const show=smooth(time/1.2)*fade
+ const apex=Math.exp(-(((time-5.5)/.46)**2))
+ const crown=smooth((time-4.97)/1.15)*fade
+ const base=reduceMotion?.4:1
+ const scale=H/vh
+ if(show>.02){
+  const [a,b]=proj(827,319)
+  const shade=g.createRadialGradient(a,b,scale*55,a,b,Math.max(scale*333,W*.49))
+  shade.addColorStop(0,'rgba(11,6,13,0)');shade.addColorStop(.49,'rgba(11,6,13,.34)');shade.addColorStop(1,'rgba(11,6,13,.74)')
+  g.globalCompositeOperation='source-over';g.globalAlpha=.84*show;g.fillStyle=shade;g.fillRect(0,0,W,H)
+  g.globalCompositeOperation='lighter'
+ }
+ g.save();g.translate(W/2-cx*scale,H/2-cy*scale);g.scale(scale,scale)
+ // First, a warm wave climbs the actual light strings.
+ const wave=504-416*rise,main=show*(1-crown)
+ starBeam(g,825,548,150,.093*show,0)
+ starBeam(g,822,wave,91,.226*main,0)
+ for(const l of beads){
+  let edge=l.y-wave
+  let flash=main*Math.exp(-((edge*edge)/510))
+  const energised=show*smooth((edge+26)/54)
+  const glint=(.5+.5*Math.sin(t*l.rate*1.85+l.ph))**13
+  const flare=(.5+.5*Math.cos(t*l.rate*2.58+l.ph*2))**18
+  const p=glint*l.power*base
+  const bright=flash*.83+energised*(.12+flare*.65)
+  const idle=.3*p+.08*base
+  if(idle+bright>.1)starBeam(g,l.x,l.y,9+9*bright+5*l.power,.34*bright+.28*idle,0)
+  if(p+bright>.12){
+   starBeam(g,l.x,l.y,4.8+10*p+7*bright,.397*p+.7*bright,l.col)
+   if(p>.68||bright>.42)starBeam(g,l.x,l.y,13+16*l.power+5*bright,.66*p+.67*bright,l.col,.31*Math.sin(t*.88+l.ph))
+  }
+ }
+ let breathe=.55+.45*Math.sin(2.56*t)
+ starBeam(g,832.4,89.1,52+7*breathe,.13+.07*breathe+crown*.22+apex*.4,0)
+ starBeam(g,832.4,89.1,28+10*breathe+crown*51,.48+.36*breathe+crown*.54,2)
+ if(on){
+  // Two trails move along a tapered helix. Branches occlude most of the far side.
+  for(let pass=0;pass<2;pass++){
+   let head=clamp((time-.56*pass)/5.3,0,1.3)
+   for(let n=0;n<180;n++){
+    let dy=head-n*.00189
+    if(dy<0||dy>1)continue
+    let angle=dy*2*pi*3.95+pass*pi-.52
+    let front=Math.cos(angle),depth=smooth((front+.44)/.8),wd=152*(1-dy)**.76
+    const a=lerp(813,832,dy)+Math.sin(angle)*wd
+    const b=500-dy*411+front*wd*.081
+    const light=(.04+.96*depth)*((1-n/180)**1.32)*fade*(pass?.68:1)
+    const grain=hash(n+7)
+    if(n===0){
+     starBeam(g,a,b,39,light*.72,0);starBeam(g,a,b,27,light,2,t)
+    }
+    starBeam(g,a,b,3.7+3*depth,light*.72,4)
+    if(n%2===0)starBeam(g,a+(grain-.5)*(n*.09),b+Math.cos(12*t+grain*13)*n*.045,2+5*grain,light*.94,n%7?2:3)
+   }
+  }
+  if(time>4.94){
+   starBeam(g,832,89,147,apex*.86,4)
+   starBeam(g,832,89,121*apex+57,apex+crown*.54,2,pi*.25)
+   // An outward burst followed by a slow fall. Minor variations keep flecks from moving in unison.
+   for(let l of glitter){
+    let age=time-5.08-l.f*1.42
+    if(age<=0)continue
+    const air=1-Math.exp(-1.29*age),side=Math.cos(l.a)*(58+119*l.v)
+    let x=832+side*air+7*Math.sin(age*2.75+l.a)*age*.4
+    let y=89+Math.sin(l.a)*(39+71*l.w)*air+age*age*(7.4+12*l.v)+age*22
+    let alpha=fade*smooth(age/.27)*smooth((597-y)/66)*(.37+.62*Math.cos(age*3.6+l.a)**2)
+    starBeam(g,x,y,1.9+3*l.w+4*l.v,alpha,l.v>.85?3:l.w>.5?2:1)
+    if(l.v>.58)starBeam(g,x,y,2.9+l.v*5,alpha*.42,0)
+   }
+  }
+  for(let i=0;i<107;i++){
+    let l=glitter[i]
+    let p=(l.f+t*(.052+.05*l.v))%1,yy=562-p*480
+    let xx=817+(l.w-.5)*(130+221*(1-p))+13*Math.sin(l.a+t)
+    starBeam(g,xx,yy,3+l.v*8,show*Math.sin(pi*p)*(.33+.54*Math.sin(t*2.85+l.a)**6),l.w>.87?3:2)
+  }
+ }
+ g.restore();g.globalAlpha=1
+}
+function lightFir(){
+ const z=Math.max(1,Math.min(1.23,Math.min(AH,1430*H/W)/644))
+ move(827,327,z,1.15)
+ effect('tree',12.6,.55)
+ if(!music&&audible){
+  const notes=[60,64,67,71,72,76,79,83,84,88,91,96]
+  for(let i=0;i<notes.length;i++)tone(440*2**((notes[i]-69)/12),1.42,.61+i*.47,.076)
+  for(const n of [60,67,72,76,79])tone(440*2**((n-69)/12),3.48,6.09,.064)
+ }
+}
+
 function paintFx(t){
  g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter'
  if(music){
@@ -321,6 +552,9 @@ function paintFx(t){
    g.globalAlpha=1
  }
  fxList=fxList.filter(a=>t-a.t<a.d)
+ let special=fxList.find(f=>f.id==='tree')
+ $('hot').classList.toggle('tree-glow',!!special)
+ firLights(t,special)
  pins.visit.style.opacity=fxList.some(a=>a.id==='visit')?'0':''
  for(const a of fxList){
  let dt=t-a.t;if(dt<0)continue
@@ -335,14 +569,7 @@ function paintFx(t){
     spark(x,y,j===0?11:1.3+1.2*hash(j),q*(1-j/35),j%2===0)
   }continue
  }
- if(id==='tree'){
-   let yy=496-412*smooth(p*1.5)
-   glow(823,yy,135,q*.35)
-   for(let i=0;i<84;i++){
-    let y=100+hash(i)*390,x=827+(hash(i-883)-.5)*(y-30)*.48,w=smooth((y-yy+50)/58)
-    spark(x,y,2.2+hash(i+9)*4.4,w*q*(.59+.41*Math.sin(t*5+i)))}
-    spark(831,88,28,q*smooth(p*4-1.75));continue
- }
+ if(id==='tree')continue
  if(id==='fire'){
     glow(1052,448,149,q*(.32+.06*Math.sin(t*9)));glow(1055,540,70,q*.24)
     for(let i=0;i<61;i++){let l=(hash(i)+dt*(.49+.35*hash(i+5)))%1
@@ -355,10 +582,10 @@ function paintFx(t){
   for(let j=0;j<8;j++){let th=t*.38+j*3.2,r=34+14*Math.cos(j*1.5+t*.3);spark(1403+Math.cos(th)*r,133+Math.sin(th)*r*.59,3.8,q*(.48+.4*Math.sin(j*4+t*2)),true)}continue
  }
  if(id==='snow'){
-  glow(1777,333,50,.44*q,'209,235,255')
+  glow(1779,316,50,.44*q,'209,235,255')
   for(let j=0;j<87;j++){
     let u=(hash(j)+dt*(.22+hash(j+7)*.27))%1,dy=(u-.5)*51,dx=Math.sqrt(Math.max(0,26**2-dy*dy))*.85*Math.sin(j+dt*(2.5+hash(j+1)))
-    spark(1777+dx,333+dy,hash(j+33)*1.55+.3,q*Math.sin(pi*u),true)
+    spark(1779+dx,316+dy,hash(j+33)*1.55+.3,q*Math.sin(pi*u),true)
   }continue
  }
  if(id==='cup'){
@@ -366,7 +593,7 @@ function paintFx(t){
   for(let j=0;j<22;j++){let f=(dt*.42+j/22)%1;glow(1839+f*13*Math.sin(f*8+dt),581-100*f,7+f*8,q*.06*Math.sin(f*pi),'255,240,230')}
   continue
  }
- const pts={big:[438,423],little:[562,426],cane:[1358,385],bells:[1072,174],door:[112,236],gift:[851,504],pair:[1722,501],melody:[1658,501],bread:[2045,369],post:[1700,367]}
+ const pts={big:[438,423],little:[562,426],cane:[1358,385],bells:[1072,174],door:[112,236],gift:[851,504],pair:[1722,501],melody:[1658,501],bread:[2045,369],roll:[1750,643],post:[1700,367]}
  const [x,y]=pts[id]||[1085,400]
  glow(x,y,58,q*(.41+.14*Math.sin(t*6)))
  if(id==='bells'){for(const xx of [1061,1087]){
@@ -425,7 +652,7 @@ field.addEventListener('wheel',e=>{e.preventDefault();interrupt()
 },{passive:false})
 field.ondblclick=e=>{if(!pick(e.clientX,e.clientY)){interrupt();move(cx,362,1,.52)}}
 window.addEventListener('keydown',e=>{
- if($('sheet').open)return
+ if($('sheet').open||globe.open)return
  if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)
  if(e.key==='Home'||e.key==='Escape'){interrupt();move(1086)}
  if(e.key==='+'||e.key==='-'){interrupt();zoomAt(W/2,H/2,zoom*(e.key==='+'?1.18:.84))}
@@ -444,12 +671,13 @@ function loop(ts){
  }else if(!pointers.size&&Math.abs(speed)>.6){
  cx+=speed*dt;speed*=Math.exp(-6.8*dt);optics()
  }
- if(!pointers.size&&!tr&&!auto&&!$('sheet').open&&t>=visitorDue&&Math.abs(cx-1370)<Math.min(half*.66,199)&&!fxList.length){
+ if(!pointers.size&&!tr&&!auto&&!$('sheet').open&&!globe.open&&t>=visitorDue&&Math.abs(cx-1370)<Math.min(half*.66,199)&&!fxList.length){
  effect('visit',5.1);visitorDue=t+63
  }
  for(const a of fxList)if(a.id==='journey'&&t>=a.t&&t<a.t+a.d)journey((t-a.t)/a.d)
  if(needs||dirty){draw();if(dirty)arrange();dirty=false}
- if(g&&(fxList.length||music||hasFx)){paintFx(t);hasFx=!!(fxList.length||music)}
+ const showingFir=cx-half<1110&&cx+half>550
+ if(g&&(fxList.length||music||hasFx||showingFir)){paintFx(t);hasFx=!!(fxList.length||music||showingFir)}
 }
 function init(){if(started)return;started=true;needs=true;$('start').style.opacity=0;$('start').style.pointerEvents='none';setTimeout(()=>$('start').hidden=true,670);setTimeout(()=>$('hint').style.opacity=0,6200)}
 // The room is usable as soon as the photo loads. Video has no say in whether the UI unlocks.
