@@ -1,7 +1,8 @@
 /* Bread Café offline cache.
  * Bump VERSION whenever site files change so phones pick up the new copy. */
-const VERSION = "bread-v3";
+const VERSION = "bread-winter26-v1";
 const CORE = [
+  "winter/", "winter/index.html", "winter/media/poster-56101a20a3.webp", "winter/media/hearth13-4c7a601fe8.webp",
   "./", "index.html", "home.css", "home.js", "home-config.js", "manifest.webmanifest", "assets/img/xiaomianbao.webp",
   "2026/", "2026/index.html", "2026/style.css", "2026/app.js", "2026/config.js",
   "2026/assets/img/cafe_bg.webp",
@@ -53,7 +54,7 @@ self.addEventListener("install", e => {
 
 self.addEventListener("activate", e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k !== VERSION) await caches.delete(k);
+    for (const k of await caches.keys()) if (/^bread-v[123]$/.test(k)) await caches.delete(k);
     await self.clients.claim();
     // music is big: fetched after everything else, in the background
     const c = await caches.open(VERSION);
@@ -86,6 +87,9 @@ self.addEventListener("fetch", e => {
   }
   if (url.origin !== location.origin) return;
 
+  // A cached HTTP date must never be used for the Christmas seal. Let the browser handle streaming ranges.
+  if (url.searchParams.has("postmark") || /\.(mp4|wav)$/.test(url.pathname)) return;
+
   // music: cached full file, sliced for range requests; otherwise straight to the network
   if (url.pathname.endsWith(".mp3")) {
     e.respondWith((async () => {
@@ -111,10 +115,10 @@ self.addEventListener("fetch", e => {
     try {
       const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 4000);
       const r = await fetch(req, { signal: ctl.signal }); clearTimeout(t);
-      if (r.ok) c.put(req, r.clone());
+      if (r.ok && r.status === 200) c.put(req, r.clone()).catch(() => {});
       return r;
     } catch (err) {
-      return (await c.match(req, { ignoreSearch: true })) || (req.mode === "navigate" ? (url.pathname.includes("/2026/") ? c.match("2026/index.html") : c.match("index.html")) : Response.error());
+      return (await c.match(req, { ignoreSearch: true })) || (req.mode === "navigate" ? (url.pathname.endsWith("/winter/") ? c.match("winter/index.html") : url.pathname.includes("/2026/") ? c.match("2026/index.html") : c.match("index.html")) : Response.error());
     }
   })());
 });

@@ -14,9 +14,16 @@
   const toast = t => { const el = document.createElement("div"); el.className = "toast"; el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 2200); };
 
   // ?date=2027-04-03 lets us rehearse any day
-  const today = params.get("date") ? new Date(params.get("date") + "T12:00:00") : new Date();
+  const beijing = new Date(Date.now() + 8 * 3600000);
+  const today = params.get("date") ? new Date(params.get("date") + "T12:00:00") :
+    new Date(beijing.getUTCFullYear(), beijing.getUTCMonth(), beijing.getUTCDate(), 12);
   const md = `${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
   const ymd = `${today.getFullYear()}-${md}`;
+
+  const winterTag = $("#winterDoor .hero-txt em");
+  if (winterTag && ymd >= "2026-12-24") {
+    winterTag.textContent = ymd === "2026-12-24" ? "平安夜快乐 · 去拆礼物吧" : "书桌上有一张新便签";
+  }
 
   /* ---------- season ---------- */
   function season() {
@@ -136,7 +143,16 @@
   $$(".sheet").forEach(s => s.addEventListener("click", e => { if (e.target === s || e.target.closest("[data-close]")) closeSheet(s); }));
 
   /* ---------- coupon wallet ---------- */
-  const cards = (G.cards || []).map((c, i) => ({ ...c, id: i }));
+  // Use the original array indices for both the wallet and its redemption stamps.
+  const cards = (G.cards || []).map((c, id) => {
+    const item = { ...c, id };
+    if (c.name === G.toName) item.name = H.toName;
+    if (c.name === "乌萨奇") {
+      item.coupon = "随心点单券";
+      item.desc = "想吃的家乡零食，由你来点。叮当负责寄一箱。";
+    }
+    return item;
+  });
   const rank = { UR: 0, SSR: 1, SR: 2, R: 3 };
   let used = store.get("used", {});
   function walletSub() {
@@ -219,7 +235,7 @@
   $("#openArchive").addEventListener("click", () => { renderArchive(); openSheet("archive"); });
 
   walletSub();
-  addEventListener("pageshow", () => { renderShelf(); walletSub(); used = store.get("used", {}); });
+  addEventListener("pageshow", () => { used = store.get("used", {}); renderShelf(); walletSub(); });
 
   if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 })();
