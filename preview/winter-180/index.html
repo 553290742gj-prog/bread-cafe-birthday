@@ -993,6 +993,8 @@ body:has(#sheet[open],#delivery[open],#atelier17[open],#album12[open]) #field *:
  #atelier17[data-page=menu] #mast24 h2{margin:5px 0 15px}
  #atelier17[data-page=menu] [data-go]{scroll-margin-block-start:100px}
 }
+#audio[data-awaiting]{position:relative}
+#audio[data-awaiting]::after{content:'';position:absolute;right:2px;top:2px;width:6px;height:6px;border-radius:50%;background:#f8d590;box-shadow:0 0 6px #efae45}
 </style>
 <body data-night23="wait">
 <dialog id="porch23" aria-labelledby="welcome23" aria-describedby="soundInfo23">
@@ -1027,7 +1029,7 @@ body:has(#sheet[open],#delivery[open],#atelier17[open],#album12[open]) #field *:
  <canvas id="sit17" width="810" height="942" hidden></canvas>
 </div></div><canvas id="atmos"></canvas><div id="shade"></div><div id="hot"></div></div>
 <header><a class="mark" href="./home/?v=24" aria-label="返回 Bread Café 主页"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>圣诞小屋</b><small>BREAD CHRISTMAS HOME</small></div></a>
-<nav><button id="guide17" class="glass" aria-label="冬夜手册" title="冬夜手册"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5.2Q7 3.4 12 6.2Q17 3.4 21.5 5.2V19Q16.6 17.6 12 20Q7.3 17.6 2.5 19Z M12 6.3V20M16 4.9V12L18 10L19.6 11.6V4.8"/></svg></button><button id="auto" class="glass" aria-label="自动环看"></button><button id="lit" class="glass" aria-label="隐藏星光提示"></button><button id="audio" class="glass" aria-label="开启声音"></button></nav></header>
+<nav><button id="guide17" class="glass" aria-label="冬夜手册" title="冬夜手册"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5.2Q7 3.4 12 6.2Q17 3.4 21.5 5.2V19Q16.6 17.6 12 20Q7.3 17.6 2.5 19Z M12 6.3V20M16 4.9V12L18 10L19.6 11.6V4.8"/></svg></button><button id="auto" class="glass" aria-label="自动环看"></button><button id="lit" class="glass" aria-label="隐藏星光提示"></button><button id="audio" class="glass" aria-label="静音"></button></nav></header>
 <div id="hint">轻点圣诞树　·　左右拖动环看</div>
 <div id="nav"><button id="left" aria-label="向左看"></button><div id="rail" tabindex="0" role="slider" aria-label="转动视角" aria-valuemin="-90" aria-valuemax="90"><span id="place">壁炉旁</span><div id="ruler"><div id="needle"></div></div></div><button id="right" aria-label="向右看"></button></div>
 <button id="inbox" class="glass" aria-label="直接读信"></button>
@@ -1248,7 +1250,7 @@ const icons={
  mute:'<path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/>',
  left:'<path d="M14 6l-6 6 6 6"/>',right:'<path d="M10 6l6 6-6 6"/>',mail:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6l9 7 9-7"/>'}
 function icon(id,k,title){const b=$(id);b.innerHTML=svg(icons[k]);b.title=title||b.getAttribute('aria-label');b.setAttribute('aria-label',b.title)}
-icon('auto','auto');icon('lit','light');icon('audio','mute');icon('left','left');icon('right','right');icon('inbox','mail')
+icon('auto','auto');icon('lit','light');icon('audio','vol','静音');icon('left','left');icon('right','right');icon('inbox','mail')
 const supper14=$('supper14'),scoop14=$('scoop14')
 // One small texture in scene coordinates, shared by the moving room and the printable card.
 const rim14=$('latte14')
@@ -1603,23 +1605,77 @@ function setUpSound(){
     firebed.connect(listener.fire.input);firebed.start()
   }).catch(()=>{/* The procedural log cracks remain audible on a weak connection. */})
 }
-function sound(on){
- if(on&&!ac&&(window.AudioContext||window.webkitAudioContext)){
-   ac=new(window.AudioContext||window.webkitAudioContext)()
-   bus=ac.createGain();bus.gain.value=0;bus.connect(ac.destination)
-   setUpSound()
- }
- audible=!!(on&&ac)
- if(ac){
-   if(audible){
-     ac.resume().catch(()=>{})
+// Start with sound requested on every visit. An opt-out lasts until this page is left.
+// A requested context can still be suspended until a real touch. Never report that as playing.
+let wantsSound25=true,returnBell25=false
+function playingSound25(){
+ return !!(wantsSound25&&audible&&ac?.state==='running')
+}
+function soundLabels25(){
+ const live=playingSound25(),waiting=wantsSound25&&!live
+ const label=live?'静音':waiting?'轻触开启声音':'开启声音'
+ if($('audio').title!==label)icon('audio',wantsSound25?'vol':'mute',label)
+ $('audio').toggleAttribute('data-awaiting',waiting)
+ for(const id of ['sound17','eveSound22'])$(id).textContent=live?'静音':'打开声音'
+}
+function applySound25(gesture=false){
+ // Allow the door bell to be scheduled inside the gesture that resumes the context.
+ const active=!!(wantsSound25&&ac&&bus&&listener&&!document.hidden&&(ac.state==='running'||gesture))
+ if(active!==audible){
+   audible=active
+   if(active){
      listener.tollAt=ac.currentTime+9;listener.popAt=ac.currentTime+.9
      lastMix=-1;mixRoom(true)
    }
-   bus.gain.setTargetAtTime(audible?.47:0,ac.currentTime,.04)
+   if(bus)bus.gain.setTargetAtTime(active ? .47 : 0,ac.currentTime,.04)
  }
- startVideo();icon('audio',audible?'vol':'mute',audible?'静音':'开启声音')
+ if(returnBell25&&playingSound25()){
+   returnBell25=false
+   if(!music&&!passage&&!winter17.playing()&&!document.querySelector('dialog[open]')){
+     tone(987.77,1.13,.055,.057)
+     tone(1318.51,1.32,.24,.039)
+   }
+ }
+ soundLabels25()
 }
+function sound(on,automatic=false){
+ wantsSound25=on
+ if(!on)returnBell25=false
+ if(on&&!ac){
+   try{
+     const Audio=window.AudioContext||window.webkitAudioContext
+     if(!Audio){soundLabels25();return}
+     ac=new Audio()
+     bus=ac.createGain();bus.gain.value=0;bus.connect(ac.destination)
+     setUpSound()
+     ac.addEventListener('statechange',()=>applySound25())
+   }catch{
+     ac?.close?.().catch(()=>{})
+     ac=bus=listener=null
+     applySound25()
+     return
+   }
+ }
+ if(on&&ac&&ac.state!=='running'&&!document.hidden){
+   try{ac.resume().catch(()=>applySound25())}catch{applySound25()}
+ }
+ applySound25(!automatic)
+ if(!automatic)startVideo()
+}
+function resumeRoom25(event){
+ if(!wantsSound25||document.hidden||$('porch23').open||playingSound25())return
+ // Speaker controls handle their own activation, including a tap on the SVG.
+ if(event?.target?.closest?.('#audio,#sound17,#eveSound22,#porch23'))return
+ sound(true,true)
+}
+function toggleSound25(){
+ returnBell25=false
+ sound(!playingSound25())
+}
+for(const event of ['pointerup','touchend','click','keydown']){
+ window.addEventListener(event,resumeRoom25,{capture:true,passive:true})
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)resumeRoom25()})
 function ring(channel,hz,amp,life,after,bank){
  const t=ac.currentTime+after
  for(const [ratio,gain,span] of bank){
@@ -1944,7 +2000,7 @@ function gram(night=false){
  }
  if(!audible)sound(true)
  if(!ac)return
- ac.resume();playing12=night
+ if(ac.state!=='running')ac.resume().catch(()=>{});playing12=night
  if(night)midnightDisc12=midnightDisc12||lullaby12()
  else disc=disc||cutRecord()
  discSource=ac.createBufferSource();discSource.buffer=night?midnightDisc12:disc;discSource.loop=true
@@ -1952,7 +2008,7 @@ function gram(night=false){
  discSource.connect(discGain);discGain.connect(listener.record.input)
  discSource.start(ac.currentTime+.035);music=true
 }
-$('audio').onclick=()=>{const now=!audible;sound(now);if(now&&!music)chime([523,784],.21)}
+$('audio').onclick=()=>{toggleSound25();if(audible&&!music)chime([523,784],.21)}
 // Separate this letter from read/dawn flags in previews before the seal.
 const READ_EVE=128,FINISHED_EVE=256
 let ready11=false
@@ -4822,7 +4878,7 @@ document.addEventListener('visibilitychange',()=>{
    ac?.suspend().catch(()=>{})
  }else{
    startVideo()
-   if(audible){ac?.resume().catch(()=>{});mixRoom(true)}
+   resumeRoom25();if(audible)mixRoom(true)
    needs=dirty=true
  }
 })
@@ -5309,7 +5365,7 @@ winter17=(()=>{
    if(showing)eve22.filmPaint(t,showing)
  }
  press('end17',endShow)
- press('sound17',()=>{sound(!audible);if(audible){toll();moonBell()}$('sound17').textContent=audible?'静音':'打开声音'})
+ press('sound17',()=>{toggleSound25();if(audible){toll();moonBell()}})
  press('orderButton17',()=>supper14.close('order'))
  const secretReturning17=!!get('morning')
  const gate17={sock:['壁炉边的圣诞袜','铜铃下面藏着几张小纸条。<br>平安夜再来抽一张吧。','抽一张纸条'],wish:['留一颗星星给主包','等平安夜的树灯亮了，<br>就能把愿望挂上树梢。','写下愿望'],show:['平安夜的钟声','钟声响起时，往窗外看。<br>有一束月光，正往树下走。','重看亮灯'],extra13:['树下的白色礼盒','圣诞老人还在路上。<br>白色礼盒会在平安夜送到。','去拆白色礼盒']}
@@ -5832,12 +5888,12 @@ const eve22=(()=>{
  function controls(on){
    document.body.classList.toggle('story22',on)
    listen.hidden=leave.hidden=!on
-   listen.textContent=audible?'静音':'打开声音'
+   soundLabels25()
    if(!on)tap.hidden=true
  }
  leave.onclick=()=>{interrupt();holiday20.wake();say('冬夜手册','故事先停在这里。',false,5100,'继续  ›',resume)}
  listen.onclick=()=>{
-   sound(!audible);listen.textContent=audible?'静音':'打开声音'
+   toggleSound25()
    if(audible&&passage?.done)playDisc12(true)
    else if(audible)moonBell()
  }
@@ -5930,7 +5986,7 @@ const eve22=(()=>{
    if(!state.introSeen&&!state.phase)mark('intro',0)
    if(!state.introSeen&&state.phase!=='intro')store({introSeen:true})
    $('film17').hidden=false;document.body.classList.add('film17');$('end17').focus({preventScroll:true})
-   $('sound17').textContent=audible?'静音':'打开声音'
+   soundLabels25()
    if(audible&&listener)toll()
    return f
  }
@@ -6339,7 +6395,8 @@ const home23=(()=>{
  function stepIn(noSound){
    if(swing||!porch.open)return
    swing=true
-   if(!noSound)try{
+   if(noSound)sound(false)
+   else try{
      sound(true)
      if(audible&&bus){
        const brass=[[1,1,1],[2.01,.178,.74],[3.01,.074,.41],[4.34,.045,.34]]
@@ -6347,7 +6404,7 @@ const home23=(()=>{
        ring(bus,1318.51,.098,2.11,.274,brass)
        ring(bus,987.77,.046,1.41,.61,brass)
      }
-   }catch{audible=false}
+   }catch{applySound25()}
    porch.classList.add('pushing')
    startVideo()
    setTimeout(()=>{
@@ -6526,6 +6583,7 @@ const home23=(()=>{
 })()
 
 home23.welcome()
+if(!$('porch23').open){returnBell25=true;resumeRoom25()}
 labelMail11();labelGifts16();calibrate11()
 requestAnimationFrame(loop)
 </script></body></html>
