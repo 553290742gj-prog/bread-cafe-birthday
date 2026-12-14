@@ -1607,8 +1607,24 @@ function setUpSound(){
 }
 // Start with sound requested on every visit. An opt-out lasts until this page is left.
 // A requested context can still be suspended until a real touch. Never report that as playing.
-let wantsSound25=true,returnBell25=false
+let wantsSound25=true,returnBell25=false,mediaOnly25=false
+// A browser without Web Audio can still play the original fireplace recording.
+// Keep it separate from the spatial mix so it never plays twice.
+function fireplace25(on){
+ if(!mediaOnly25){
+   mediaOnly25=true
+   returnBell25=false
+   for(const event of ['playing','pause','error'])hearth.addEventListener(event,soundLabels25)
+   try{hearth.volume=.48}catch{}
+ }
+ if(!on||document.hidden)hearth.pause()
+ else if(!hearth.error){
+   try{hearth.play()?.catch(()=>soundLabels25())}catch{}
+ }
+ soundLabels25()
+}
 function playingSound25(){
+ if(mediaOnly25)return wantsSound25&&!hearth.paused&&!hearth.error&&hearth.readyState>=2
  return !!(wantsSound25&&audible&&ac?.state==='running')
 }
 function soundLabels25(){
@@ -1641,10 +1657,11 @@ function applySound25(gesture=false){
 function sound(on,automatic=false){
  wantsSound25=on
  if(!on)returnBell25=false
+ if(mediaOnly25){fireplace25(on);return}
  if(on&&!ac){
    try{
      const Audio=window.AudioContext||window.webkitAudioContext
-     if(!Audio){soundLabels25();return}
+     if(!Audio){fireplace25(true);return}
      ac=new Audio()
      bus=ac.createGain();bus.gain.value=0;bus.connect(ac.destination)
      setUpSound()
@@ -1652,7 +1669,8 @@ function sound(on,automatic=false){
    }catch{
      ac?.close?.().catch(()=>{})
      ac=bus=listener=null
-     applySound25()
+     if(automatic)applySound25()
+     else fireplace25(true)
      return
    }
  }
@@ -1663,7 +1681,7 @@ function sound(on,automatic=false){
  if(!automatic)startVideo()
 }
 function resumeRoom25(event){
- if(!wantsSound25||document.hidden||$('porch23').open||playingSound25())return
+ if(!wantsSound25||document.hidden||$('porch23').open||playingSound25()||(mediaOnly25&&hearth.error))return
  // Speaker controls handle their own activation, including a tap on the SVG.
  if(event?.target?.closest?.('#audio,#sound17,#eveSound22,#porch23'))return
  sound(true,true)
@@ -4855,6 +4873,7 @@ setTimeout(()=>{if(!started)init()},2100)
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){
    if(hasMovie)v.pause()
+   if(mediaOnly25)hearth.pause()
    ac?.suspend().catch(()=>{})
  }else{
    startVideo()
