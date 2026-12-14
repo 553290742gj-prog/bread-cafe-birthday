@@ -760,7 +760,7 @@ body.quiet20 :is(header,#nav,#hint,#print12,#inbox,#hot,#twig20){opacity:0!impor
 body.quiet20 :is(header,#nav,#hot) *{pointer-events:none!important}
 #twig20{position:fixed;z-index:12;top:calc(max(75px,10dvh) + env(safe-area-inset-top));left:50%;transform:translateX(-50%);opacity:0;pointer-events:none;border:1px solid #deb46b75;background:#24150ee0;color:#ffe3ac;border-radius:25px;white-space:nowrap;font-size:12px;letter-spacing:.085em;padding:9px 17px}
 #twig20.appear20{opacity:1}
-#friends17.warm17:after{content:"";position:absolute;pointer-events:none;inset:0;background:radial-gradient(ellipse 13% 20% at 42% 64%,#ffe3a78a,#ffa73733 56%,transparent);mix-blend-mode:screen;animation:soft20 7s infinite}
+#friends17.warm17:after{content:"";position:absolute;pointer-events:none;inset:0;background:radial-gradient(ellipse 13% 20% at 40% 63%,#ffe3a78a,#ffa73733 56%,transparent);mix-blend-mode:screen;animation:soft20 7s infinite}
 @keyframes soft20{0%,47%,100%{opacity:0}69%{opacity:.84}}
 #book17 .ribbon20,.shelf20{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 #book17 .ribbon20{margin:0 0 11px}
@@ -780,6 +780,7 @@ body.quiet20 :is(header,#nav,#hot) *{pointer-events:none!important}
 #book17 #save20{margin-top:6px}
 @media(orientation:landscape) and (max-height:550px){#book17 .shelf20{grid-template-columns:repeat(4,minmax(0,1fr))}#photo20{max-height:65dvh}}
 @media(prefers-reduced-motion:reduce){body :is(header,#nav,#hint,#print12,#inbox,#hot,#twig20){transition:none!important}#friends17.warm17:after{animation:none;opacity:.28}}
+body:has(#note.show) #hint{opacity:0!important}
 
 </style>
 <body>
@@ -2712,19 +2713,23 @@ let source12='',openingPoint12=null
 function loadBlanket12(){
  if(knit12.naturalWidth&&wool12.classList.contains('tucked'))return
  if(knit12.src&&!knit12.naturalWidth)return
- knit12.onload=()=>{
+ knit12.onload=async()=>{
+   try{await knit12.decode?.()}catch{}
+   if(!knit12.naturalWidth)return
+   const thumb=$('sheet').querySelector('figure img')
+   if(thumb)thumb.src=knit12.src
    const c=wool12.getContext('2d')
    if(!c)return
    const silhouette=new Path2D('M 12 492 Q 27 448 65 434 Q 83 373 103 350 Q 140 323 195 305 Q 238 270 271 290 L 292 283 Q 305 270 321 279 L 345 290 L 405 301 L 431 319 L 431 349 Q 333 355 281 381 L 246 405 L 222 458 L 229 492 Z')
    c.save()
+   c.clearRect(0,0,wool12.width,wool12.height)
    c.scale(wool12.width/765,wool12.height/478)
    c.drawImage(knit12,0,0,765,478)
    c.globalCompositeOperation='destination-in'
    const mask=document.createElement('canvas')
    mask.width=765;mask.height=478
    const m=mask.getContext('2d')
-   m.shadowColor='black';m.shadowBlur=5;m.shadowOffsetX=1000
-   m.translate(-1000,0);m.fill(silhouette)
+   m.shadowColor='black';m.shadowBlur=5;m.fill(silhouette)
    c.drawImage(mask,0,0)
    c.restore()
    wool12.classList.toggle('tucked',winter17?.covered()??true)
@@ -2743,7 +2748,7 @@ function activate12(){
  if(previewMail&&!mailOpen)$('hint').textContent='轻点玩偶，或拆开右下角的信'
  if(!art12.src){art12.decoding='async';art12.fetchPriority='low';art12.src='media/keepsake-df7a71343c.webp'}
  const tiny=$('sheet').querySelector('figure img')
- if(tiny)knit12.decode?.().then(()=>{tiny.src=knit12.src}).catch(()=>{})
+ if(tiny&&knit12.naturalWidth)tiny.src=knit12.src
 }
 function paintPrint12(){
  const c=document.createElement('canvas')
@@ -4767,6 +4772,7 @@ winter17=(()=>{
  }
  function startShow(){
    if(!ready11||showing)return
+   holiday20.wake()
    const gate=eve11.open
    if(gate)eve11.close('film')
    interrupt();hush(true)
@@ -4929,8 +4935,10 @@ holiday20=(()=>{
  const active=()=>fxList.find(a=>a.id==='visit'&&a.seen&&tick()<a.t+a.d-.16)
  function reply(a){
    if(a.hello||!fxList.includes(a)){act('visit');return}
+   $('hint').style.opacity=0
    a.hello=tick()
    a.d=Math.max(a.d,a.hello-a.t+2.45)
+   if(ready11&&!(secret&DELIVER13))later(a.d-(a.hello-a.t)+.06,()=>placeNote13(true))
    pins.visit.setAttribute('aria-label','请下一位来串门')
    const lines=['红手套挥了两下，抖落一小捧雪。','它点了点头，脖子上的铃铛也跟着响了。','它轻轻一跳，两只耳朵都沾上了雪。','它左右挪了两步，给你跳了一支小舞。']
    const chords=[[523,659,784],[988,1319],[784,1047,1319],[659,523,659,784]]
@@ -4997,7 +5005,7 @@ holiday20=(()=>{
    if(at===null&&started&&!document.hidden){at=tick();save(returns,Math.max(number(returns),entry))}
    const day=clamp(1-(opening11-now)/864000000,0,1)
    const step=previous+(at===null?0:reduceMotion?1:smooth((tick()-at)/2.4))
-   const p=ready11?1:.8*day+.12*(1-Math.exp(-step/8))
+   const p=ready11?1:.76*day+.18*step/(step+6)
    return [1367+12*p+4*Math.sin(2*pi*p),279-135*p,p]
  }
  function sky(t,verse){
@@ -5030,8 +5038,8 @@ holiday20=(()=>{
    const f=reduceMotion?.32:Math.max(0,Math.cos(.76*t))**5
    if(f<.01)return
    world();g.globalCompositeOperation='lighter'
-   pool(1706,555,38,31,f*.27,'255,159,57')
-   pool(1706,554,14,14,f*.29,'255,213,109');g.restore()
+   pool(1695,562,38,31,f*.27,'255,159,57')
+   pool(1695,562,14,14,f*.29,'255,213,109');g.restore()
  }
  let timer,awaken=null
  function wait(){
