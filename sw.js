@@ -1,7 +1,8 @@
 /* Bread Café offline cache.
  * Bump VERSION whenever site files change so phones pick up the new copy. */
-const VERSION = "bread-winter26-v5";
+const VERSION = "bread-winter26-v6";
 const CORE = [
+  "winter/media/sleigh21-843e28c82d.webp",
   "winter/", "winter/index.html", "winter/media/friends20-342acd7e73.webp", "winter/media/guests-7a7a30686f.webp", "winter/media/poster-56101a20a3.webp", "winter/media/hearth13-4c7a601fe8.webp",
   "./", "index.html", "home.css", "home.js", "home-config.js", "manifest.webmanifest", "assets/img/xiaomianbao.webp",
   "2026/", "2026/index.html", "2026/style.css", "2026/app.js", "2026/config.js",
@@ -54,7 +55,7 @@ self.addEventListener("install", e => {
 
 self.addEventListener("activate", e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (/^bread-(?:v[123]|winter26-v[1234])$/.test(k)) await caches.delete(k);
+    for (const k of await caches.keys()) if (/^bread-(?:v[123]|winter26-v[12345])$/.test(k)) await caches.delete(k);
     await self.clients.claim();
     // music is big: fetched after everything else, in the background
     const c = await caches.open(VERSION);
