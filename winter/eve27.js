@@ -135,7 +135,7 @@ trail27=(()=>{
    const on=active(),next=goal()
    if(on&&next.i<0){finish();return}
    document.body.classList.toggle('guided27',on)
-   dock.hidden=!on
+   dock.hidden=!on||arrival28.waiting
    if(!on)return
    const flags=progress()
    const target=next.id
@@ -175,7 +175,7 @@ trail27=(()=>{
  }
  function afterFilm(){
    if(!active())return false
-   $('hint').style.opacity=0;delay(reduceMotion?10:490)
+   $('hint').style.opacity=0
    return true
  }
  function faceChapter(id){
@@ -184,22 +184,14 @@ trail27=(()=>{
     sock:[1058,371,1.26],sweet21:[1794,480,1.3],toys:[1712,467,1.45],wish:[803,335,1.27],rail26:[1418,365,1.45]
    }[id]
    if(!seat||reduceMotion){winter17.route(id);return}
-   const dur=clamp(.29+Math.abs(cx-seat[0])/1100,.32,.96)
-   move(...seat,dur);delay(dur*1000+110)
-   later(dur,()=>{if(!document.querySelector('dialog[open]'))winter17.route(id)})
+   travel28(...seat,()=>winter17.route(id))
  }
  function start(id){
    if(!ready11||winter17.playing()||document.querySelector('dialog[open]'))return
    if(id==='map'){plan();return}
    interrupt();holiday20.wake()
-   if(['gift','extra13','carry26','memo13','fog','pocket'].includes(id)){
-     const t=id==='memo13'||id==='fog'?710:1260
-     delay(reduceMotion?100:t)
-   }
    if(id==='pocket'&&claimed()){
-     const far=Math.abs(cx-hall27.pole)>320
-     move(hall27.pole-15,340,1.46,reduceMotion?.04:far?1.1:.37)
-     later(reduceMotion?.06:far?1.15:.41,()=>{offerParcel(true);if(parcel.open)noel26?.inspect()})
+     travel28(hall27.pole-15,340,1.46,()=>{offerParcel(true);if(parcel.open)noel26?.inspect()})
      return
    }
    if(id==='ending'&&home23.echo())return
@@ -236,7 +228,7 @@ trail27=(()=>{
    leaveBook(id||goal().id)
  }
  const jump=()=>{
-   if(!active()||flying||performance.now()<waitUntil||beforeSwitch>performance.now())return
+   if(!active()||arrival28.waiting||flying||performance.now()<waitUntil||beforeSwitch>performance.now())return
    beforeSwitch=performance.now()+430
    start(action)
  }
@@ -381,13 +373,13 @@ trail27=(()=>{
      setLabel(btn,all?'窗边有铃声，去看看　›':'翻下一张圣诞券　›')
      btn.classList.toggle('nextCoupon27',!all)
      btn.onclick=()=>{
-       if(!active()||allCoupons()){noel13.close('visit');return}
+       if(!active()||allCoupons()){leave28(noel13,'visit');return}
        showTicket13(nextCoupon((page13+1)%4),1)
      }
    }else{
      setLabel($('toWindow13'),'窗边有铃声，去看看　›')
      $('toWindow13').classList.remove('nextCoupon27')
-     $('toWindow13').onclick=()=>noel13.close('visit')
+     $('toWindow13').onclick=()=>leave28(noel13,'visit')
    }
    schedule()
  }
@@ -453,7 +445,7 @@ trail27=(()=>{
    if(!btn){
      btn=document.createElement('button');btn.type='button';btn.id='coda27'
      btn.textContent='听听月亮的悄悄话　›'
-     btn.onclick=()=>album12.close('epilogue27')
+     btn.onclick=()=>leave28(album12,'epilogue27')
      $('again12').before(btn)
    }
    btn.hidden=!(secret&SUN_END)
@@ -478,5 +470,5 @@ trail27=(()=>{
  addEventListener('pageshow',schedule)
  if(ready11)unlock()
  dirty=true;schedule()
- return {schedule,layout,unlock,afterFilm,page,mark,white,ticket,nextCoupon,revealed,carry,landed,visitor,flight,photo,finish,firstGift,get active(){return active()}}
+ return {schedule,layout,unlock,afterFilm,page,mark,white,ticket,nextCoupon,revealed,carry,landed,visitor,flight,photo,finish,firstGift,delay,get active(){return active()}}
 })()
