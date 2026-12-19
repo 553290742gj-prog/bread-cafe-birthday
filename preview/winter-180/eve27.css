@@ -166,3 +166,69 @@ body.guided27 #noel13 .nextCoupon27{border-bottom:1px solid #eec58251}
 @media(max-height:430px){
  #trail27{width:min(255px,calc(100vw - 144px))}
 }
+
+/* The ink appears on one flat page, never on a moving crease. */
+#sheet .headnote{isolation:isolate}
+#sheet .headnote button{flex-shrink:0}
+#sheet .letter .headnote small{white-space:normal;line-height:1.6}
+#sheet #size:not(:focus-visible),#hasten:not(:focus-visible){outline:none}
+@media(prefers-reduced-motion:no-preference){
+ #sheet.arrived[open]:not(.instant28,.sending12) .letter>:is(.headnote,strong,#secret,figure,footer){
+   animation:ink28 .46s cubic-bezier(.19,.71,.21,1) both
+ }
+ #sheet.arrived[open]:not(.instant28,.sending12) .letter>#secret{animation-delay:.075s}
+ #sheet.arrived[open]:not(.instant28,.sending12) .letter>:is(figure,footer){animation-delay:.13s}
+ @keyframes ink28{from{opacity:0}to{opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){
+ #sheet[open],#sheet[open]::backdrop,#delivery[open]::backdrop{animation:none!important}
+}
+
+/* No floating parcel, secondary pin or instruction under the opening shot.
+   Keep the actual red box touchable via the room's projected outline. */
+body:not([data-parcel28="here"]) #hot :is([data-spot=gift],[data-spot=extra13]),
+body:not([data-parcel28="here"]) #hot :is([data-spot=gift],[data-spot=extra13]) span,
+body:is([data-parcel28="film"],[data-parcel28="landing"]) #hint,
+body:has(dialog[open]) #hot [data-spot=gift] span{
+  visibility:hidden!important;pointer-events:none!important;opacity:0!important
+}
+body:not([data-parcel28="here"]) #trail27{display:none!important}
+#fold6 .blank{font-style:normal}
+#hasten{transition:none;background:rgba(45,24,19,.92)}
+/* The room's mail icon sits under the skip button on narrow phones. */
+body:has(#delivery[open],#sheet[open]) :is(header,#hot,#nav,#inbox,#print12,#hint){
+ opacity:0!important;pointer-events:none!important;transition:none
+}
+@media(prefers-reduced-motion:no-preference){
+ body:has(#delivery[open],#sheet[open]) :is(header,#hot,#nav,#inbox,#print12){
+   transition:opacity .2s ease-out
+ }
+}
+@media(prefers-reduced-motion:no-preference){
+ body[data-parcel28="here"].wrapped27 #hot [data-spot=gift]:not(.short27) span{
+   animation:bowCue28 .66s cubic-bezier(.19,.72,.26,1) backwards
+ }
+ @keyframes bowCue28{from{opacity:0;translate:0 7px}to{opacity:1;translate:0}}
+ body[data-parcel28="here"] #trail27:not(.settling27){
+   animation:bowCue28 .4s .065s cubic-bezier(.19,.72,.26,1) backwards
+ }
+}
+
+/* Keep the room quiet while handing off to the next stop. */
+dialog.leaving28,dialog.leaving28 *{pointer-events:none!important}
+#trail27.settling27{transition:none}
+@media(prefers-reduced-motion:no-preference){
+ :is(#atelier17,#album12,#noel13)[open]::backdrop{
+   animation:fadeBook24 .31s ease-out both
+ }
+ :is(#atelier17,#album12,#noel13)[open].leaving28{
+   animation:putAway28 .16s cubic-bezier(.4,0,.74,.6) both
+ }
+ :is(#atelier17,#album12,#noel13)[open].leaving28::backdrop{
+   animation:fadeBook24 .16s ease-in reverse both
+ }
+ @keyframes putAway28{to{opacity:0;transform:translate3d(0,7px,0) scale(.991)}}
+ #dots13 button{transition:color .23s ease-out,translate .23s ease-out}
+ #dots13 button[aria-pressed=true]{translate:0 -2px}
+ #book13:not([hidden]) .action13{animation:bowCue28 .38s .085s ease-out backwards}
+}
