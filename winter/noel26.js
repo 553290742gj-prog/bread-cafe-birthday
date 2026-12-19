@@ -65,7 +65,8 @@ noel26=(()=>{
      $('ribbonHint').textContent=trinket.complete?'图片没加载好，读纸条时会重试。':'礼物图还在路上，可以先读纸条。'
    }
    bow9.setAttribute('aria-label',img9(trinket)?'黑色制服包，两根长提带，左侧有一只银色扣环。看看前袋里的纸条':'重新加载礼物图，并看看纸条')
-   if(again)unwrap9.textContent='放回树上'
+   if(again)unwrap9.textContent='挂回衣架'
+   trail27?.revealed()
  }
  function boxLight(p,x,y,w,t){
    p.save();p.globalCompositeOperation='lighter'
@@ -208,7 +209,7 @@ noel26=(()=>{
    if(!detail?.open||detail.dataset.face!=='sun'||!ready11)return
    if(hasSun()){jingle();return}
    const el=$('sun26'),from=el.getBoundingClientRect()
-   keep('charm');clearDrag();setCharm()
+   keep('charm');clearDrag();setCharm();trail27?.mark('sun')
    const to=el.getBoundingClientRect(),dx=from.x-to.x,dy=from.y-to.y
    const snap=Math.hypot(dx,dy)<58
    if(!reduceMotion&&el.animate){
@@ -422,14 +423,14 @@ noel26=(()=>{
      const tilt=async (a,b)=>{if(!reduceMotion&&art.animate)await art.animate([{transform:a},{transform:b}],{duration:175,easing:'ease-in-out'}).finished.catch(()=>{})}
      await tilt('none','perspective(580px) rotateY(88deg)')
      if(!active())return
-     back=!back;draw()
+     back=!back;draw();if(back)trail27?.mark('back')
      await tilt('perspective(580px) rotateY(-88deg)','none')
      busy=false
    }
    btn.onclick=flip.onclick=turn
    punch.onclick=()=>{
      if(busy||stamped())return
-     keep('stamp');rustle(.3,.8,.19);tone(146.83,.18,0,.089)
+     keep('stamp');trail27?.mark('stamp');rustle(.3,.8,.19);tone(146.83,.18,0,.089)
      render();$('passLine26').textContent='盖好啦。正反两面都留着平安夜的邮戳。'
      if(!reduceMotion)art.animate?.([{transform:'scale(1)'},{transform:'scale(.963)'},{transform:'scale(1)'}],{duration:300})
    }
@@ -599,7 +600,7 @@ noel26=(()=>{
    draw()
    if(!img9(sweets))sweets.addEventListener('load',draw,{once:true})
    $('plate26').onclick=()=>{
-     keep('treat',chosen)
+     keep('treat',chosen);trail27?.mark('dessert')
      chime([783.99,987.77],.135)
      winter17.route('order')
    }
@@ -731,7 +732,6 @@ noel26=(()=>{
    }
    warm()
    const items=[printBase,cheek]
-   if(secret&32)items.push(trinket)
    if(hasSun())items.push(sun)
    if(special())items.push(sweets)
    if(winter17.hasWish())items.push($('star17'))
@@ -775,13 +775,7 @@ noel26=(()=>{
      if(img9(star))p.drawImage(star,-34,-58,68,68*star.naturalHeight/star.naturalWidth)
      p.restore()
    }
-   if(secret&32&&img9(trinket)){
-     p.save();p.translate(271,573);p.rotate(.073)
-     p.lineWidth=2;p.strokeStyle='#ffcd7e';p.beginPath();p.moveTo(0,-83);p.lineTo(0,-52);p.stroke()
-     p.shadowColor='#130602ca';p.shadowBlur=12;p.shadowOffsetY=7
-     charm9(p,0,0,92,0)
-     p.restore()
-   }
+   // The school bag stays in the entrance hall, outside this photograph.
    if(stamped()){
      p.save();p.translate(624,618);p.rotate(-.085)
      p.fillStyle='#eed09b';p.fillRect(-31,-13,62,26)
@@ -871,5 +865,5 @@ noel26=(()=>{
  }
  if(ready11)warm()
  dirty=true
- return {resetGift,revealed,parcelNote,warm,inspect,boxLight,details,stamped,rail,special,cabinet,cabinetLink,sofa,throwTexture,prepareArt,printScene,face,menuArt,letterArt:()=>portraitLayer(sheet.querySelector("figure")),postscript,dawn,clockStep,waiting,frame,get hasFace(){return !!faceLayer},get flakes(){return ready11?35:flakes}}
+ return {hasSun,resetGift,revealed,parcelNote,warm,inspect,boxLight,details,stamped,rail,special,cabinet,cabinetLink,sofa,throwTexture,prepareArt,printScene,face,menuArt,letterArt:()=>portraitLayer(sheet.querySelector("figure")),postscript,dawn,clockStep,waiting,frame,get hasFace(){return !!faceLayer},get flakes(){return ready11?35:flakes}}
 })()
