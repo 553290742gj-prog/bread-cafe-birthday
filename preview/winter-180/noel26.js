@@ -47,6 +47,11 @@ noel26=(()=>{
  const sunSrc=assets26+'tiny26.webp',treatSrc=assets26+'pastry26.webp'
  function warm(){
    if(!ready11)return
+   if(!noteInk31&&!queuedInk31){
+     queuedInk31=true
+     if(window.requestIdleCallback)requestIdleCallback(prepareInk31,{timeout:800})
+     else setTimeout(prepareInk31,0)
+   }
    if(!sun.src||sun.complete&&!sun.naturalWidth)sun.src=sunSrc
    if(get('treat')&&!sweets.src)sweets.src=treatSrc
    if(shift()&&!sharePic.src)showThrow()
@@ -83,13 +88,31 @@ noel26=(()=>{
  }
  // The bag artwork uses a 600 × 792 viewBox. Coordinates stay local to
  // the print, so the note and the charm keep their position during flight.
- function tag(p,w,h){
-   p.save();p.translate(-w*.147,h*.201);p.rotate(.131)
-   p.scale(w/600,w/600);p.shadowColor='#000b';p.shadowBlur=w*.018;p.shadowOffsetY=-w*.005
+ // The note appears mid-lift, at different times on phones and tablets.
+ // Cache its lettering, border and soft shadow before the reveal instead
+ // of starting a font raster and a shadow filter on the first visible frame.
+ let noteInk31=null,queuedInk31=false
+ function prepareInk31(){
+   if(noteInk31||!ready11)return
+   const c=canvas(368,192),p=c.getContext('2d',{willReadFrequently:true})
+   if(!p)return
+   p.setTransform(2,0,0,2,184,136)
+   paintInk31(p,360)
+   noteInk31=c
+ }
+ function paintInk31(p,w){
+   p.shadowColor='#000b';p.shadowBlur=w*.018;p.shadowOffsetY=-w*.005
    p.fillStyle='#ffebbc';p.fillRect(-65,-43,130,41)
    p.shadowColor='transparent';p.lineWidth=2;p.strokeStyle='#b86d43';p.strokeRect(-59,-37,118,44)
    p.fillStyle='#852b20';p.font='bold 17px Georgia';p.textAlign='center';p.fillText('NOËL',0,-13)
    p.fillStyle='#181718';p.fillRect(-68,-3,136,5)
+ }
+ function tag(p,w,h){
+   if(!noteInk31)prepareInk31()
+   p.save();p.translate(-w*.147,h*.201);p.rotate(.131)
+   p.scale(w/600,w/600)
+   if(noteInk31)p.drawImage(noteInk31,-92,-68,184,96)
+   else paintInk31(p,w)
    p.restore()
  }
  function smallSun(p,x,y,width,swivel=0){

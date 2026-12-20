@@ -1040,7 +1040,7 @@ body:has(#sheet[open],#delivery[open],#atelier17[open],#album12[open],#memory[op
 </style>
 <link rel="stylesheet" href="../noel26.css?v=30">
 <link rel="stylesheet" href="../eve27.css?v=30">
-<script defer src="../noel26.js?v=30"></script>
+<script defer src="../noel26.js?v=31"></script>
 <script defer src="../eve27.js?v=30"></script>
 <body data-night23="wait" data-parcel28="entry">
 <dialog id="porch23" aria-labelledby="welcome23" aria-describedby="soundInfo23">
@@ -3131,7 +3131,14 @@ function loadTake(opening=false){
  if(!ready11)return
  requestBag9()
  noel26?.warm()
- if(!open9.src)open9.src=open9.dataset.src
+ if(!open9.src){
+   open9.decoding='async';open9.src=open9.dataset.src
+   open9.decode?.().catch(()=>{})
+ }
+ if(opening===true&&ac&&audible&&!crinkle){
+   if(window.requestIdleCallback)requestIdleCallback(paperNoise31,{timeout:440})
+   else setTimeout(paperNoise31,0)
+ }
  if(!(secret&32)||opening===true)startRoll31(opening===true)
  if(reduceMotion||reels9.length||((secret&32)&&opening!==true))return
  // The two 1800×2160 WebP sheets can otherwise be decoded synchronously
@@ -4357,20 +4364,24 @@ function moonBell(){
  }
 }
 let crinkle,turnSounds=[]
+// Generate the paper noise during the approach, not on the first pull.
+// The envelope and the parcel still share the same buffer and playback cues.
+function paperNoise31(){
+ if(crinkle||!ac||!audible)return
+ const sr=ac.sampleRate
+ crinkle=ac.createBuffer(1,Math.round(sr*1.8),sr)
+ let sig=crinkle.getChannelData(0),last=0,pop=0
+ for(let n=0;n<sig.length;n++){
+   const u=n/sr,r=Math.random()*2-1
+   if(Math.random()<.0018)pop+=.21+.61*Math.random()
+   pop*=.986
+   last=last*.38+r*.62
+   sig[n]=last*(.27+.13*Math.sin(63*u)+.09*Math.cos(143*u)+pop)
+ }
+}
 function rustle(level,rate,length,delay=0){
  if(!ac||!audible)return
- if(!crinkle){
-   const sr=ac.sampleRate
-   crinkle=ac.createBuffer(1,Math.round(sr*1.8),sr)
-   let sig=crinkle.getChannelData(0),last=0,pop=0
-   for(let n=0;n<sig.length;n++){
-     const u=n/sr,r=Math.random()*2-1
-     if(Math.random()<.0018)pop+=.21+.61*Math.random()
-     pop*=.986
-     last=last*.38+r*.62
-     sig[n]=last*(.27+.13*Math.sin(63*u)+.09*Math.cos(143*u)+pop)
-   }
- }
+ if(!crinkle)paperNoise31()
  const src=ac.createBufferSource(),vol=ac.createGain(),filter=ac.createBiquadFilter(),start=ac.currentTime+delay
  src.buffer=crinkle;src.playbackRate.value=rate
  filter.type='bandpass';filter.frequency.setValueAtTime(4400*rate,start);filter.frequency.exponentialRampToValueAtTime(1150*rate,start+length);filter.Q.value=.72
