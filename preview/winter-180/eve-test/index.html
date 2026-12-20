@@ -131,6 +131,15 @@ button:hover{color:#fff2b5}.on,.glass:hover{background:#73302abf;border-color:#f
 .wrap9{background:radial-gradient(ellipse at 50% 54%,#a4522214 5%,#3211169e 57%,#12090cf7 100%)}
 #parcel[open] .wrap9{animation:veil8 .43s both}
 #parcelStage,#parcelGlow29{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#parcelStage{transform-origin:0 0}
+#parcelCarry31,#parcelFinish31{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+#parcelCarry31{width:0;height:0;overflow:visible}
+#parcelCarry31[hidden],#parcelFinish31[hidden]{display:none}
+#parcelCarry31 canvas{position:absolute;max-width:none;max-height:none;pointer-events:none}
+#parcelCarry31 canvas:not(#parcelPin31){left:-450px;top:-594px;width:900px;height:1188px}
+#parcelPin31{left:-576px;top:63px;width:630px;height:504px}
+#parcelFinish31{width:512px;height:512px;mix-blend-mode:plus-lighter}
+#parcel[open] #parcelStage{will-change:transform}
 #ribbon{position:absolute;background:transparent;touch-action:none;z-index:1;cursor:grab;-webkit-tap-highlight-color:transparent}
 #ribbon:active{cursor:grabbing}
 #parcel.unboxed #ribbon{cursor:pointer}
@@ -1249,6 +1258,8 @@ body:has(#sheet[open],#delivery[open],#atelier17[open],#album12[open],#memory[op
   </div>
   <canvas id="parcelGlow29" aria-hidden="true"></canvas>
   <canvas id="parcelStage" aria-hidden="true"></canvas>
+  <div id="parcelCarry31" aria-hidden="true" hidden><canvas id="parcelPin31" width="1" height="1"></canvas></div>
+  <canvas id="parcelFinish31" width="1" height="1" aria-hidden="true" hidden></canvas>
   <button id="ribbon" disabled aria-label="拉开缎带" type="button"></button>
   <button id="skipGift26" type="button" hidden>直接打开　›</button>
   <div class="take9"><button id="look26" type="button" hidden>看看前袋</button><button class="cream8" id="unwrap" type="button" disabled>拆开礼物</button></div>
@@ -3004,11 +3015,124 @@ function requestBag9(force=false){
  if(!trinket.src)trinket.src=src
  else if(force||trinket.complete)trinket.src=src.startsWith('data:')?src:src+'?retry='+(++retryBag9)
 }
+// Original 3D render at 60 Hz. Each small pack holds twelve independent
+// transparent WebPs (the last holds eleven). The last field lists byte ends.
+// Load in order, then decode individual cells ahead of the bow, never a whole
+// atlas on the reveal frame. The old strips can fill any gap without pausing.
+const poses31=[["bows-00-1c89f7b5e6.bin",42,168,436,402,[38730,77540,116472,155276,193780,232750,271572,310804,350444,390158,429284,468308]],["bows-01-0ce19878ff.bin",44,168,432,402,[37704,75434,113964,152340,190956,229078,266668,304300,341574,378822,415722,452728]],["bows-02-8e897638b0.bin",44,184,432,386,[36912,73754,110236,146134,182474,218606,255098,290416,325908,361104,396476,431250]],["bows-03-545ce254ec.bin",42,212,436,360,[35776,70916,105452,140682,175080,209570,244454,278666,312546,346334,380428,414840]],["bows-04-58755bd7f5.bin",40,238,440,334,[33674,67546,101490,135154,168588,201958,234682,267400,300620,333152,365966,398062]],["bows-05-88408e61c6.bin",42,236,436,336,[32016,64776,97710,131230,164990,199312,233770,268452,303370,338926,374288,410638]],["bows-06-c036b8913b.bin",46,146,436,424,[36790,74388,112718,150950,189474,227808,266184,305548,345140,385008,425732,466232]],["bows-07-54106895a7.bin",56,60,430,510,[41138,82734,124850,167088,209782,253174,297078,340680,385232,430288,475230,520630]],["bows-08-39839ee476.bin",56,26,430,544,[45398,90064,134598,180130,225186,270166,314910,360334,405154,448962,493040,537330]],["bows-09-ed1d236b86.bin",56,26,414,544,[43618,88162,133982,180984,230088,278860,327022,374194,421710,471274,521696,572992]],["bows-10-c7e4675ceb.bin",28,60,438,510,[50628,100140,148258,195486,241724,287080,331466,375458,418772,461512,503892,545614]],["bows-11-6825b32353.bin",24,146,442,424,[41408,83004,123888,164380,204200,243534,282396,320788,358516,396332,433302,469872]],["bows-12-a49a75b9f9.bin",26,238,440,332,[35742,70928,106008,140706,175246,209338,242720,275974,309072,342142,375220,408142]],["bows-13-ac6d3ad865.bin",28,278,438,292,[32632,65242,97756,130334,163058,195710,228470,261256,294088,326836,359642]]]
+const root31='../../../winter/media/unfold31/'
+let roll31=null
+function releaseRoll31(){
+ const job=roll31
+ if(!job)return
+ roll31=null
+ job.abort?.abort()
+ for(const w of job.workers)w.terminate()
+ for(const frame of job.frames.values())frame.close?.()
+ job.frames.clear()
+}
+function startRoll31(active){
+ if(roll31&&active&&!roll31.active){
+   roll31.active=true
+   warmRoll31(roll31)
+ }
+ if(roll31||!poses31.length||reduceMotion||!ready11||location.protocol==='file:'||
+   typeof Worker!=='function'||typeof createImageBitmap!=='function'||typeof fetch!=='function')return
+ const nw=navigator.connection
+ if(nw?.saveData||/^(slow-)?2g$/.test(nw?.effectiveType||''))return
+ const job=roll31={
+   abort:typeof AbortController==='function'?new AbortController():null,
+   pages:poses31.map(()=>({})),frames:new Map(),active,head:0,network:0,failed:0,workers:[]
+ }
+ fetchRoll31(job)
+}
+function fetchRoll31(job){
+ if(job!==roll31||document.hidden||job.failed>=2)return
+ while(job.network<2){
+   const i=job.pages.findIndex((p,n)=>n>=job.head&&!p.started)
+   if(i<0)break
+   const page=job.pages[i]
+   page.started=true;job.network++
+   fetch(root31+poses31[i][0],{signal:job.abort?.signal,priority:'low'})
+   .then(r=>{if(!r.ok)throw Error('Take '+r.status);return r.blob()})
+   .then(blob=>{
+     const ends=poses31[i][5]
+     if(blob.size!==ends[ends.length-1])throw Error('Incomplete take')
+     if(job===roll31)page.blob=blob
+   })
+   .catch(()=>{job.failed++})
+   .finally(()=>{job.network--;if(job===roll31){warmRoll31(job);fetchRoll31(job)}})
+ }
+}
+// Prewarm a single page at the door. Expand to the current page and
+// the next two only on the way to the parcel. No work on a sealed gift.
+function reader31(job){
+ const worker=new Worker(root31+'decoder31.js')
+ worker.onerror=e=>{
+   e.preventDefault()
+   if(job===roll31)releaseRoll31()
+ }
+ worker.onmessage=({data:[i,frames]})=>{
+   worker.busy=false
+   const [,,,w,h,ends]=poses31[i]
+   const valid=frames&&frames.length===ends.length&&frames.every(s=>s.width===w&&s.height===h)
+   if(valid&&job===roll31&&i>=job.head&&i<=job.head+2){
+     frames.forEach((sprite,j)=>job.frames.set(12*i+j,sprite))
+   }else if(frames)for(const sprite of frames)sprite.close?.()
+   if(job!==roll31)return
+   const page=job.pages[i]
+   page.pending=false
+   if(!valid){page.bad=true;job.failed++}
+   warmRoll31(job)
+ }
+ job.workers.push(worker)
+ return worker
+}
+function warmRoll31(job){
+ if(job!==roll31||document.hidden||job.failed>=2)return
+ const end=Math.min(job.head+(job.active?3:1),job.pages.length)
+ for(let i=job.head;i<end;i++){
+   const page=job.pages[i]
+   if(!page.blob||page.pending||page.bad||job.frames.has(12*i))continue
+   let worker=job.workers.find(w=>!w.busy)
+   if(!worker&&job.workers.length>=2)return
+   try{
+     worker=worker||reader31(job)
+     worker.busy=page.pending=true
+     worker.postMessage([i,page.blob,poses31[i][5]])
+   }catch{releaseRoll31();return}
+ }
+}
+function pose31(b,f,x,y,w){
+ const job=roll31
+ if(!job||f<=0)return false
+ const n=Math.round(f*(60*4.36/55))
+ if(n>166){if(state9==='opening')releaseRoll31();return false}
+ const i=Math.floor(n/12)
+ if(job.head!==i){
+   job.head=i
+   // A backward pull may need a page again. Keep its compressed bytes
+   // and promptly give its large decoded images back to the browser.
+   for(const [id,bitmap] of job.frames){
+     if(id<i*12||id>=(i+3)*12){bitmap.close?.();job.frames.delete(id)}
+   }
+   warmRoll31(job);fetchRoll31(job)
+ }
+ const sprite=job.frames.get(n)
+ if(!sprite)return false
+ const [,left,top,width,height]=poses31[i],k=w/520
+ b.drawImage(sprite,x-w*.5+left*k,y+top*k,width*k,height*k)
+ return true
+}
+document.addEventListener('visibilitychange',()=>{
+ if(roll31&&!document.hidden){fetchRoll31(roll31);warmRoll31(roll31)}
+})
 function loadTake(opening=false){
  if(!ready11)return
  requestBag9()
  noel26?.warm()
  if(!open9.src)open9.src=open9.dataset.src
+ if(!(secret&32)||opening===true)startRoll31(opening===true)
  if(reduceMotion||reels9.length||((secret&32)&&opening!==true))return
  // The two 1800×2160 WebP sheets can otherwise be decoded synchronously
  // on the first frame of each half. Retain the original Image fallback.
@@ -3060,6 +3184,7 @@ function dust9(b,x,y,r,intensity){
  b.drawImage(fireDust30,x-r,y-r,2*r,2*r);b.restore()
 }
 function drawFrame9(b,f,x,y,w){
+ if(pose31(b,f,x,y,w))return
  const j=Math.min(55,Math.floor(f)),sheet=reels9[j>>4]
  const a=sheet?.sprite30||sheet
  b.save()
@@ -3080,9 +3205,12 @@ function drawFrame9(b,f,x,y,w){
 function glowRoom9(b,t,x,y,w,f){
  b.save()
  const r=w*.93
+ if(pool31)b.drawImage(pool31,x-r,y-r+f*w*.026,2*r,2*r)
+ else{
  const fill=b.createRadialGradient(x,y+f*w*.05,6,x,y,r)
  fill.addColorStop(0,'#bd5e317b');fill.addColorStop(.52,'#96441121');fill.addColorStop(1,'#4d170400')
  b.fillStyle=fill;b.fillRect(x-r,y-r,2*r,2*r)
+ }
  b.globalCompositeOperation='lighter'
  for(let j=0;j<78;j++){
   const seed=hash(34+j)
@@ -3101,31 +3229,126 @@ function glowRoom9(b,t,x,y,w,f){
  }
  b.restore()
 }
-// Only the box, stitched bag and front sparkles need a Retina surface.
-// The orbit of each group stays inside these margins, including the pull,
-// the top of the long handles, and the last flash on the way to the rack.
+// Local, illustration-sized foreground. Moving the layer does not require
+// allocating a new canvas on each change to the perspective or zoom.
 let parcelMap30
-function frameBox30(dp){
- const open=play9>=55
- let region=parcelMap30
- if(!region||region.W!==W||region.H!==H||region.dp!==dp||region.open!==open){
-   const a=size9(0),b=size9(29),end=size9(55)
-   const radius=open?end.w*.74:Math.max(a.w*.57,size9(13).w*.68)
-   const left=Math.max(0,Math.floor(a.x-radius-4))
-   const right=Math.min(W,Math.ceil(a.x+radius+4))
-   const upper=open?end.y-end.w*.68:Math.min(a.y,size9(13).y-size9(13).w*.21,b.y-.22*b.w,end.y-.45*end.w)
-   const lower=open?end.y+1.2*end.w:Math.max(a.y+a.w*1.2,b.y+b.w*1.2,end.y+end.w*1.2)
-   const top=Math.max(0,Math.floor(upper-8)),bottom=Math.min(H,Math.ceil(lower+32))
-   const w=right-left,h=bottom-top
-   const width=Math.max(1,Math.round(w*dp)),height=Math.max(1,Math.round(h*dp))
+function frameBox30(dp,x,y,w,dy){
+ const unit=Math.min(640,Math.ceil(size9(0).w*dp))
+ const half=Math.ceil(unit*.704),above=Math.ceil(unit*.281)
+ const width=half*2,height=above+Math.ceil(1.156*unit)
+ if(!parcelMap30||parcelMap30.unit!==unit){
    if(wrapCanvas.width!==width)wrapCanvas.width=width
    if(wrapCanvas.height!==height)wrapCanvas.height=height
-   Object.assign(wrapCanvas.style,{left:left+'px',top:top+'px',width:w+'px',height:h+'px'})
-   region=parcelMap30={W,H,dp,open,left,top,w,h,sx:width/w,sy:height/h}
+   wrapCanvas.style.width=width+'px';wrapCanvas.style.height=height+'px'
+   parcelMap30={unit,half,above,width,height}
  }
- const {sx,sy,left,top,w,h}=region
- pen9.setTransform(sx,0,0,sy,-left*sx,-top*sy)
- pen9.clearRect(left,top,w,h)
+ const s=w/unit
+ const left=x-half*s,top=y+dy-above*s
+ const matrix='matrix('+s+',0,0,'+s+','+left+','+top+')'
+ if(parcelMap30.matrix!==matrix){parcelMap30.matrix=matrix;wrapCanvas.style.transform=matrix}
+ pen9.setTransform(1,0,0,1,0,0);pen9.clearRect(0,0,width,height)
+ boxScale29=1/s;pen9.setTransform(1/s,0,0,1/s,-left/s,-top/s)
+}
+// Lift the 900px illustration as a compositor layer. Repaint only the
+// small corner containing the pocket note and the moving charm.
+const carry31=$('parcelCarry31'),pin31=$('parcelPin31'),pinPen31=pin31.getContext('2d')
+let flightArt31=null
+const print31=document.createElement('canvas')
+function preparePrint31(){
+ if(!img9(trinket)||!pinPen31||!rays29)return false
+ const sprite=travelBag29()
+ if(sprite===trinket)return false
+ if(sprite!==flightArt31){
+   // Composite a full-size copy. Do not let the first tiny scale of the
+   // lift become the backing resolution for the rest of the animation.
+   print31.width=sprite.width;print31.height=sprite.height
+   const p=print31.getContext('2d')
+   if(!p)return false
+   p.drawImage(sprite,0,0)
+   flightArt31=sprite
+   carry31.prepend(print31)
+   pin31.width=420;pin31.height=336
+ }
+ return true
+}
+function liftBag31(x,y,w,angle,squeeze,opacity){
+ if(!preparePrint31())return false
+ if(carry31.hidden)carry31.hidden=false
+ const k=w/900,c=Math.cos(angle)*k,s=Math.sin(angle)*k
+ carry31.style.transform='matrix('+[squeeze*c,s,-squeeze*s,c,x,y].join(',')+')'
+ if(carry31.opacity31!==opacity){carry31.opacity31=opacity;carry31.style.opacity=opacity}
+ const p=pinPen31
+ p.setTransform(1,0,0,1,0,0);p.clearRect(0,0,420,336)
+ p.setTransform(600/w,0,0,600/w,384,-42)
+ noel26?.details(p,w,w*giftRatio9,true)
+ return true
+}
+function clearCarry31(){
+ carry31.hidden=true
+ print31.remove();print31.width=print31.height=1;flightArt31=null
+ pin31.width=pin31.height=1
+}
+
+// Reuse a single flash during the half-second hand-off to the coat stand.
+const finish31=$('parcelFinish31')
+function glimmer31(x,y,w,halo){
+ if(finish31.hidden){
+   const p=finish31.getContext('2d')
+   if(!p)return
+   finish31.width=finish31.height=512
+   dust9(p,256,256,255,1)
+   p.globalCompositeOperation='lighter'
+   starBeam(p,256,256,224,1,2,pi/4)
+   finish31.hidden=false
+ }
+ const r=w*.58
+ finish31.style.transform='translate3d('+(x-r)+'px,'+(y-r)+'px,0) scale('+r/256+')'
+ finish31.style.opacity=halo
+}
+// The two groups of light rays keep the original angular velocities.
+// Prepaint once when the lid is still closed instead of 38 rotations per frame.
+let fans31,pool31,shadow31
+function lightSheet31(width,height,draw){
+ const c=document.createElement('canvas')
+ c.width=width;c.height=height
+ const p=c.getContext('2d')
+ if(!p)return null
+ draw(p);return c
+}
+function softLight31(){
+ if(!fans31&&ray30){
+   const fans=[0,1].map(group=>lightSheet31(608,608,p=>{
+     p.translate(304,304);p.globalCompositeOperation='lighter'
+     p.globalAlpha=.72
+     for(let i=group;i<38;i+=2){
+       p.save();p.rotate(i*2.3999)
+       p.drawImage(ray30,-60,0,90,600*(.18+.31*hash(160+i)))
+       p.restore()
+     }
+   }))
+   if(fans.every(Boolean))fans31=fans
+ }
+ pool31=pool31||lightSheet31(416,416,p=>{
+   const fill=p.createRadialGradient(208,208,2.65,208,208,208)
+   fill.addColorStop(0,'#bd5e317b');fill.addColorStop(.52,'#96441121');fill.addColorStop(1,'#4d170400')
+   p.fillStyle=fill;p.fillRect(0,0,416,416)
+ })
+ shadow31=shadow31||lightSheet31(512,96,p=>{
+   p.scale(1,96/512)
+   const fill=p.createRadialGradient(256,256,40.50,256,256,254.14)
+   fill.addColorStop(0,'#080104dc');fill.addColorStop(.54,'#0f020582');fill.addColorStop(1,'#16060a00')
+   p.fillStyle=fill;p.fillRect(0,0,512,512)
+ })
+}
+function turnRays31(b,x,y,w,t,alpha){
+ b.save();b.globalCompositeOperation='lighter';b.translate(x,y)
+ b.globalAlpha=Math.min(1,alpha/.72)
+ const r=w*304/600
+ b.rotate(-t*.21)
+ b.drawImage(fans31[0],-r,-r,2*r,2*r)
+ b.rotate(t*(.21+.16))
+ b.drawImage(fans31[1],-r,-r,2*r,2*r)
+ b.restore()
 }
 // Small reusable light textures keep gradient setup off the first frame of
 // the lid opening. Only their intensity and position vary during the shot.
@@ -3178,8 +3401,7 @@ function renderParcel9(ms){
    b.setTransform(boxLight29.width/W,0,0,boxLight29.height/H,0,0);b.clearRect(0,0,W,H)
  }
  boxScale29=dp
- if(rays29)frameBox30(dp)
- else{
+ if(!rays29){
    if(wrapCanvas.width!==Math.round(W*dp))wrapCanvas.width=Math.round(W*dp)
    if(wrapCanvas.height!==Math.round(H*dp))wrapCanvas.height=Math.round(H*dp)
    pen9.setTransform(wrapCanvas.width/W,0,0,wrapCanvas.height/H,0,0);pen9.clearRect(0,0,W,H)
@@ -3206,6 +3428,8 @@ function renderParcel9(ms){
  b.translate(0,23*(1-appear)+sway)
  if(rise>.01){
    dust9(b,x,oy,w*.57,.78*rise)
+   if(fans31)turnRays31(b,x,oy,w,still,(.18+.54*flare)*rise)
+   else{
    b.save();b.globalCompositeOperation='lighter'
    for(let i=0;i<38;i++){
     const phi=i*2.3999+still*(i%2?.16:-.21)
@@ -3221,13 +3445,18 @@ function renderParcel9(ms){
     b.restore()
    }
    b.restore()
+   }
  }
+ if(shadow31)b.drawImage(shadow31,x-.55*w,y+.95355*w,1.1*w,.1749*w)
+ else{
  b.save();b.translate(x,y+w*1.041);b.scale(1,.159)
  const floor=b.createRadialGradient(0,0,w*.087,0,0,w*.546)
  floor.addColorStop(0,'#080104dc');floor.addColorStop(.54,'#0f020582');floor.addColorStop(1,'#16060a00')
  b.fillStyle=floor;b.fillRect(-.55*w,-.55*w,1.1*w,1.1*w);b.restore()
+ }
  if(rays29){
    b.restore();b=pen9
+   frameBox30(dp,x,y,w,23*(1-appear)+sway)
    b.save();b.translate(0,23*(1-appear)+sway)
  }
  drawFrame9(b,f,x,y,w)
@@ -3278,16 +3507,17 @@ function renderParcel9(ms){
  b.restore()
  if(lift>0){
    const turn=reduceMotion?0:Math.sin(pi*lift)
-   b.save()
-   b.translate(x,giftY);b.scale(1-.085*turn,1)
-   charm9(b,0,0,giftW,-.12*turn,smooth(lift*3),true)
-   b.restore()
+   if(!liftBag31(x,giftY+23*(1-appear)+sway,giftW,-.12*turn,1-.085*turn,smooth(lift*3))){
+     carry31.hidden=true
+     b.save()
+     b.translate(x,giftY);b.scale(1-.085*turn,1)
+     charm9(b,0,0,giftW,-.12*turn,smooth(lift*3),true)
+     b.restore()
+   }
  }
  b.restore()
  if(leaving){
-   dust9(b,x,oy,w*.58,halo)
-   b.save();b.globalCompositeOperation='lighter'
-   starBeam(b,x,oy,w*.51,halo,2,Math.PI*.25);b.restore()
+   glimmer31(x,oy,w,halo)
    if(elapsed>(reduceMotion?.13:.58)){
      takeOff9=[x/W,giftY/H,giftW/W];launched9=true;parcel.close();return
    }
@@ -3325,7 +3555,7 @@ function offerParcel(revisitBag=false){
  unwrap9.textContent='拆开礼物';bow9.setAttribute('aria-label','拉开缎带')
  giftControls9(false);$('putBack').disabled=false
  noel26?.resetGift()
- giftLights30()
+ giftLights30();softLight31();preparePrint31()
  backdrop29();parcel.showModal()
  if(!v.paused)v.pause()
  if(revisitBag&&ready11&&(secret&32))showCharm9(true)
@@ -3348,6 +3578,7 @@ $('skipGift26').onclick=()=>{
 function showCharm9(revisitBag=false){
  $('skipGift26').hidden=true
  state9='open';play9=55
+ releaseRoll31()
  $('parcelTitle').textContent=giftName9
  $('ribbonHint').textContent='圣诞快乐，主包。'
  unwrap9.textContent='收下礼物'
@@ -3397,6 +3628,8 @@ parcel.onclose=()=>{
  $('skipGift26').hidden=true;noel26?.resetGift()
  cancelAnimationFrame(giftClock);hush(false);hand9=null;state9='idle';startVideo()
  parcelMap30=null
+ releaseRoll31();clearCarry31()
+ finish31.hidden=true;finish31.width=finish31.height=1
  for(const sheet of reels9)sheet.sprite30?.close?.()
  reels9=[]
  // Release large temporary surfaces before resuming the panorama on iOS.
