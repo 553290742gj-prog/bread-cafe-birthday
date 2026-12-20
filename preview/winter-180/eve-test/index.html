@@ -118,10 +118,13 @@ button:hover{color:#fff2b5}.on,.glass:hover{background:#73302abf;border-color:#f
 #ball26:focus-visible:after,#ribbon:focus-visible:after{content:"";position:absolute;inset:2px;pointer-events:none;border-radius:16px;box-shadow:inset 0 0 19px 2px #f6cd7666}
 @media(max-height:550px) and (min-aspect-ratio:6/5){#hint{bottom:auto;top:59px}}
 
-#parcel::backdrop{background:rgba(17,5,6,.66);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+#parcel::backdrop{background:#110506;-webkit-backdrop-filter:none;backdrop-filter:none}
+#parcelBackdrop29{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.34}
+#parcel[open] #parcelBackdrop29{animation:roomFade29 .46s both}
+@keyframes roomFade29{from{opacity:0}}
 .wrap9{background:radial-gradient(ellipse at 50% 54%,#a4522214 5%,#3211169e 57%,#12090cf7 100%)}
 #parcel[open] .wrap9{animation:veil8 .43s both}
-#parcelStage{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#parcelStage,#parcelGlow29{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #ribbon{position:absolute;background:transparent;touch-action:none;z-index:1;cursor:grab;-webkit-tap-highlight-color:transparent}
 #ribbon:active{cursor:grabbing}
 #parcel.unboxed #ribbon{cursor:pointer}
@@ -161,7 +164,7 @@ button:hover{color:#fff2b5}.on,.glass:hover{background:#73302abf;border-color:#f
  .verse9 h2{margin:8px 0 5px}
 }
 @media(prefers-reduced-motion:reduce){
- #parcel .wrap9,#parcel::backdrop,#parcel.away{animation-duration:.01s!important;animation-delay:0s}
+ #parcel .wrap9,#parcel::backdrop,#parcel #parcelBackdrop29,#parcel.away{animation-duration:.01s!important;animation-delay:0s}
  .verse9,.take9{transition:none}
 }
 
@@ -958,7 +961,13 @@ body[data-night23=crown] #screen::before{opacity:1}
 #porch23 #push23:focus-visible{outline:1px solid #ffe5ad9e;outline-offset:3px}
 
 /* Touch response and book transitions stay local to their controls. */
-#screen{transform-origin:0 0}
+/* Retain the warm and cool pools on slower compositors without asking them
+   to sample the moving panorama a second time for every glass overlay. */
+#screen.lean29::before,#screen.lean29 .coals17,#screen.lean29 .sky17{mix-blend-mode:normal}
+#screen.lean29 .coals17{background:radial-gradient(closest-side,#ffdf99,#ff975360,transparent)}
+#screen.lean29 .sky17{background:linear-gradient(165deg,#488aeb99,#9499d970 52%,#ffc08c40)}
+#screen,#trims29{transform-origin:0 0}
+#trims29{position:absolute;left:0;top:0;pointer-events:none}
 #hot button{left:0;top:0}
 #field.drag{cursor:grabbing!important}
 #nav button,#advance10,#cue,#more,#book17 button,#sheet button,#guide17,#inbox,#album12 button,#album12 a{touch-action:manipulation}
@@ -1002,10 +1011,10 @@ body:has(#sheet[open],#delivery[open],#atelier17[open],#album12[open]) #field *:
 #audio[data-awaiting]{position:relative}
 #audio[data-awaiting]::after{content:'';position:absolute;right:2px;top:2px;width:6px;height:6px;border-radius:50%;background:#f8d590;box-shadow:0 0 6px #efae45}
 </style>
-<link rel="stylesheet" href="../noel26.css?v=28">
-<link rel="stylesheet" href="../eve27.css?v=28">
-<script defer src="../noel26.js?v=28"></script>
-<script defer src="../eve27.js?v=28"></script>
+<link rel="stylesheet" href="../noel26.css?v=29">
+<link rel="stylesheet" href="../eve27.css?v=29">
+<script defer src="../noel26.js?v=29"></script>
+<script defer src="../eve27.js?v=29"></script>
 <body data-night23="wait" data-parcel28="entry">
 <dialog id="porch23" aria-labelledby="welcome23" aria-describedby="soundInfo23">
  <div id="outside23" aria-hidden="true"><div id="frame23">
@@ -1037,8 +1046,8 @@ body:has(#sheet[open],#delivery[open],#atelier17[open],#album12[open]) #field *:
  <img id="star17" src="../media/star17-409d108c7c.webp" alt="" draggable="false" hidden>
  <img id="tray17" src="../media/tray17-3ec5f46cc2.webp" alt="" draggable="false" hidden>
  <canvas id="sit17" width="810" height="942" hidden></canvas>
-</div></div><canvas id="atmos"></canvas><div id="shade"></div><div id="hot"></div></div>
-<header><a class="mark" href="./home/?v=28" aria-label="返回 Bread Café 主页"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>圣诞小屋</b><small class="test12">平安夜预演 · 12/24</small></div></a>
+</div></div><canvas id="atmos"></canvas><div id="trims29" aria-hidden="true"></div><div id="shade"></div><div id="hot"></div></div>
+<header><a class="mark" href="./home/?v=29" aria-label="返回 Bread Café 主页"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>圣诞小屋</b><small class="test12">平安夜预演 · 12/24</small></div></a>
 <nav><button id="guide17" class="glass" aria-label="冬夜手册" title="冬夜手册"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5.2Q7 3.4 12 6.2Q17 3.4 21.5 5.2V19Q16.6 17.6 12 20Q7.3 17.6 2.5 19Z M12 6.3V20M16 4.9V12L18 10L19.6 11.6V4.8"/></svg></button><button id="auto" class="glass" aria-label="自动环看"></button><button id="lit" class="glass" aria-label="隐藏星光提示"></button><button id="audio" class="glass" aria-label="静音"></button></nav></header>
 <div id="hint">轻点圣诞树　·　左右拖动环看</div>
 <div id="nav"><button id="left" aria-label="向左看"></button><div id="rail" tabindex="0" role="slider" aria-label="转动视角" aria-valuemin="-90" aria-valuemax="90"><span id="place">壁炉旁</span><div id="ruler"><div id="needle"></div></div></div><button id="right" aria-label="向右看"></button></div>
@@ -1213,12 +1222,14 @@ body:has(#sheet[open],#delivery[open],#atelier17[open],#album12[open]) #field *:
  </article>
 </dialog>
 <dialog id="parcel" aria-labelledby="parcelTitle">
+ <canvas id="parcelBackdrop29" aria-hidden="true"></canvas>
  <div class="wrap9">
   <div class="verse9" aria-live="polite">
     <small>BREAD CAFÉ　·　NOËL</small>
     <h2 id="parcelTitle" tabindex="-1" autofocus>给主包的圣诞礼物</h2>
     <p id="ribbonHint">拉一拉金色缎带，或轻点蝴蝶结。</p>
   </div>
+  <canvas id="parcelGlow29" aria-hidden="true"></canvas>
   <canvas id="parcelStage" aria-hidden="true"></canvas>
   <button id="ribbon" disabled aria-label="拉开缎带" type="button"></button>
   <button id="skipGift26" type="button" hidden>直接打开　›</button>
@@ -1421,11 +1432,49 @@ function optics(){
  half=vw/2;span=AW-vw;cx=clamp(cx,half,AW-half);cy=clamp(cy,vh/2,AH-vh/2);yaw=180*(cx-AW/2)/span
  dirty=true
 }
+const trims29=$('trims29')
 let imageWidth=0,imageHeight=0,screenPose24=''
+// Only the transient light/snow layer has a frame budget. The video, artwork,
+// letter, controls and hit testing stay at their native resolution and timing.
+const budget29={limit:2,stamp:0,debt:0,stable:0,hold:0}
+function fitFx29(){
+ dpr=Math.min(budget29.limit,devicePixelRatio||1,2250/Math.max(W,H))
+ const w=Math.max(1,Math.round(W*dpr)),h=Math.max(1,Math.round(H*dpr))
+ if(fx.width!==w)fx.width=w
+ if(fx.height!==h)fx.height=h
+ if(g)g.setTransform(w/W,0,0,h/H,0,0)
+}
+function pace29(ts){
+ const b=budget29,ms=ts-b.stamp
+ b.stamp=ts
+ if(ms<=0||ms>450){b.debt=0;b.stable=0;return}
+ // Several consecutive misses trigger a smaller buffer. Recovery requires
+ // sustained headroom, so a single slow decode can't cause repeated resizing.
+ const slow=ms>(dpr>1?24:39)
+ b.debt=slow?b.debt+(ms>54?3:1):Math.max(0,b.debt-1)
+ b.stable=ms<21?b.stable+ms:Math.max(0,b.stable-280)
+ const floor=Math.max(.62,Math.min(.85,855/Math.max(W,H)))
+ if(b.debt>=8){
+   if(dpr<=1.25&&!screenC.classList.contains('lean29'))screenC.classList.add('lean29')
+   if(dpr<=floor+.01){b.debt=0;return}
+   b.limit=dpr>1.5?1.25:dpr>1?1:floor
+   b.hold=ts+5500
+ }else if(b.stable>3250&&ts>b.hold){
+   if(dpr>=Math.min(2,devicePixelRatio||1,2250/Math.max(W,H))){
+     if(b.stable>8500&&screenC.classList.contains('lean29'))screenC.classList.remove('lean29')
+     return
+   }
+   b.limit=b.limit<1?1:b.limit<1.25?1.25:b.limit<1.5?1.5:2
+   b.hold=ts+4300
+ }else return
+ b.debt=b.stable=0
+ fitFx29()
+}
 function resize(){
- W=Math.max(1,innerWidth);H=Math.max(1,innerHeight);dpr=Math.min(2,devicePixelRatio||1,2250/Math.max(W,H))
- fx.width=Math.round(W*dpr);fx.height=Math.round(H*dpr)
- if(g)g.setTransform(dpr,0,0,dpr,0,0)
+ const n=Math.max(1,innerWidth),h=Math.max(1,innerHeight)
+ if((W!==n||H!==h)&&budget29.limit<1)budget29.limit=1
+ W=n;H=h
+ fitFx29()
  optics();draw()
 }
 function draw(){
@@ -1434,10 +1483,10 @@ function draw(){
  const unit=Math.max(H/AH,W/1430)
  if(imageWidth!==AW*unit||imageHeight!==AH*unit){
    imageWidth=AW*unit;imageHeight=AH*unit
-   screenC.style.width=imageWidth+'px';screenC.style.height=imageHeight+'px'
+   trims29.style.width=screenC.style.width=imageWidth+'px';trims29.style.height=screenC.style.height=imageHeight+'px'
  }
  const pose='translate3d('+x+'px,'+y+'px,0) scale('+(scale/unit)+')'
- if(screenPose24!==pose){screenC.style.transform=pose;screenPose24=pose}
+ if(screenPose24!==pose){trims29.style.transform=screenC.style.transform=pose;screenPose24=pose}
  needs=false
 }
 function proj(x,y){return [W/2+(x-cx)*H/vh,H/2+(y-cy)*H/vh]}
@@ -2123,7 +2172,7 @@ let fxList=[],eventNo=0,notice=0,trigger=0,visitorDue=0,secret=0,old=0
 const previewParams26=new URLSearchParams(location.search)
 const morning26=previewParams26.get('morning')==='1'
 const crossing26=!morning26&&previewParams26.get('countdown')==='1'
-const memoKey='bread_cafe180_rehearsal28'+(morning26?'_day':crossing26?'_bells':'')
+const memoKey='bread_cafe180_rehearsal29'+(morning26?'_day':crossing26?'_bells':'')
 try{secret=+localStorage.getItem(memoKey)||0}catch{}
 previousGuest()
 const revisit=!!(secret&16)
@@ -2587,7 +2636,7 @@ function clock11(){
 function calibrate11(){
  if(anchor11!==null||ready11||$('porch23').open)return
  if(morning26){document.querySelector('.test12').textContent='圣诞日预演 · 12/25';document.title='圣诞日预演 · Bread Café'}
- if(morning26||crossing26)document.querySelector('a.mark').href='./home/?v=28&'+(morning26?'morning=1':'countdown=1')
+ if(morning26||crossing26)document.querySelector('a.mark').href='./home/?v=29&'+(morning26?'morning=1':'countdown=1')
  anchor11=opening11-performance.now()+(morning26?33*3600000:crossing26?-20000:1)
  winter17.sync();clock11()
 }
@@ -2856,20 +2905,21 @@ function drawSnow(ms){
 function memoryOpen(){
  if(globe.open||parcel.open||eve11.open)return
  leaveForGift=false;hush(true)
- setPrint(false);globe.showModal();shake26()
+ setPrint(false);globe.showModal();if(!v.paused)v.pause();shake26()
 }
 orb.onclick=()=>orb.classList.contains('print')?setPrint(false):shake26()
 peek.onclick=()=>setPrint(!orb.classList.contains('print'))
 $('toGift').onclick=()=>{leaveForGift=true;globe.close()}
 globe.onclick=e=>{if(e.target===globe||e.target.id==='return26')globe.close()}
 globe.onclose=()=>{
- cancelAnimationFrame(snowFrame);hush(false)
+ cancelAnimationFrame(snowFrame);hush(false);startVideo()
  if(leaveForGift){leaveForGift=false;act('gift')}
  else move(1717,384,1.05,.88)
 }
 
 // The parcel is a short, seekable 3D take. The two stills are always usable on their own.
 const parcel=$('parcel'), wrapCanvas=$('parcelStage'), pen9=wrapCanvas.getContext('2d')
+const boxLight29=$('parcelGlow29'),rays29=boxLight29.getContext('2d')
 const bow9=$('ribbon'), unwrap9=$('unwrap'), trinket=$('keepsake9'), tied9=$('wrapped9'), open9=$('inside9')
 // Keep the ribbon and lid. The later film frames contain the previous gift.
 const sheets9=['../media/silk-0d174b5983.webp','../media/hinge-cd654c75d7.webp']
@@ -2954,6 +3004,7 @@ function glowRoom9(b,t,x,y,w,f){
 }
 function renderParcel9(ms){
  if(!parcel.open)return
+ if(state9==='open'&&$('detail26')?.open){giftClock=requestAnimationFrame(renderParcel9);return}
  const t=ms/1000,elapsed=Math.max(0,t-start9),leaving=state9==='depart'
  if(state9==='opening'){
    const span=reduceMotion?.27:4.36
@@ -2962,11 +3013,21 @@ function renderParcel9(ms){
    if(!glowCue9&&play9>=31){glowCue9=true;chime([783.99,987.77,1174.66,1567.98],.153)}
    if(play9>=55)showCharm9()
  }else if(state9==='idle'&&!hand9)play9*=.66
- const b=pen9,dp=Math.min(2,devicePixelRatio||1,2350/Math.max(W,H))
+ // Keep the bow, metalwork and stitched edges sharp while the soft light
+ // behind them uses a separate, much smaller surface.
+ const dp=Math.min(2,devicePixelRatio||1,2350/Math.max(W,H))
+ const soft=Math.min(1,dp,1050/Math.max(W,H))
+ if(boxLight29.width!==Math.round(W*soft))boxLight29.width=Math.max(1,Math.round(W*soft))
+ if(boxLight29.height!==Math.round(H*soft))boxLight29.height=Math.max(1,Math.round(H*soft))
+ let b=rays29||pen9
+ if(rays29){
+   b.setTransform(boxLight29.width/W,0,0,boxLight29.height/H,0,0);b.clearRect(0,0,W,H)
+ }
  if(wrapCanvas.width!==Math.round(W*dp)||wrapCanvas.height!==Math.round(H*dp)){
    wrapCanvas.width=Math.round(W*dp);wrapCanvas.height=Math.round(H*dp)
  }
- b.setTransform(dp,0,0,dp,0,0);b.clearRect(0,0,W,H)
+ boxScale29=dp
+ pen9.setTransform(wrapCanvas.width/W,0,0,wrapCanvas.height/H,0,0);pen9.clearRect(0,0,W,H)
  const f=play9,{x,y,w,lift}=size9(f),still=reduceMotion?0:t,appear=reduceMotion?1:smooth((t-intro9)/.51)
  const rise=smooth((f-22)/25),flare=Math.exp(-(((f-31)/8)**2))
  const halo=leaving?smooth(elapsed/.49):0
@@ -3005,6 +3066,10 @@ function renderParcel9(ms){
  const floor=b.createRadialGradient(0,0,w*.087,0,0,w*.546)
  floor.addColorStop(0,'#080104dc');floor.addColorStop(.54,'#0f020582');floor.addColorStop(1,'#16060a00')
  b.fillStyle=floor;b.fillRect(-w,-w,2*w,2*w);b.restore()
+ if(rays29){
+   b.restore();b=pen9
+   b.save();b.translate(0,23*(1-appear)+sway)
+ }
  drawFrame9(b,f,x,y,w)
  if(f>8&&f<35)noel26?.boxLight(b,x,y,w,(f-8)/27)
  b.save()
@@ -3073,6 +3138,20 @@ function giftControls9(disabled){
  unwrap9.disabled=disabled
  bow9.disabled=disabled
 }
+// Freeze the room's colour behind the unwrapping. Shrink the same crop twice
+// for a soft focus without filtering the whole, moving viewport every frame.
+function backdrop29(){
+ if(!poster.naturalWidth)return
+ const plate=$('parcelBackdrop29'),sample=document.createElement('canvas')
+ plate.width=Math.max(2,Math.ceil(W/32));plate.height=Math.max(2,Math.ceil(H/32))
+ sample.width=plate.width*6;sample.height=plate.height*6
+ const a=sample.getContext('2d'),b=plate.getContext('2d')
+ if(!a||!b)return
+ const sx=poster.naturalWidth/AW,sy=poster.naturalHeight/AH
+ a.imageSmoothingQuality=b.imageSmoothingQuality='medium'
+ a.drawImage(poster,(cx-half)*sx,(cy-vh/2)*sy,vw*sx,vh*sy,0,0,sample.width,sample.height)
+ b.drawImage(sample,0,0,plate.width,plate.height)
+}
 function offerParcel(revisitBag=false){
  if(document.querySelector('dialog[open]'))return
  if(!ready11){sealedNotice11(false,'gift');return}
@@ -3086,7 +3165,8 @@ function offerParcel(revisitBag=false){
  unwrap9.textContent='拆开礼物';bow9.setAttribute('aria-label','拉开缎带')
  giftControls9(false);$('putBack').disabled=false
  noel26?.resetGift()
- parcel.showModal()
+ backdrop29();parcel.showModal()
+ if(!v.paused)v.pause()
  if(revisitBag&&ready11&&(secret&32))showCharm9(true)
  renderParcel9(performance.now())
 }
@@ -3154,7 +3234,8 @@ parcel.oncancel=e=>{if(state9==='depart')e.preventDefault()}
 parcel.onclose=()=>{
  const reviewing=parcel.classList.contains('review26')
  $('skipGift26').hidden=true;noel26?.resetGift()
- cancelAnimationFrame(giftClock);hush(false);hand9=null;state9='idle'
+ cancelAnimationFrame(giftClock);hush(false);hand9=null;state9='idle';startVideo()
+ revisitRack29()
  if(!launched9){
    if(reviewing)move(hall27.pole-9,387,H>W?1.135:1.08,reduceMotion?.06:.65)
    else move(827,357,1,reduceMotion?.06:.77)
@@ -3168,11 +3249,25 @@ parcel.onclose=()=>{
  move(hall27.pole-9,387,aim,reduceMotion?.04:1.55)
  trail27?.carry()
  later(dur,()=>{
-   bridgeAt=-1;seat9=tick();dirty=true
+   bridgeAt=-1;seat9=tick();dirty=true;revisitRack29()
    chime([659.25,987.77,1318.51],.14)
    if(trail27)trail27.landed()
    else say('玄关','包挂好啦。点一点它，还能翻看前袋。',false,6300,'再去树下看看  ›',()=>act('extra13'))
  })
+}
+// Rasterise the detailed SVG once for motion. Keep the original available
+// for the close-up and invalidate the sprite on a successful image retry.
+let bagArt29
+trinket.addEventListener('load',()=>{bagArt29=null})
+function travelBag29(){
+ if(bagArt29)return bagArt29
+ const c=document.createElement('canvas')
+ c.width=900;c.height=1188
+ const p=c.getContext('2d')
+ if(!p)return trinket
+ p.drawImage(trinket,0,0,c.width,c.height)
+ bagArt29=c
+ return c
 }
 function charm9(b,x,y,w,rotation,alpha=1,front=false){
  if(!img9(trinket)){
@@ -3182,53 +3277,95 @@ function charm9(b,x,y,w,rotation,alpha=1,front=false){
  b.save();b.globalCompositeOperation='source-over';b.globalAlpha=alpha
  b.translate(x,y);b.rotate(rotation)
  const h=w*giftRatio9
- b.drawImage(trinket,-w*.5,-h*.5,w,h)
+ b.drawImage(travelBag29(),-w*.5,-h*.5,w,h)
  noel26?.details(b,w,h,front)
  b.restore()
+}
+// Static paper, fabric and brass travel with the panorama. Keep the detailed
+// cutouts off the effects canvas; repaint only when the corresponding prop changes.
+const stills29=new Map()
+// Revisit, late image loads and changes from another tab can all change
+// the hanging bag. Once it settles, the entryway has no per-frame paint.
+let rackDirty29=true
+function revisitRack29(){rackDirty29=true}
+for(const img of [rackImage27,trinket])img.addEventListener('load',revisitRack29)
+addEventListener('storage',revisitRack29)
+function still29(id,version,x,y,w,h,paint,layer=5,parent=screenC){
+ let tile=stills29.get(id)
+ if(!tile){
+   tile=document.createElement('canvas')
+   tile.setAttribute('aria-hidden','true')
+   tile.width=w*3;tile.height=h*3
+   tile.style.cssText='position:absolute;pointer-events:none;z-index:'+layer+';left:'+x/AW*100+'%;top:'+y/AH*100+'%;width:'+w/AW*100+'%;height:'+h/AH*100+'%'
+   parent.append(tile);stills29.set(id,tile)
+ }
+ if(tile.key29!==version){
+   const p=tile.getContext('2d')
+   p.save();p.setTransform(3,0,0,3,-3*x,-3*y);p.clearRect(x,y,w,h)
+   paint(p);p.restore();tile.key29=version
+ }
+ return tile
 }
 // Suspend the bag by its two handles, not its centre. The left brass tip
 // crosses in front of the strap; the other hooks stay behind it.
 function hallStand27(t){
  if(cx-half>401||cx+half<170)return
- const rack=img9(rackImage27),s=H/vh
+ rackDirty29=false
+ const rack=img9(rackImage27)
  const age=seat9<0?60:Math.max(0,t-seat9)
  const hanging=ready11&&!!(secret&32)&&bridgeAt<0&&img9(trinket)
- g.save();g.globalCompositeOperation='source-over';g.globalAlpha=1
- g.translate(...proj(0,0));g.scale(s,s)
+ if(!rack&&!hanging)return
+ still29('rack',rack,146,168,302,454,p=>paintRack29(p,rack))
+ const swinging=hanging&&!reduceMotion&&age<3
+ if(hanging&&!swinging){
+   const bag=still29('bag',rack+':'+!!noel26?.hasSun(),145,195,250,273,p=>paintBag29(p,rack,60,3),6)
+   if(bag.hidden)bag.hidden=false
+ }else{
+   const bag=stills29.get('bag')
+   if(bag&&!bag.hidden)bag.hidden=true
+   if(swinging){
+     const s=H/vh
+     g.save();g.globalCompositeOperation='source-over';g.globalAlpha=1
+     g.translate(...proj(0,0));g.scale(s,s)
+     paintBag29(g,rack,age,s)
+     g.restore()
+   }
+ }
+}
+function paintRack29(g,rack){
  const [lx,ly]=hallPoint27(0,0),draw=()=>g.drawImage(rackImage27,lx,ly,1024*hall27.s,1536*hall27.s)
  if(rack){
-   pool(hall27.pole-1,599,90,17,.72,'22,5,2',-.038)
-   pool(hall27.pole-8,604,107,15,.43,'21,8,2',-.08)
-   for(const pt of [[332,1473],[506,1517],[699,1471]])pool(...hallPoint27(...pt),12,3,.98,'17,3,1')
+   poolOn29(g,hall27.pole-1,599,90,17,.72,'22,5,2',-.038)
+   poolOn29(g,hall27.pole-8,604,107,15,.43,'21,8,2',-.08)
+   for(const pt of [[332,1473],[506,1517],[699,1471]])poolOn29(g,...hallPoint27(...pt),12,3,.98,'17,3,1')
    draw()
-   pool(hall27.pole+3,407,13,143,.17,'52,15,3')
- }else if(hanging){
+   poolOn29(g,hall27.pole+3,407,13,143,.17,'52,15,3')
+ }else{
    // Brass peg on the wood panelling if the transparent stand is unavailable.
    g.save();g.translate(...hook27)
    g.strokeStyle='#b07c3c';g.lineCap='round';g.lineWidth=4
    g.beginPath();g.moveTo(16,-2);g.quadraticCurveTo(-11,6,-13,-9);g.stroke();g.restore()
  }
- if(hanging){
-   const angle=-.035+(reduceMotion?0:.173*Math.exp(-1.59*age)*Math.sin(age*6.55))
-   g.save();g.translate(...hook27);g.rotate(angle)
-   pool(0,drop27*1.69,hall27.width*.71,drop27*.91,.51,'13,3,0')
-   g.shadowColor='#100303b8';g.shadowOffsetX=3*s;g.shadowOffsetY=6*s;g.shadowBlur=Math.min(25,6*s)
-   charm9(g,bag27[0]-hook27[0],drop27,hall27.width,0)
-   g.restore()
-   if(rack){
-     g.save()
-     const [u,v]=hallPoint27(0,0)
-     g.translate(u,v);g.scale(hall27.s,hall27.s)
-     g.beginPath();g.moveTo(318,115);g.lineTo(383,115);g.lineTo(385,187);g.lineTo(414,200);g.lineTo(408,251);g.lineTo(325,240);g.closePath()
-     g.clip();g.drawImage(rackImage27,0,0);g.restore()
-   }
-   if(!reduceMotion&&age<3){
-     g.save();g.globalCompositeOperation='lighter'
-     starBeam(g,...hallPoint27(357,144),16,Math.exp(-1.15*age)*.84,2,age)
-     g.restore()
-   }
- }
+}
+function paintBag29(g,rack,age,s){
+ const angle=-.035+(reduceMotion?0:.173*Math.exp(-1.59*age)*Math.sin(age*6.55))
+ g.save();g.translate(...hook27);g.rotate(angle)
+ poolOn29(g,0,drop27*1.69,hall27.width*.71,drop27*.91,.51,'13,3,0')
+ g.shadowColor='#100303b8';g.shadowOffsetX=3*s;g.shadowOffsetY=6*s;g.shadowBlur=Math.min(25,6*s)
+ charm9(g,bag27[0]-hook27[0],drop27,hall27.width,0)
  g.restore()
+ if(rack){
+   g.save()
+   const [u,v]=hallPoint27(0,0)
+   g.translate(u,v);g.scale(hall27.s,hall27.s)
+   g.beginPath();g.moveTo(318,115);g.lineTo(383,115);g.lineTo(385,187);g.lineTo(414,200);g.lineTo(408,251);g.lineTo(325,240);g.closePath()
+   g.clip();g.drawImage(rackImage27,0,0);g.restore()
+ }
+ if(!reduceMotion&&age<3){
+   g.save();g.globalCompositeOperation='lighter'
+   starBeam(g,...hallPoint27(357,144),16,Math.exp(-1.15*age)*.84,2,age)
+   g.restore()
+ }
 }
 function parcelFlight(t){
  const age=t-bridgeAt
@@ -3267,34 +3404,49 @@ function ribbonLight27(t){
  const s=H/vh
  const pulse=reduceMotion?.35:.5+.5*Math.sin(t*1.88)
  const high=arrival28.light(t)*(ready11?1:.58)
- g.save();g.globalCompositeOperation='source-over'
- g.translate(...proj(814,582));g.scale(s,s)
- if(collected&&img9(open9)){
-   pool(-4,-5,75,12,.93,'14,3,1',-.045)
-   g.drawImage(open9,34,344,544,360,-56,-78,112,74)
-   g.restore();return
+ const box=collected?open9:tied9
+ const glow=stills29.get('ribbon')
+ if(collected&&glow&&!glow.hidden)glow.hidden=true
+ if(!img9(box)){
+   const prev=stills29.get('box')
+   if(prev&&!prev.hidden)prev.hidden=true
+   return
  }
- if(!collected&&img9(tied9)){
-   g.globalCompositeOperation='lighter'
-   pool(-6,-51,113,101,(.19+.084*pulse)*high,'255,132,40')
-   pool(-5,0,114,21,.18*high,'238,149,62',-.03)
-   g.globalCompositeOperation='source-over'
-   pool(-4,-4,84,15,.91,'19,3,3',-.04)
-   pool(0,-6,69,9,.96,'22,4,1')
-   // The image has a transparent top margin for the animated lid.
-   g.drawImage(tied9,-74,-160,148,177.6)
-   g.globalCompositeOperation='lighter'
-   pool(-3,-80,39,31,(.073+.122*pulse)*high,'255,191,97')
-   for(const [x,y,d,phase] of [[-3,-80,17,0],[-51,-65,8,2.5],[36,-56,12,4.1],[53,-82,7,1.1],[-26,-102,6,3.1]]){
-     const l=reduceMotion?.22:(.5+.5*Math.cos(t*2.33+phase))**4
-     starBeam(g,x,y,d*(.65+.48*l),(.2+.72*l)*high,2,phase*.37)
+ const paper=still29('box',box,724,421,180,182,p=>{
+   p.translate(814,582)
+   if(collected){
+     poolOn29(p,-4,-5,75,12,.93,'14,3,1',-.045)
+     p.drawImage(open9,34,344,544,360,-56,-78,112,74)
+   }else{
+     poolOn29(p,-4,-4,84,15,.91,'19,3,3',-.04)
+     poolOn29(p,0,-6,69,9,.96,'22,4,1')
+     p.drawImage(tied9,-74,-160,148,177.6)
    }
-   if(!reduceMotion&&ready11&&high>0){
-     for(let j=0;j<17;j++){
-       const u=(t*.214+hash(908+j))%1
-       const x=(j%2?1:-1)*(44+hash(273+j)*28+Math.cos(u*5+j)*5)
-       starBeam(g,x,-15-107*u,1.7+3.6*hash(j+142),high*.7*Math.sin(pi*u),j%3?2:1,t*.14+j)
-     }
+ },6)
+ if(paper.hidden)paper.hidden=false
+ if(collected)return
+ if(high>0||glow){
+   const halo=glow||still29('ribbon',1,693,425,238,210,p=>{
+     p.translate(814,582)
+     poolOn29(p,-6,-51,113,101,.274,'255,132,40')
+     poolOn29(p,-5,0,114,21,.215,'238,149,62',-.03)
+   })
+   const opacity=Math.round((.694+.306*pulse)*high*100)/100
+   if(halo.strength29!==opacity){halo.strength29=opacity;halo.style.opacity=opacity}
+ }
+ if(high<=0)return
+ g.save();g.translate(...proj(814,582));g.scale(s,s)
+ g.globalCompositeOperation='lighter'
+ pool(-3,-80,39,31,(.073+.122*pulse)*high,'255,191,97')
+ for(const [x,y,d,phase] of [[-3,-80,17,0],[-51,-65,8,2.5],[36,-56,12,4.1],[53,-82,7,1.1],[-26,-102,6,3.1]]){
+   const l=reduceMotion?.22:(.5+.5*Math.cos(t*2.33+phase))**4
+   starBeam(g,x,y,d*(.65+.48*l),(.2+.72*l)*high,2,phase*.37)
+ }
+ if(!reduceMotion&&ready11&&high>0){
+   for(let j=0;j<17;j++){
+     const u=(t*.214+hash(908+j))%1
+     const x=(j%2?1:-1)*(44+hash(273+j)*28+Math.cos(u*5+j)*5)
+     starBeam(g,x,-15-107*u,1.7+3.6*hash(j+142),high*.7*Math.sin(pi*u),j%3?2:1,t*.14+j)
    }
  }
  g.restore()
@@ -3626,10 +3778,18 @@ function objects13(t){
  function prop(img,x,y,w,h,age,strength){
    if(!img.naturalWidth||cx-half>x+w||cx+half<x-w)return
    const u=reduceMotion?1:smooth(age/.8)
-   g.save();g.globalCompositeOperation='source-over';g.translate(...proj(x,y));g.scale(s,s)
-   pool(0,h*.454,w*.64,h*.185,.84*u,'23,5,3')
-   pool(0,h*.426,w*.54,h*.128,.93*u,'14,3,2')
-   g.globalAlpha=u;g.drawImage(img,-w*.5,-h*.5-(1-u)*7,w,h)
+   const tile=still29(img===snacks13?'note':'paper',img,x-w*.7,y-h*.65,Math.ceil(w*1.4),Math.ceil(h*1.35),p=>{
+     p.translate(x,y)
+     poolOn29(p,0,h*.454,w*.64,h*.185,.84,'23,5,3')
+     poolOn29(p,0,h*.426,w*.54,h*.128,.93,'14,3,2')
+     p.drawImage(img,-w*.5,-h*.5,w,h)
+   })
+   if(tile.phase29!==u){
+     tile.style.opacity=String(u)
+     tile.style.transform=u===1?'':'translateY('+((u-1)*700/Math.ceil(h*1.35))+'%)'
+     tile.phase29=u
+   }
+   g.save();g.translate(...proj(x,y));g.scale(s,s)
    g.globalCompositeOperation='lighter'
    const shine=reduceMotion?.35:(.5+.5*Math.sin(2.37*t))**5
    starBeam(g,-w*.13,-h*.14,12+10*shine,strength*u*(.33+.64*shine),2,t*.2)
@@ -4061,9 +4221,9 @@ function spark(x,y,r,a,pale=false){
  let R=r*H/vh;g.fillStyle=pale?'#ebfaff':'#ffedb4';g.globalAlpha=Math.min(1,a)
  g.beginPath();g.moveTo(u-R,w);g.quadraticCurveTo(u,w,u,w-1.36*R);g.quadraticCurveTo(u,w,u+R,w);g.quadraticCurveTo(u,w,u,w+1.36*R);g.quadraticCurveTo(u,w,u-R,w);g.fill();g.globalAlpha=1
 }
-function cut(points){
- g.beginPath();points.forEach((pt,i)=>g[i?'lineTo':'moveTo'](...proj(...pt)));g.closePath();g.clip()
-}
+// A tiny native-detail pane keeps the visitor's face sharp independently
+// of the snow. Its glass outline and the greeting target share room units.
+let guestPane29
 function guest(p,visit){
  if(!visitor.naturalWidth)return
  const {rect,width,name}=visitors[visit.index]
@@ -4099,29 +4259,32 @@ function guest(p,visit){
    try{localStorage.setItem(memoKey+'_windowGuest',String(lastGuest))}catch{}
    pins.visit.setAttribute('aria-label',name+'来串门了，点一下打招呼')
  }
- g.save()
- cut(guestWindow.glass)
- g.globalCompositeOperation='source-over'
- g.translate(u,b);g.scale(s,s)
- g.translate(offsetX,offsetY)
- g.rotate(lean*pose-.15*tucked)
- g.globalAlpha=(reduceMotion?rise:smooth(p/.09)*smooth((1-p)/.08))*.96
- g.drawImage(visitor,...rect,-width/2,-h,width,h)
- if(greeting){
-   g.save();g.globalCompositeOperation="lighter"
-   for(let i=0;i<7;i++){
-     const f=(i/7+(reduceMotion?0:sinceHello*.61))%1,k=greeting*Math.sin(f*pi)
-     starBeam(g,(i%2?1:-1)*(24+hash(i+3)*10),-19-50*f,2+hash(i)*3,k,visit.index%2?2:1)
+ if(cx-half>1467||cx+half<1354||cy-vh/2>363||cy+vh/2<286)return
+ guestPane29=still29('pane',p,1354,285,114,79,g=>{
+   g.beginPath()
+   guestWindow.glass.forEach(([a,b],i)=>g[i?'lineTo':'moveTo'](a,b))
+   g.closePath();g.clip()
+   g.translate(guestWindow.x,guestWindow.base)
+   g.translate(offsetX,offsetY)
+   g.rotate(lean*pose-.15*tucked)
+   g.globalAlpha=(reduceMotion?rise:smooth(p/.09)*smooth((1-p)/.08))*.96
+   g.drawImage(visitor,...rect,-width/2,-h,width,h)
+   if(greeting){
+     g.save();g.globalCompositeOperation="lighter"
+     for(let i=0;i<7;i++){
+       const f=(i/7+(reduceMotion?0:sinceHello*.61))%1,k=greeting*Math.sin(f*pi)
+       starBeam(g,(i%2?1:-1)*(24+hash(i+3)*10),-19-50*f,2+hash(i)*3,k,visit.index%2?2:1)
+     }
+     g.restore()
    }
-   g.restore()
- }
- if(visit.index===1||visit.index===2){
-   const x=width*(visit.index===2?.051:.076),y=-h*(visit.index===2?.37:.154)
-   const pulse=(.55+.45*Math.cos(q*2))*pose
-   pool(x,y,12,12,.43*pulse,'255,202,93')
-   pool(x,y,3,3,.78*pulse,'255,251,201')
- }
- g.restore()
+   if(visit.index===1||visit.index===2){
+     const x=width*(visit.index===2?.051:.076),y=-h*(visit.index===2?.37:.154)
+     const pulse=(.55+.45*Math.cos(q*2))*pose
+     poolOn29(g,x,y,12,12,.43*pulse,'255,202,93')
+     poolOn29(g,x,y,3,3,.78*pulse,'255,251,201')
+   }
+ },7)
+ if(guestPane29.hidden)guestPane29.hidden=false
 }
 
 // Camera-space vignette keeps the face of the paper exposed as the room cools.
@@ -4136,12 +4299,19 @@ function dusk(x,y,k){
  g.globalCompositeOperation='source-over';g.globalAlpha=k;g.fillStyle=dim
  g.fillRect(0,0,W,H)
 }
-function pool(x,y,w,h,alpha,rgb,angle=0){
+// The falloff is defined on a unit disk. Translate and scale it at draw time.
+const halos29=new Map()
+function pool(x,y,w,h,alpha,rgb,angle=0){poolOn29(g,x,y,w,h,alpha,rgb,angle)}
+function poolOn29(p,x,y,w,h,alpha,rgb,angle=0){
  if(alpha<.003)return
- g.save();g.translate(x,y);g.rotate(angle);g.scale(w,h)
- const halo=g.createRadialGradient(0,0,0,0,0,1)
- for(const [pos,o] of [[0,1],[.31,.67],[.63,.23],[1,0]])halo.addColorStop(pos,'rgba('+rgb+','+o+')')
- g.fillStyle=halo;g.globalAlpha=clamp(alpha,0,1);g.fillRect(-1,-1,2,2);g.restore()
+ let halo=halos29.get(rgb)
+ if(!halo){
+   halo=p.createRadialGradient(0,0,0,0,0,1)
+   for(const [pos,o] of [[0,1],[.31,.67],[.63,.23],[1,0]])halo.addColorStop(pos,'rgba('+rgb+','+o+')')
+   if(halos29.size<48)halos29.set(rgb,halo)
+ }
+ p.save();p.translate(x,y);if(angle)p.rotate(angle);p.scale(w,h)
+ p.fillStyle=halo;p.globalAlpha=clamp(alpha,0,1);p.fillRect(-1,-1,2,2);p.restore()
 }
 const frost='183,216,255',pearl='255,242,202'
 function threadPoint(u,who){
@@ -4473,11 +4643,26 @@ for(let i=0;i<24;i++){
  const remaining=beads.filter(b=>!constellation12.some(a=>a.x===b.x&&a.y===b.y))
  constellation12.push(remaining.reduce((a,b)=>cost(a)<cost(b)?a:b))
 }
-function starBeam(g,x,y,r,k=1,col=1,rot=0){
+// Each bulb covers a handful of pixels. Filter the fine spokes once at
+// several scales instead of repeatedly sampling a 128px texture per glint.
+const lights29=fairy.map(source=>{
+ const levels=[source]
+ for(const size of [64,32,16]){
+   const tile=document.createElement('canvas')
+   tile.width=tile.height=size
+   tile.getContext('2d').drawImage(levels[levels.length-1],0,0,size,size)
+   levels.push(tile)
+ }
+ return levels
+})
+let lightScale29=1,boxScale29=1
+function starBeam(p,x,y,r,k=1,col=1,rot=0){
  if(k<.018||r<=0)return
- g.globalAlpha=Math.min(1,k)
- if(rot){g.save();g.translate(x,y);g.rotate(rot);g.drawImage(fairy[col],-r,-r,r*2,r*2);g.restore()}
- else g.drawImage(fairy[col],x-r,y-r,r*2,r*2)
+ const radius=p===g?r*lightScale29:p===pen9?r*boxScale29:p===rays29?r:64
+ const stamp=lights29[col][radius<=8?3:radius<=16?2:radius<=32?1:0]
+ p.globalAlpha=Math.min(1,k)
+ if(rot){p.save();p.translate(x,y);p.rotate(rot);p.drawImage(stamp,-r,-r,r*2,r*2);p.restore()}
+ else p.drawImage(stamp,x-r,y-r,r*2,r*2)
 }
 
 // Small keepsakes share the same world coordinates as the video and the still.
@@ -4651,6 +4836,8 @@ function firLights(t,event){
     let front=Math.cos(angle),depth=smooth((front+.44)/.8),wd=152*(1-dy)**.76
     const a=lerp(813,832,dy)+Math.sin(angle)*wd
     const b=500-dy*411+front*wd*.081
+    const pad=n===0?40:24
+    if(Math.abs(a-cx)>half+pad||Math.abs(b-cy)>vh/2+pad)continue
     const light=(.04+.96*depth)*((1-n/180)**1.32)*fade*(pass?.68:1)
     const grain=hash(n+7)
     if(n===0){
@@ -4670,6 +4857,7 @@ function firLights(t,event){
     const air=1-Math.exp(-1.29*age),side=Math.cos(l.a)*(58+119*l.v)
     let x=832+side*air+7*Math.sin(age*2.75+l.a)*age*.4
     let y=89+Math.sin(l.a)*(39+71*l.w)*air+age*age*(7.4+12*l.v)+age*22
+    if(Math.abs(x-cx)>half+11||Math.abs(y-cy)>vh/2+11)continue
     let alpha=fade*smooth(age/.27)*smooth((597-y)/66)*(.37+.62*Math.cos(age*3.6+l.a)**2)
     starBeam(g,x,y,1.9+3*l.w+4*l.v,alpha,l.v>.85?3:l.w>.5?2:1)
     if(l.v>.58)starBeam(g,x,y,2.9+l.v*5,alpha*.42,0)
@@ -4679,6 +4867,7 @@ function firLights(t,event){
     let l=glitter[i]
     let p=(l.f+t*(.052+.05*l.v))%1,yy=562-p*480
     let xx=817+(l.w-.5)*(130+221*(1-p))+13*Math.sin(l.a+t)
+    if(Math.abs(xx-cx)>half+11||Math.abs(yy-cy)>vh/2+11)continue
     starBeam(g,xx,yy,3+l.v*8,show*Math.sin(pi*p)*(.33+.54*Math.sin(t*2.85+l.a)**6),l.w>.87?3:2)
   }
  }
@@ -4730,6 +4919,7 @@ function birthdayFir(t,ev){
  const returnGlow=ease(8.45,3.48)
  const wave=89+432*returnGlow
  for(const b of beads){
+   if(Math.abs(b.x-cx)>half+11||Math.abs(b.y-cy)>vh/2+11)continue
    const down=smooth((dt-.18-(500-b.y)*.00225)/.71)
    const up=smooth((wave-b.y+21)/38)*ease(8.3,.9)
    const val=(1-down+up)*(.56+.36*Math.sin(3*t*b.rate+b.ph))
@@ -4786,7 +4976,9 @@ function litAfterglow(t){
  g.save();g.translate(W/2-cx*s,H/2-cy*s);g.scale(s,s)
  g.globalCompositeOperation='lighter'
  for(let i=0;i<beads.length;i++){
-   const b=beads[i],power=.57+.38*Math.sin(t*b.rate*1.18+b.ph)
+   const b=beads[i]
+   if(Math.abs(b.x-cx)>half+14||Math.abs(b.y-cy)>vh/2+14)continue
+   const power=.57+.38*Math.sin(t*b.rate*1.18+b.ph)
    starBeam(g,b.x,b.y,8+6*b.power,.13*power,0)
    if(i%3!==0)starBeam(g,b.x,b.y,6+b.power*3,.66*power,b.col)
  }
@@ -4804,6 +4996,7 @@ function lightFir(fromGift=false){
 }
 
 function paintFx(t){
+ lightScale29=dpr*H/vh
  g.clearRect(0,0,W,H);toyMotion(t);holiday20.warmth(t);openedMail();keepsakes();objects13(t);ribbonLight27(t);hallStand27(t);g.globalCompositeOperation='lighter'
  if(music){
    let phase=t*1.11
@@ -4819,10 +5012,12 @@ function paintFx(t){
  if(bridgeAt>=0)parcelFlight(t)
  else if(special?.birthday)birthdayFir(t,special)
  else{firLights(t,special);if(!special)litAfterglow(t)}
+ if(trims29.hidden!==(bridgeAt>=0))trims29.hidden=bridgeAt>=0
  if(bridgeAt<0){
    holiday20.decorate(t)
  }
  const atWindow=fxList.find(a=>a.id==='visit')
+ if(guestPane29&&!guestPane29.hidden&&(!atWindow||t<atWindow.t))guestPane29.hidden=true
  holiday20.pane(t,atWindow)
  pins.visit.style.opacity=atWindow?'0':''
  if(!atWindow&&pins.visit.getAttribute('aria-label')!=='右下角的窗外有谁')pins.visit.setAttribute('aria-label','右下角的窗外有谁')
@@ -5062,7 +5257,7 @@ function loop(ts){
  requestAnimationFrame(loop);if(document.hidden)return
  const t=ts*.001,dt=Math.min(.052,t-last);last=t
  if($('porch23').open&&!$('porch23').classList.contains('pushing'))return
- if(parcel.open||winter17?.inside()||supper14.open||album12.open||noel13.open||sheet.open||delivery.open){if(audible)mixRoom();return}
+ if(globe.open||parcel.open||winter17?.inside()||supper14.open||album12.open||noel13.open||sheet.open||delivery.open){if(audible)mixRoom();return}
  if(winter17.playing())winter17.performance17(t)
  if(tr){
    glide28(t)
@@ -5088,10 +5283,11 @@ function loop(ts){
  if(passage)guide(t)
  if(audible)mixRoom()
  if(needs||dirty){draw();if(dirty)arrange();dirty=false}
- const showingFir=(cx-half<1145&&cx+half>550)||(cx-half<401&&cx+half>170)||bridgeAt>=0
+ const rackMoving=(rackDirty29||(!reduceMotion&&seat9>=0&&t-seat9<3))&&cx-half<401&&cx+half>170
+ const showingFir=(cx-half<1145&&cx+half>550)||rackMoving||bridgeAt>=0
  const showDesk=(ready11&&(secret&DELIVER13)&&cx+half>1350&&cx-half<1456)||(ready11&&cx+half>511&&cx-half<583)||!!((ready11&&(secret&FINISHED_EVE))&&cx+half>1291&&cx-half<1472)||((mailOpen||settledPair)&&cx+half>1624&&cx-half<1845)||(revisit&&((cx+half>1350&&cx-half<1378)||(cx+half>1880&&cx-half<1943)))
  const special17=winter17.playing()||(cx+half>1250&&cx-half<1930)
- if(g&&(passage||fxList.length||music||hasFx||showingFir||showDesk||special17)){paintFx(t);winter17.paint(t);hasFx=!!(passage||fxList.length||music||showingFir||showDesk||special17)}
+ if(g&&(passage||fxList.length||music||hasFx||showingFir||showDesk||special17)){pace29(ts);paintFx(t);winter17.paint(t);hasFx=!!(passage||fxList.length||music||showingFir||showDesk||special17)}
 }
 function init(){if(started)return;started=true;remember(16);needs=true;$('start').style.opacity=0;$('start').style.pointerEvents='none';setTimeout(()=>$('start').hidden=true,670);setTimeout(()=>$('hint').style.opacity=0,coffeeTour14||previewMail||presentTour||birthdayTour?9600:6200)}
 // The room is usable as soon as the photo loads. Video has no say in whether the UI unlocks.
@@ -5100,11 +5296,30 @@ poster.addEventListener('load',reveal)
 poster.addEventListener('error',()=>{$('loading').textContent='正在加载备用画面'})
 reveal()
 let lastProbe24=-5,probe=null,prevTime=-1,steady=0,lastFrame=0
+// A native loop can emit seeking + waiting at zero while the decoder
+// still holds a good last frame. Don't fade the whole panorama twice.
+let loopGrace29=0
+function endGrace29(){
+ if(loopGrace29){clearTimeout(loopGrace29);loopGrace29=0;lastProbe24=-5}
+}
+function buffer29(){
+ if(steady<2||!v.loop||v.paused||v.error||v.currentTime>.22||(!v.seeking&&!loopGrace29)){
+   useDetails();return
+ }
+ if(!loopGrace29)loopGrace29=setTimeout(()=>{
+   endGrace29()
+   if(v.seeking||v.readyState<3)useDetails()
+   else checkFrame()
+ },600)
+}
 function useDetails(){
- if((sheet.open||delivery.open)&&v.paused&&v.readyState>=2&&!v.error)return
- screenC.classList.remove('live');steady=0;prevTime=-1
+ endGrace29()
+ if((sheet.open||delivery.open||globe.open||parcel.open)&&v.paused&&v.readyState>=2&&!v.error)return
+ if(steady)screenC.classList.remove('live')
+ steady=0;prevTime=-1
 }
 function checkFrame(){
+ if(loopGrace29&&!v.error&&!v.paused)return
  if(!canPlay()||v.paused||v.readyState<2||!v.videoWidth||document.hidden){useDetails();return}
  if(v.currentTime===prevTime){if(tick()-lastFrame>1.25)useDetails();return}
  prevTime=v.currentTime;lastFrame=tick()
@@ -5117,17 +5332,18 @@ function checkFrame(){
   let pixels=probe.getImageData(0,0,32,12).data,warm=0
   for(let i=0;i<pixels.length;i+=4)if(pixels[i]>55&&pixels[i]>pixels[i+2]+8&&pixels[i+1]>16)warm++
   if(warm<60){useDetails();return}
-  if(++steady>=2){screenC.classList.add('live');reveal()}
+  if(steady<2&&++steady===2){screenC.classList.add('live');reveal()}
  }catch(e){useDetails()}
 }
 function startVideo(){
- if(!canPlay()||!v.paused||document.hidden||sheet.open||delivery.open||winter17?.inside()||supper14.open||album12.open||noel13.open)return // pause behind prints
+ if(!canPlay()||!v.paused||document.hidden||globe.open||parcel.open||sheet.open||delivery.open||winter17?.inside()||supper14.open||album12.open||noel13.open)return // pause behind prints
  v.muted=true
  try{v.play()?.catch(useDetails)}catch{useDetails()}
 }
 if(hasMovie){
- for(let event of ['error','pause','emptied','waiting','abort'])v.addEventListener(event,useDetails)
- v.addEventListener('playing',()=>{checkFrame();setTimeout(checkFrame,120)})
+ for(const event of ['error','pause','emptied','abort'])v.addEventListener(event,useDetails)
+ v.addEventListener('waiting',buffer29)
+ v.addEventListener('playing',()=>{endGrace29();checkFrame();setTimeout(checkFrame,120)})
  setInterval(checkFrame,550)
  if(poster.complete)startVideo()
  else poster.addEventListener('load',startVideo,{once:true})
@@ -5780,16 +5996,22 @@ holiday20=(()=>{
    world()
    places.forEach(([x,y],i)=>{
      if(!has(i))return
-     const rect=rectangles[i],scale=(i===2?38:39)/rect[3],px=hook[i][0]*scale,py=hook[i][1]*scale
+     const tile=still29('ornament'+i,atlas,x-25,y-4,50,54,p=>{
+       const rect=rectangles[i],scale=(i===2?38:39)/rect[3]
+       p.translate(x,y)
+       poolOn29(p,1,24,22,24,.53,'10,9,3')
+       p.lineWidth=.73;p.strokeStyle='#f9d289'
+       p.beginPath();p.moveTo(-2,-1);p.lineTo(0,9);p.lineTo(2,-1);p.stroke()
+       p.drawImage(atlas,...rect,-hook[i][0]*scale,9-hook[i][1]*scale,rect[2]*scale,rect[3]*scale)
+     },1,trims29)
      const since=Math.max(0,t-bounce[i])
      const swing=reduceMotion?0:.023*Math.sin(t*1.67+i*4)+.32*Math.sin(6*since)*Math.exp(-.85*since)
-     g.save();g.translate(x,y);g.rotate(swing)
-     pool(1,24,22,24,.53,'10,9,3')
-     g.lineWidth=.73;g.strokeStyle='#f9d289'
-     g.beginPath();g.moveTo(-2,-1);g.lineTo(0,9);g.lineTo(2,-1);g.stroke()
-     g.drawImage(atlas,...rect,-px,9-py,rect[2]*scale,rect[3]*scale)
-     pool(0,8,4,4,.48+.33*Math.sin((reduceMotion?1:t)*2.2+i),'255,210,120')
-     g.restore()
+     if(tile.angle29===undefined)tile.style.transformOrigin='50% '+(400/54)+'%'
+     if(tile.angle29===undefined||Math.abs(tile.angle29-swing)>.0005){
+       tile.style.transform='rotate('+swing+'rad)'
+       tile.angle29=swing
+     }
+     pool(x-8*Math.sin(swing),y+8*Math.cos(swing),4,4,.48+.33*Math.sin((reduceMotion?1:t)*2.2+i),'255,210,120')
    })
    g.restore()
  }
@@ -6050,13 +6272,17 @@ const ambient21=(()=>{
    const b=intensity+(pulse?.4*smooth((t-pulse.t)*2)*smooth(pulse.d+pulse.t-t):0)
    g.save();g.globalCompositeOperation='screen'
    // Warm reflections spread across the chimney, woodwork and the pile of the rug.
-   pool(1056,352,150,171,.13*b,'255,122,36')
-   pool(928,353,40,137,.13*b,'255,155,66',-.1)
-   pool(1187,340,64,158,.17*b,'255,135,44',-.09)
-   pool(1050,536,126,18,.23*b,'255,171,65')
-   pool(1049,602,194,72,.17*b,'255,111,27')
-   pool(1046,568,77,41,.14*b,'255,167,60')
-   for(let j=0;j<7;j++)pool(1054+18*Math.sin(j*9),524+j*3.6,20+hash(j+4)*25,.8,.21*b,'255,210,134')
+   if(cx+half>874)pool(928,353,40,137,.13*b,'255,155,66',-.1)
+   if(cx+half>854&&cy+vh/2>529)pool(1049,602,194,72,.17*b,'255,111,27')
+   if(cx+half>905){
+     pool(1056,352,150,171,.13*b,'255,122,36')
+     if(cx+half>1106)pool(1187,340,64,158,.17*b,'255,135,44',-.09)
+     if(cx+half>924&&cy+vh/2>517)pool(1050,536,126,18,.23*b,'255,171,65')
+     if(cx+half>969&&cy+vh/2>526)pool(1046,568,77,41,.14*b,'255,167,60')
+     if(cx+half>990&&cy+vh/2>522&&cy-vh/2<548){
+       for(let j=0;j<7;j++)pool(1054+18*Math.sin(j*9),524+j*3.6,20+hash(j+4)*25,.8,.21*b,'255,210,134')
+     }
+   }
    g.restore()
  }
  function visible(){
