@@ -5538,17 +5538,22 @@ reveal()
 let lastProbe24=-5,probe=null,prevTime=-1,steady=0,lastFrame=0
 // A native loop can emit seeking + waiting at zero while the decoder
 // still holds a good last frame. Don't fade the whole panorama twice.
-let loopGrace29=0
+let loopGrace29=0,loopTail30=-Infinity
+function atTail30(){
+ return v.loop&&Number.isFinite(v.duration)&&v.duration>1&&v.currentTime>=v.duration-.8
+}
 function endGrace29(){
  if(loopGrace29){clearTimeout(loopGrace29);loopGrace29=0;lastProbe24=-5}
 }
 function buffer29(){
- if(steady<2||!v.loop||v.paused||v.error||v.currentTime>.22||(!v.seeking&&!loopGrace29)){
+ const tail=atTail30()
+ if(tail&&!v.paused)loopTail30=performance.now()
+ if(steady<2||!v.loop||v.paused||v.error||(!tail&&(v.currentTime>.22||(!v.seeking&&!loopGrace29)))){
    useDetails();return
  }
  if(!loopGrace29)loopGrace29=setTimeout(()=>{
    endGrace29()
-   if(v.seeking||v.readyState<3)useDetails()
+   if(v.paused||v.seeking||v.readyState<3)useDetails()
    else checkFrame()
  },600)
 }
@@ -5559,7 +5564,8 @@ function useDetails(){
  steady=0;prevTime=-1
 }
 function checkFrame(){
- if(loopGrace29&&!v.error&&!v.paused)return
+ if(loopGrace29&&!v.error)return
+ if(!v.paused&&atTail30())loopTail30=performance.now()
  if(!canPlay()||v.paused||v.readyState<2||!v.videoWidth||document.hidden){useDetails();return}
  if(v.currentTime===prevTime){if(tick()-lastFrame>1.25)useDetails();return}
  prevTime=v.currentTime;lastFrame=tick()
@@ -5575,13 +5581,29 @@ function checkFrame(){
   if(steady<2&&++steady===2){screenC.classList.add('live');reveal()}
  }catch(e){useDetails()}
 }
+function videoCovered30(){
+ return document.hidden||gateRest30()||globe.open||parcel.open||sheet.open||delivery.open||winter17?.inside()||supper14.open||album12.open||noel13.open
+}
+// WebKit can pause at zero on a native loop just after a sheet closes.
+// Recover once per observed tail, after the seek. Never wake a covered room.
+function loopPause30(){
+ if(!v.paused)return
+ if(canPlay()&&v.loop&&v.currentTime<.35&&performance.now()-loopTail30<1550&&!videoCovered30()){
+   loopTail30=-Infinity
+   setTimeout(()=>{if(v.loop&&v.currentTime<.35)startVideo()},110)
+   return
+ }
+ useDetails()
+}
 function startVideo(){
- if(!canPlay()||!v.paused||document.hidden||gateRest30()||globe.open||parcel.open||sheet.open||delivery.open||winter17?.inside()||supper14.open||album12.open||noel13.open)return // pause behind prints
+ if(!canPlay()||!v.paused||videoCovered30())return
+ if(atTail30())loopTail30=performance.now()
  v.muted=true
  try{v.play()?.catch(useDetails)}catch{useDetails()}
 }
 if(hasMovie){
- for(const event of ['error','pause','emptied','abort'])v.addEventListener(event,useDetails)
+ for(const event of ['error','emptied','abort'])v.addEventListener(event,useDetails)
+ v.addEventListener('pause',loopPause30)
  v.addEventListener('waiting',buffer29)
  v.addEventListener('playing',()=>{endGrace29();checkFrame();setTimeout(checkFrame,120)})
  setInterval(checkFrame,550)
