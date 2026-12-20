@@ -1830,6 +1830,20 @@ function fireplace25(on){
    mediaOnly25=true
    returnBell25=false
    for(const event of ['playing','pause','error'])hearth.addEventListener(event,soundLabels25)
+   // On the media-only path WebKit can pause at zero after a native loop.
+   // During the gift there may be no tap for a while. Retry only once after
+   // a confirmed loop boundary, while the same parcel is visible and audible.
+   let hearthTail31=-Infinity
+   hearth.addEventListener('timeupdate',()=>{
+     if(!hearth.paused&&hearth.currentTime>=hearth.duration-.9)hearthTail31=performance.now()
+   })
+   hearth.addEventListener('pause',()=>{
+     const canResume=()=>parcel.open&&mediaOnly25&&wantsSound25&&!document.hidden&&
+       hearth.loop&&hearth.paused&&!hearth.error&&hearth.currentTime<.25
+     if(!canResume()||performance.now()-hearthTail31>1450)return
+     hearthTail31=-Infinity
+     setTimeout(()=>{if(canResume())fireplace25(true)},90)
+   })
    try{hearth.volume=.48}catch{}
  }
  if(!on||document.hidden)hearth.pause()
