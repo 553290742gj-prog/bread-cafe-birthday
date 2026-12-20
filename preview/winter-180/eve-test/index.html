@@ -3004,13 +3004,31 @@ function requestBag9(force=false){
  if(!trinket.src)trinket.src=src
  else if(force||trinket.complete)trinket.src=src.startsWith('data:')?src:src+'?retry='+(++retryBag9)
 }
-function loadTake(){
+function loadTake(opening=false){
  if(!ready11)return
  requestBag9()
  noel26?.warm()
  if(!open9.src)open9.src=open9.dataset.src
- if(reduceMotion||reels9.length)return
- reels9=sheets9.map(src=>{const a=new Image();a.decoding='async';a.src=src;a.decode?.().catch(()=>{});return a})
+ if(reduceMotion||reels9.length||((secret&32)&&opening!==true))return
+ // The two 1800×2160 WebP sheets can otherwise be decoded synchronously
+ // on the first frame of each half. Retain the original Image fallback.
+ reels9=sheets9.map(src=>{
+   const sheet=new Image()
+   const load=()=>{
+     sheet.decoding='async';sheet.src=src
+     sheet.decode?.().catch(()=>{})
+   }
+   if(typeof createImageBitmap==='function'&&location.protocol!=='file:'){
+     fetch(src).then(r=>{
+       if(!r.ok)throw Error('Sheet '+r.status)
+       return r.blob()
+     }).then(blob=>createImageBitmap(blob)).then(bitmap=>{
+       if(reels9.includes(sheet))sheet.sprite30=bitmap
+       else bitmap.close?.()
+     }).catch(()=>{if(reels9.includes(sheet))load()})
+   }else load()
+   return sheet
+ })
 }
 // Wait for the scene, including its motion preference, before requesting the frames.
 window.addEventListener('load',loadTake,{once:true})
@@ -3042,10 +3060,11 @@ function dust9(b,x,y,r,intensity){
  b.drawImage(fireDust30,x-r,y-r,2*r,2*r);b.restore()
 }
 function drawFrame9(b,f,x,y,w){
- const j=Math.min(55,Math.floor(f)),i=j>>4,a=reels9[i]
+ const j=Math.min(55,Math.floor(f)),sheet=reels9[j>>4]
+ const a=sheet?.sprite30||sheet
  b.save()
- if(j>0&&j<55&&img9(a)){
-   const d=a.naturalWidth/4,h=d*1.2
+ if(j>0&&j<55&&(sheet?.sprite30||img9(sheet))){
+   const d=(a.naturalWidth||a.width)/4,h=d*1.2
    b.drawImage(a,(j%4)*d,((j%16)>>2)*h,d,h,x-w*.5,y,w,1.2*w)
  }else{
    const fade=smooth((f-15)/20)
@@ -3108,6 +3127,34 @@ function frameBox30(dp){
  pen9.setTransform(sx,0,0,sy,-left*sx,-top*sy)
  pen9.clearRect(left,top,w,h)
 }
+// Small reusable light textures keep gradient setup off the first frame of
+// the lid opening. Only their intensity and position vary during the shot.
+let slit30,ray30
+function giftLights30(){
+ if(!ray30){
+   const c=document.createElement('canvas')
+   c.width=150;c.height=512
+   const p=c.getContext('2d',{willReadFrequently:true})
+   if(p){
+     const fill=p.createLinearGradient(0,0,0,512)
+     fill.addColorStop(0,'#ffc77f8c');fill.addColorStop(1,'#ffcd6000')
+     p.fillStyle=fill;p.beginPath();p.moveTo(95,0);p.lineTo(1,512)
+     p.lineTo(148,512);p.lineTo(105,0);p.fill();ray30=c
+   }
+ }
+ if(!slit30&&noel26){
+   const c=document.createElement('canvas')
+   c.width=768;c.height=160
+   const p=c.getContext('2d',{willReadFrequently:true})
+   if(p){noel26.boxLight(p,384,80-.584*768,768,.5);slit30=c}
+ }
+}
+function glint30(b,x,y,w,u){
+ if(!slit30){noel26?.boxLight(b,x,y,w,u);return}
+ b.save();b.globalCompositeOperation='lighter';b.globalAlpha=Math.sin(pi*u)**2
+ b.drawImage(slit30,x-w*.5,y+w*(.602-.036*u-80/768),w,w*160/768)
+ b.restore()
+}
 function renderParcel9(ms){
  if(!parcel.open)return
  if(state9==='open'&&$('detail26')?.open){giftClock=requestAnimationFrame(renderParcel9);return}
@@ -3164,10 +3211,14 @@ function renderParcel9(ms){
     const phi=i*2.3999+still*(i%2?.16:-.21)
     b.save();b.translate(x,oy);b.rotate(phi)
     const l=w*(.18+.31*hash(160+i))
-    const shine=b.createLinearGradient(0,0,0,l)
-    shine.addColorStop(0,'#ffc77f8c');shine.addColorStop(1,'#ffcd6000')
     b.globalAlpha=(.18+.54*flare)*rise
-    b.fillStyle=shine;b.beginPath();b.moveTo(-2,0);b.lineTo(-.099*w,l);b.lineTo(.048*w,l);b.lineTo(2,0);b.fill();b.restore()
+    if(ray30)b.drawImage(ray30,-.1*w,0,.15*w,l)
+    else{
+     const shine=b.createLinearGradient(0,0,0,l)
+     shine.addColorStop(0,'#ffc77f8c');shine.addColorStop(1,'#ffcd6000')
+     b.fillStyle=shine;b.beginPath();b.moveTo(-2,0);b.lineTo(-.099*w,l);b.lineTo(.048*w,l);b.lineTo(2,0);b.fill()
+    }
+    b.restore()
    }
    b.restore()
  }
@@ -3180,7 +3231,7 @@ function renderParcel9(ms){
    b.save();b.translate(0,23*(1-appear)+sway)
  }
  drawFrame9(b,f,x,y,w)
- if(f>8&&f<35)noel26?.boxLight(b,x,y,w,(f-8)/27)
+ if(f>8&&f<35)glint30(b,x,y,w,(f-8)/27)
  b.save()
  b.globalCompositeOperation='lighter'
  if(f<13){
@@ -3265,7 +3316,7 @@ function offerParcel(revisitBag=false){
  if(document.querySelector('dialog[open]'))return
  if(!ready11){sealedNotice11(false,'gift');return}
  pins.gift.classList.add('visited')
- loadTake()
+ loadTake(!revisitBag)
  hand9=null;drag9=0;play9=0;dragMoved9=false;firstCue9=glowCue9=launched9=false
  state9='idle';intro9=tick();hush(true)
  parcel.classList.remove('untying','unboxed','away')
@@ -3274,6 +3325,7 @@ function offerParcel(revisitBag=false){
  unwrap9.textContent='拆开礼物';bow9.setAttribute('aria-label','拉开缎带')
  giftControls9(false);$('putBack').disabled=false
  noel26?.resetGift()
+ giftLights30()
  backdrop29();parcel.showModal()
  if(!v.paused)v.pause()
  if(revisitBag&&ready11&&(secret&32))showCharm9(true)
@@ -3345,6 +3397,8 @@ parcel.onclose=()=>{
  $('skipGift26').hidden=true;noel26?.resetGift()
  cancelAnimationFrame(giftClock);hush(false);hand9=null;state9='idle';startVideo()
  parcelMap30=null
+ for(const sheet of reels9)sheet.sprite30?.close?.()
+ reels9=[]
  // Release large temporary surfaces before resuming the panorama on iOS.
  wrapCanvas.width=boxLight29.width=1
  wrapCanvas.height=boxLight29.height=1
@@ -3371,12 +3425,18 @@ parcel.onclose=()=>{
 // Rasterise the detailed SVG once for motion. Keep the original available
 // for the close-up and invalidate the sprite on a successful image retry.
 let bagArt29
-trinket.addEventListener('load',()=>{bagArt29=null})
+trinket.addEventListener('load',()=>{
+ bagArt29=null
+ // Rasterise the original only once, before the handles leave the box.
+ const prepare=()=>{if(ready11&&!bagArt29&&img9(trinket))travelBag29()}
+ if(window.requestIdleCallback)requestIdleCallback(prepare,{timeout:1500})
+ else setTimeout(prepare,0)
+})
 function travelBag29(){
  if(bagArt29)return bagArt29
  const c=document.createElement('canvas')
  c.width=900;c.height=1188
- const p=c.getContext('2d')
+ const p=c.getContext('2d',{willReadFrequently:true})
  if(!p)return trinket
  p.drawImage(trinket,0,0,c.width,c.height)
  bagArt29=c
@@ -4016,7 +4076,7 @@ function act(id){
    break
  }
  case 'gift':{
-   loadTake()
+   loadTake(true)
    const zoom9=W/H>1.25?1.81:1.49
    const travel=travel28(819,478,zoom9,offerParcel,.69)
    effect('gift',travel+.55)
