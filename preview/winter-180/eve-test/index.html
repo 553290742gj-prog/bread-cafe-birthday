@@ -7,6 +7,11 @@ body,html{width:100%;height:100%;margin:0;overflow:hidden;background:#120907;col
 button{font:inherit;color:inherit;border:0;cursor:pointer;background:transparent;padding:0;display:grid;place-items:center}button:focus-visible{outline:2px solid #ffde9d;outline-offset:3px}button:active{scale:.94}
 #field,#atmos,#shade,#hot,#start{position:fixed;inset:0;width:100%;height:100%}
 #field{touch-action:none;cursor:grab;overflow:hidden}#field.drag{cursor:grabbing}#screen,#atmos,#hot,#shade{pointer-events:none}
+/* Let WebKit composite the moving camera independently of the light canvas.
+   Drop the hint at rest so a zoomed still can be rasterised at full detail. */
+#field{contain:layout paint}
+#field.travelling30 #screen,#field.travelling30 #trims29{will-change:transform}
+#atmos{transform:translateZ(0)}
 #shade{background:linear-gradient(#0d0402ad,transparent 18%, transparent 75%,#17060421 85%,#0e0301bf),linear-gradient(90deg,#15090525,transparent 10%,transparent 90%,#15090525)}
 #screen{position:absolute;top:0;left:0;width:max(300vh,100vw);height:max(100vh,33.33334vw);transform:translate(calc((100vw - 100%)/2),calc((100vh - 100%)/2));transform-origin:top left;overflow:hidden;isolation:isolate}
 #screen img,#v,#motion{position:absolute;display:block;width:100%;height:100%;top:0;left:0;object-fit:fill;-webkit-user-drag:none;max-width:none;pointer-events:none}
@@ -15,7 +20,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;background:transparent
 #screen.live #v{opacity:1}
 #screen.live #motion{visibility:hidden}
 #screen #v[hidden]{display:none}
-#screen:not(.live) #motion:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 7% 20% at 48.4% 62%,#ffad5140,transparent),radial-gradient(ellipse 4% 6% at 48.4% 75%,#ffc8763a,transparent);animation:warmth 2.1s linear infinite;pointer-events:none}
+#screen:not(.live) #motion:after{content:"";position:absolute;left:41.4%;top:42%;width:14%;height:40%;background:radial-gradient(ellipse 50% 50% at 50% 50%,#ffad5140,transparent),radial-gradient(ellipse 28.5714% 15% at 50% 82.5%,#ffc8763a,transparent);animation:warmth 2.1s linear infinite;pointer-events:none}
 @keyframes warmth{0%,100%{opacity:.21}12%{opacity:.72}27%{opacity:.28}38%{opacity:.86}50%{opacity:.51}72%{opacity:.96}86%{opacity:.39}}
 header{pointer-events:none;position:fixed;left:0;top:0;width:100%;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + clamp(16px,3.8vh,35px)) max(21px,env(safe-area-inset-right),3.5vw) 0 max(20px,env(safe-area-inset-left),3.5vw)}
 header nav{pointer-events:auto;display:flex;gap:9px}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
@@ -28,7 +33,8 @@ button:hover{color:#fff2b5}.on,.glass:hover{background:#73302abf;border-color:#f
 #nav{position:fixed;bottom:calc(max(17px,env(safe-area-inset-bottom)) + 1.4vh);left:50%;transform:translateX(-50%);border-radius:31px;display:flex;align-items:center;justify-content:space-between;padding:4px;gap:7px}
 #nav button{width:42px;height:42px;border-radius:50%}#nav button:hover{background:#ffffff12}#nav button:disabled{opacity:.3}#rail{display:grid;width:clamp(120px,31vw,172px);gap:2px;cursor:pointer;touch-action:none;place-items:center;font-size:13px;letter-spacing:.18em}
 #ruler{height:10px;width:100%;position:relative}#ruler:before{position:absolute;top:2px;content:"";height:5px;width:100%;background:repeating-linear-gradient(90deg,#f4d49e80 0px,#f4d49e80 1px,transparent 1px,transparent 5%);mask-image:linear-gradient(90deg,#0005,#000 13% 87%,#0005)}
-#needle{position:absolute;width:6px;height:6px;translate:-50% 1.5px;transform:rotate(45deg);background:#ffdc99;box-shadow:0 0 7px #ffb752}
+#needle{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+#needle:before{content:"";position:absolute;left:-3px;top:1.5px;width:6px;height:6px;transform:rotate(45deg);background:#ffdc99;box-shadow:0 0 7px #ffb752}
 #hint{position:fixed;bottom:calc(max(17px,env(safe-area-inset-bottom)) + 2vh + 59px);left:50%;transform:translateX(-50%);text-align:center;font-size:12px;letter-spacing:.1em;text-shadow:0 1px 6px black,0 1px 10px black;white-space:nowrap;transition:opacity .6s;pointer-events:none}
 #hot button{position:absolute;width:36px;height:36px;pointer-events:auto;touch-action:none;transform:translate(-50%,-50%);border-radius:50%}
 #hot button i{pointer-events:none;width:13px;height:13px;background:#fff7da;clip-path:polygon(50% 0,63% 35%,100% 50%,63% 65%,50% 100%,37% 65%,0 50%,37% 35%);position:absolute;box-shadow:0 0 10px #ffc766}
@@ -954,6 +960,18 @@ body[data-night23=crown] #screen::after{opacity:0}
  radial-gradient(ellipse 10% 4% at 62.5% 59%,#ffb75f29,transparent)}
 body[data-night23=crown] #screen::before{opacity:1}
 @media(prefers-reduced-motion:reduce){#screen::before,#screen::after{transition:none}}
+/* Small cached colour ramps leave the native video and poster untouched. */
+#screen .light30,#shade canvas,.wash17 canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#screen .light30{z-index:4}
+#screen.tints30:before,#screen.tints30:after{display:none}
+#screen #dusk30{opacity:.99;transition:opacity 1.05s ease}
+body[data-night23=string] #screen #dusk30{opacity:.29}
+body[data-night23=crown] #screen #dusk30{opacity:0}
+#screen #warm30{opacity:0;mix-blend-mode:screen;transition:opacity 2.5s ease}
+body[data-night23=crown] #screen #warm30{opacity:1}
+#screen.lean29 #warm30{mix-blend-mode:normal}
+#shade.tints30,#roomProps17 .wash17.tints30{background:none}
+@media(prefers-reduced-motion:reduce){#screen #warm30,#screen #dusk30{transition:none}}
 
 #porch23{box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 #porch23 button:not(:focus-visible){outline:none}
@@ -988,9 +1006,9 @@ body[data-night23=crown] #screen::before{opacity:1}
  #atelier17[open]::backdrop{animation:fadeBook24 .18s ease-out both}
  @keyframes fadeBook24{from{opacity:0}to{opacity:1}}
 }
-/* The letter and the book are opaque above the scene. Pause unseen compositing. */
-body:has(#sheet[open],#delivery[open],#atelier17[open],#album12[open]) #field *,
-body:has(#sheet[open],#delivery[open],#atelier17[open],#album12[open]) #field *::after{animation-play-state:paused!important}
+/* Freeze ambient CSS behind the full-screen sheets. The clock runs independently. */
+body:has(#sheet[open],#delivery[open],#atelier17[open],#album12[open],#memory[open],#parcel[open],#eve11[open],#noel13[open],#supper14[open]) #field *,
+body:has(#sheet[open],#delivery[open],#atelier17[open],#album12[open],#memory[open],#parcel[open],#eve11[open],#noel13[open],#supper14[open]) #field *::after{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){
  #sheet::backdrop,#atelier17::backdrop,#delivery::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(13,8,13,.74)}
 }
@@ -1011,10 +1029,10 @@ body:has(#sheet[open],#delivery[open],#atelier17[open],#album12[open]) #field *:
 #audio[data-awaiting]{position:relative}
 #audio[data-awaiting]::after{content:'';position:absolute;right:2px;top:2px;width:6px;height:6px;border-radius:50%;background:#f8d590;box-shadow:0 0 6px #efae45}
 </style>
-<link rel="stylesheet" href="../noel26.css?v=29">
-<link rel="stylesheet" href="../eve27.css?v=29">
-<script defer src="../noel26.js?v=29"></script>
-<script defer src="../eve27.js?v=29"></script>
+<link rel="stylesheet" href="../noel26.css?v=30">
+<link rel="stylesheet" href="../eve27.css?v=30">
+<script defer src="../noel26.js?v=30"></script>
+<script defer src="../eve27.js?v=30"></script>
 <body data-night23="wait" data-parcel28="entry">
 <dialog id="porch23" aria-labelledby="welcome23" aria-describedby="soundInfo23">
  <div id="outside23" aria-hidden="true"><div id="frame23">
@@ -1047,7 +1065,7 @@ body:has(#sheet[open],#delivery[open],#atelier17[open],#album12[open]) #field *:
  <img id="tray17" src="../media/tray17-3ec5f46cc2.webp" alt="" draggable="false" hidden>
  <canvas id="sit17" width="810" height="942" hidden></canvas>
 </div></div><canvas id="atmos"></canvas><div id="trims29" aria-hidden="true"></div><div id="shade"></div><div id="hot"></div></div>
-<header><a class="mark" href="./home/?v=29" aria-label="返回 Bread Café 主页"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>圣诞小屋</b><small class="test12">平安夜预演 · 12/24</small></div></a>
+<header><a class="mark" href="./home/?v=30" aria-label="返回 Bread Café 主页"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>圣诞小屋</b><small class="test12">平安夜预演 · 12/24</small></div></a>
 <nav><button id="guide17" class="glass" aria-label="冬夜手册" title="冬夜手册"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5.2Q7 3.4 12 6.2Q17 3.4 21.5 5.2V19Q16.6 17.6 12 20Q7.3 17.6 2.5 19Z M12 6.3V20M16 4.9V12L18 10L19.6 11.6V4.8"/></svg></button><button id="auto" class="glass" aria-label="自动环看"></button><button id="lit" class="glass" aria-label="隐藏星光提示"></button><button id="audio" class="glass" aria-label="静音"></button></nav></header>
 <div id="hint">轻点圣诞树　·　左右拖动环看</div>
 <div id="nav"><button id="left" aria-label="向左看"></button><div id="rail" tabindex="0" role="slider" aria-label="转动视角" aria-valuemin="-90" aria-valuemax="90"><span id="place">壁炉旁</span><div id="ruler"><div id="needle"></div></div></div><button id="right" aria-label="向右看"></button></div>
@@ -1433,7 +1451,52 @@ function optics(){
  dirty=true
 }
 const trims29=$('trims29')
-let imageWidth=0,imageHeight=0,screenPose24=''
+// The panorama moves as a single unit. Cache the very soft gradients once
+// in its own coordinates instead of painting screen-sized radial fills per pan.
+function lightMaps30(){
+ const map=(id,w,h)=>{
+   const c=document.createElement('canvas')
+   c.width=w;c.height=h;c.id=id;c.setAttribute('aria-hidden','true')
+   return c.getContext('2d')
+ }
+ function ramp(p,fill,stops){
+   for(const [at,col] of stops)fill.addColorStop(at,col)
+   p.fillStyle=fill;p.fillRect(0,0,p.canvas.width,p.canvas.height)
+ }
+ function ellipse(p,x,y,w,h,stops){
+   p.save()
+   p.translate(x*p.canvas.width,y*p.canvas.height);p.scale(w*p.canvas.width,h*p.canvas.height)
+   const fill=p.createRadialGradient(0,0,0,0,0,1)
+   for(const [at,col] of stops)fill.addColorStop(at,col)
+   p.fillStyle=fill;p.fillRect(-24,-24,48,48);p.restore()
+ }
+ const dusk=map('dusk30',864,288),warm=map('warm30',864,288)
+ if(dusk&&warm){
+   ellipse(dusk,.485,.57,.112,.528,[[.1375,'#090b2000'],[.4375,'#090b2025'],[1,'#0808184f']])
+   ellipse(dusk,.38,.43,.09,.36,[[.2,'#09081581'],[.98,'#09081500']])
+   for(const [x,y,w,h,c] of [[.625,.59,.10,.04,'#ffb75f29'],[.79,.71,.05,.10,'#ffb64f1f'],[.31,.23,.11,.21,'#f7a32c36'],[.43,.21,.08,.28,'#feab4042'],[.38,.81,.12,.17,'#f7962938']]){
+     ellipse(warm,x,y,w,h,[[y===.81?.02:0,c],[y===.81?.9:1,c.slice(0,7)+'00']])
+   }
+   dusk.canvas.className=warm.canvas.className='light30'
+   screenC.append(warm.canvas,dusk.canvas)
+   screenC.classList.add('tints30')
+ }
+ const edge=map('shade30',256,384)
+ if(edge){
+   ramp(edge,edge.createLinearGradient(0,0,256,0),[[0,'#15090525'],[.1,'#15090500'],[.9,'#15090500'],[1,'#15090525']])
+   ramp(edge,edge.createLinearGradient(0,0,0,384),[[0,'#0d0402ad'],[.18,'#0d040200'],[.75,'#17060400'],[.85,'#17060421'],[1,'#0e0301bf']])
+   $('shade').append(edge.canvas);$('shade').classList.add('tints30')
+ }
+ const wash=map('base30',216,72)
+ if(wash){
+   const a=pi/30,dx=Math.sin(a),dy=Math.cos(a),l=108*dx+36*dy
+   ramp(wash,wash.createLinearGradient(108-l*dx,36-l*dy,108+l*dx,36+l*dy),[[0,'#0b1d4e'],[.39,'#141232'],[1,'#210821']])
+   const el=document.querySelector('#roomProps17 .wash17')
+   el.append(wash.canvas);el.classList.add('tints30')
+ }
+}
+lightMaps30()
+let imageWidth=0,imageHeight=0,screenPose24='',stillAt30=0
 // Only the transient light/snow layer has a frame budget. The video, artwork,
 // letter, controls and hit testing stay at their native resolution and timing.
 const budget29={limit:2,stamp:0,debt:0,stable:0,hold:0}
@@ -1447,7 +1510,9 @@ function fitFx29(){
 function pace29(ts){
  const b=budget29,ms=ts-b.stamp
  b.stamp=ts
- if(ms<=0||ms>450){b.debt=0;b.stable=0;return}
+ // Ignore the first sample after an actual pause. Consecutive very slow
+ // frames in a visible room are still useful feedback on a large display.
+ if(ms<=0||ms===ts||ms>2200){b.debt=0;b.stable=0;return}
  // Several consecutive misses trigger a smaller buffer. Recovery requires
  // sustained headroom, so a single slow decode can't cause repeated resizing.
  const slow=ms>(dpr>1?24:39)
@@ -1568,14 +1633,15 @@ $('left').onclick=()=>go(-1);$('right').onclick=()=>go(1)
 function autoMode(on){auto=on;icon("auto",on?'stop':'auto',on?'暂停环看':'自动环看');$('auto').classList.toggle("on",on)}
 $('auto').onclick=()=>{if(auto){autoMode(false);return}interrupt();dir=cx>1086?1:-1;autoMode(true);if(zoom>1)move(cx,362)}
 $('lit').onclick=()=>{marks=!marks;icon('lit',marks?'light':'off',marks?'隐藏星光提示':'显示星光提示');$('hot').classList.toggle('hidden',!marks);dirty=true}
-let dragRail=false
+let dragRail=false,railRect30=null
 function onRail(e){
  if(!dragRail||e.pointerId!==railPointer24)return
- const r=$('rail').getBoundingClientRect()
+ const r=railRect30
  cx=half+clamp((e.clientX-r.x)/r.width,0,1)*span;optics()
 }
 $('rail').onpointerdown=e=>{
  if(e.button!==0||pointers.size||dragRail)return
+ railRect30=$('rail').getBoundingClientRect()
  interrupt();dragRail=true;railPointer24=e.pointerId
  $('rail').setPointerCapture(e.pointerId);onRail(e)
 }
@@ -1646,7 +1712,6 @@ const arrival28=(()=>{
    light:t=>phase!=='here'?0:reduceMotion?1:smooth((t-litAt)/.86)}
 })()
 function arrange(){
- trail27?.layout()
  const dots=[]
  const margin=wideRoom()?23:15,minGap=wideRoom()?42:30
  for(const [id,x,y,rx,ry,name,px,py] of spots){
@@ -1671,10 +1736,11 @@ function arrange(){
      }
    }
  }
+ if(!pins.gift.hidden)trail27?.layout()
  const here=wideRoom()?tour[nearestStop()][1]:tour.reduce((s,v)=>Math.abs(v[0]-cx)<Math.abs(s[0]-cx)?v:s)[1]
  if($('place').textContent!==here)$('place').textContent=here
  const needle=((yaw+90)/1.8).toFixed(2),value=String(Math.round(yaw))
- if($('needle').x24!==needle){$('needle').x24=needle;$('needle').style.left=needle+'%'}
+ if($('needle').x24!==needle){$('needle').x24=needle;$('needle').style.transform='translate3d('+needle+'%,0,0)'}
  if($('rail').getAttribute('aria-valuenow')!==value)$('rail').setAttribute('aria-valuenow',value)
  const left=yaw< -89.94&&zoom===1&&!(tr?.stop>0),right=yaw>89.94&&zoom===1&&!(tr?.stop<6)
  if($('left').disabled!==left)$('left').disabled=left
@@ -2172,7 +2238,7 @@ let fxList=[],eventNo=0,notice=0,trigger=0,visitorDue=0,secret=0,old=0
 const previewParams26=new URLSearchParams(location.search)
 const morning26=previewParams26.get('morning')==='1'
 const crossing26=!morning26&&previewParams26.get('countdown')==='1'
-const memoKey='bread_cafe180_rehearsal29'+(morning26?'_day':crossing26?'_bells':'')
+const memoKey='bread_cafe180_rehearsal30'+(morning26?'_day':crossing26?'_bells':'')
 try{secret=+localStorage.getItem(memoKey)||0}catch{}
 previousGuest()
 const revisit=!!(secret&16)
@@ -2636,7 +2702,7 @@ function clock11(){
 function calibrate11(){
  if(anchor11!==null||ready11||$('porch23').open)return
  if(morning26){document.querySelector('.test12').textContent='圣诞日预演 · 12/25';document.title='圣诞日预演 · Bread Café'}
- if(morning26||crossing26)document.querySelector('a.mark').href='./home/?v=29&'+(morning26?'morning=1':'countdown=1')
+ if(morning26||crossing26)document.querySelector('a.mark').href='./home/?v=30&'+(morning26?'morning=1':'countdown=1')
  anchor11=opening11-performance.now()+(morning26?33*3600000:crossing26?-20000:1)
  winter17.sync();clock11()
 }
@@ -2860,6 +2926,7 @@ function shake26(){
 }
 function drawSnow(ms){
  if(!globe.open)return
+ meter30?.(ms,globe)
  const t=ms/1000,d=clamp(t-snowLast,0,.045),age=Math.max(0,t-snowStart)
  snowLast=t
  const art=portrait26()
@@ -2871,7 +2938,7 @@ function drawSnow(ms){
  if(!art&&age>4)peek.textContent=picture.complete?'插画暂时未能载入':'插画正在路上'
  const b=snowPen
  if(b&&!orb.classList.contains('print')){
-   b.clearRect(0,0,640,800);b.save()
+   b.clearRect(74,36,498,455);b.save()
    b.beginPath();b.ellipse(319,282,232,239,0,0,pi*2);b.clip()
    b.beginPath();b.rect(75,37,496,453);b.clip()
    if(reveal>0){b.globalAlpha=reveal;b.drawImage(art,0,0)}
@@ -2882,13 +2949,14 @@ function drawSnow(ms){
      cloud.addColorStop(0,'#eaf3ff');cloud.addColorStop(.67,'#bdd6f5bd');cloud.addColorStop(1,'#cfe3ff05')
      b.globalAlpha=.73*puff;b.fillStyle=cloud;b.fillRect(70,36,500,464)
    }
+   const drag=Math.exp(-d*1.96),size=.86+.6*puff
    for(let i=0;i<flakes.length;i++){
      const f=flakes[i]
      if(i>150&&age>3.58)break
      const lift=wind*3.64*f.spin,dx=f.x-319,dy=f.y-283
      f.x+=d*(Math.cos(t*1.42+f.phase)*f.r*5.2-dy*lift)
      f.y+=d*(f.speed+f.vy*(reduceMotion?0:1)+dx*lift*.8)
-     f.vy*=Math.exp(-d*1.96)
+     f.vy*=drag
      if(f.x<76)f.x=545;if(f.x>558)f.x=91
      if(f.y<35){f.y=44;f.vy=0}
      if(f.y>494){f.y=44;f.x=89+Math.random()*455}
@@ -2896,7 +2964,7 @@ function drawSnow(ms){
      const quiet=1-reveal*.77*clamp(1-Math.hypot((f.x-322)/140,(f.y-209)/136),0,1)
      b.globalAlpha=extra*quiet*f.alpha*smooth((490-f.y)/21)
      b.fillStyle=i%6?'#f4fbff':'#ffedca'
-     b.beginPath();b.arc(f.x,f.y,f.r*(.86+.6*puff),0,pi*2);b.fill()
+     b.beginPath();b.arc(f.x,f.y,f.r*size,0,pi*2);b.fill()
    }
    b.restore()
  }
@@ -2956,11 +3024,22 @@ function size9(frame){
  const y=H*(side?.499:.521)-w*(lerp(.706,.586,open)-.244*lift)
  return {x,y,w,lift}
 }
-function dust9(b,x,y,r,intensity,warm){
+// These are broad, feathered pools of light. Reuse a small stamp instead
+// of evaluating a full-screen radial gradient for each sparkle and flash.
+let fireDust30
+function dust9(b,x,y,r,intensity){
  if(intensity<=.001||r<.1)return
- const a=b.createRadialGradient(x,y,r*.01,x,y,r)
- a.addColorStop(0,warm?'#ffedaa':'#f2f9ff');a.addColorStop(.24,warm?'#ffbc46a5':'#bbddffb3');a.addColorStop(.62,warm?'#ff7b193e':'#a9baff2a');a.addColorStop(1,'#ffcd8200')
- b.save();b.globalCompositeOperation='lighter';b.globalAlpha=intensity;b.fillStyle=a;b.fillRect(x-r,y-r,2*r,2*r);b.restore()
+ if(!fireDust30){
+   const c=document.createElement('canvas')
+   c.width=c.height=256
+   const pen=c.getContext('2d')
+   if(!pen)return
+   const a=pen.createRadialGradient(128,128,1.28,128,128,128)
+   a.addColorStop(0,'#ffedaa');a.addColorStop(.24,'#ffbc46a5');a.addColorStop(.62,'#ff7b193e');a.addColorStop(1,'#ffcd8200')
+   pen.fillStyle=a;pen.fillRect(0,0,256,256);fireDust30=c
+ }
+ b.save();b.globalCompositeOperation='lighter';b.globalAlpha=intensity
+ b.drawImage(fireDust30,x-r,y-r,2*r,2*r);b.restore()
 }
 function drawFrame9(b,f,x,y,w){
  const j=Math.min(55,Math.floor(f)),i=j>>4,a=reels9[i]
@@ -2981,9 +3060,10 @@ function drawFrame9(b,f,x,y,w){
 }
 function glowRoom9(b,t,x,y,w,f){
  b.save()
- const fill=b.createRadialGradient(x,y+f*w*.05,6,x,y,w*.93)
+ const r=w*.93
+ const fill=b.createRadialGradient(x,y+f*w*.05,6,x,y,r)
  fill.addColorStop(0,'#bd5e317b');fill.addColorStop(.52,'#96441121');fill.addColorStop(1,'#4d170400')
- b.fillStyle=fill;b.fillRect(0,0,W,H)
+ b.fillStyle=fill;b.fillRect(x-r,y-r,2*r,2*r)
  b.globalCompositeOperation='lighter'
  for(let j=0;j<78;j++){
   const seed=hash(34+j)
@@ -3002,9 +3082,36 @@ function glowRoom9(b,t,x,y,w,f){
  }
  b.restore()
 }
+// Only the box, stitched bag and front sparkles need a Retina surface.
+// The orbit of each group stays inside these margins, including the pull,
+// the top of the long handles, and the last flash on the way to the rack.
+let parcelMap30
+function frameBox30(dp){
+ const open=play9>=55
+ let region=parcelMap30
+ if(!region||region.W!==W||region.H!==H||region.dp!==dp||region.open!==open){
+   const a=size9(0),b=size9(29),end=size9(55)
+   const radius=open?end.w*.74:Math.max(a.w*.57,size9(13).w*.68)
+   const left=Math.max(0,Math.floor(a.x-radius-4))
+   const right=Math.min(W,Math.ceil(a.x+radius+4))
+   const upper=open?end.y-end.w*.68:Math.min(a.y,size9(13).y-size9(13).w*.21,b.y-.22*b.w,end.y-.45*end.w)
+   const lower=open?end.y+1.2*end.w:Math.max(a.y+a.w*1.2,b.y+b.w*1.2,end.y+end.w*1.2)
+   const top=Math.max(0,Math.floor(upper-8)),bottom=Math.min(H,Math.ceil(lower+32))
+   const w=right-left,h=bottom-top
+   const width=Math.max(1,Math.round(w*dp)),height=Math.max(1,Math.round(h*dp))
+   if(wrapCanvas.width!==width)wrapCanvas.width=width
+   if(wrapCanvas.height!==height)wrapCanvas.height=height
+   Object.assign(wrapCanvas.style,{left:left+'px',top:top+'px',width:w+'px',height:h+'px'})
+   region=parcelMap30={W,H,dp,open,left,top,w,h,sx:width/w,sy:height/h}
+ }
+ const {sx,sy,left,top,w,h}=region
+ pen9.setTransform(sx,0,0,sy,-left*sx,-top*sy)
+ pen9.clearRect(left,top,w,h)
+}
 function renderParcel9(ms){
  if(!parcel.open)return
  if(state9==='open'&&$('detail26')?.open){giftClock=requestAnimationFrame(renderParcel9);return}
+ meter30?.(ms,parcel)
  const t=ms/1000,elapsed=Math.max(0,t-start9),leaving=state9==='depart'
  if(state9==='opening'){
    const span=reduceMotion?.27:4.36
@@ -3023,11 +3130,13 @@ function renderParcel9(ms){
  if(rays29){
    b.setTransform(boxLight29.width/W,0,0,boxLight29.height/H,0,0);b.clearRect(0,0,W,H)
  }
- if(wrapCanvas.width!==Math.round(W*dp)||wrapCanvas.height!==Math.round(H*dp)){
-   wrapCanvas.width=Math.round(W*dp);wrapCanvas.height=Math.round(H*dp)
- }
  boxScale29=dp
- pen9.setTransform(wrapCanvas.width/W,0,0,wrapCanvas.height/H,0,0);pen9.clearRect(0,0,W,H)
+ if(rays29)frameBox30(dp)
+ else{
+   if(wrapCanvas.width!==Math.round(W*dp))wrapCanvas.width=Math.round(W*dp)
+   if(wrapCanvas.height!==Math.round(H*dp))wrapCanvas.height=Math.round(H*dp)
+   pen9.setTransform(wrapCanvas.width/W,0,0,wrapCanvas.height/H,0,0);pen9.clearRect(0,0,W,H)
+ }
  const f=play9,{x,y,w,lift}=size9(f),still=reduceMotion?0:t,appear=reduceMotion?1:smooth((t-intro9)/.51)
  const rise=smooth((f-22)/25),flare=Math.exp(-(((f-31)/8)**2))
  const halo=leaving?smooth(elapsed/.49):0
@@ -3049,7 +3158,7 @@ function renderParcel9(ms){
  b.save()
  b.translate(0,23*(1-appear)+sway)
  if(rise>.01){
-   dust9(b,x,oy,w*.57,.78*rise,true)
+   dust9(b,x,oy,w*.57,.78*rise)
    b.save();b.globalCompositeOperation='lighter'
    for(let i=0;i<38;i++){
     const phi=i*2.3999+still*(i%2?.16:-.21)
@@ -3065,7 +3174,7 @@ function renderParcel9(ms){
  b.save();b.translate(x,y+w*1.041);b.scale(1,.159)
  const floor=b.createRadialGradient(0,0,w*.087,0,0,w*.546)
  floor.addColorStop(0,'#080104dc');floor.addColorStop(.54,'#0f020582');floor.addColorStop(1,'#16060a00')
- b.fillStyle=floor;b.fillRect(-w,-w,2*w,2*w);b.restore()
+ b.fillStyle=floor;b.fillRect(-.55*w,-.55*w,1.1*w,1.1*w);b.restore()
  if(rays29){
    b.restore();b=pen9
    b.save();b.translate(0,23*(1-appear)+sway)
@@ -3084,7 +3193,7 @@ function renderParcel9(ms){
    const unlace=smooth((f-4)/11),light=Math.sin((f-4)/17*pi)**.86
    for(let side=-1;side<=1;side++){
      const xx=x+w*(side*.34*unlace-.016),yy=y+w*(.56-.119*unlace+.046*side*unlace)
-     dust9(b,xx,yy,.197*w,.84*light,true)
+     dust9(b,xx,yy,.197*w,.84*light)
      starBeam(b,xx,yy,w*.123,.94*light,2,.13*side+still*.61)
      for(let k=0;k<23;k++){
        const angle=hash(k+9)*2*pi
@@ -3095,7 +3204,7 @@ function renderParcel9(ms){
  }
  if(f>12){
    const pulse=smooth((f-12)/9)
-   dust9(b,x,y+.629*w,w*.446,.23*pulse+.69*flare,true)
+   dust9(b,x,y+.629*w,w*.446,.23*pulse+.69*flare)
    starBeam(b,x,y+.623*w,w*.4,flare*.71,0)
    starBeam(b,x,y+.623*w,w*.258,.84*flare,2)
    for(let i=0;i<124;i++){
@@ -3125,7 +3234,7 @@ function renderParcel9(ms){
  }
  b.restore()
  if(leaving){
-   dust9(b,x,oy,w*.58,halo,true)
+   dust9(b,x,oy,w*.58,halo)
    b.save();b.globalCompositeOperation='lighter'
    starBeam(b,x,oy,w*.51,halo,2,Math.PI*.25);b.restore()
    if(elapsed>(reduceMotion?.13:.58)){
@@ -3235,6 +3344,10 @@ parcel.onclose=()=>{
  const reviewing=parcel.classList.contains('review26')
  $('skipGift26').hidden=true;noel26?.resetGift()
  cancelAnimationFrame(giftClock);hush(false);hand9=null;state9='idle';startVideo()
+ parcelMap30=null
+ // Release large temporary surfaces before resuming the panorama on iOS.
+ wrapCanvas.width=boxLight29.width=1
+ wrapCanvas.height=boxLight29.height=1
  revisitRack29()
  if(!launched9){
    if(reviewing)move(hall27.pole-9,387,H>W?1.135:1.08,reduceMotion?.06:.65)
@@ -3391,7 +3504,7 @@ function parcelFlight(t){
    starBeam(g,x+(hash(j+47)-.35)*j*1.2,y+(hash(j+28)-.42)*j*1.4,1.7+hash(j+33)*4.2,(1-j/42)*Math.sin(pi*f),j%4?1:3)
  }
  const [x,y]=arc(f),w=lerp(takeOff9[2]*W,scale*hall27.width,f)
- dust9(g,x,y,w*.96,.49*(1-f),true)
+ dust9(g,x,y,w*.96,.49*(1-f))
  charm9(g,x,y,w,-.035*f+.116*Math.sin(f*pi*2))
  g.restore()
 }
@@ -4126,11 +4239,12 @@ function openedMail(){
 // Soft window projection on three planes. Uprights bend where the desk
 // changes depth. Penumbra grows with distance from the sill.
 let lattice
-function paneTexture(){
- if(lattice)return lattice
+function* paneTexture(){
  const c=document.createElement('canvas');c.width=640;c.height=384
  const b=c.getContext('2d'),p=b.createImageData(640,384)
- for(let j=0;j<384;j++)for(let i=0;i<640;i++){
+ for(let j=0;j<384;j++){
+  if(j%6===0)yield
+  for(let i=0;i<640;i++){
    const x=(i-320)/320,y=(j-192)/192
    const w=.021+.019*(1+x)
    const frames=smooth((Math.abs(x+.15)-.024)/w)*smooth((Math.abs(x-.49)-.024)/w)*smooth((Math.abs(y+.083)-.036)/(w*1.45))
@@ -4139,21 +4253,22 @@ function paneTexture(){
    let k=(j*640+i)*4
    p.data[k]=156;p.data[k+1]=199;p.data[k+2]=255
    p.data[k+3]=Math.round(238*fade*frames*grain*(1-.31*x*x-.18*y*y))
+  }
  }
  b.putImageData(p,0,0);lattice=c
- return c
 }
 
 // Precompute light falloff separately for the wall, the hutch, the writing
 // surface and the shallow drawer. The curtain and chair are in the foreground.
 const panes=[]
-function projectPane(i,x,y,w,h,pose,width,height,feather){
+function* projectPane(i,x,y,w,h,pose,width,height,feather){
  const c=document.createElement('canvas');c.width=w*2;c.height=h*2
- const b=c.getContext('2d');b.scale(2,2);b.translate(-x,-y);b.transform(...pose)
- b.drawImage(paneTexture(),-width/2,-height/2,width,height)
+ const b=c.getContext('2d',{willReadFrequently:true});b.scale(2,2);b.translate(-x,-y);b.transform(...pose)
+ b.drawImage(lattice,-width/2,-height/2,width,height)
  const data=b.getImageData(0,0,c.width,c.height)
  const p=data.data
  for(let row=0;row<c.height;row++){
+   if(row%7===0)yield
    const v=row*.5
    const vy=smooth(v/feather)*smooth((h-v)/feather)
    for(let col=0;col<c.width;col++){
@@ -4175,12 +4290,7 @@ function projectPane(i,x,y,w,h,pose,width,height,feather){
 function moonPanes(t,dt,f,late){
  const wall=smooth((f-.16)/.42),desk=smooth((f-.61)/.32)
  if(wall<.002)return
- if(!panes.length){
-   projectPane(0,1429,59,421,286,[.98,-.14,.42,.93,1582,241],344,224,51)
-   projectPane(1,1553,322,290,61,[.98,-.15,.38,.91,1676,349],251,127,12)
-   projectPane(2,1553,376,283,23,[1,-.07,-1.03,.43,1689,384],260,113,5)
-   projectPane(3,1553,393,281,43,[1,-.075,.41,.91,1667,408],259,77,19)
- }
+ if(moonJob30)warmArt30(true)
  const strength=[.25*wall*(1-.53*late),.28*desk*(1-.35*late),.36*desk*(1-.32*late),.16*desk*(1-.45*late)]
  for(let i=0;i<panes.length;i++){
    const {c,x,y,w,h}=panes[i]
@@ -4358,11 +4468,12 @@ function moonHalo(t,k,pulse){
 // A tapered shaft of light. Its uneven penumbra, fine shafts and dust stay in
 // room space when the camera moves. A feathered leading edge travels down it.
 let shaft=null,veil=null
-function makeShaft(){
+function* makeShaft(){
  const w=680,h=248,c=document.createElement('canvas')
  c.width=w;c.height=h
  const b=c.getContext('2d'),a=b.createImageData(w,h)
  for(let i=0;i<w;i++){
+   if(i%10===0)yield
    const u=i/w,width=10+37*u
    const fade=smooth(u/.095)*(1-smooth((u-.89)/.11))
    for(let j=0;j<h;j++){
@@ -4379,7 +4490,7 @@ function makeShaft(){
 }
 function windowLight(t,f,k){
  if(k<.008)return
- if(!shaft)makeShaft()
+ if(!shaft)warmArt30(true)
  const dx=sealAt[0]-moonAt[0],dy=sealAt[1]-moonAt[1],len=Math.hypot(dx,dy)
  const span=len+19,front=f*len
  let tex=shaft
@@ -4669,7 +4780,7 @@ function starBeam(p,x,y,r,k=1,col=1,rot=0){
 // Bake the biscuit once. A rounded star profile supplies the crumb, toasted
 // edge, contact shadow, raised icing and a little sugar catching the firelight.
 let biscuit
-function bakeStar(){
+function* bakeStar(){
  const c=document.createElement('canvas');c.width=c.height=300
  const b=c.getContext('2d')
  b.translate(150,144)
@@ -4696,6 +4807,7 @@ function bakeStar(){
  b.fillStyle=warm;b.fill(p)
  b.save();b.clip(p)
  for(let i=0;i<14900;i++){
+   if(i%360===0)yield
    const x=hash(731+i)*276-138,y=hash(i+18)*276-138,r=hash(i+501)**3*2.64+.32
    b.fillStyle=i%3===0?'#58270959':i%3===1?'#ffc77b6b':'#ffc06d62'
    b.fillRect(x,y,r,r)
@@ -4719,15 +4831,16 @@ function bakeStar(){
  b.fillStyle=light;b.fill(p)
  b.save();b.clip(p)
  for(let i=0;i<2600;i++){
+   if(i%420===0)yield
    b.fillStyle=i%2?'#fff5d93d':'#571f1038'
    b.fillRect(hash(i+122)*286-143,hash(i+931)*286-143,1.1,1.2)
  }
  b.restore()
- return c
+ biscuit=c
 }
 function printOnGlass(who){
  const c=document.createElement('canvas');c.width=210;c.height=240
- const b=c.getContext('2d')
+ const b=c.getContext('2d',{willReadFrequently:true})
  b.translate(105,119)
   // Mitten, split hoof, rabbit paw and webbed footprint.
   const patches=[
@@ -4761,7 +4874,7 @@ function keepsakes(){
  g.globalCompositeOperation='source-over';g.globalAlpha=1
  g.translate(W/2-cx*s,H/2-cy*s);g.scale(s,s)
  if(cx+half>1880&&cx-half<1943){
-   biscuit=biscuit||bakeStar()
+   if(!biscuit)warmArt30(false,true)
    pool(1897,663.6,27.5,6,.95,'37,11,3',-.13)
    pool(1892,661,21,6.1,.76,'42,10,2',-.19)
    pool(1891,648,21,16,.57,'41,9,0')
@@ -5019,7 +5132,7 @@ function paintFx(t){
  const atWindow=fxList.find(a=>a.id==='visit')
  if(guestPane29&&!guestPane29.hidden&&(!atWindow||t<atWindow.t))guestPane29.hidden=true
  holiday20.pane(t,atWindow)
- pins.visit.style.opacity=atWindow?'0':''
+ if(pins.visit.style.opacity!==(atWindow?'0':''))pins.visit.style.opacity=atWindow?'0':''
  if(!atWindow&&pins.visit.getAttribute('aria-label')!=='右下角的窗外有谁')pins.visit.setAttribute('aria-label','右下角的窗外有谁')
  for(const a of fxList){
  let dt=t-a.t;if(dt<0)continue
@@ -5202,7 +5315,15 @@ function roomResize(){
   }
   cancelInput24()
 }
-addEventListener('resize',roomResize)
+// Coalesce address-bar and Split View changes before reallocating the buffers.
+let resizeFrame30=0
+function queueResize30(){
+  if(!resizeFrame30)resizeFrame30=requestAnimationFrame(()=>{
+    resizeFrame30=0
+    if(W!==innerWidth||H!==innerHeight)roomResize()
+  })
+}
+addEventListener('resize',queueResize30)
 addEventListener('pageshow',roomResize)
 const visibleArea=window.visualViewport
 if(visibleArea){
@@ -5252,12 +5373,73 @@ window.addEventListener('keydown',e=>{
  if(e.key==='Home'||e.key==='Escape'){interrupt();move(1086)}
  if(e.key==='+'||e.key==='-'){interrupt();zoomAt(W/2,H/2,zoom*(e.key==='+'?1.18:.84))}
 })
-let hasFx=false
+// Prepare the first sweep of moonlight in short slices. The same generators
+// can finish synchronously on demand (for example, a deep link to the desk).
+// The camera never waits on an idle callback or an external asset.
+function* moonArtwork30(){
+ yield* makeShaft()
+ yield* paneTexture()
+ yield* projectPane(0,1429,59,421,286,[.98,-.14,.42,.93,1582,241],344,224,51)
+ yield* projectPane(1,1553,322,290,61,[.98,-.15,.38,.91,1676,349],251,127,12)
+ yield* projectPane(2,1553,376,283,23,[1,-.07,-1.03,.43,1689,384],260,113,5)
+ yield* projectPane(3,1553,393,281,43,[1,-.075,.41,.91,1667,408],259,77,19)
+ lattice=null
+}
+let moonJob30=moonArtwork30(),starJob30=revisit?bakeStar():null
+function warmArt30(moonNow=false,starNow=false){
+ const until=performance.now()+1.15
+ do{
+   if(starJob30&&!moonNow){
+     if(starJob30.next().done)starJob30=null
+     if(starNow&&!starJob30)return
+   }else if(moonJob30&&!starNow){
+     if(moonJob30.next().done)moonJob30=null
+     if(moonNow&&!moonJob30)return
+   }else return
+ }while(moonNow||starNow||performance.now()<until)
+}
+// A sealed letter/gift blurs the entire room. Keep the Eve clock and its
+// bells live, then wake the camera before the final ten-second move.
+let hasFx=false,parked30=false
+const gateRest30=()=>eve11.open&&!ready11&&left11()>14000
+// Local cadence readout for this rehearsal only. Use the existing room,
+// parcel and globe callbacks. No separate animation loop or storage.
+const meter30=(()=>{
+ if(new URLSearchParams(location.search).get('fps')!=='1')return
+ const badge=document.createElement('span')
+ badge.id='frameMeter30';badge.setAttribute('aria-hidden','true')
+ badge.style.cssText='position:fixed;pointer-events:none;z-index:100;height:auto;width:auto;inset:auto;left:max(8px,env(safe-area-inset-left));top:calc(env(safe-area-inset-top) + min(86px,19vh));padding:4px 8px;background:#120907c9;border-radius:8px;color:#fff1ce;font:600 11px/1.45 system-ui;font-variant-numeric:tabular-nums;box-shadow:0 0 0 1px #ffe4aa4f;white-space:nowrap'
+ let start=0,last=0,frames=0,worst=0
+ document.addEventListener('visibilitychange',()=>{last=0})
+ return (ms,parent)=>{
+   if(parent!==badge.parentNode){
+     badge.style.top=parent===document.body?'calc(env(safe-area-inset-top) + min(86px,19vh))':'calc(env(safe-area-inset-top) + 14px)'
+     parent.append(badge);last=0
+   }
+   const gap=ms-last
+   if(!last||gap<=0||gap>2400){
+     badge.textContent='FPS ···';start=last=ms;frames=worst=0;return
+   }
+   last=ms;frames++;worst=Math.max(worst,gap)
+   const span=ms-start
+   if(span<1000)return
+   badge.textContent=Math.round(frames*1000/span)+' FPS · '+Math.round(worst)+' ms'
+   start=ms;frames=worst=0
+ }
+})()
 function loop(ts){
- requestAnimationFrame(loop);if(document.hidden)return
+ requestAnimationFrame(loop);if(document.hidden){budget29.stamp=0;return}
  const t=ts*.001,dt=Math.min(.052,t-last);last=t
- if($('porch23').open&&!$('porch23').classList.contains('pushing'))return
- if(globe.open||parcel.open||winter17?.inside()||supper14.open||album12.open||noel13.open||sheet.open||delivery.open){if(audible)mixRoom();return}
+ if((moonJob30||starJob30)&&started&&!pointers.size&&!dragRail)warmArt30()
+ if($('porch23').open&&!$('porch23').classList.contains('pushing')){budget29.stamp=0;return}
+ if(globe.open||parcel.open||winter17?.inside()||supper14.open||album12.open||noel13.open||sheet.open||delivery.open){budget29.stamp=0;if(audible)mixRoom();return}
+ meter30?.(ts,document.body)
+ if(gateRest30()){
+   if(!parked30){parked30=true;budget29.stamp=0;if(!v.paused)v.pause()}
+   eve22.near(t);noel26?.clockStep(t);if(audible)mixRoom()
+   return
+ }
+ if(parked30){parked30=false;startVideo();needs=dirty=true}
  if(winter17.playing())winter17.performance17(t)
  if(tr){
    glide28(t)
@@ -5282,12 +5464,19 @@ function loop(ts){
  waitAtWindow(t)
  if(passage)guide(t)
  if(audible)mixRoom()
+ if(dirty&&!reduceMotion){
+   if(!stillAt30)field.classList.add('travelling30')
+   stillAt30=ts+170
+ }else if(stillAt30&&ts>=stillAt30){
+   stillAt30=0;field.classList.remove('travelling30')
+ }
  if(needs||dirty){draw();if(dirty)arrange();dirty=false}
  const rackMoving=(rackDirty29||(!reduceMotion&&seat9>=0&&t-seat9<3))&&cx-half<401&&cx+half>170
  const showingFir=(cx-half<1145&&cx+half>550)||rackMoving||bridgeAt>=0
  const showDesk=(ready11&&(secret&DELIVER13)&&cx+half>1350&&cx-half<1456)||(ready11&&cx+half>511&&cx-half<583)||!!((ready11&&(secret&FINISHED_EVE))&&cx+half>1291&&cx-half<1472)||((mailOpen||settledPair)&&cx+half>1624&&cx-half<1845)||(revisit&&((cx+half>1350&&cx-half<1378)||(cx+half>1880&&cx-half<1943)))
  const special17=winter17.playing()||(cx+half>1250&&cx-half<1930)
  if(g&&(passage||fxList.length||music||hasFx||showingFir||showDesk||special17)){pace29(ts);paintFx(t);winter17.paint(t);hasFx=!!(passage||fxList.length||music||showingFir||showDesk||special17)}
+ else budget29.stamp=0
 }
 function init(){if(started)return;started=true;remember(16);needs=true;$('start').style.opacity=0;$('start').style.pointerEvents='none';setTimeout(()=>$('start').hidden=true,670);setTimeout(()=>$('hint').style.opacity=0,coffeeTour14||previewMail||presentTour||birthdayTour?9600:6200)}
 // The room is usable as soon as the photo loads. Video has no say in whether the UI unlocks.
@@ -5314,7 +5503,7 @@ function buffer29(){
 }
 function useDetails(){
  endGrace29()
- if((sheet.open||delivery.open||globe.open||parcel.open)&&v.paused&&v.readyState>=2&&!v.error)return
+ if((gateRest30()||sheet.open||delivery.open||globe.open||parcel.open)&&v.paused&&v.readyState>=2&&!v.error)return
  if(steady)screenC.classList.remove('live')
  steady=0;prevTime=-1
 }
@@ -5336,7 +5525,7 @@ function checkFrame(){
  }catch(e){useDetails()}
 }
 function startVideo(){
- if(!canPlay()||!v.paused||document.hidden||globe.open||parcel.open||sheet.open||delivery.open||winter17?.inside()||supper14.open||album12.open||noel13.open)return // pause behind prints
+ if(!canPlay()||!v.paused||document.hidden||gateRest30()||globe.open||parcel.open||sheet.open||delivery.open||winter17?.inside()||supper14.open||album12.open||noel13.open)return // pause behind prints
  v.muted=true
  try{v.play()?.catch(useDetails)}catch{useDetails()}
 }
@@ -5353,6 +5542,7 @@ $('start').onclick=()=>{reveal();startVideo()}
 setTimeout(()=>{if(!started)init()},2100)
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){
+   budget29.stamp=0
    if(hasMovie)v.pause()
    if(mediaOnly25)hearth.pause()
    ac?.suspend().catch(()=>{})
@@ -6487,7 +6677,7 @@ const eve22=(()=>{
    }
    const last=before&&s<=10
    const show=last&&!passage&&!document.querySelector('dialog[open],#note.show')
-   pre.hidden=!show
+   if(pre.hidden===show)pre.hidden=!show
    if(show){
      const n=String(Math.ceil(s)).padStart(2,'0')
      if(pre.lastElementChild.textContent!==n)pre.lastElementChild.textContent=n
