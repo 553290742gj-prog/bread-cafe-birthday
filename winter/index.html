@@ -1074,7 +1074,7 @@ body:has(#sheet[open],#delivery[open],#atelier17[open],#album12[open],#memory[op
  <img id="tray17" src="media/tray17-3ec5f46cc2.webp" alt="" draggable="false" hidden>
  <canvas id="sit17" width="810" height="942" hidden></canvas>
 </div></div><canvas id="atmos"></canvas><div id="trims29" aria-hidden="true"></div><div id="shade"></div><div id="hot"></div></div>
-<header><a class="mark" href="../?v=20261220u" aria-label="返回 Bread Café 主页"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>圣诞小屋</b><small>BREAD CHRISTMAS HOME</small></div></a>
+<header><a class="mark" href="../?v=20261221a" aria-label="返回 Bread Café 主页"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>圣诞小屋</b><small>BREAD CHRISTMAS HOME</small></div></a>
 <nav><button id="guide17" class="glass" aria-label="冬夜手册" title="冬夜手册"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5.2Q7 3.4 12 6.2Q17 3.4 21.5 5.2V19Q16.6 17.6 12 20Q7.3 17.6 2.5 19Z M12 6.3V20M16 4.9V12L18 10L19.6 11.6V4.8"/></svg></button><button id="auto" class="glass" aria-label="自动环看"></button><button id="lit" class="glass" aria-label="隐藏星光提示"></button><button id="audio" class="glass" aria-label="静音"></button></nav></header>
 <div id="hint">轻点圣诞树　·　左右拖动环看</div>
 <div id="nav"><button id="left" aria-label="向左看"></button><div id="rail" tabindex="0" role="slider" aria-label="转动视角" aria-valuemin="-90" aria-valuemax="90"><span id="place">壁炉旁</span><div id="ruler"><div id="needle"></div></div></div><button id="right" aria-label="向右看"></button></div>
@@ -1174,7 +1174,7 @@ body:has(#sheet[open],#delivery[open],#atelier17[open],#album12[open],#memory[op
    <div id="eveClock" role="timer" aria-label="距离拆信还有" aria-live="off">
     <span><b>--</b>天</span><span><b>--</b>时</span><span><b>--</b>分</span><span><b>--</b>秒</span>
    </div>
-   <p id="eveDate">北京时间　<time datetime="2026-12-24T00:00:00+08:00">2026.12.24　00:00</time></p>
+   <p id="eveDate">北京时间　<time datetime="2026-12-24T20:00:00+08:00">2026.12.24　20:00</time></p>
    <button class="cream8" id="eveAction" type="button">回到小屋</button>
   </div>
   <button id="eveClose" type="button" class="close8" aria-label="关上信封，回到小屋">×</button>
@@ -5888,7 +5888,8 @@ document.addEventListener('visibilitychange',()=>{
 winter17=(()=>{
  const dialog=$('atelier17'),work=$('work17'),title=$('title17'),prev=$('prev17'),props=$('roomProps17')
  const params=new URLSearchParams(location.search)
- const dayAfter=opening11+86400000
+ // Christmas Day starts at Beijing midnight, independently of the Eve opening hour.
+ const dayAfter=Date.parse('2026-12-25T00:00:00+08:00')
  const get=(k,d='')=>{try{return localStorage.getItem(memoKey+'_17_'+k)??d}catch{return d}}
  const save=(k,v)=>{try{localStorage.setItem(memoKey+'_17_'+k,String(v));return true}catch{return false}}
  const getNow=()=>anchor11===null?null:anchor11+performance.now()
@@ -5962,15 +5963,15 @@ winter17=(()=>{
  if(!get('guide'))$('guide17').classList.add('fresh17')
  function menu(){
    const cards=[
-    ['show','平安夜的钟声',ready11?'重看零点亮灯':'12 月 24 日零点',824,239],
-    ['sock','壁炉边的袜子',ready11?'抽一张纸条':'平安夜开启',1047,345],
+    ['show','平安夜的钟声',ready11?'重看亮灯仪式':'12 月 24 日 20:00',824,239],
+    ['sock','壁炉边的袜子',ready11?'抽一张纸条':'平安夜 20:00 开启',1047,345],
     ['order','冬夜点单','隐藏甜品 · 小票',1840,615],
     ['fog','窗上的雾','画画 · 看雪橇',1370,218],
     ['toys','沙发上的朋友','盖毯子 · 看月亮',1730,508],
-    ['wish','树上的星星',ready11?wish?'展开我的愿望':'写下一个愿望':'平安夜许愿',806,350],
+    ['wish','树上的星星',ready11?wish?'展开我的愿望':'写下一个愿望':'平安夜 20:00 许愿',806,350],
     ['morning','圣诞日的便签',day?'书桌上有杯热的':'12 月 25 日送达',1657,339],
     ['gift','金缎带红礼盒',ready11?(secret&32?'再拆一次':'主包亲启'):'查看倒计时',814,521],
-    ['extra13','白色礼盒',ready11?'四张圣诞券':'平安夜开启',916,554]
+    ['extra13','白色礼盒',ready11?'四张圣诞券':'平安夜 20:00 开启',916,554]
    ]
    if(day)cards.unshift(...cards.splice(6,1))
    if(ready11&&noel26){
@@ -6419,12 +6420,12 @@ winter17=(()=>{
  press('sound17',()=>{toggleSound25();if(audible){toll();moonBell()}})
  press('orderButton17',()=>supper14.close('order'))
  const secretReturning17=!!get('morning')
- const gate17={sock:['壁炉边的圣诞袜','铜铃下面藏着几张小纸条。<br>平安夜再来抽一张吧。','抽一张纸条'],wish:['留一颗星星给主包','等平安夜的树灯亮了，<br>就能把愿望挂上树梢。','写下愿望'],show:['平安夜的钟声','钟声响起时，往窗外看。<br>有一束月光，正往树下走。','重看亮灯'],extra13:['树下的白色礼盒','圣诞老人还在路上。<br>白色礼盒会在平安夜送到。','去拆白色礼盒']}
+ const gate17={sock:['壁炉边的圣诞袜','铜铃下面藏着几张小纸条。<br>等晚上八点的钟声响了，就能抽啦。','抽一张纸条'],wish:['留一颗星星给主包','等平安夜的树灯亮了，<br>就能把愿望挂上树梢。','写下愿望'],show:['平安夜的钟声','钟声响起时，往窗外看。<br>有一束月光，正往树下走。','重看亮灯'],extra13:['树下的白色礼盒','圣诞老人还在路上。<br>晚上八点，白色礼盒就到啦。','去拆白色礼盒']}
  function changeGate(){
    const kind=eve11.dataset.kind,copy=gate17[kind]
    if(!copy)return
    $('eveClose').setAttribute('aria-label','回到小屋')
-   $('eveClock').setAttribute('aria-label','距离平安夜还有')
+   $('eveClock').setAttribute('aria-label','距离平安夜晚上八点还有')
    if(!ready11)$('eveTitle').textContent=copy[0]
    if(ready11){$('eveAction').textContent=copy[2];$('eveLine').textContent='钟声响了，主包的冬夜开始了。'}
    else if(anchor11!==null)$('eveLine').innerHTML=copy[1]
@@ -6901,7 +6902,7 @@ const eve22=(()=>{
    store({phase,n})
    if(changed)trail27?.schedule()
  }
- const guideNames={intro:'继续看零点亮灯',sofa:'去沙发看看',verse:'接着听月亮的故事',beam:'跟着月光去书桌',letter:'接着读那封信',star:'去点亮最后一颗星',lit:'去看窗外的烟花',orbit:'继续看月亮和小太阳',blessing:'听完最后一句祝福',done:'重温月亮的故事'}
+ const guideNames={intro:'接着看亮灯仪式',sofa:'去沙发看看',verse:'接着听月亮的故事',beam:'跟着月光去书桌',letter:'接着读那封信',star:'去点亮最后一颗星',lit:'去看窗外的烟花',orbit:'继续看月亮和小太阳',blessing:'听完最后一句祝福',done:'重温月亮的故事'}
  function place(){
    if(!ready11)return ''
    if(Object.prototype.hasOwnProperty.call(guideNames,state.phase))return state.phase
@@ -7064,7 +7065,7 @@ const eve22=(()=>{
    if(time>=27.2){winter17.endShow();return}
    if(place()==='intro')mark('intro',Math.floor(time/3)*3)
    const lines=[
-     [0,'12 / 24　·　00:00','十二点了。'],
+     [0,'12 / 24　·　20:00','晚上八点了。'],
      [3.1,'窗外','听，雪地里有铃铛声。'],
      [8.7,'一束月光','有一点光，落进了屋子。'],
      [13.3,'圣诞小屋','一盏，一盏，亮到树梢。'],

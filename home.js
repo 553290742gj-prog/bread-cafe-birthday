@@ -21,8 +21,26 @@
   const ymd = `${today.getFullYear()}-${md}`;
 
   const winterTag = $("#winterDoor .hero-txt em");
-  if (winterTag && ymd >= "2026-12-24") {
-    winterTag.textContent = ymd === "2026-12-24" ? "平安夜快乐 · 去拆礼物吧" : "书桌上有一张新便签";
+  if (winterTag) {
+    const opening = Date.parse("2026-12-24T20:00:00+08:00");
+    const christmas = Date.parse("2026-12-25T00:00:00+08:00");
+    const rehearsal = params.get("date") ? Date.parse(ymd + "T12:00:00+08:00") : null;
+    let doorTimer;
+    function updateWinterDoor() {
+      clearTimeout(doorTimer);
+      const now = rehearsal ?? Date.now();
+      const label = now < opening ? "礼物开封 · 北京时间 20:00" :
+        now < christmas ? "平安夜快乐 · 去拆礼物吧" : "书桌上有一张新便签";
+      winterTag.textContent = label;
+      $("#winterDoor").setAttribute("aria-label", "进入圣诞小屋，" + label);
+      const next = now < opening ? opening : christmas;
+      if (rehearsal === null && now < next) {
+        doorTimer = setTimeout(updateWinterDoor, Math.min(next - now, 2147483647));
+      }
+    }
+    updateWinterDoor();
+    addEventListener("pageshow", updateWinterDoor);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) updateWinterDoor(); });
   }
 
   /* ---------- season ---------- */
