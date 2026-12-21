@@ -606,7 +606,7 @@ header a.mark{pointer-events:auto;text-decoration:none;color:inherit}
 #screen #roomProps17 [hidden],#atelier17 [hidden],#film17[hidden],#prev17[hidden]{display:none!important}
 #sit17{position:absolute;left:77.83%;top:76.36%;width:1.84%;height:5.9%;filter:drop-shadow(0 3px 3px #430c06);animation:up13 .65s}
 #sound17{position:absolute;top:calc(17px + env(safe-area-inset-top));left:16px;border:1px solid #edc68c73;border-radius:80px;padding:11px 17px;color:var(--gold);font-size:13px;background:#1b0e12a8}
-#eve11:not([data-kind=letter]) .evePaper{display:none}
+#eve11:not([data-kind=letter]):not([data-kind=morning]):not([data-kind=card20]) .evePaper{display:none}
 #eve11[data-kind=extra13] .eveGift16,#eve11[data-kind=show] .eveGift16{display:block}
 .gateArt17{display:none;max-height:30dvh;max-width:100%;margin:auto;object-fit:contain}
 #eve11[data-kind=sock] .gateArt17.stock,#eve11[data-kind=wish] .gateArt17.star{display:block}
@@ -1074,7 +1074,7 @@ body:has(#sheet[open],#delivery[open],#atelier17[open],#album12[open],#memory[op
  <img id="tray17" src="media/tray17-3ec5f46cc2.webp" alt="" draggable="false" hidden>
  <canvas id="sit17" width="810" height="942" hidden></canvas>
 </div></div><canvas id="atmos"></canvas><div id="trims29" aria-hidden="true"></div><div id="shade"></div><div id="hot"></div></div>
-<header><a class="mark" href="../?v=20261221a" aria-label="返回 Bread Café 主页"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>圣诞小屋</b><small>BREAD CHRISTMAS HOME</small></div></a>
+<header><a class="mark" href="../?v=20261222a" aria-label="返回 Bread Café 主页"><svg viewBox="0 0 40 40"><path d="M26 32A15.1 15.1 0 1 1 16 5Q7 22 26 32Z"/><path d="M27 3Q27 14 17 15Q27 15 27 26Q27 15 37 15Q27 14 27 3Z" fill="currentColor" stroke="none"/><path d="M35 22v6m-3-3h6"/></svg><div><b>圣诞小屋</b><small>BREAD CHRISTMAS HOME</small></div></a>
 <nav><button id="guide17" class="glass" aria-label="冬夜手册" title="冬夜手册"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5.2Q7 3.4 12 6.2Q17 3.4 21.5 5.2V19Q16.6 17.6 12 20Q7.3 17.6 2.5 19Z M12 6.3V20M16 4.9V12L18 10L19.6 11.6V4.8"/></svg></button><button id="auto" class="glass" aria-label="自动环看"></button><button id="lit" class="glass" aria-label="隐藏星光提示"></button><button id="audio" class="glass" aria-label="静音"></button></nav></header>
 <div id="hint">轻点圣诞树　·　左右拖动环看</div>
 <div id="nav"><button id="left" aria-label="向左看"></button><div id="rail" tabindex="0" role="slider" aria-label="转动视角" aria-valuemin="-90" aria-valuemax="90"><span id="place">壁炉旁</span><div id="ruler"><div id="needle"></div></div></div><button id="right" aria-label="向右看"></button></div>
@@ -1677,7 +1677,7 @@ const spots=[
  ['tree',824,292,136,245,'点亮圣诞树',829,276],['gift',814,523,67,59,'主包的红礼盒',814,519],
  ['sock',1017,350,43,59,'壁炉边的圣诞袜',1028,362],['wish',781,339,34,35,'在树上许愿',771,345],
  ['fog',1422,259,42,64,'擦一擦窗上的雾',1428,246],['toys',1709,579,51,22,'给玩偶盖毯子',1670,589],
- ['morning',1659,365,34,19,'圣诞日的便签',1640,362],
+ ['morning',1659,365,34,19,'书桌上的便签',1640,362],
  ['bells',1063,179,98,90,'花环上的铃铛',1073,211],['fire',1056,444,120,105,'给壁炉添柴',1105,471],
  ['moon',1400,134,55,48,'窗外的月亮',1428,146],['visit',guestWindow.x,guestWindow.face,54,39,'右下角的窗外有谁',guestWindow.x,guestWindow.face],
  ['cane',1322,385,76,63,'糖杖小熊',1360,399],['post',1699,367,49,38,'拆开信封',1694,354],
@@ -1734,7 +1734,7 @@ function arrange(){
      a=Math.min(a,noteX-38)
    }
    const pin=pins[id]
-   const locked=(id==='carry26'&&(!ready11||!noel26||!(secret&32)||bridgeAt>=0))||(id==='rail26'&&(!ready11||!noel26))||(id==='morning'&&!winter17?.day())||(id==='extra13'&&!ready11)||(id==='memo13'&&(!ready11||!(secret&DELIVER13)))
+   const locked=(id==='carry26'&&(!ready11||!noel26||!(secret&32)||bridgeAt>=0))||(id==='rail26'&&(!ready11||!noel26))||(id==='morning'&&!ready11)||(id==='extra13'&&!ready11)||(id==='memo13'&&(!ready11||!(secret&DELIVER13)))
    const hide=locked||(!marks&&!aimed)||a<margin||a>W-margin||b<14||b>H-17||
      (id!=='memo13'&&id!=='extra13'&&dots.some(p=>(a-p[0])**2+(b-p[1])**2<minGap*minGap))
    if(pin.hidden!==hide)pin.hidden=hide
@@ -1768,10 +1768,10 @@ function pick(x,y){
  if(ready11&&(secret&DELIVER13)&&Math.abs(u-1397)<29&&Math.abs(b-414)<21)return 'memo13'
  if(!passage&&Math.hypot((u-781)/32,(b-339)/34)<1)return 'wish'
  if(Math.abs(u-1017)<39&&Math.abs(b-349)<51)return 'sock'
- if(winter17?.day()&&Math.abs(u-1657)<31&&Math.abs(b-366)<18)return 'morning'
+ if(ready11&&Math.abs(u-1657)<31&&Math.abs(b-366)<18)return 'morning'
  if(!ready11&&b>484&&b<566&&u>717&&u<973)return 'gift'
  for(const s of spots){
-   if(s[0]==='morning'&&!winter17?.day())continue
+   if(s[0]==='morning'&&!ready11)continue
    if(['memo13','extra13','carry26','rail26'].includes(s[0]))continue
    let d=((u-s[1])/s[3])**2+((b-s[2])/s[4])**2
    if(d<dist){dist=d;nearest=s[0]}
@@ -2755,7 +2755,7 @@ function sealedNotice11(atDesk,kind='letter'){
  eve11.dataset.kind=kind
  fromDesk11=atDesk
  hide();hush(true)
- if(kind==='letter')$('eveWax').getContext('2d')?.drawImage(seal,0,0)
+ if(['letter','morning','card20'].includes(kind))$('eveWax').getContext('2d')?.drawImage(seal,0,0)
  gateCopy16()
  eve11.returnValue=''
  eve11.showModal()
@@ -5888,8 +5888,8 @@ document.addEventListener('visibilitychange',()=>{
 winter17=(()=>{
  const dialog=$('atelier17'),work=$('work17'),title=$('title17'),prev=$('prev17'),props=$('roomProps17')
  const params=new URLSearchParams(location.search)
- // Christmas Day starts at Beijing midnight, independently of the Eve opening hour.
- const dayAfter=Date.parse('2026-12-25T00:00:00+08:00')
+ // The date can change greetings and the return visit, never access to a gift.
+ const christmasDate=Date.parse('2026-12-25T00:00:00+08:00')
  const get=(k,d='')=>{try{return localStorage.getItem(memoKey+'_17_'+k)??d}catch{return d}}
  const save=(k,v)=>{try{localStorage.setItem(memoKey+'_17_'+k,String(v));return true}catch{return false}}
  const getNow=()=>anchor11===null?null:anchor11+performance.now()
@@ -5969,11 +5969,11 @@ winter17=(()=>{
     ['fog','窗上的雾','画画 · 看雪橇',1370,218],
     ['toys','沙发上的朋友','盖毯子 · 看月亮',1730,508],
     ['wish','树上的星星',ready11?wish?'展开我的愿望':'写下一个愿望':'平安夜 20:00 许愿',806,350],
-    ['morning','圣诞日的便签',day?'书桌上有杯热的':'12 月 25 日送达',1657,339],
+    ['morning','书桌上的便签',ready11?'读便签 · 看合影':'平安夜 20:00 送达',1657,339],
     ['gift','金缎带红礼盒',ready11?(secret&32?'再拆一次':'主包亲启'):'查看倒计时',814,521],
     ['extra13','白色礼盒',ready11?'四张圣诞券':'平安夜 20:00 开启',916,554]
    ]
-   if(day)cards.unshift(...cards.splice(6,1))
+   if(ready11)cards.unshift(...cards.splice(6,1))
    if(ready11&&noel26){
      cards.push(['rail26','窗边的旧书',noel26.stamped()?'重看纪念车票':'书页间夹着什么？',1437,407])
      cards.push(['cabinet26','圣诞甜品柜',noel26.special()||'给留影挑一份甜点',1840,616])
@@ -5991,16 +5991,12 @@ winter17=(()=>{
  function route(k){
    if(showing)return
    if(k==='resume22'){if(dialog.open)closeThen(eve22.resume);else eve22.resume();return}
-   if(k==='ornaments'||k==='card20'){holiday20.route(k);return}
-   if(k==='morning'&&!day){
-     page('delivery','DECEMBER　·　25','圣诞日见','<p>书桌上留了一小块空位。<br>等到圣诞节，那里会多一份早安。</p><p class="dim17">北京时间　2026.12.25　00:00</p>'+button('menuAgain17','翻回手册'))
-     press('menuAgain17',menu);return
-   }
-   if(['sock','wish','show','extra13'].includes(k)&&!ready11){
+   if(!ready11&&gate17[k]){
       const gate=()=>{interrupt();sealedNotice11(false,k)}
       if(dialog.open)closeThen(gate);else gate()
       return
    }
+   if(k==='ornaments'||k==='card20'){holiday20.route(k);return}
    if(k==='rail26'&&ready11&&noel26){noel26.rail();return}
    if(k==='cabinet26'&&ready11&&noel26){noel26.cabinet();return}
    if(k==='carry26'&&ready11&&(secret&32)){
@@ -6068,21 +6064,26 @@ winter17=(()=>{
    return {key,name,tiles,first,second,stamp:pad(date.getUTCMonth()+1)+' / '+pad(date.getUTCDate()),seen:get('served21')===String(key)}
  }
  let cardDay21
- function sweet21(){
+ function sweet21(another=false){
    const today=today21()
    cardDay21=today?.key
    if(!today){
      page('sweet21','BREAD CAFÉ','厨房在核对日期','<p>等北京的钟对好，就能看今天的甜品了。</p>'+button('retry21','再看一次'))
      press('retry21',()=>{calibrate11();sweet21()});return
    }
-   const spread=today.tiles.map(tile=>{
+   // The Christmas dessert is already on the table on the 24th.
+   const pair=ready11&&!day,extra=pair&&another===true
+   const [name,tiles,first,second]=extra?desserts21[11]:[today.name,today.tiles,today.first,today.second]
+   const spread=tiles.map(tile=>{
      const x=tile%3,y=Math.floor(tile/3)
      return '<div class="slice21"><img alt="" draggable="false" style="left:'+(-1-x*101)+'%;top:'+(-1-y*101)+'%" src="'+new URL('treats21-c71af12fd0.webp',visitor.src).href+'"></div>'
    }).join('')
    page('sweet21','BREAD CAFÉ　·　'+today.stamp,'小金匙下的菜单',
      '<section id="tasting21"><div class="dish21">'+spread+'</div><button id="napkin21"><span>本 日 限 定</span><b>✧</b><strong>给主包留的那份</strong><small>轻点揭开餐巾</small></button></section>'+
-     '<div id="description21" aria-live="polite" hidden><h3>'+today.name+'</h3><p>'+today.first+'<br>'+today.second+'</p>'+button('pair21','搭一杯喜欢的')+'</div>'+
-     '<p class="dim17">每天北京时间零点换一份。</p>')
+     '<div id="description21" aria-live="polite" hidden><h3>'+name+'</h3><p>'+first+'<br>'+second+'</p>'+button('pair21','搭一杯喜欢的')+
+       (pair?'<br>'+button('other21',extra?'换回平安夜双拼':'再尝一份草莓玫瑰小蛋糕','text17'):'')+'</div>'+
+     (pair?'':'<p class="dim17">每天北京时间零点换一份。</p>'))
+   if(pair)press('other21',()=>sweet21(!extra))
    const cover=$('napkin21'),plate=$('tasting21')
    plate.querySelectorAll('img').forEach(img=>{img.onerror=()=>{img.parentElement.textContent='BREAD CAFÉ'}})
    function lift(animate){
@@ -6100,7 +6101,7 @@ winter17=(()=>{
      }else cover.hidden=true
    }
    press('napkin21',()=>lift(true));press('pair21',()=>trail27?.active?route('cabinet26'):orderPage())
-   if(today.seen)lift(false)
+   if(extra||today.seen)lift(false)
  }
 
  function orderPage(){
@@ -6154,7 +6155,7 @@ winter17=(()=>{
    press('sleigh21',()=>closeThen(()=>{ambient21.play();trail27?.flight()}))
    const box=$('fogSheet17'),front=$('mist17'),back=$('pane17').getContext('2d'),p=front.getContext('2d')
    let last=null,seen=new Set(),drawing=false
-   const text=day?['主包，圣诞快乐。','愿往后的冬天，','都有你喜欢的风景。']:['主包，愿下次落雪时，','你正站在','一直想去的地方。']
+   const text=ready11?['主包，圣诞快乐。','愿往后的冬天，','都有你喜欢的风景。']:['主包，愿下次落雪时，','你正站在','一直想去的地方。']
    function pane(){
      back.drawImage(poster,2512,189,430,602,0,0,600,840)
      const shade=back.createLinearGradient(0,0,0,840)
@@ -6301,18 +6302,20 @@ winter17=(()=>{
    dirty=true
  }
  function morningPage(){
-   if(!day)return
+   if(!ready11)return
    save('morning',1);$('guide17').classList.remove('fresh17')
-   const greeting=here().getUTCHours()<12?'主包，早呀。':'主包，圣诞快乐。'
+   const greeting=!day?'主包，平安夜快乐。':here().getUTCHours()<12?'主包，早呀。':'主包，圣诞快乐。'
    const first=lastTaste15()
    const food=get('order')?orderName():(first==='ice'?'玫瑰莓果 Gelato':'黑芝麻羊奶拿铁')
    const chosen=noel26?.special()
-   const line=chosen?'今天也给你留了'+chosen+'。靠窗那桌，阳光刚刚好。':food.includes('Gelato')?'今天的'+food+'，等你坐下再挖。':'今天的第一杯'+food+'，也给你留好了。'
-   const tree=wish?'昨晚折的那颗星星，还挂在树上。':'昨晚的星星，还在树上闪着光。'
-   page('morning','CHRISTMAS　·　12 / 25','今天也为你营业','<img class="tray17" src="media/tray17-3ec5f46cc2.webp" alt="月牙咖啡与画了小太阳的便签"><div class="slip17 paper17"><p id="hello17"></p><em>叮当　·　12 月 25 日</em></div>'+button('today17',wish?'去看看那颗星星':'去窗边看看'))
-   $('hello17').textContent=greeting+'\n'+tree+'\n'+line+(greeting.includes('早呀')?'\n圣诞快乐。':'')
+   const line=!day?'靠窗那桌，给你留了'+(chosen||food)+'。':
+     chosen?'今天也给你留了'+chosen+'。靠窗那桌，阳光刚刚好。':food.includes('Gelato')?'今天的'+food+'，等你坐下再挖。':'今天的第一杯'+food+'，也给你留好了。'
+   const tree=day?(wish?'昨晚折的那颗星星，还挂在树上。':'昨晚的星星，还在树上闪着光。'):
+     wish?'你折的星星正和月亮打招呼呢。':'从这儿抬头，刚好能看见月亮。'
+   page('morning',day?'CHRISTMAS　·　12 / 25':'CHRISTMAS EVE　·　12 / 24',day?'今天也为你营业':'窗边的老位置','<img class="tray17" src="media/tray17-3ec5f46cc2.webp" alt="月牙咖啡与画了小太阳的便签"><div class="slip17 paper17"><p id="hello17"></p><em>叮当　·　12 月 '+(day?'25':'24')+' 日</em></div>'+button('today17',wish?'去看看那颗星星':'去窗边看看'))
+   $('hello17').textContent=greeting+'\n'+(day?tree+'\n'+line:line+'\n'+tree)+(greeting.includes('早呀')?'\n圣诞快乐。':'')
    rustle(.26,1,.46)
-   work.insertAdjacentHTML('beforeend','<br>'+button('post20','保存圣诞合影','text17'))
+   work.insertAdjacentHTML('beforeend','<br>'+button('post20','看看圣诞合影　›','text17'))
    press('post20',()=>route('card20'))
    press('today17',()=>closeThen(()=>{if(wish)move(807,332,1.58,1.4);else act('fog')}))
  }
@@ -6328,32 +6331,27 @@ winter17=(()=>{
    props.firstElementChild.style.background=am?'linear-gradient(140deg,#ffcb74b3,#ce91584d)':''
    if(am)props.style.setProperty('--night','.18')
    props.querySelector('.sky17').style.background=am?'linear-gradient(175deg,#f2b477a1,#809fda58,#eb918569)':''
-   const nextDay=ready11&&now>=dayAfter
+   const nextDay=ready11&&now>=christmasDate
    if(day!==nextDay){
-     day=nextDay;$('tray17').hidden=!day;dirty=true
-     if(day&&!get('morning')){
-       $('guide17').classList.add('fresh17')
-       if(!passage&&!document.querySelector('dialog[open]')){
-         $('hint').textContent='书桌上多了一张早安便签';$('hint').style.opacity='1'
-         setTimeout(()=>{$('hint').style.opacity=0},9800)
-         if(presentTour&&!secretReturning17)move(1684,374,1.34,reduceMotion?.01:1.78)
-       }
-     }
+     day=nextDay
+     dirty=true
      if(dialog.open&&stage==='menu')menu()
-     if(dialog.open&&stage==='card20')holiday20.route(stage)
    }
    if(dialog.open&&stage==='sweet21'&&cardDay21!==today21()?.key)sweet21()
    if(!ready11&&now<opening11)wasWaiting=true
    if(music&&discGain&&!nightQuiet&&!showBus&&!eve22.quiet)discGain.gain.setTargetAtTime(deep?.57:.92,ac.currentTime,.82)
    if(!ready11&&(tucked||deep&&!get('blanket')))loadBlanket12()
    if(!deep&&!ready11&&!tucked)wool12.classList.remove('tucked')
-   clockTimer=setTimeout(sync,Math.min(60000-(now%60000)+40,Math.max(100,dayAfter-now+20)>100?dayAfter-now+20:61000))
+   clockTimer=setTimeout(sync,60000-(now%60000)+40)
  }
  const late=()=>phase==='炉火夜话'
  function unlocked(){
    const crossed=wasWaiting
    sync();pinWish()
+   $('tray17').hidden=false
+   if(!get('morning'))$('guide17').classList.add('fresh17')
    if(dialog.open&&stage==='menu')menu()
+   if(dialog.open&&stage==='sweet21')sweet21()
    eve22.arrival(crossed,day)
    if(dialog.open&&stage==='order')noel26?.cabinetLink()
    if(dialog.open&&stage==='toys')toyPage()
@@ -6390,7 +6388,7 @@ winter17=(()=>{
  }
  function performance17(t){if(showing)eve22.filmStep(showing,t)}
  function paint(t){
-   if(!showing&&!day&&(!ready11||!wish)&&!warmCup&&cx-half>1500)return
+   if(!showing&&!ready11&&!warmCup&&cx-half>1500)return
    const s=H/vh
    g.save();g.translate(W/2-cx*s,H/2-cy*s);g.scale(s,s)
    const dt=showing?t-showing.t:0
@@ -6412,15 +6410,21 @@ winter17=(()=>{
    if(warmCup)for(let i=0;i<12;i++){
      let z=(i/12+t*.43)%1;starBeam(g,1709+Math.sin(z*6+i)*3,566-20*z,6,.036*Math.sin(pi*z),0)
    }
-   if(day)starBeam(g,1666,359,14,.33+.24*Math.sin(t*2),2)
+   if(ready11)starBeam(g,1666,359,14,.33+.24*Math.sin(t*2),2)
    g.restore()
    if(showing)eve22.filmPaint(t,showing)
  }
  press('end17',endShow)
  press('sound17',()=>{toggleSound25();if(audible){toll();moonBell()}})
  press('orderButton17',()=>supper14.close('order'))
- const secretReturning17=!!get('morning')
- const gate17={sock:['壁炉边的圣诞袜','铜铃下面藏着几张小纸条。<br>等晚上八点的钟声响了，就能抽啦。','抽一张纸条'],wish:['留一颗星星给主包','等平安夜的树灯亮了，<br>就能把愿望挂上树梢。','写下愿望'],show:['平安夜的钟声','钟声响起时，往窗外看。<br>有一束月光，正往树下走。','重看亮灯'],extra13:['树下的白色礼盒','圣诞老人还在路上。<br>晚上八点，白色礼盒就到啦。','去拆白色礼盒']}
+ const gate17={
+   morning:['书桌上的便签','靠窗那桌，给主包留了个位置。<br>平安夜的钟声一响，就能读啦。','读一读便签'],
+   card20:['圣诞合影','窗边的小客人都到齐啦。<br>等钟声响起，就能收下合影了。','看看合影'],
+   sock:['壁炉边的圣诞袜','铜铃下面藏着几张小纸条。<br>等晚上八点的钟声响了，就能抽啦。','抽一张纸条'],
+   wish:['留一颗星星给主包','等平安夜的树灯亮了，<br>就能把愿望挂上树梢。','写下愿望'],
+   show:['平安夜的钟声','钟声响起时，往窗外看。<br>有一束月光，正往树下走。','重看亮灯'],
+   extra13:['树下的白色礼盒','圣诞老人还在路上。<br>晚上八点，白色礼盒就到啦。','去拆白色礼盒']
+ }
  function changeGate(){
    const kind=eve11.dataset.kind,copy=gate17[kind]
    if(!copy)return
@@ -6613,7 +6617,7 @@ holiday20=(()=>{
 
  function menu(){
    const countText=count()===4?'翻开四篇日记':'访客日记　'+count()+' / 4'
-   return '<div class="ribbon20"><button data-go="ornaments"><b>树上的小客人</b><small>'+countText+'</small></button><button data-go="card20"><b>圣诞明信片</b><small>'+(winter17.day()?'打开合影  ›':'12 月 25 日寄达')+'</small></button></div>'
+   return '<div class="ribbon20"><button data-go="ornaments"><b>树上的小客人</b><small>'+countText+'</small></button><button data-go="card20"><b>圣诞合影</b><small>'+(ready11?'打开明信片  ›':'平安夜 20:00 寄达')+'</small></button></div>'
  }
 
  // A guest's page follows the existing four-bit collection. No separate unlock state.
@@ -6664,7 +6668,7 @@ holiday20=(()=>{
      for(let i=0;i<4;i++)bounce[i]=tick()+(reduceMotion?0:1.22)
    })
  }
- function souvenir(photo,wish){
+ function souvenir(photo,wish,date){
    const c=document.createElement('canvas'),b=c.getContext('2d')
    const face=' "Source Han Sans CN","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif'
    b.font='38px'+face
@@ -6694,23 +6698,20 @@ holiday20=(()=>{
    for(let i=0;i<8;i++){b.rotate(pi/4);b.beginPath();b.moveTo(0,-24);b.lineTo(-4,0);b.lineTo(4,0);b.fill()}
    b.restore()
    b.fillStyle='#315348';b.font='bold 27px Georgia,serif'
-   b.fillText('B R E A D    C H R I S T M A S    H O M E      ·      2026.12.25',560,h-75)
+   b.fillText('B R E A D    C H R I S T M A S    H O M E      ·      2026.12.'+date,560,h-75)
    return c.toDataURL('image/jpeg',.95)
  }
  function postcard(){
-   if(!winter17.day()){
-     winter17.page20('card20','CHRISTMAS POST　·　12 / 25','等一张圣诞合影','<p>沙发上给每一位小客人都留了位置。<br>等圣诞树亮了，我们拍张合影吧。</p><p class="dim17">北京时间　2026.12.25　00:00 寄达</p><button id="back20" class="cream8">去看看小客人</button>')
-     $('back20').onclick=collection
-     return
-   }
+   if(!ready11)return
+   const date=winter17.day()?'25':'24'
    const wish=winter17.wish20().slice(0,120).trim()
-   winter17.page20('card20','CHRISTMAS POST　·　12 / 25','今天的合影','<p class="dim17" id="wait20">正在冲洗照片…</p><div id="ready20" hidden><img id="photo20" alt="圣诞树旁，四位窗边来客和沙发上的玩偶挤在一起的圣诞明信片">'+(wish?'<label class="include20"><input type="checkbox" autocomplete="off" id="include20">把我的心愿写进明信片</label>':'<button class="text17" id="goWish20">想添一句心愿？去树下写一颗星星</button>')+'<a class="cream8" download="Bread-Christmas-2026.jpg" id="save20">保存明信片</a><p class="dim17">也可以长按图片保存。心愿只在本机排版。</p></div><button id="try20" hidden class="text17">重新冲洗</button>')
+   winter17.page20('card20','CHRISTMAS POST　·　12 / '+date,date==='24'?'平安夜的合影':'今天的合影','<p class="dim17" id="wait20">正在冲洗照片…</p><div id="ready20" hidden><img id="photo20" alt="圣诞树旁，四位窗边来客和沙发上的玩偶挤在一起的圣诞明信片">'+(wish?'<label class="include20"><input type="checkbox" autocomplete="off" id="include20">把我的心愿写进明信片</label>':'<button class="text17" id="goWish20">想添一句心愿？去树下写一颗星星</button>')+'<a class="cream8" download="Bread-Christmas-2026.jpg" id="save20">保存明信片</a><p class="dim17">也可以长按图片保存。心愿只在本机排版。</p></div><button id="try20" hidden class="text17">重新冲洗</button>')
    const art=new Image(),container=$('ready20'),photo=$('photo20'),box=$('include20'),download=$('save20'),again=$('try20'),info=$('wait20')
    const fail=()=>{info.hidden=false;info.textContent='照片还没洗好，请再试一次。';container.hidden=true;again.hidden=false}
    function render(){
      if(!container.isConnected||!winter17.inside())return
      try{
-       const url=souvenir(art,box?.checked?wish:'')
+       const url=souvenir(art,box?.checked?wish:'',date)
        photo.src=url;download.href=url
        container.hidden=false;info.hidden=again.hidden=true
      }catch{fail()}

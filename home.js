@@ -23,19 +23,16 @@
   const winterTag = $("#winterDoor .hero-txt em");
   if (winterTag) {
     const opening = Date.parse("2026-12-24T20:00:00+08:00");
-    const christmas = Date.parse("2026-12-25T00:00:00+08:00");
     const rehearsal = params.get("date") ? Date.parse(ymd + "T12:00:00+08:00") : null;
     let doorTimer;
     function updateWinterDoor() {
       clearTimeout(doorTimer);
       const now = rehearsal ?? Date.now();
-      const label = now < opening ? "礼物开封 · 北京时间 20:00" :
-        now < christmas ? "平安夜快乐 · 去拆礼物吧" : "书桌上有一张新便签";
+      const label = now < opening ? "平安夜惊喜 · 北京时间 20:00" : "去拆礼物 · 读便签 · 看合影";
       winterTag.textContent = label;
       $("#winterDoor").setAttribute("aria-label", "进入圣诞小屋，" + label);
-      const next = now < opening ? opening : christmas;
-      if (rehearsal === null && now < next) {
-        doorTimer = setTimeout(updateWinterDoor, Math.min(next - now, 2147483647));
+      if (rehearsal === null && now < opening) {
+        doorTimer = setTimeout(updateWinterDoor, Math.min(opening - now, 2147483647));
       }
     }
     updateWinterDoor();
