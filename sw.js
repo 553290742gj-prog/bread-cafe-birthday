@@ -1,7 +1,12 @@
 /* Bread Café offline cache.
  * Bump VERSION whenever site files change so phones pick up the new copy. */
-const VERSION = "bread-winter26-v17";
+const VERSION = "bread-winter26-v18";
 const CORE = [
+  "newyear/", "newyear/index.html", "newyear/art/moon.svg",
+  "newyear/cafe.css?v=g5", "newyear/rail.css?v=r4", "newyear/panorama.js?v=g5",
+  "newyear/room.js?v=g5", "newyear/journey.js?v=g5", "newyear/scenery.js?v=r5",
+  "newyear/rail-fx.js?v=r4", "newyear/rail.js?v=r4",
+  "newyear/art/pearl-1.webp", "newyear/art/counter-1.webp", "newyear/art/counter-join-2.webp",
   "winter/eve27.css", "winter/eve27.js", "winter/media/walnut27.webp",
   "winter/noel26.css", "winter/noel26.js", "winter/media/cheeks26.webp",
   "winter/media/city23-e579bb9de9.webp", "winter/media/porch23-d443b3b66c.webp",
@@ -53,12 +58,24 @@ const CORE = [
 const MUSIC = "assets/audio/bgm.mp3";
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(VERSION).then(c => Promise.all(CORE.map(u => c.add(new Request(u, { cache: "reload" })).catch(() => {})))).then(() => self.skipWaiting()));
+  e.waitUntil((async () => {
+    const c = await caches.open(VERSION);
+    // The birthday and Christmas assets did not change in this release.
+    const prior = await caches.has("bread-winter26-v17") ? await caches.open("bread-winter26-v17") : null;
+    await Promise.all(CORE.map(async u => {
+      try {
+        const old = prior && /^(?:2026|winter|assets)\//.test(u) && await prior.match(u);
+        if (old) await c.put(u, old);
+        else await c.add(new Request(u, { cache: "reload" }));
+      } catch (_) {}
+    }));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (/^bread-(?:v[123]|winter26-v(?:[1-9]|1[0123456]))$/.test(k)) await caches.delete(k);
+    for (const k of await caches.keys()) if (/^bread-(?:v[123]|winter26-v(?:[1-9]|1[0-7]))$/.test(k)) await caches.delete(k);
     await self.clients.claim();
     // music is big: fetched after everything else, in the background
     const c = await caches.open(VERSION);
@@ -122,7 +139,13 @@ self.addEventListener("fetch", e => {
       if (r.ok && r.status === 200) c.put(req, r.clone()).catch(() => {});
       return r;
     } catch (err) {
-      return (await c.match(req, { ignoreSearch: true })) || (req.mode === "navigate" ? (url.pathname.endsWith("/winter/") ? c.match("winter/index.html") : url.pathname.includes("/2026/") ? c.match("2026/index.html") : c.match("index.html")) : Response.error());
+      const hit = await c.match(req, { ignoreSearch: true });
+      if (hit) return hit;
+      if (req.mode !== "navigate") return Response.error();
+      const page = url.pathname.endsWith("/newyear/") ? "newyear/index.html" :
+        url.pathname.endsWith("/winter/") ? "winter/index.html" :
+        url.pathname.includes("/2026/") ? "2026/index.html" : "index.html";
+      return (await c.match(page)) || Response.error();
     }
   })());
 });

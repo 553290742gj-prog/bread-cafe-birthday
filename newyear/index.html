@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#160f0c">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="十二月的广州，窗外下起小雨。一张车票正从明年寄来。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bread Café">
+<meta property="og:url" content="https://553290742gj-prog.github.io/bread-cafe-birthday/newyear/">
+<meta property="og:title" content="来自明年的一张车票 · Bread Café">
+<meta property="og:description" content="广州开往东京的跨年夜车，01 号靠窗席。">
+<meta property="og:image" content="https://553290742gj-prog.github.io/bread-cafe-birthday/newyear/art/pearl-1.webp">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta name="twitter:card" content="summary_large_image">
+<title>来自明年的一张车票 · Bread Café</title>
+<link rel="icon" href="art/moon.svg" type="image/svg+xml">
+<link rel="preload" href="art/pearl-1.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="cafe.css?v=g5">
+<link rel="stylesheet" href="rail.css?v=r4">
+<script defer src="panorama.js?v=g5"></script>
+<script defer src="room.js?v=g5"></script>
+<script defer src="journey.js?v=g5"></script>
+<script defer src="scenery.js?v=r5"></script>
+<script defer src="rail-fx.js?v=r4"></script>
+<script defer src="rail.js?v=r4"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM15.5 8.4a5.1 5.1 0 0 1 0 7.2M18.5 5.4a9.3 9.3 0 0 1 0 13.2"/></symbol>
+<symbol id="i-off" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="i-hide" viewBox="0 0 24 24"><path d="M3 9V5h4m10 0h4v4m0 6v4h-4M7 19H3v-4"/><path d="M8 12q3-.6 4-4 1 3.4 4 4-3 .6-4 4-1-3.4-4-4z"/></symbol>
+<symbol id="i-log" viewBox="0 0 24 24"><path d="M5 3h13a1 1 0 0 1 1 1v16H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-1 15a2 2 0 0 1 2-2h13M8 3v13m4-9h4m-4 3h2"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+<symbol id="i-cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-tick" viewBox="0 0 24 24"><path d="m4.5 12 5 5L20 6.5"/></symbol>
+<symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2.5 5h19v5a2 2 0 0 0 0 4v5h-19v-5a2 2 0 0 0 0-4zM15 5v2m0 3v4m0 3v2M6 9h5m-5 3h3"/></symbol>
+<symbol id="i-flip" viewBox="0 0 24 24"><path d="M12 3C6 3 3 6 3 11s4 8 8 8h2m-4-4 4 4-4 4M15 4c4 1 7 6 5 11m0 0-2.5-3m2.5 3 3-2"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+<symbol id="i-case" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="12.5" rx="2.5"/><path d="M9 7V4h6v3M7 7v12m10 0V7"/></symbol>
+<symbol id="i-letter" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="m3 6 9 8 9-8"/></symbol>
+<symbol id="i-paper" viewBox="0 0 24 24"><path d="M5 3h14v10H5zm3 3h8M8 9h5m-8 7v4m4-4v6m4-6v3m5-3v5"/></symbol>
+<symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 9h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 10h2c5 0 2 6-3 6M3 21h16M8 6c1-1-1-2 0-3m4 3c1-1-1-2 0-3"/></symbol>
+<symbol id="i-stars" viewBox="0 0 24 24"><path d="M10 3c1 6 2 7 8 9-6 1-7 3-8 9-1-6-2-8-8-9 6-2 7-3 8-9zm9-1v6m-3-3h6m-3 11v5m-2.5-2.5h5"/></symbol>
+<symbol id="i-vinyl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2"/><path d="M6 12a6 6 0 0 1 6-6m6 6a6 6 0 0 1-6 6"/></symbol>
+<symbol id="i-door" viewBox="0 0 24 24"><path d="M3 21h18M6 21V3h12v18m-4-9h1m-8-4h10"/></symbol>
+</svg>
+<main id="cabin">
+  <header>
+    <a class="brand" href="../" aria-label="返回 Bread Café 首页" title="返回 Bread Café 首页"><img src="art/moon.svg" alt=""><div><h1>来自明年的一张车票</h1><small><svg aria-hidden="true"><use href="#i-left"/></svg>BREAD CAFÉ <em></em> BC-1231</small></div></a>
+    <button id="cities" class="cities" aria-label="查看广州和东京的双城时钟"><span>广州 <time data-hour="8">--:--</time></span><i></i><span>东京 <time data-hour="9">--:--</time></span></button>
+    <div class="tools"><button class="round" id="sound" aria-label="关闭声音"><svg><use href="#i-sound"/></svg></button><button class="round" id="watch" aria-label="隐藏界面，安静看雨"><svg><use href="#i-hide"/></svg></button><button class="round guideButton" id="guide" aria-label="打开旅行手记"><svg><use href="#i-log"/></svg></button></div>
+  </header>
+  <section id="view" aria-label="广州咖啡店，拖动自由环看，双指缩放，点下方物品定位">
+    <div id="set">
+      <div id="luggage" class="wall">
+        <img class="still" src="art/counter-1.webp" alt="长桌上摆着相机、旧皮箱和一台手摇碎纸机，绿门上有一弯月牙。" draggable="false">
+        <div class="lamp"></div><div class="disc"></div><div class="flasher"></div>
+      </div>
+      <div id="window" class="wall">
+        <img class="still" src="art/pearl-1.webp" fetchpriority="high" alt="广州塔和珠江映在雨窗上。美乐蒂抱着小信封，等候出票机的消息。" draggable="false">
+        <img class="counterJoin" src="art/counter-join-2.webp" alt="" aria-hidden="true" draggable="false">
+        <video id="river" preload="none" loop muted playsinline webkit-playsinline aria-hidden="true" disablepictureinpicture></video>
+        <div id="channel" aria-hidden="true"><div class="ferry"><i></i></div></div>
+        <div id="look" aria-hidden="true"></div>
+        <div class="lamp"></div><div id="tower"></div>
+        <canvas id="dial" width="816" height="448" aria-hidden="true"></canvas>
+        <div class="dates" aria-hidden="true"><b>2026.12.31</b><b id="flipDate">2026.12.31</b></div>
+        <div id="printing"><div class="cylinder"></div><div class="light"></div><div class="slot"></div>
+          <div id="stub"><div><img src="art/moon.svg" alt=""></div></div>
+        </div>
+        <div class="glint"></div>
+        <canvas id="rain" width="1060" height="790" aria-hidden="true"></canvas>
+      </div>
+      <div id="spots"></div>
+    </div>
+    <div class="fringe"></div>
+    <div id="notice" aria-live="polite"></div>
+    <div id="sentence" role="status" hidden></div>
+    <div id="intro" class="intro" hidden><span>拖动环看，双指缩放</span><i></i><span>点下方定位</span></div>
+    <button id="restore" aria-label="恢复界面" class="round"><svg><use href="#i-hide"/></svg></button>
+    <button id="collect" hidden></button>
+    <button id="onward" class="gold" hidden></button>
+  </section>
+  <footer>
+    <div class="way">
+      <button id="status" aria-label="打开双城钟"><svg><use href="#i-time"/></svg><span id="timeInfo"></span></button>
+      <button id="journal"><svg><use href="#i-log"/></svg><span>旅行手记</span><b id="count"></b></button>
+    </div>
+    <nav id="rail" aria-label="移动到咖啡店的其他位置"></nav>
+  </footer>
+</main>
+<section id="express" aria-label="BC-1231 跨年列车" hidden>
+  <div class="r-bar">
+    <button id="rHome" class="round" aria-label="回到咖啡店"><svg><use href="#i-left"/></svg></button>
+    <div class="r-ident"><h2 id="rName" tabindex="-1">秘密站台</h2><small id="rCode">PLATFORM 01</small></div>
+    <button id="rTimes" aria-label="列车时刻表"><span>广州 <b id="rGz"></b></span><span>东京 <b id="rJp"></b></span></button>
+    <button id="rSound" class="round" aria-label="关闭声音"></button>
+    <button id="rWatch" class="round" aria-label="隐藏界面"><svg><use href="#i-hide"/></svg></button>
+  </div>
+  <div id="rStage" role="group" aria-label="拖动环看，双指缩放，点下方物品定位">
+    <div id="rWorld">
+      <img id="rWing" alt="" aria-hidden="true" draggable="false">
+      <img id="rArt" alt="" width="1672" height="941" draggable="false">
+      <div id="glassView" hidden aria-hidden="true">
+        <div id="horizon">
+          <img id="farCoast" alt="" draggable="false">
+          <div id="water">
+            <img id="swell" alt="" draggable="false">
+            <video id="seascape" loop muted playsinline webkit-playsinline preload="none" disablepictureinpicture></video>
+          </div>
+          <img id="headland" alt="" draggable="false">
+        </div>
+      </div>
+      <canvas id="rLight" width="1672" height="941" aria-hidden="true"></canvas>
+      <div id="rSpots"></div>
+    </div>
+    <div class="r-shades"></div>
+    <button id="rRestore" class="round" aria-label="恢复界面" hidden><svg><use href="#i-hide"/></svg></button>
+    <div id="rLine" aria-live="polite" hidden></div>
+    <div id="rCount" hidden></div>
+    <button id="rSkip" hidden>到最后十秒</button>
+  </div>
+  <div class="r-bottom">
+    <nav id="rRail" aria-label="选择要看哪里"></nav>
+    <div class="r-bottom-row">
+      <button id="rBook"><svg><use href="#i-ticket"/></svg><span><b id="rBookTitle"></b><small id="rBookLine"></small></span></button>
+      <button class="gold" id="rAction"></button>
+    </div>
+    <div id="rMeter" hidden><i></i></div>
+  </div>
+</section>
+<div id="rCurtain" hidden aria-live="polite"><img src="art/moon.svg" alt=""><strong id="rStop"></strong><small id="rShort"></small></div>
+<dialog id="layer" aria-labelledby="heading">
+  <div class="pane" id="pane">
+    <button id="close" class="round" aria-label="返回咖啡店"><svg><use href="#i-cross"/></svg></button>
+    <div id="content"></div>
+  </div>
+</dialog>
+<canvas id="fx" aria-hidden="true"></canvas>
+<audio id="song" loop playsinline preload="none" src="art/after-the-rain-1.mp3?postmark=cafe"></audio>
+<noscript>请在浏览器中打开 JavaScript，才能环看咖啡店和领取车票。</noscript>
+</body>
+</html>

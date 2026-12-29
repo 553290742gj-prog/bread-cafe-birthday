@@ -20,6 +20,28 @@
   const md = `${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
   const ymd = `${today.getFullYear()}-${md}`;
 
+  const trainDoor = $("#trainDoor");
+  if (trainDoor) {
+    const issue = Date.parse("2026-12-31T23:00:00+08:00");
+    const depart = issue + 59 * 60000, midnight = depart + 60000;
+    const demoDate = params.get("date") ? Date.parse(ymd + "T12:00:00+08:00") : null;
+    let timer;
+    function updateTrainDoor() {
+      clearTimeout(timer);
+      const now = demoDate ?? Date.now();
+      const [label, action, next] = now < issue ? ["23:00 出票 · 23:59 发车", "进店", issue] :
+        now < depart ? ["车票已寄达 · 23:59 发车", "取票", depart] :
+        now < midnight ? ["列车正驶向新年", "上车", midnight] :
+        ["01 号靠窗席 · 重温跨年夜", "重温", 0];
+      trainDoor.querySelector("em").textContent = label;
+      trainDoor.querySelector(".hero-go").textContent = action + " ›";
+      if (demoDate === null && next) timer = setTimeout(updateTrainDoor, Math.min(next - now, 2147483647));
+    }
+    updateTrainDoor();
+    addEventListener("pageshow", updateTrainDoor);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) updateTrainDoor(); });
+  }
+
   const winterTag = $("#winterDoor .hero-txt em");
   if (winterTag) {
     const opening = Date.parse("2026-12-24T20:00:00+08:00");
@@ -45,6 +67,7 @@
     if (params.get("season")) return params.get("season");
     if (H.festivals.some(f => f.key === "cny" && ymd >= f.from && ymd <= f.to)) return "cny";
     const m = today.getMonth() + 1, d = today.getDate();
+    if (ymd >= "2026-12-29" && ymd <= "2026-12-31") return "newyear";
     if (m === 12) return "xmas";
     if (m === 1 && d <= 7) return "newyear";
     if (m <= 2) return "winter";
@@ -64,7 +87,7 @@
   const S = season(), SD = SEASONS[S] || SEASONS.xmas;
   document.body.dataset.season = S;
   $("#hKicker").textContent = "BREAD CAFÉ · " + SD.kicker;
-  $("#hSeason").textContent = SD.label;
+  $("#hSeason").textContent = S === "newyear" && md.startsWith("12-") ? "跨年季 · 营业中" : SD.label;
 
   /* ---------- particles ---------- */
   (function fx() {
