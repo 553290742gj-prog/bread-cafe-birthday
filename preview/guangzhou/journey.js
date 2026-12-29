@@ -18,7 +18,7 @@ function present(type,html){
  if(!change){layer.showModal();layer.scrollTop=0;pane.scrollTop=0}
  else {pane.scrollTop=0;$('#close').focus({preventScroll:true})}
  pane.classList.remove('fresh');void pane.offsetWidth;pane.classList.add('fresh');
- R.updateVideo();
+ R.updateVideo();window.NightTrain?.tick(R.instant());
  for(const b of all('[data-open]'))b.onclick=()=>{sound('tap');visit(b.dataset.open)};
  for(const b of all('[data-dismiss]'))b.onclick=()=>close();
 }
@@ -41,8 +41,8 @@ layer.addEventListener('click',e=>{
 });
 const entries=[
  ['melody','letter','窗边的小纸条','美乐蒂身边，空出了一个座位。'],
- ['photo','camera','洗出今年的记忆','相机里还剩六张底片。'],
- ['release','paper','把烦恼留在今年','碎纸机会把纸条变成星光。'],
+ ['photo','camera','回忆相机','六张旧照片，还有一张空白相纸。'],
+ ['release','paper','不必带走的行李','碎纸机会把纸条变成星光。'],
  ['pack','case','收拾去明年的行李','挑一到三件想带走的小物。'],
  ['printer','ticket','来自明年的车票','广州 12 月 31 日晚 11 点出票。']
 ];
@@ -50,25 +50,26 @@ function guide(){
  const list=entries.map(([id,ic,t,s])=>{
   const ready=id==='printer'&&R.ticketReady;
   if(id==='pack'&&data.packed)s=data.bag.map(i=>things[i][0]).join('、')+'，已经收好了。';
-  if(id==='photo'&&has('photo'))s='照片背后还留了几行字。';
+  if(id==='photo'&&data.line?.arrived)s='第七张照片洗好了，翻过来看看。';
   if(ready)s=data.ticket?'BC-1231 次 · 01 号靠窗席':'车票已经印好，去取票吧。';
   return `<button class="line-item ${has(id)?'done':''}" data-open="${id}">${icon(ic)}<span><b>${t}</b><small>${s}</small></span>${icon(has(id)?'tick':'right')}</button>`
  }).join('');
  present('guide',`${head('TRAVEL JOURNAL','旅行手记')}
- <p class="sub">随意逛逛，车票会准时寄来。</p><div class="list">${list}</div>${data.ticket?'<button class="gold transfer" data-open="rail">'+window.Line.label()+'　›</button>':''}
+ <p id="guideLead" class="sub"></p><div class="list">${list}</div>${data.ticket?'<button class="gold transfer" data-open="rail">'+window.Line.label()+'　›</button>':''}
+ <button class="list-entry" data-open="plans"><span>2027</span> 新年旅行清单 ${icon("right")}</button>
  <div class="quick"><button data-open="coffee">${icon('coffee')}今日特调</button><button data-open="clock">${icon('time')}双城时钟</button><button data-open="record">${icon('vinyl')}唱片</button></div>
- <p class="fine">${R.persisted?'这本手记保存在此浏览器。':'当前仅在本页内记录。'}${R.test?'预演和实时时钟的记录互相独立。':''}</p>`)
+ <p class="fine">${R.persisted?'这本手记保存在此浏览器。':'当前仅在本页内记录。'}</p>`)
 }
 function clockTick(t){
  if(!openPage('clock'))return;
  const ready=R.ticketReady||t>=R.start;
  $('#until').textContent=ready?(data.ticket?'车票已收好':'东京已跨年'):R.until(t);
  $('#clockLead').textContent=ready?'这张车票，来自明年。':'离东京的 2027 年还有';
- $('#cal').textContent=R.test?'正在预演 · 广州时间 12 月 31 日晚 11 点出票':R.liveClock?'已联网校时 · 两地相差一小时':'当前按设备时间显示';
+ $('#cal').textContent=R.test?'跨年预演 · 检票上车后可以鸣笛发车':R.jan?'元旦预览':R.liveClock?'已联网校时 · 两地相差一小时':'当前按设备时间显示';
+ $('#departMode').hidden=R.test||R.jan||ready;
+ if($('#fastPrint'))$('#fastPrint').hidden=ready;
  $('#showPrint').hidden=!ready;
  $('#showPrint').textContent=R.printing?'去看出票':data.ticket?'再看一眼车票':'去取车票';
- if($('#fastPrint'))$('#fastPrint').hidden=ready;
- $('#departMode').hidden=R.test||ready
 }
 function clock(){
  const zone=(z,n)=>`<div class="timeSpot"><div class="face"><div class="paperFace"></div><canvas width="360" height="360" data-zone="${z}"></canvas></div><b>${n}</b><time data-hour="${z}" data-format="time">${parts(z).time}</time><time data-hour="${z}" data-format="date">${parts(z).date}</time></div>`;
@@ -76,26 +77,28 @@ function clock(){
  <div class="zones">${zone(8,'广州')}${zone(9,'东京')}</div>${stars}
  <div id="clockLead"></div><div id="until"></div><p id="cal" class="fine"></p>
  <button class="gold" id="showPrint" hidden></button>
- <button class="ghost" id="departMode" hidden>预演双城跨年 · 30 秒出票</button>
- ${R.test?'<div class="row"><button class="bare" id="again">重新预演</button><button class="bare" id="normal">回到实时时钟</button></div>':''}`);
+  <button class="ghost" id="departMode" hidden>预演双城跨年 · 30 秒出票</button>
+  ${R.test||R.jan?'<div class="row"><button id="again" class="bare">重新预演</button><button id="normal" class="bare">回到实时时钟</button></div>':''}`);
+ $('#departMode').onclick=()=>location.assign('?v=8.1&countdown=1');
+ if(R.test&&!R.ticketReady){
+  const fast=document.createElement('button');fast.id='fastPrint';fast.className='gold';fast.textContent='直接看出票';
+  fast.onclick=()=>close(()=>R.cue(R.start));$('#showPrint').after(fast)
+ }
+ if(R.test||R.jan){
+  $('#again').onclick=()=>location.replace('?v=8.1&countdown=1');
+  $('#normal').onclick=()=>location.replace('?v=8.1')
+ }
  $('#showPrint').onclick=()=>close(()=>{if(!R.printing)R.trigger('printer')});
- $('#departMode').onclick=()=>{const u=new URL(location.href);u.searchParams.set('countdown','1');location.assign(u.href)};
- if(R.test){
-  if(!R.ticketReady){
-   const fast=document.createElement('button');fast.id='fastPrint';fast.className='gold';fast.textContent='直接看出票';
-   fast.onclick=()=>close(()=>R.cue(R.start));$('#showPrint').after(fast)
-  }
-  $('#normal').onclick=()=>{const u=new URL(location.href);u.searchParams.delete('countdown');location.replace(u.href)};$('#again').onclick=()=>location.reload()}
  clockTick(R.instant());R.drawHands(R.instant())
 }
 function note(){
  mark('melody');sound('paper');R.glance(6500);
  present('melody',`<div class="slip">
   <i class="ribbon"></i>${small('BREAD CAFÉ　 /　12.31')}
-  <h2 id="heading">给主包的小纸条</h2>
-  <p>出去办点事情，<br>很快回来。</p>
-  <p>窗边的位置，<br>帮我留一下哦。</p>
-  <div class="nameTag"><svg viewBox="0 0 46 40" aria-hidden="true"><g fill="currentColor" stroke="none"><ellipse cx="7" cy="15" rx="4.5" ry="6.5"/><ellipse cx="17" cy="8" rx="4.5" ry="6.5"/><ellipse cx="29" cy="8" rx="4.5" ry="6.5"/><ellipse cx="39" cy="15" rx="4.5" ry="6.5"/><path d="M10 26Q23 5 36 26Q44 40 26 36Q23 35 20 36Q2 40 10 26Z"/></g></svg></div>
+  <h2 id="heading">给主包</h2>
+  <p>我先去明年探个路。</p>
+  <p>你慢慢收拾行李，<br>等会儿给你寄张车票。</p>
+  <div class="nameTag">叮当 <svg viewBox="0 0 46 40" aria-hidden="true"><g fill="currentColor" stroke="none"><ellipse cx="7" cy="15" rx="4.5" ry="6.5"/><ellipse cx="17" cy="8" rx="4.5" ry="6.5"/><ellipse cx="29" cy="8" rx="4.5" ry="6.5"/><ellipse cx="39" cy="15" rx="4.5" ry="6.5"/><path d="M10 26Q23 5 36 26Q44 40 26 36Q23 35 20 36Q2 40 10 26Z"/></g></svg></div>
  </div><div class="under">美乐蒂旁边，还空着一个座位。</div>
  <div class="row"><button class="ghost" data-dismiss>把纸条放好</button><button class="gold" data-open="clock">看看两只钟</button></div>`)
 }
@@ -143,33 +146,51 @@ function door(){
  <button class="gold" data-open="printer">${R.ticketReady?'去取车票':'去看出票机'}</button>`)
 }
 const album=[
- ['winter/media/tokyo-d52d1fb260.webp','12.05','装着东京塔的雪','那场雪小到能捧在手里。\\n轻轻一碰，又能下一整夜。','globe'],
- ['2026/assets/img/cake.webp','12.05','五支蜡烛','那天许的愿望，\\n连蜡烛也替你保密。','cake'],
- ['winter/media/hearth13-4c7a601fe8.webp','12.24','树梢的第一颗星','从树底亮到树梢，\\n最后一盏灯刚好是一颗星。','tree'],
- ['winter/media/keepsake-df7a71343c.webp','12.24','月光来信','那晚的月光，\\n刚好落在了书桌的信封上。','moon'],
- ['winter/media/keepsake26.svg','12.24','口袋里的小纸条','新的一年，\\n也要装下好多喜欢的东西。','bag'],
- ['winter/media/pair-6fd18e595d.webp','12.24','沙发上的老位置','最软的那块靠垫，\\n刚好够两只靠在一起。','pair']
+ ['winter/media/tokyo-d52d1fb260.webp','12.05','装着东京塔的雪','那场雪小到能捧在手里。\n轻轻一碰，又能下一整夜。','globe'],
+ ['2026/assets/img/cake.webp','12.05','五支蜡烛','那天许的愿望，\n连蜡烛也替你保密。','cake'],
+ ['winter/media/hearth13-4c7a601fe8.webp','12.24','树梢的第一颗星','从树底亮到树梢，\n最后一盏灯刚好是一颗星。','tree'],
+ ['winter/media/keepsake-df7a71343c.webp','12.24','月光来信','那晚的月光，\n刚好落在了书桌的信封上。','moon'],
+ ['winter/media/keepsake26.svg','12.24','口袋里的小纸条','新的一年，\n也要装下好多喜欢的东西。','bag'],
+ ['winter/media/pair-6fd18e595d.webp','12.24','沙发上的老位置','2026 年的这卷胶片，洗完啦。\n下一卷，想带去哪里拍呢？','pair']
 ];
-function memoryPhoto(){
- let i=Number.isInteger(data.page)?Math.min(5,Math.max(0,data.page)):0;
+function memoryPhoto(backToTicket){
+ // The seventh frame follows the saved arrival, regardless of the three packed items.
+ const arrived=!!data.line?.arrived;
+ const frames=[...album,arrived
+  ?['newyear/art/line/holiday-1.webp','01.01','东京湾 · 接站','2027 年的第一张照片。\n拍到了一个来接站的家伙。','arrival']
+  :[null,'01.01','等待显影','这张相纸要坐一趟夜车。\n到东京湾，就知道拍到什么啦。','pending']];
+ const last=frames.length-1;
+ let i=arrived&&(backToTicket||!data.photo27)?last:Number.isInteger(data.page)?Math.min(last,Math.max(0,data.page)):0;
  mark('photo');
- present('photo',`${head('INSTANT FILM　·　2026','相机里的这一年')}
+ present('photo',`<span class="overline" id="filmYear"></span><h2 id="heading">回忆相机</h2>
  <button id="picture" aria-label="翻到照片背面"><span class="film"></span></button>
  <p class="under" id="turnHint">轻点翻面，左右滑动换一张</p>
- <div class="photoBar"><button id="prev" class="round" aria-label="上一张">${icon('left')}</button><span id="which"></span><button id="next" class="round" aria-label="下一张">${icon('right')}</button></div>`);
+ <div class="photoBar"><button id="prev" class="round" aria-label="上一张">${icon('left')}</button><span id="which" aria-live="polite"></span><button id="next" class="round" aria-label="下一张">${icon('right')}</button></div>
+ ${backToTicket?'<button id="filmBack" class="ghost">返回纪念票</button>':''}`);
+ if(backToTicket)$('#filmBack').onclick=backToTicket;
  const card=$('#picture'),film=card.querySelector('.film');
  function draw(first){
-  const [fn,stamp,name,txt,klass]=album[i];
+  const [fn,stamp,name,txt,klass]=frames[i];
+  const nextYear=i===last,year=nextYear?'2027':'2026';
+  if(nextYear&&arrived)data.photo27=true;
   data.page=i;save();
   card.classList.remove('back','turning');film.getAnimations().forEach(a=>a.cancel());card.setAttribute('aria-label',name+'，轻点翻面');
-  film.innerHTML=`<span class="polaroid"><span class="snapshot ${klass}"><img alt="${name}" src="../../${fn}"></span><span class="legend"><b>${name}</b><time>${stamp}</time></span></span>
-  <span class="polaroid reverse">${small('BREAD CAFÉ　·　2026.'+stamp)}<span>${txt.replace('\\n','<br>')}</span><i>${icon('camera')}　0${i+1}</i></span>`;
-  $('#which').textContent='0'+(i+1)+'　/　06';$('#turnHint').textContent='轻点翻面，左右滑动换一张';
-  const im=film.querySelector('img');im.addEventListener('error',()=>{$('#turnHint').textContent='这张照片没洗出来，换一张再试试。'});
+  $('#filmYear').textContent='INSTANT FILM　·　'+year;
+  const face=fn?`<img alt="${name}" src="../../${fn}">`:'';
+  const view=!fn?`<span class="unexposed">${icon('camera')}<b>2027.01.01</b><small>等待显影</small></span>`:
+    nextYear?`<span class="bay-print">${face}${data.bag.includes(0)?'<i class="photo-lamb" aria-hidden="true"></i>':''}</span>`:face;
+  film.innerHTML=`<span class="polaroid"><span class="snapshot ${klass}">${view}</span><span class="legend"><b>${fn?name:'下一张'}</b><time>${nextYear?year+'.':''}${stamp}</time></span></span>
+   <span class="polaroid reverse">${small('BREAD CAFÉ　·　'+year+'.'+stamp)}<span>${txt.replace(/\n/g,'<br>')}</span><i>${icon('camera')}　0${i+1}</i></span>`;
+  $('#which').textContent='0'+(i+1)+'　/　0'+frames.length;$('#turnHint').textContent='轻点翻面，左右滑动换一张';
+  const im=film.querySelector('img');
+  if(im){
+   im.addEventListener('load',()=>im.closest('.snapshot')?.classList.add('exposed'));
+   im.addEventListener('error',()=>{if(im.isConnected)$('#turnHint').textContent='这张照片没洗出来，换一张再试试。'})
+  }
   if(!first)R.sound('paper');
   if(!R.isReduced)card.animate([{opacity:.16,transform:'translateY(20px) rotate(4deg)'},{opacity:1,transform:'translateY(0) rotate(-2deg)'}],{duration:first?710:395,easing:'cubic-bezier(.16,.76,.24,1)'});
  }
- function swap(d){i=(i+d+6)%6;draw(false)}
+ function swap(d){i=(i+d+frames.length)%frames.length;draw(false)}
  $('#prev').onclick=()=>swap(-1);$('#next').onclick=()=>swap(1);
  let down=null,swipedAt=-500;
  card.onpointerdown=e=>{down=e.clientX;card.setPointerCapture(e.pointerId)};
@@ -178,17 +199,18 @@ function memoryPhoto(){
  card.onclick=()=>{
    if(performance.now()-swipedAt<230||card.classList.contains('turning'))return;
    sound('paper');const r=!card.classList.contains('back');flipCard(card);
-   card.setAttribute('aria-label',r?'翻回照片':album[i][2]+'，轻点翻面');$('#turnHint').textContent=r?'轻点回到正面':'轻点翻面，左右滑动换一张'
+   card.setAttribute('aria-label',r?'翻回照片':frames[i][2]+'，轻点翻面');$('#turnHint').textContent=r?'轻点回到正面':'轻点翻面，左右滑动换一张'
  };
  draw(true)
 }
 
 
 const things=[
- ['向日葵','带上晴天，阴天也算。'],['月亮','把今晚的好梦，带到明年。'],['草莓','留一点酸，才尝得出甜。'],['相机','遇见好风景，记得按下快门。'],
- ['熊妹','给熊妹留个靠窗的位置，再分她一角毯子。'],['四叶草','今天用不完的好运，明天接着用。'],['地图','空白的地方，留给下一趟旅行。'],['星星瓶','许过的愿望，慢慢来。']
+ ['小羊','给主包的本命年，提前备了一条红围巾。'],['月亮','去不同的地方，看看同一轮月亮。'],['草莓','新的一年，也要多吃几次喜欢的甜品。'],['相机','希望今年的相册里，多一些第一次。'],
+ ['熊妹','旅行搭子已就位，负责睡觉和拍照。'],['四叶草','给那些还没发生的小惊喜，提前留个位置。'],['地图','把收藏夹里的目的地，一个个变成足迹。'],['星星瓶','那些暂时没实现的愿望，明年接着许。']
 ];
-const charm=i=>i===4?'<i class="charm sister" aria-hidden="true"></i>':`<i class="charm" style="background-position:${i%4/3*100}% ${i>3?100:0}%" aria-hidden="true"></i>`;
+// Luggage IDs are saved in the travel journal. Slot zero now holds the lamb.
+const charm=i=>i===0?'<i class="charm lamb" aria-hidden="true"></i>':i===4?'<i class="charm sister" aria-hidden="true"></i>':`<i class="charm" style="background-position:${i%4/3*100}% ${i>3?100:0}%" aria-hidden="true"></i>`;
 function cancelDrag(){
  if(!bagDrag)return;
  bagDrag.clone?.remove();$('.valise')?.classList.remove('over');bagDrag=null
@@ -209,7 +231,8 @@ function pack(){
   for(const x of all('.tile'))x.setAttribute('aria-pressed',String(items.includes(+x.dataset.item)));
   for(const b of all('[data-remove]'))b.onclick=()=>toggle(+b.dataset.remove);
   btn.textContent='扣好行李箱　'+items.length+'/3';
-  btn.disabled=!items.length
+  btn.disabled=!items.length;
+  window.NightTrain?.tick(R.instant())
  }
  function toggle(k,drag=false){
    if(items.includes(k)){
@@ -252,7 +275,7 @@ function pack(){
   if(!items.length||btn.disabled)return;
   data.bag=[...items];data.packed=true;mark('pack');sound('stamp');btn.disabled=true;btn.textContent='收好了';box.classList.add('latched');
   const id=page;await sleep(quietTime(720));
-  if(page===id)close(()=>R.caption('行李收好啦。小太阳的行李牌也系上了。'))
+  if(page===id)close(()=>R.caption('行李收好啦。\n还有好多空位，留给路上遇见的新鲜事。',4200))
  }
 }
 function sparkles(){
@@ -266,13 +289,14 @@ function sparkles(){
  setTimeout(()=>box.remove(),2550)
 }
 function release(){
- present('release',`${head('ONE WAY　·　2026','把烦恼留在今年')}
- <p class="sub">写几个字，或者留白也好。</p>
+ present('release',`${head('ONE WAY　·　2026','不必带走的行李')}
+ <p class="sub">有些事情，陪我们走到这里就够啦。<br>写下来，或者留白，都可以。</p>
  <div id="fold"><div class="feed"><textarea id="thought" rows="4" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="这件事，就不带去明年了。" aria-label="想留在今年的话"></textarea></div>
  <div class="cutter" aria-hidden="true"><div></div></div><div class="strands">${Array.from({length:17},(_,i)=>`<i style="--strip:${(i*37)%61}ms;--fall:${(i*51)%35-17}px"></i>`).join('')}</div></div>
  <p class="fine" id="privateNote">写下的内容只在当前纸条上，离开就消失。</p>
  <button class="gold" id="turnCrank">转动手柄</button>`);
  const id=page,paper=$('#thought'),b=$('#turnCrank');
+ paper.oninput=()=>window.NightTrain?.tick(R.instant());
  $('.cutter').onclick=()=>{if(!b.disabled)b.click()};
  b.onclick=async()=>{
   if(b.disabled)return;
@@ -283,8 +307,8 @@ function release(){
   mark('release');sparkles();sound('glass');
   await sleep(quietTime(360));if(id!==page)return;
   $('#fold').classList.add('clear');$('#privateNote').textContent='';$('#privateNote').hidden=true;
-  $('#fold').insertAdjacentHTML('beforeend','<div class="loose"><img src="art/moon.svg" alt=""><p>这些就不带去明年啦。</p></div>');
-  b.textContent='轻装出发';b.disabled=false;b.onclick=()=>close()
+  $('#fold').insertAdjacentHTML('beforeend','<div class="loose"><img src="art/moon.svg" alt=""><p>好了，行李轻了一点。<br>给明年的好事情腾了些地方。</p></div>');
+  b.textContent='轻装出发';b.disabled=false;b.onclick=()=>close();window.NightTrain?.tick(R.instant())
  }
 }
 function visit(id){
@@ -293,6 +317,7 @@ function visit(id){
   case 'guide':return guide();
   case 'melody':return note();
   case 'photo':return memoryPhoto();
+  case 'plans':return TravelList.open(guide);
   case 'clock':return clock();
   case 'pack':return pack();
   case 'release':return release();
@@ -350,8 +375,10 @@ async function buildTicket(){
     g.fillStyle=paper;g.fillRect(38,132,1164,746);
     for(let y=265;y<697;y+=104)path([[112,y],[1128,y]],'#a1794d55',1.5);
     text('给主包',121,225,51,pen,ink,'left');
-    text('刚刚去明年看了一眼。',133,425,61,pen,ink,'left');
-    text('风景还不错，给你留了个靠窗的位置。',133,529,54,pen,ink,'left');
+    text('刚到 2027 年。',133,321,58,pen,ink,'left');
+    text('先替你打听到了一件事，',133,425,51,pen,ink,'left');
+    text('坐 01 号靠窗席，路上能看见海。',133,529,51,pen,ink,'left');
+    text('—— 叮当',864,633,44,pen,ink,'right');
     g.save();g.translate(1012,660);g.rotate(-.17);
     const seal='#864032';
     for(const [x,y] of [[-52,-21],[-19,-44],[19,-44],[52,-21]]){
@@ -419,7 +446,7 @@ async function showTicket(fresh=false){
  if(!ticketSet||!ticketSet.illustrated)ticketSet=await buildTicket();
  if(page!==id)return;
  const card=$('#card');
- $('.cardInner').innerHTML=`<img src="${ticketSet.front}" alt="BC-1231，乘客主包，广州至东京，12 月 31 日晚 11 点 59 分出发。"><img src="${ticketSet.back}" alt="刚刚去明年看了一眼。风景还不错，给你留了个靠窗的位置。">`;
+ $('.cardInner').innerHTML=`<img src="${ticketSet.front}" alt="BC-1231，乘客主包，广州至东京，12 月 31 日晚 11 点 59 分出发。"><img src="${ticketSet.back}" alt="给主包。刚到 2027 年。先替你打听到了一件事，坐 01 号靠窗席，路上能看见海。—— 叮当">`;
  function turn(){
   if(card.classList.contains('turning'))return;
   sound('paper');const back=!card.classList.contains('back');flipCard(card);card.setAttribute('aria-label',back?'翻回车票正面':'翻到车票背面');
@@ -440,5 +467,5 @@ async function ticket(){
  if(!ticketSet||!ticketSet.illustrated)ticketSet=await buildTicket();
  return ticketSet
 }
-return {visit,clockTick,head,present,close,openPage,charm,things,ticket}
+return {visit,clockTick,head,present,close,openPage,charm,things,ticket,memoryPhoto}
 })();

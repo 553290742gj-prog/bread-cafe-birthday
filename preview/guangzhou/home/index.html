@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bread Café · 首页预览</title>
+<base href="../../../">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Bread Café · 主包的专属咖啡店">
+<meta name="theme-color" content="#141b33">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bread Café">
+<meta property="og:url" content="https://553290742gj-prog.github.io/bread-cafe-birthday/preview/guangzhou/home/">
+<meta property="og:title" content="来自明年的一张车票 · Bread Café">
+<meta property="og:description" content="广州开往东京的跨年夜车，01 号靠窗席。">
+<meta property="og:image" content="https://553290742gj-prog.github.io/bread-cafe-birthday/newyear/art/pearl-1.webp">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="2026/assets/img/icon-64.png">
+<link rel="apple-touch-icon" href="2026/assets/img/icon-180.png">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bread Café">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="preview/guangzhou/home/home.css?v=p8.1">
+</head>
+<body>
+<div class="h-bg" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<img class="h-lights" id="hLights" src="2026/assets/img/lights.webp" alt="" aria-hidden="true">
+
+<main class="home">
+  <!-- 店名 + 立绘 + 今日特供 -->
+  <header class="top">
+    <div class="brand">
+      <p class="h-kicker" id="hKicker">BREAD CAFÉ</p>
+      <h1 class="h-title" id="hTitle">Bread Café</h1>
+      <p class="h-season" id="hSeason"></p>
+    </div>
+    <div class="cover">
+      <button class="h-npc" id="hNpc" aria-label="主包"><img id="hNpcImg" src="assets/img/xiaomianbao.webp" alt=""></button>
+      <p class="poke-bubble" id="pokeBubble" hidden></p>
+      <span class="cover-cap" id="coverCap">轻点她试试</span>
+    </div>
+    <div class="board">
+      <p class="bd-k">TODAY'S SPECIAL</p>
+      <a class="home-stub" id="homeStub" href="preview/guangzhou/?v=8.1" hidden aria-label="窗边的跨年车票，重温旅程"><span>BC–1231</span><b>广州 → 东京</b><i>01</i></a>
+      <p class="b-date" id="bDate"></p>
+      <p class="b-text" id="bText"></p>
+      <div class="board-links">
+        <a id="trainShortcut" href="preview/guangzhou/?v=8.1">跨年车票　›</a>
+        <a id="winterTreat" href="winter/?story=latte&amp;v=20261222a">去尝冬夜甜点　›</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 菜单 -->
+  <p class="sec-t"><span>MENU · 今日菜单</span></p>
+  <a id="trainDoor" class="hero" href="preview/guangzhou/?v=8.1" style="--img:url('/bread-cafe-birthday/newyear/art/pearl-1.webp')">
+    <span class="hero-tag">2026.12.31</span>
+    <span class="hero-txt"><b>来自明年的一张车票</b><small>广州 → 东京　·　BC-1231</small><em>23:00 出票 · 23:59 发车</em></span>
+    <span class="hero-go">进店 ›</span>
+  </a>
+  <a id="winterDoor" class="hero" href="winter/?story=christmas&amp;v=20261222a" style="--img:url('/bread-cafe-birthday/winter/media/hearth13-4c7a601fe8.webp')" aria-label="进入圣诞小屋">
+    <span class="hero-tag">2026.12.24</span>
+    <span class="hero-txt"><b>圣诞小屋</b><small>平安夜特别营业 · 180° 环看</small><em>平安夜惊喜 · 北京时间 20:00</em></span>
+    <span class="hero-go">进屋 ›</span>
+  </a>
+  <div id="shelf"></div>
+  <div class="tiles">
+    <button class="tile t-wallet" id="openWallet">
+      <span class="t-art"><i></i><i></i><i></i></span>
+      <b>生日券夹</b><small id="walletSub">抽到的券都在这里</small>
+    </button>
+    <button class="tile t-arch" id="openArchive">
+      <span class="t-art" id="archArt"></span>
+      <b>我们的存档</b><small id="archiveSub">未完待续</small>
+    </button>
+  </div>
+  <div id="shelfLocked"></div>
+
+  <p class="h-foot">Bread Café · since 2026.12.05<br><span id="visitLine"></span></p></main>
+
+<!-- 券夹 -->
+<section class="sheet" id="wallet" hidden>
+  <div class="sheet-card">
+    <header class="sheet-head"><h2>生日券夹</h2><button class="x" data-close aria-label="关闭">×</button></header>
+    <p class="sheet-tip">想用哪张就点「使用」，会生成一张兑换凭证，发给叮当就能兑换。</p>
+    <div class="coupons" id="coupons"></div>
+    <p class="sheet-more" id="walletMore"></p>
+  </div>
+</section>
+
+<!-- 使用确认 -->
+<section class="sheet confirm" id="confirm" hidden>
+  <div class="sheet-card small">
+    <p class="c-q" id="cQ"></p>
+    <p class="c-note">用掉之后会盖上「已兑换」的章，券还会留在券夹里做纪念。</p>
+    <div class="c-btns"><button class="btn-red" id="cYes">使用</button><button class="btn-ghost" data-close>再想想</button></div>
+  </div>
+</section>
+
+<!-- 兑换凭证 -->
+<section class="sheet voucher" id="voucher" hidden>
+  <div class="v-wrap">
+    <img id="vImg" alt="兑换凭证">
+    <p class="v-tip">长按图片保存，发给叮当就能兑换</p>
+    <div class="c-btns"><button class="btn-red" id="vShare" hidden>发送凭证</button><button class="btn-ghost" data-close>收好了</button></div>
+  </div>
+</section>
+
+<!-- 存档 -->
+<section class="sheet" id="archive" hidden>
+  <div class="sheet-card">
+    <header class="sheet-head"><h2>我们的存档</h2><button class="x" data-close aria-label="关闭">×</button></header>
+    <div class="arch" id="arch"></div>
+  </div>
+</section>
+
+<!-- 看大图 -->
+<section class="sheet lightbox" id="lightbox" hidden>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+</section>
+
+<script src="2026/config.js"></script>
+<script src="home-config.js?v=20261214s"></script>
+<script src="preview/guangzhou/home/home.js?v=p8.1"></script>
+</body>
+</html>

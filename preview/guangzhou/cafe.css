@@ -13,7 +13,6 @@
 body,h1,h2,h3,figure,p{margin:0}
 html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 body{-webkit-text-size-adjust:100%;text-size-adjust:100%;user-select:none;-webkit-user-select:none}
-html.is-test{--mark:#f1d698}
 button,a,textarea{font:inherit;color:inherit}
 button,a{-webkit-touch-callout:none;touch-action:manipulation;cursor:pointer;border:0;background:none;margin:0;padding:0;text-decoration:none}
 button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
@@ -28,7 +27,8 @@ button:active:not(.hot,.tab,.tile){transform:scale(.96)}
 header,footer{position:relative;z-index:4;flex:none;transition:opacity .4s;padding-inline:max(var(--side),var(--sl)) max(var(--side),var(--sr))}
 header{padding-top:var(--st);display:flex;align-items:center;justify-content:space-between;min-height:calc(var(--st) + clamp(70px,8.2vh,90px));background:linear-gradient(100deg,#291c13,#110e0c 46%,#171210);border-bottom:1px solid #bb935349}
 .brand,.tools,.cities,.cities span,.way,#rail{display:flex;align-items:center}
-.brand{gap:12px;flex:none}
+.brand{gap:12px;flex:none;min-height:44px}
+.brand small svg{width:1.15em;height:1.15em;margin-right:-.42em}
 .brand img{width:39px}
 .brand h1{font:600 20px/1.35 var(--title);letter-spacing:.105em;color:#fff0d2}
 .brand small{display:flex;align-items:center;color:#eac990;gap:9px;font:11px/1.4 var(--roman);letter-spacing:.22em;margin-top:4px}
@@ -53,10 +53,20 @@ header{padding-top:var(--st);display:flex;align-items:center;justify-content:spa
 .still{width:100%;height:100%}
 .counterJoin{position:absolute;left:-836px;top:0;width:1672px;height:941px;pointer-events:none;--blend:linear-gradient(90deg,transparent 18%,#000 27%,#000 81%,transparent 95%);-webkit-mask-image:var(--blend);mask-image:var(--blend)}
 .fringe{background:linear-gradient(180deg,#100b0736,transparent 14%,transparent 82%,#12090545),radial-gradient(ellipse 97% 100%,transparent 50%,#100a0524 80%,#0c08053d);z-index:1}
-#river{position:absolute;left:760px;top:354px;width:912px;height:176px;opacity:0;transition:opacity 1s;mask-image:linear-gradient(transparent,#000 9%,#000 83%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 83%,transparent)}
-#river.running{opacity:1}
-#look{opacity:0;background-size:100% 100%;clip-path:polygon(58% 29%,85% 29%,85% 93%,58% 93%);mask-image:radial-gradient(ellipse 246px 313px at 1194px 557px,black 87%,transparent);-webkit-mask-image:radial-gradient(ellipse 246px 313px at 1194px 557px,black 87%,transparent);transition:opacity .14s ease-in-out}
+/* Both poses share the same strip of moving water. The nine alpha frames follow
+   the turn in place, including the gap between the bow and the right ear. */
+#look{opacity:0;background-size:100% 100%;transition:opacity .14s linear;
+ --edges:linear-gradient(90deg,transparent 974px,#000 997px,#000 1408px,transparent 1445px),linear-gradient(transparent 270px,#000 295px,#000 814px,transparent 848px);
+ -webkit-mask-image:var(--edges);-webkit-mask-composite:source-in;mask-image:var(--edges);mask-composite:intersect}
 #look.turned{opacity:1}
+#pearlCurrent{position:absolute;pointer-events:none;left:760px;top:354px;width:912px;height:176px;overflow:hidden;
+ --matte:url("art/pearl-depth-2.webp") 0 0/100% 900% no-repeat;
+ -webkit-mask:var(--matte);mask:var(--matte);
+ transition:-webkit-mask-position .14s steps(8),mask-position .14s steps(8)}
+#look.turned + #pearlCurrent{-webkit-mask-position:0 100%;mask-position:0 100%}
+#window > #river,#window > #channel{display:none}
+#river{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .65s}
+#river.running{opacity:1}
 #rain{position:absolute;left:612px;top:0;width:1060px;height:790px}
 #dial{position:absolute;left:55px;top:0;width:408px;height:224px}
 .lamp,.light,.disc,.cylinder,.slot,.flasher,#tower{position:absolute}
@@ -262,7 +272,7 @@ h2{font:600 clamp(21px,5.6vw,26px)/1.4 var(--title);letter-spacing:.09em;text-wr
 #clockLead{font-size:14px;letter-spacing:.07em}
 #until{font:26px/1.25 var(--cn);font-variant-numeric:tabular-nums;letter-spacing:.04em;color:#ffdc98;margin-top:8px}
 #cal{font-size:12px;letter-spacing:.035em}
-#departMode,#showPrint{margin-top:21px}
+#showPrint{margin-top:21px}
 #layer[data-type=melody] .pane,#layer[data-type=photo] .pane{box-shadow:none;background:transparent;border:none;overflow-x:hidden}
 #layer[data-type=melody] .pane{padding-top:42px}
 #layer[data-type=melody] #close,#layer[data-type=photo] #close{background:#29180ee6;border-color:var(--line)}
@@ -272,7 +282,7 @@ h2{font:600 clamp(21px,5.6vw,26px)/1.4 var(--title);letter-spacing:.09em;text-wr
 .slip h2{font-size:15px;border-bottom:1px solid #b59a66;width:max-content;margin:9px auto 16px;padding-bottom:5px}
 .slip p{font:clamp(22px,5vw,27px)/1.72 "STKaiti","KaiTi","Kaiti SC",var(--title);margin:13px 0 0;letter-spacing:.07em}
 .ribbon{position:absolute;top:-15px;left:35%;width:30%;height:31px;transform:rotate(5deg);background:repeating-linear-gradient(-43deg,#c36b5463 0 7px,#e79f7766 7px 15px),#deb7849e}
-.nameTag{text-align:right;margin:0 24px 3px;color:#863e2ad4}
+.nameTag{font:18px/1.5 var(--title);display:flex;align-items:center;justify-content:flex-end;gap:9px;text-align:right;margin:0 24px 3px;color:#863e2ad4}
 .nameTag svg{width:42px;height:37px;transform:rotate(11deg)}
 #layer[data-type=melody] .ghost{background:#23150de0}
 #layer[data-type=melody] .under,#layer[data-type=photo] .under{color:#ffebcc;text-shadow:0 1px 5px #000}
@@ -311,6 +321,7 @@ h2{font:600 clamp(21px,5.6vw,26px)/1.4 var(--title);letter-spacing:.09em;text-wr
 .pocket{width:24%;aspect-ratio:1;border-radius:8px;display:grid;place-items:center;color:#f8dca653;font:19px var(--roman);border:1px dashed #ffdda847;background:#2b413c40}
 button.pocket{display:flex;align-items:center;justify-content:center;border:0;background:transparent}
 .charm{display:block;flex:none;aspect-ratio:1;background-image:url('art/souvenirs-1.webp');background-size:400% 200%;width:90%;background-repeat:no-repeat;pointer-events:none}
+.charm.lamb{background:url("art/lamb-1.webp") center/contain no-repeat}
 .charm.sister{background:url("art/sister-2.webp") center/contain no-repeat}
 .pocket .charm{width:100%;height:auto;animation:bounce .37s both}
 @keyframes bounce{from{opacity:.55;transform:scale(.71) translateY(-6px)}65%{transform:scale(1.1)}to{transform:scale(1)}}
@@ -427,8 +438,7 @@ button.pocket{display:flex;align-items:center;justify-content:center;border:0;ba
 }
 
 /* Low-power Safari can suppress muted autoplay. In that case a small boat still sails behind the window. */
-#channel{display:none;position:absolute;top:353px;left:769px;width:903px;height:140px;overflow:hidden;
- clip-path:polygon(0 0,25.7% 0,25.8% 28%,29.5% 50%,28.6% 65%,29% 100%,67.3% 100%,66.8% 50%,65.5% 25%,64% 0,100% 0,100% 100%,0 100%)}
+#channel{display:none;position:absolute;top:-1px;left:9px;width:903px;height:140px;overflow:hidden}
 #channel.available{display:block}
 .ferry,.ferry i{position:absolute;width:172px;background:url('art/ferry-1.webp') -1430px -359px/1672px 941px no-repeat}
 .ferry{top:5px;left:0;height:68px;animation:sail 36s -7.2s linear infinite;background:none}
@@ -442,3 +452,33 @@ button.pocket{display:flex;align-items:center;justify-content:center;border:0;ba
 #flipDate.over{color:#ffda8d;animation:calendar .78s both;box-shadow:inset 0 0 0 2px #c6935c,0 0 20px #ffbd469c}
 @keyframes calendar{0%{transform:perspective(200px) rotateX(84deg)}60%{transform:perspective(200px) rotateX(-18deg)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){#channel.available{display:none}}
+/* Last photograph and the paper ticket on the window table. */
+.hot[data-id=returned]{z-index:1}
+.saved-stub{position:absolute;inset:4% 1% 8%;transform:perspective(210px) rotateX(46deg) rotateZ(-8deg) skew(-11deg);
+ display:grid;grid-template-columns:1fr 39px;grid-template-rows:1fr 1.4fr;align-items:center;
+ color:#422216;border:3px double #82532e;outline:2px solid #dfb982;border-radius:4px;
+ background:linear-gradient(125deg,#ffedbc,#c99562 72%,#f1cc8a);
+ box-shadow:0 5px 1px #402210,0 9px 18px #160509b3;pointer-events:none}
+.saved-stub i{font:600 17px Georgia;letter-spacing:.12em;color:#8b3023}
+.saved-stub b{font:700 14px var(--title)}
+.saved-stub em{grid-area:1/2/3/3;border-left:2px dashed #a77347;font:bold 21px/2.6 Georgia}
+.saved-stub:after{position:absolute;content:"✦";top:1px;right:40px;border:2px solid currentColor;border-radius:100%;font:22px/1.2 Georgia;color:#9d291bbc;width:27px}
+#layer[data-type=photo] .legend{font-size:clamp(12px,3.8vw,15px);letter-spacing:0;gap:3px;white-space:nowrap}
+#layer[data-type=photo] .legend time{font-size:clamp(11px,3.35vw,14px);letter-spacing:.04em}
+#layer[data-type=photo] .reverse{font-size:clamp(13px,4.1vw,17px);line-height:1.86}
+#layer[data-type=photo] .reverse .overline{margin-inline:5px}
+.snapshot.arrival,.snapshot.pending{overflow:hidden;position:relative;background:radial-gradient(ellipse at 65% 18%,#584536,#29221c 60%,#201916);animation:none}
+.bay-print{display:block;position:absolute;height:100%;aspect-ratio:1672/941;left:44%;top:0;transform:translateX(-44%);opacity:0;transition:opacity 1.12s ease-out}
+.arrival.exposed .bay-print{opacity:1}
+.photo-lamb{position:absolute;left:46.05%;top:71.73%;width:8.375%;aspect-ratio:1;background:url(art/lamb-1.webp) center/contain no-repeat;filter:drop-shadow(1px 2px 1px #331902aa)}
+.unexposed{position:absolute;inset:7%;display:grid;place-content:center;justify-items:center;gap:12px;border:1px solid #fee1ab47;color:#ffe7bc}
+.unexposed svg{width:32px;height:32px;opacity:.7}
+.unexposed b{font:italic 20px var(--roman);letter-spacing:.12em}
+.unexposed small{font:13px var(--title);letter-spacing:.18em}
+#filmBack{background:#1c1512b8}
+.loose p{line-height:1.8;font-size:clamp(15px,4.4vw,19px)}
+@media(prefers-reduced-motion:reduce){.bay-print{transition:none}}
+@media(max-height:735px) and (orientation:portrait){
+ #cabin.stamped #onward{left:auto;right:4%;font-size:12px;min-height:40px;padding:9px 14px;transform:none;bottom:2%}
+ #cabin.stamped #onward:active{transform:scale(.97)}
+}
