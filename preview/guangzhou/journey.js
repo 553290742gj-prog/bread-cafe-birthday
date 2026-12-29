@@ -191,9 +191,9 @@ function memoryPhoto(){
 
 const things=[
  ['向日葵','带上晴天，阴天也算。'],['月亮','把今晚的好梦，带到明年。'],['草莓','留一点酸，才尝得出甜。'],['相机','遇见好风景，记得按下快门。'],
- ['小熊','给小熊也留个靠窗的位置。'],['四叶草','今天用不完的好运，明天接着用。'],['地图','空白的地方，留给下一趟旅行。'],['星星瓶','许过的愿望，慢慢来。']
+ ['熊妹','给熊妹留个靠窗的位置，再分她一角毯子。'],['四叶草','今天用不完的好运，明天接着用。'],['地图','空白的地方，留给下一趟旅行。'],['星星瓶','许过的愿望，慢慢来。']
 ];
-const charm=i=>`<i class="charm" style="background-position:${i%4/3*100}% ${i>3?100:0}%" aria-hidden="true"></i>`;
+const charm=i=>i===4?'<i class="charm sister" aria-hidden="true"></i>':`<i class="charm" style="background-position:${i%4/3*100}% ${i>3?100:0}%" aria-hidden="true"></i>`;
 function cancelDrag(){
  if(!bagDrag)return;
  bagDrag.clone?.remove();$('.valise')?.classList.remove('over');bagDrag=null

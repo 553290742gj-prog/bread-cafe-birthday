@@ -16,7 +16,7 @@ const lights=Array.from({length:90},()=>[rand(),rand(),rand(),rand()])
 const beams=Array.from({length:90},()=>[rand()*T,rand(),rand(),rand()])
 let center=[707,393],litAt=-100,clicked=false
 function glow(s,x,y,r,a=1,h=r){
- if(a<=0||r<=0||h<=0)return;
+ if(a<=0||r<=0||h<=0||x+r<from||x-r>to)return;
  g.globalAlpha=cap(a);g.drawImage(s,x-r,y-h,r*2,h*2)
 }
 function glint(x,y,r,tint,op){
@@ -56,7 +56,7 @@ function platform(t,noted){
  }
  flurries(t,123)
 }
-function coast(t,ride){
+function coast(t,ride,wide){
  const twilight=ride===null?0:cap(ride/4)
  const progress=clicked?ease((t-litAt)/4):0;
  const arc=ride===null?.08:cap((ride-10)/39);
@@ -83,6 +83,7 @@ function coast(t,ride){
  g.save();g.translate(fx,fy);g.scale(beam<0?1:-1,1);const bg=g.createLinearGradient(0,0,-320,0);
  bg.addColorStop(0,'#f3e4c899');bg.addColorStop(1,'#d2e0ff00');
  g.fillStyle=bg;g.globalAlpha=Math.abs(beam)*.4;g.beginPath();g.moveTo(0,0);g.lineTo(-310,-23);g.lineTo(-310,38);g.fill();g.restore();
+ if(ride!==null)window.RailScenery?.draw(g,ride,wide);
  for(let j=0;j<25;j++){
    const tail=(t*.28+j/25)%1,px=x+tail*(107+19*twilight),py=y-tail*47+Math.cos(t+j)*4;
    glow(honey,px,py,2+4.8*(1-tail),.81*(1-tail))
@@ -125,90 +126,261 @@ function coast(t,ride){
  }
 }
 
-const fireworks=[],palette=[[255,185,90],[255,108,148],[140,198,255],[255,217,145],[195,156,252]]
-let burstIndex=0,next=0
-// The silhouette of the station overlooks a clear patch of sky and its reflection.
-const skyline=new Path2D('M0 0H652L749 72 847 179 887 242 921 260 914 302 821 316 761 260 722 261 684 282 681 323 713 360 767 373 790 438 670 467 509 461 445 430 364 455 266 473 236 470 221 369 200 461 145 467 0 477Z')
-function fire(x,y,t,manual=false){
- if(fireworks.length>6||!isFinite(t))return
- const seq=burstIndex++, hue=palette[seq%palette.length]
- const N=seq%3===0?94:65,stars=[],radius=manual?117+rand()*79:135+rand()*60
- for(let i=0;i<N;i++){
-  const a=i*T/N+(rand()-.5)*.116,zh=rand()*2-1,k=Math.sqrt(1-zh*zh)
-  const v=(.7+.36*rand())*radius*k
-  stars.push([Math.cos(a)*v,Math.sin(a)*v,zh*v,.67+.63*rand(),rand()*6])
+// All dimensions below are in the painting's 1672 × 941 image space. The
+// wider desktop plate continues another 530 px to the left of Tokyo Tower.
+// Pre-composite the glow, white core and optional glint in a tiny atlas.
+// A bloom needs one draw per bright tip even when thousands of sparks overlap.
+function tip(rgb,size,glitter){
+ const t=document.createElement('canvas');t.width=t.height=23;
+ const ctx=t.getContext('2d'),grad=ctx.createRadialGradient(11.5,11.5,0,11.5,11.5,11.5);
+ grad.addColorStop(0,'#ffffef');grad.addColorStop(.066*size,'#fff2d6');
+ for(const [k,alpha] of [[.13,.91],[.22,.43],[.43,.18],[.69,.052],[1,0]]){
+  grad.addColorStop(Math.min(1,k*size),'rgba('+rgb+','+alpha+')')
  }
- fireworks.push({x:cap(x,55,696),y:cap(y,50,371),born:t-(manual?.55:0),stars,hue,fall:seq%3===0?44:33,dur:seq%3===0?3.85:2.9,fired:false})
+ ctx.fillStyle=grad;ctx.fillRect(0,0,23,23);
+ if(glitter){
+   ctx.fillStyle='#ffeebe95';ctx.fillRect(11,4,1,15);ctx.fillRect(5,11,13,1)
+ }
+ return t
 }
-function pier(t,boom){
- if(t>=next){
-  const [x,y,delay]=[[285,165,.6],[588,197,.79],[155,210,1.74],[473,130,2.5],[640,272,1.45],[392,191,2.4]][burstIndex%6];
-  fire(x,y,t);next=t+delay
+const fireworks=[],paint={};
+for(const [name,rgb] of Object.entries({
+ gold:'255,170,58',lemon:'255,220,125',white:'255,244,217',rose:'255,67,119',
+ lilac:'196,118,255',blue:'76,159,255',ice:'93,244,234',apricot:'255,115,68'
+}))paint[name]={color:'rgb('+rgb+')',hot:sprite(rgb),air:sprite(rgb,true),tips:[tip(rgb,.69),tip(rgb,1),tip(rgb,1,true)]};
+const skyline=new Path2D('M-576 0H652L749 72 847 179 887 242 921 260 914 302 821 316 761 260 722 261 684 282 681 323 713 360 767 373 790 438 670 467 509 461 445 430 364 455 266 473 236 470 221 369 200 461 145 467 0 477 -576 452Z');
+const water=new Path2D('M-576 548L598 545 769 540 740 599 233 628 -576 640Z');
+const ground=new Path2D('M-576 779L680 722 752 913 -576 972Z');
+// Event time is the moment of the bloom, not ignition. Overlapping shells
+// leave a little dark sky in the score so the next bouquet reads clearly.
+const score=[
+ [.89,286,184,181,0],[1.42,538,178,149,1],[1.53,-151,175,175,4],[1.98,74,255,103,3],
+ [2.88,410,289,91,2],[3.45,-8,120,110,1],[4.13,193,178,133,4],[4.37,569,227,159,0],
+ [5.22,-228,196,154,1],[5.44,52,275,91,2],[5.84,322,141,140,3],[6.08,679,142,94,2],
+ [6.67,208,235,202,0],[6.84,483,201,187,1],[6.96,-36,162,134,3],[7.29,-286,237,183,0],
+ [7.5,371,316,71,2],[7.65,624,286,78,4],[10.6,505,164,141,2],[11.62,145,212,177,3],
+ [12.18,-209,198,166,1],[13.53,357,183,144,1],[13.94,620,247,90,0],[15.62,70,248,97,1],
+ [16.65,499,195,173,0],[17.14,-147,217,165,4],[17.52,231,201,154,2],[18.4,373,305,92,3]
+];
+let seq=0,phrase=0,cycle=0,wing=0,manualAt=-10;
+const orbit = 2.399963229728653;
+// A shell can contain several independent starshells or a tilted ring. The
+// scatter and glints are sampled once at launch, never re-randomised in flight.
+function shell(sh,colour,n,radius,kind,life,gravity){
+ const points=new Float32Array(n*7),start=rand()*T;
+ const tx=rand()*2-1,ty=rand()*.24+.55,willow=kind==='willow',ring=kind==='ring';
+ for(let i=0;i<n;i++){
+   const z=ring?0:1-2*(i+.5)/n;
+   const a=start+(ring?i*T/n:i*orbit)+(rand()-.5)*(ring?.022:.096);
+   let x=Math.cos(a),y=Math.sin(a),depth=z;
+   if(ring){
+    depth=y*Math.sqrt(1-ty*ty);
+    y*=ty;const xp=x*Math.cos(tx)-y*Math.sin(tx);y=x*Math.sin(tx)+y*Math.cos(tx);x=xp
+   }else{
+    const plane=Math.sqrt(1-z*z);x*=plane;y*=plane
+   }
+   const s=radius*(ring?.99+rand()*.026:.87+rand()*.19);
+   const p=i*7;
+   points[p]=s*x;points[p+1]=s*(willow?y*.86-.18:y);
+   points[p+2]=depth*radius;points[p+3]=rand()*T;
+   points[p+4]=.71+rand()*.32;points[p+5]=.87+rand()*.23;points[p+6]=rand()
  }
- g.globalCompositeOperation='lighter'
- glow(honey,1257,98,188,.29+Math.sin(t)*.065)
- glow(peach,219,489,78,.14+.07*Math.cos(t*2))
- for(let i=fireworks.length-1;i>=0;i--){
-  const b=fireworks[i],a=t-b.born-.65;
-  if(a>b.dur){fireworks.splice(i,1);continue}
-  const [r,h,k]=b.hue;
-  g.save();g.clip(skyline);
-  if(a<0){
-    const p=cap(1+a/.65)
-    for(let j=0;j<12;j++){
-      const f=p-j*.014;
-      glow(honey,b.x-14+14*f,450-(450-b.y)*(1-(1-f)**1.55),8-j*.54,(12-j)/14)
-    }
-    g.restore();continue
+ // Eight trail samples, batched by colour rather than one stroke per spark.
+ const layer={...paint[colour],points,n,life,gravity,kind,tracks:new Float32Array(n*16),strength:new Float32Array(n)};
+ sh.groups.push(layer);sh.dur=Math.max(sh.dur,life*1.06)
+}
+function launch(x,y,start,r,kind,manual=false){
+ if(fireworks.length>=(manual?13:10))return;
+ const b={x,y,start,dur:0,groups:[],r,kind,fired:false,drift:(rand()-.35)*24,lead:manual?.16:.81};
+ if(kind===0){
+  shell(b,'gold',112,r,'willow',3.83,24);
+  shell(b,'lemon',64,r*.75,'willow',3.18,26);
+  shell(b,'white',42,r*.34,'peony',1.37,33)
+ }else if(kind===1){
+  shell(b,'rose',128,r,'peony',2.75,16);
+  shell(b,'lilac',57,r*.7,'peony',2.44,14);
+  shell(b,'lemon',53,r*.39,'peony',1.93,25)
+ }else if(kind===2){
+  shell(b,'ice',72,r,'ring',2.19,14);
+  shell(b,'blue',88,r*.79,'peony',2.37,16);
+  shell(b,'white',41,r*.48,'peony',1.7,25)
+ }else if(kind===3){
+  shell(b,'lilac',97,r,'peony',2.62,14);
+  shell(b,'blue',65,r*.74,'ring',2.36,18);
+  shell(b,'lemon',46,r*.4,'peony',1.92,21)
+ }else{
+  shell(b,'apricot',66,r,'willow',2.84,32);
+  shell(b,'white',66,r*.77,'peony',2.33,23);
+  shell(b,'rose',28,r*.41,'peony',1.64,28)
+ }
+ fireworks.push(b)
+}
+function fire(x,y,t,manual=false){
+ if(!Number.isFinite(t)||t-manualAt<.135)return;
+ manualAt=t;
+ launch(cap(x,wing?65-wing:42,677),cap(y,76,344),t+.16,134+rand()*57,[1,2,0,3,4][seq++%5],manual)
+}
+function ignite(b,a){
+ const p=cap(1+a/b.lead),dx=b.drift+24;
+ for(let j=0;j<22;j++){
+  const k=p-j*.011;if(k<0)break;
+  const x=b.x-dx*(1-k)+6*Math.sin(6*k),y=465-(465-b.y)*(1-(1-k)**1.54);
+  const f=1-j/22;
+  glow(honey,x,y,2.5+f*4.4,.97*f,3+9*f);
+  if(!j){glow(ivory,x,y,3.8,1,8);glow(honey,x,y,26,.66)}
+ }
+}
+function scatter(b,star,a){
+ const {n,life,gravity,points,tracks,strength,kind,color,tips}=star;
+ const f=a/life;if(f>1.02)return;
+ const long=kind==='willow',ring=kind==='ring',fade=cap((1-f)*2.9);
+ const horizon=Math.min(a,(long?.59:.28)+a*(long?.49:.129));
+ const drag=long?1.24:2.18;
+ // One integration per exposure sample, not per light streak. Drag slows
+ // expanding embers while gravity curls the trailing tips towards the water.
+ for(let k=0;k<8;k++){
+  const t=a-horizon*(k/7)**1.22,reach=(long?.85:1.062)*(1-Math.exp(-t*drag))+(long?.089*t:0);
+  const fall=t*t*gravity,wind=1.25*t*t;
+  for(let i=0,p=0;i<n;i++,p+=7){
+   const d=830/(830-points[p+2]*reach),idx=2*(i+k*n);
+   tracks[idx]=b.x+(points[p]*reach+wind*(1+points[p+6]))*d;
+   tracks[idx+1]=b.y+(points[p+1]*reach+fall*points[p+5])*d;
+   if(!k)strength[i]=cap((points[p+4]-f)*3.93)*cap(a*6.4)
   }
-  if(!b.fired){boom();b.fired=true}
-  const f=cap(a/b.dur),alpha=cap((1-f)*1.5),flash=Math.exp(-a*3)
-  glow(ivory,b.x,b.y,112,flash*.8)
-  const hue='rgb('+r+','+h+','+k+')';
-  glow(b.hue===palette[1]?peach:honey,b.x,b.y,128+a*39,alpha*.18)
-  g.lineCap='round'
-  for(const [vx,vy,vz,death,tw] of b.stars){
-   const life=cap(1-f/death),lum=life*(.83+.23*Math.cos(a*16+tw))
-   if(life<.01)continue;
-   let lastX,lastY;
-   for(let j=0;j<6;j++){
-    const s=Math.max(0,a-j*(.033+a*.036)),drag=1.2*(1-Math.exp(-1.82*s)),distance=760/(760-vz*drag);
-    const x=b.x+(vx*drag+6*s*s)*distance, y=b.y+(vy*drag+.5*b.fall*s*s)*distance;
-    g.globalAlpha=cap(lum*(1-j/6)*1.45)
-    if(j){
-     g.lineWidth=(1.2+life*.98)*distance;g.strokeStyle=hue;g.beginPath();g.moveTo(lastX,lastY);g.lineTo(x,y);g.stroke()
-    }else{
-     if(life>.32)glow(b.hue===palette[1]?peach:honey,x,y,9*distance,.34*lum);
-     glow(ivory,x,y,4.25*distance,lum);
-     g.globalAlpha=cap(lum);g.fillStyle='#fff5d5';g.fillRect(x-1,y-1,2,2)
-    }
-    lastX=x;lastY=y
+ }
+ const gain=cap(.24+a*1.55)*(long?1.17:.98)*fade;
+ g.strokeStyle=color;
+ g.lineCap='butt';
+ for(let k=6;k>=0;k-=2){
+  const q=1-(k+.33)/7;
+  g.globalAlpha=cap(gain*q*q*(ring?.46:long?.79:.74));
+  g.lineWidth=(long?2.13:1.96)*(.18+.82*q);
+  if(!g.globalAlpha)continue;
+  g.beginPath();
+  for(let i=0,j=k*n*2;i<n;i++,j+=2){
+   if(strength[i]<.1+.06*k||k>4&&points[i*7+6]<.13)continue;
+   const j2=j+n*(k===6?2:4);
+   if(tracks[j]<from-4&&tracks[j2]<from-4||tracks[j]>to+4&&tracks[j2]>to+4)continue;
+   g.moveTo(tracks[j],tracks[j+1]);
+   if(long&&k<6&&a>.56){
+    const m=j+n*2;
+    g.quadraticCurveTo(2*tracks[m]-.5*(tracks[j]+tracks[j2]),2*tracks[m+1]-.5*(tracks[j+1]+tracks[j2+1]),tracks[j2],tracks[j2+1])
+   }else g.lineTo(tracks[j2],tracks[j2+1])
+  }
+  g.stroke()
+ }
+ // Sub-pixel coloured bloom and a few white-hot tips. Randomized lifetimes
+ // disperse the constellation, rather than dimming one rigid circle.
+ g.fillStyle='#fffbe8';
+ for(let i=0,p=0;i<n;i++,p+=7){
+  if(!strength[i])continue;
+  const x=tracks[i*2],y=tracks[i*2+1];
+  if(y<0||x<from-3||x>to+3||x>888||y>482)continue;
+  const sparkle=Math.sin(a*15.4+points[p+3]+i*.95);
+  const c=strength[i]*(.71+.29*sparkle);
+  g.globalAlpha=c*cap(.26+a*3.1);
+  g.drawImage(tips[sparkle>.91&&points[p+6]>.46?2:points[p+6]>.45||ring?1:0],x-11.5,y-11.5);
+  if(long&&a>.25){
+   for(let j=1;j<7;j++){
+    const id=(n*j+i)*2,px=tracks[id],py=tracks[id+1];
+    const lit=Math.sin(points[p+3]+j*25.9-a*18.4);
+    if(lit<-.28)continue;
+    const dot=1.75-.133*j;
+    g.globalAlpha=c*(.54+.45*lit);g.fillRect(px+lit*3,py+2-lit*4,dot,dot)
+   }
+  }else if(points[p+6]>.53&&f>.45){
+   const k=cap((f-.46)*2.5);
+   g.globalAlpha=c*(1-k)*.96;
+   for(let j=0;j<4;j++){
+    const angle=points[p+3]+1.571*j,dist=16*k;
+    g.fillRect(x+Math.cos(angle)*dist,y+Math.sin(angle)*dist+12*k*k,1.8,1.8)
    }
   }
-  g.restore()
-  // Coloured light scattered in a narrow column on Tokyo Bay.
-  g.fillStyle=hue;
-  for(let j=0;j<54;j++){
-   const [az,offset,len,rate]=beams[j],cy=550+offset*78
-   const fx=b.x+Math.cos(az+t*rate)*67*len,dx=7+25*rate
-   if(fx+dx>734||fx<0)continue
-   g.globalAlpha=alpha*.48*cap(.57+.43*Math.sin(az+3*t));
-   g.fillRect(fx,cy,dx,1.5)
-  }
-  glow(b.hue===palette[1]?peach:honey,b.x,585,144,.24*alpha,49)
-  glow(b.hue===palette[1]?peach:honey,b.x,829,198,.14*alpha,54)
  }
- g.globalCompositeOperation='source-over';flurries(t,58)
+}
+function reflect(b,t,a,wash){
+ const layer=b.groups[0],light=cap(wash);
+ glow(layer.air,b.x,576,38+a*11,.32*light,76);
+ g.fillStyle=layer.color;
+ for(let j=0;j<78;j++){
+  const [az,offset,len,rate]=beams[j],y=546+offset*81;
+  const x=b.x+Math.cos(az+t*rate)*len*(37+offset*85);
+  const amount=light*(.46+.43*Math.sin(az+3*t+offset))*cap(1.14-offset);
+  g.globalAlpha=cap(amount);g.fillRect(x-5,y,3+21*rate,1+rate);
+  if(j%5===0)glow(layer.hot,x,y,17+len*6,amount*.91,2.9)
+ }
+}
+function pier(t,boom){
+ if(t>=cycle+21){cycle=t;phrase=0}
+ while(phrase<score.length&&t+.84>=cycle+score[phrase][0]){
+  const [at,x,y,r,k]=score[phrase++];
+  if(x+r> -wing&&cycle+at>=t-3.4)launch(x,y,cycle+at,r,k)
+ }
+ g.globalCompositeOperation='lighter'
+ glow(honey,1257,98,188,.29+Math.sin(t)*.065);
+ glow(peach,219,489,78,.14+.07*Math.cos(t*2));
+ // Only clip once per depth plane, no matter how many shells overlap.
+ g.save();g.clip(skyline);
+ for(let i=fireworks.length-1;i>=0;i--){
+  const b=fireworks[i],a=t-b.start;b.lit=0;
+  if(a>b.dur){fireworks.splice(i,1);continue}
+  if(a< -b.lead)continue;
+  if(a>=0&&!b.fired){if(a<.46)boom();b.fired=true}
+  if(b.x+b.r*1.44<from||b.x-b.r*1.34>to)continue;
+  if(a<0){ignite(b,a);continue}
+  const fade=cap(1-a/b.dur),flash=Math.exp(-a*5.6);
+  const bloom=b.groups[0];
+  b.lit=.62*fade+.71*flash;b.flash=flash;
+  glow(bloom.air,b.x,b.y,b.r*(.94+.36*a),.26*fade+.22*flash);
+  glow(bloom.hot,b.x,b.y,b.r,flash*.72);
+  glow(ivory,b.x,b.y,90,flash*.86);
+  if(a<.39){glow(ivory,b.x,b.y,156,flash,5);glow(honey,b.x,b.y,10,flash,64)}
+  for(const layer of b.groups)scatter(b,layer,a);
+ }
+ g.restore();
+ g.save();g.clip(water);
+ for(const b of fireworks)if(b.lit)reflect(b,t,t-b.start,b.lit);
+ g.restore();
+ g.save();g.clip(ground);
+ for(const b of fireworks)if(b.lit){
+   glow(b.groups[0].air,b.x,819,128,.13*b.lit,89);
+   glow(b.groups[0].hot,b.x,843,42,.36*b.lit,174)
+ }
+ g.restore();
+ for(const b of fireworks)if(b.lit&&b.flash>.035)glow(b.groups[0].air,904,598,339,.106*b.flash)
+ g.globalCompositeOperation='source-over';flurries(t,65)
+}
+// Only allocate the visible strip plus one gesture of overscan. The art stays
+// at its native resolution. On high-density phones preserve every original
+// canvas sample; on smaller displays skip pixels which cannot reach the panel.
+let from=0,to=1672,resolution=1,spanWidth=1672;
+function extent(id,opts){
+ wing=id==='pier'&&opts.wide?576:0;
+ const full=1672+wing;
+ const width=Math.min(full,Math.ceil(opts.view)+192);
+ const left=cap(Math.round(opts.x-width*.5),-wing,1672-width);
+ const ratio=cap(Math.ceil(opts.density*16)/16,.72,1);
+ if(spanWidth!==width||resolution!==ratio){
+  spanWidth=width;resolution=ratio;
+  c.width=Math.ceil(width*ratio);c.height=Math.ceil(941*ratio);
+  c.style.width=width+'px'
+ }
+ if(from!==left){from=left;c.style.transform='translate3d('+left+'px,0,0)'}
+ to=from+width;const sx=c.width/width;
+ g.setTransform(sx,0,0,c.height/941,-from*sx,0)
 }
 function clear(){
- g.clearRect(0,0,1672,941);fireworks.length=0;burstIndex=0;next=0;clicked=false;litAt=-100;center=[710,389]
+ g.resetTransform();g.clearRect(0,0,c.width,c.height);
+ fireworks.length=0;seq=phrase=cycle=0;
+ manualAt=-10;clicked=false;litAt=-100;center=[710,389]
 }
 function render(id,t,value,opts){
- g.clearRect(0,0,1672,941);g.save()
+ extent(id,opts);
+ g.clearRect(from,0,spanWidth,941);g.save()
  if(id==='platform')platform(t,opts.badge)
- else if(id==='cabin')coast(t,value)
+ else if(id==='cabin')coast(t,value,!!opts.wide)
  else if(id==='pier')pier(t,opts.boom)
  g.restore()
 }
-return {render,clear,fire,send(t){litAt=t;clicked=true},spot(){return center}}
+return {render,clear,fire,encore(t){cycle=t-.34;phrase=0},send(t){litAt=t;clicked=true},spot(){return center}}
 })()

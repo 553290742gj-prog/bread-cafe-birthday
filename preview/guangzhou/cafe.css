@@ -46,11 +46,11 @@ header{padding-top:var(--st);display:flex;align-items:center;justify-content:spa
 #view:active{cursor:grabbing}
 #set{position:absolute;top:0;left:0;width:3344px;height:941px;transform-origin:top left;opacity:0;transition:opacity .5s;will-change:transform}
 #cabin.arrived #set{opacity:1}
-.wall,.still,.fringe,.post,#spots,#look,#printing,.glint{position:absolute;inset:0;pointer-events:none}
+.wall,.still,.fringe,#spots,#look,#printing,.glint{position:absolute;inset:0;pointer-events:none}
 #window{left:1672px}
 #luggage{right:1672px}
 .still{width:100%;height:100%}
-.post{left:1640px;right:auto;width:55px;box-shadow:2px 0 11px #160904d9;background:linear-gradient(90deg,#241209,#462617 8%,#65391c 9%,#1b0d07 15%,#240e05 45%,#170b06 84%,#794121 88%,#31170b 92%,#0e0804)}
+.counterJoin{position:absolute;left:-836px;top:0;width:1672px;height:941px;pointer-events:none;--blend:linear-gradient(90deg,transparent 18%,#000 27%,#000 81%,transparent 95%);-webkit-mask-image:var(--blend);mask-image:var(--blend)}
 .fringe{background:linear-gradient(180deg,#100b0736,transparent 14%,transparent 82%,#12090545),radial-gradient(ellipse 97% 100%,transparent 50%,#100a0524 80%,#0c08053d);z-index:1}
 #river{position:absolute;left:760px;top:354px;width:912px;height:176px;opacity:0;transition:opacity 1s;mask-image:linear-gradient(transparent,#000 9%,#000 83%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 83%,transparent)}
 #river.running{opacity:1}
@@ -304,6 +304,7 @@ h2{font:600 clamp(21px,5.6vw,26px)/1.4 var(--title);letter-spacing:.09em;text-wr
 .pocket{width:24%;aspect-ratio:1;border-radius:8px;display:grid;place-items:center;color:#f8dca653;font:19px var(--roman);border:1px dashed #ffdda847;background:#2b413c40}
 button.pocket{display:flex;align-items:center;justify-content:center;border:0;background:transparent}
 .charm{display:block;flex:none;aspect-ratio:1;background-image:url('art/souvenirs-1.webp');background-size:400% 200%;width:90%;background-repeat:no-repeat;pointer-events:none}
+.charm.sister{background:url("art/sister-2.webp") center/contain no-repeat}
 .pocket .charm{width:100%;height:auto;animation:bounce .37s both}
 @keyframes bounce{from{opacity:.55;transform:scale(.71) translateY(-6px)}65%{transform:scale(1.1)}to{transform:scale(1)}}
 .charm.floating{position:fixed;top:0;left:0;z-index:10;width:68px;pointer-events:none}
