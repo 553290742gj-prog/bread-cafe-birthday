@@ -89,16 +89,14 @@
 .placed.mapFold{width:130px;height:113px;left:930px;top:732px;transform:rotate(-9deg) skew(-10deg) scaleY(.57)}
 .mapFold .charm{filter:brightness(.86) sepia(.23) drop-shadow(4px 8px 4px #160c0982)}
 .expanded .placed:is(.fruit,.filmCamera,.clover,.mapFold){translate:6px -11px}
-.placed.bloom{left:798px;top:708px;width:108px;height:118px;transform:rotate(-12deg);transform-origin:50% 90%}
-.placed.bloom:before{left:5%;right:-7%;bottom:-1%;opacity:0;transition:opacity .9s}
-.bloom>.charm{filter:drop-shadow(4px 7px 4px #280f04aa);clip-path:circle(0 at 50% 42%)}
-.bloom.open:before{opacity:1}
-.bloom.open>.charm{clip-path:circle(80% at 50% 42%);animation:unfold 1.85s cubic-bezier(.2,.67,.24,1) both}
-@keyframes unfold{
- 0%{clip-path:circle(0 at 50% 42%);opacity:.15}
- 25%{clip-path:circle(15% at 50% 42%);opacity:.84}
- 75%{clip-path:circle(45% at 50% 42%);opacity:1}
- to{clip-path:circle(80% at 50% 42%)}
+.placed.bench-lamb{left:770px;top:675px;width:140px;height:140px;transform-origin:50% 91%;opacity:0}
+.bench-lamb:before{left:4%;right:-6%;bottom:-6%;height:24%}
+.bench-lamb>.charm{filter:drop-shadow(3px 5px 3px #2813078a);transform-origin:50% 86%}
+.bench-lamb.open{opacity:1;animation:alight .85s cubic-bezier(.18,.78,.25,1) both}
+@keyframes alight{
+ from{opacity:0;transform:translateY(6px)}
+ 64%{opacity:1;transform:translateY(-4px) rotate(-3deg)}
+ to{opacity:1;transform:none}
 }
 .homeLight{position:absolute;left:1097px;top:-56px;width:322px;height:318px;border-radius:50%;opacity:0;
  background:radial-gradient(ellipse,#fff7dcf5 0,#ffe28c9c 13%,#ffbd5348 32%,#f98c2928 48%,transparent 72%);transition:opacity .58s 1.36s}
@@ -167,8 +165,8 @@
 }
 @media(max-width:370px){#snapChoices button{padding:4px 8px}}
 @media(prefers-reduced-motion:reduce){
- #boardPass,#rYear,#rMiss,.bloom.open>.charm{animation:none}
- .homeLight,.placed.bloom:before,#snapImage,.jar b,.jar .charm:after{transition:none}
+ #boardPass,#rYear,#rMiss,.bench-lamb.open{animation:none}
+ .homeLight,#snapImage,.jar b,.jar .charm:after{transition:none}
 }
 
 /* Make space for the last-call ticket on smaller phones, without scaling text input. */
@@ -215,3 +213,75 @@
 #rStage.framed #rLine.lyric{bottom:max(4%,calc(var(--matte)*.36 - 13px))}
 #rStage.framed #rLine.lyric:before{display:none}
 #rStage.framed #rLine:not(.lyric){bottom:max(4%,calc(var(--matte)*.36 - 21px))}
+/* The two sides of the map use the same controls from the café and the train. */
+.list-entry{width:100%;display:flex;align-items:center;gap:11px;color:#ffe0a3;font-size:14px;min-height:45px;border-bottom:1px solid #edd8a529}
+.list-entry span{font:italic 15px var(--roman);color:#ddbb80}
+.list-entry svg{margin-left:auto;width:17px;height:17px}
+.plan-paper{position:relative;background:linear-gradient(110deg,#f2d49950,transparent 45%),#fff0cf;padding:6px 14px 8px;border-radius:3px;box-shadow:inset 0 0 18px #8155342b,0 7px 19px #02091255;color:#3c2519}
+.plan-row{display:flex;text-align:left;align-items:center;padding:12px 0 10px;gap:3px}
+.plan-row+.plan-row{border-top:1px dashed #78583170}
+.plan-row label{display:grid;flex:1;gap:3px;min-width:0;font:600 14px/1.6 var(--title);color:#873322}
+.plan-row textarea{display:block;min-height:36px;resize:none;overflow:hidden;overflow-wrap:anywhere;min-width:0;width:100%;border:0;border-bottom:1px solid #97734c54;font:16px/1.4 var(--cn);appearance:none;-webkit-appearance:none;color:#201914;background:transparent;outline:0;padding:5px 2px;border-radius:0;user-select:text;-webkit-user-select:text;caret-color:#993f2e;scroll-margin-block:64px}
+.plan-row textarea::placeholder{color:#836349;font:13px/1.5 var(--cn);opacity:.88}
+.plan-row textarea:focus{border-color:#933921}
+.plan-check{width:44px;height:46px;display:grid;place-items:center;margin-inline:-7px 0;position:relative}
+.plan-check:before,.plan-check svg{grid-area:1 / 1}
+.plan-check:before{content:"";width:20px;height:20px;border:1.3px solid #996c38;border-radius:5px;background:#fff8dd99}
+.plan-check svg{width:21px;height:21px;opacity:0;transform:scale(.6);color:#fff3ce;transition:.2s}
+.plan-check:disabled{opacity:.43}
+.fulfilled .plan-check svg{opacity:1;transform:scale(1)}
+.fulfilled .plan-check:before{background:#2c6252;border-color:#335349}
+.fulfilled label,.fulfilled textarea{color:#285847}
+.list-preview{margin:14px 0 3px}
+#listImage{max-width:100%;height:auto;max-height:54vh;max-height:54dvh;object-fit:contain;pointer-events:auto;-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default;box-shadow:0 8px 30px #03050870}
+.memory-links{display:flex;align-items:center;justify-content:center;margin:11px auto -9px;gap:0;width:100%}
+.memory-links button{font:13px/1.2 var(--cn);color:#f1d9ad;padding:5px 11px;min-height:42px}
+.memory-links button+button{background:linear-gradient(#dec29566,#dec29566) left center / 1px 14px no-repeat}
+.memory-links button:active{color:#fff}
+#layer[data-type=railLetter] .pane{display:flex;flex-direction:column;width:min(100%,534px);overflow:hidden;padding-block:19px 14px}
+#layer[data-type=railLetter] #content{display:flex;flex-direction:column;min-height:0}
+#layer[data-type=railLetter] #content>:not(.train-letter){flex:none}
+#layer[data-type=railLetter] .train-letter{
+ width:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#b08353 #f4d9a7;
+ font-size:16px;line-height:1.66;margin:5px 0 0;padding:16px clamp(14px,4vw,21px);overflow-wrap:anywhere;
+ background:linear-gradient(#fff5dd,#fff5dd00) center top / 100% 20px no-repeat local,linear-gradient(#f8dfb000,#f8dfb0) center bottom / 100% 22px no-repeat local,
+  linear-gradient(#71411332,transparent) center top / 100% 10px no-repeat scroll,linear-gradient(transparent,#71411340) center bottom / 100% 12px no-repeat scroll,
+  radial-gradient(ellipse at 55% 40%,#fff6de,#f8dfb0)}
+#layer[data-type=railLetter] .train-letter p+p{margin-top:.4em}
+#layer[data-type=railLetter] .overline{margin-bottom:3px}
+#layer[data-type=railLetter] .row button{margin-top:11px}
+#layer[data-type=railLetter] .aside{color:#724827;padding-left:.64em;border-left:2px solid #b9864a}
+#layer[data-type=railLetter] .train-letter p:last-child{font-size:18px;letter-spacing:.1em;color:#893d27}
+#layer[data-type=railLetter] #close{background:#15263aee}
+#layer[data-type=railDesk] .train-letter p:last-child{text-align:left}
+#layer[data-type=railGate] #gateTip{min-height:3.45em}
+@media(max-width:390px),(max-height:700px){
+ .plan-row{padding:7px 0}.plan-paper{padding:3px 11px}
+ .memory-links button{font-size:12px;padding-inline:8px}
+ #layer[data-type=railLetter] .train-letter{font-size:15px;line-height:1.69;padding:15px}
+ #layer[data-type=railLetter] .train-letter p+p{margin-top:.48em}
+}
+@media(max-height:535px) and (orientation:landscape) and (min-width:600px){
+ #layer[data-type=railLetter] .pane{width:min(100%,830px);padding-block:18px}
+ #layer[data-type=railLetter] #content{display:flex}
+ #layer[data-type=railLetter] .row{flex-direction:row;gap:12px}
+ #layer[data-type=railLetter] .overline{margin:6px auto}
+ #layer[data-type=railLetter] .train-letter{padding:15px 22px;line-height:1.68;flex-basis:auto}
+ #layer[data-type=railLetter] .row>*{margin-top:9px}
+ .memory-links{flex-wrap:wrap;margin:8px auto 2px}
+ .memory-links button{min-height:36px;font-size:12px;padding-inline:6px}
+ #layer:is([data-type=plans],[data-type=railPlans],[data-type=listPrint],[data-type=railListPrint]) .pane{width:min(100%,765px);padding:18px}
+ .plan-paper{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px}
+ .plan-row:nth-child(2){border-top:none}
+ #layer:is([data-type=listPrint],[data-type=railListPrint]) #content{display:grid;grid-template-columns:45% 55%;align-items:center}
+ #layer:is([data-type=listPrint],[data-type=railListPrint]) #content>*{grid-column:2}
+ #layer:is([data-type=listPrint],[data-type=railListPrint]) .list-preview{grid-column:1;grid-row:1/6;margin:0}
+ #listImage{max-height:75dvh}
+}
+@media(max-width:345px){
+ .memory-links button{font-size:11.5px;padding-inline:7px}
+ .plan-row textarea::placeholder{font-size:12px}
+ .plan-paper{padding-inline:8px}
+ #layer:is([data-type=railRoute],[data-type=plans],[data-type=railPlans]) .row{gap:7px}
+ #layer:is([data-type=railRoute],[data-type=plans],[data-type=railPlans]) .row>*{padding-inline:11px}
+}

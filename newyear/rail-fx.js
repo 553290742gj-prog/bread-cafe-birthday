@@ -68,7 +68,7 @@ function surface(t,wide){
 }
 // Special effects in this room use the same image coordinates and clipping as
 // the passing trains. The firework is prepared while the fuse rises, not on zero.
-let first=null,homeAt=-100,flowerAt=-100,jarAt=-100,tuckAt=-100,luckAt=-100,firstLuck=false;
+let first=null,homeAt=-100,chimeAt=-100,jarAt=-100,tuckAt=-100,luckAt=-100,firstLuck=false;
 function midnightGlass(s,opts){
  if(s==null||s<-.83||s>2)return;
  if(!first){
@@ -187,13 +187,13 @@ function pierMemories(t){
  const N=window.NightTrain;
  if(N.has(5)&&!firstLuck&&t>3.55){lucky(t);firstLuck=true}
  if(Cafe.data.line.sun)receiveLight(t);
- if(!N.has(0)||t<flowerAt||t>flowerAt+4)return;
+ if(!N.has(0)||t<chimeAt||t>chimeAt+2.1)return;
  g.save();g.globalCompositeOperation='lighter';
- const p=t-flowerAt,k=Math.sin(cap(p/3.65)*Math.PI);
- glow(honey,853,755,91,.55*k);
- for(let i=0;i<12;i++){
-  const a=i*3.831+p*.34,d=p*(9+i*.67);
-  glint(849+Math.sin(a)*(24+d),755+Math.cos(a)*(22+d)-p*13,2+i*.34,'#ffdb85',k)
+ const p=t-chimeAt,k=Math.sin(cap(p/2.1)*Math.PI);
+ glow(honey,847,758,44,.44*k);
+ for(let i=0;i<8;i++){
+  const a=i*2.40+p*.22,d=p*(11+i*1.7);
+  glint(844+Math.sin(a)*(29+d),748+Math.cos(a)*(25+d)-p*22,2+i*.41,'#ffdc8b',k)
  }
  g.restore()
 }
@@ -550,7 +550,7 @@ function clear(){
  g.resetTransform();g.clearRect(0,0,c.width,c.height);
  fireworks.length=0;seq=phrase=cycle=0;
  manualAt=-10;clicked=false;litAt=-100;center=[710,389];
- first=null;firstLuck=false;homeAt=flowerAt=jarAt=tuckAt=luckAt=-100
+ first=null;firstLuck=false;homeAt=chimeAt=jarAt=tuckAt=luckAt=-100
 }
 function render(id,t,value,opts){
  extent(id,opts);
@@ -561,6 +561,6 @@ function render(id,t,value,opts){
  g.restore()
 }
 return {render,clear,fire,lucky,
- receive(t){homeAt=t},bloom(t){flowerAt=t},jar(t){jarAt=t},tuck(t){tuckAt=t},luck(t){luckAt=t},
+ receive(t){homeAt=t},chime(t){chimeAt=t},jar(t){jarAt=t},tuck(t){tuckAt=t},luck(t){luckAt=t},
  encore(t){cycle=t-.34;phrase=0},send(t){litAt=t;clicked=true},spot(){return center},beacon(){return beacon}}
 })()

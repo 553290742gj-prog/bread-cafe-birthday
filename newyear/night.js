@@ -19,7 +19,7 @@ window.NightTrain=(()=>{
   const tab=layer.open?layer.dataset.type:'';
   window.Line?.checkReturn(now);
   if(tab==='guide'){
-   text($('#guideLead'),!ready?'不用集齐手记，广州时间 23:00 就会出票。':after?'这一分钟留好了，随时可以重温。':running?'列车正驶过月光海岸。':soon?'车窗边的灯，给主包留着。':data.ticket?'车票收好啦。23:59 从广州出发。':'车票印好啦。23:59 从广州出发。');
+   text($('#guideLead'),!ready?'不用集齐手记，广州时间 23:00 就会出票。':after?'这一分钟留好了，随时可以重温。':running?'列车正驶过月光海岸。':soon?'快发车啦。轻点上面的车票，直接上车。':data.ticket?'车票收好啦。23:59 从广州出发。':'车票印好啦。23:59 从广州出发。');
    text($('.line-item[data-open="printer"] small'),!ready?'广州 12 月 31 日晚 11 点出票。':data.ticket?'BC-1231 次 · 01 号靠窗席':'车票已经印好，去取票吧。')
   }
   const show=soon&&!main.inert&&!main.classList.contains('parked')&&!main.classList.contains('quiet')&&!R.printing&&
@@ -53,13 +53,13 @@ window.NightTrain=(()=>{
   window.Line.quickBoard()
  };
 
- // Positions are in the original 1672 by 941 photography. One existing charm
- // atlas supplies the small props, so no new image request is needed at midnight.
+ // Positions are in the original 1672 by 941 photography. The lamb, bear
+ // and atlas are shared by the journal, photographs and printed ticket.
  const names=J.things.map(([n])=>n);
- const labels=['看看向日葵','听月光的回音','尝尝草莓','冲洗沿途的照片','看看熊妹','看看四叶草','展开路线图','看看星星瓶'];
+ const labels=['摇一摇小羊的铃铛','听月光的回音','尝尝草莓','冲洗沿途的照片','看看熊妹','看看四叶草','展开路线图','看看星星瓶'];
  const memory=[
-  '先把一颗种子带上车。到站的时候，记得看看长椅。',
-  '月亮跟着列车走，海上就多了一条银色的路。',
+  '小羊系好了红围巾，等着去东京湾看烟花。',
+  '隔着车窗看月亮，和在广州看有点不一样。',
   '那颗酸酸甜甜的草莓，刚好配一口玫瑰慕斯。',
   '沿途的三站，各留了一张底片。',
   '靠窗的毯子分出一角，刚好够熊妹坐下。',
@@ -68,7 +68,7 @@ window.NightTrain=(()=>{
   '过海岸时，窗外的星光会一颗一颗落进瓶里。'
  ];
  const stops=['platform','cabin','pier'];
- let bloomed=false,lastStars=-1,visibleStars=null;
+ let settledLamb=false,lastStars=-1,visibleStars=null;
  const earned=()=>Math.min(3,Math.max(0,Number(data.line?.starlight)|0));
  const count=()=>has(7)?(visibleStars??earned()):0;
  const timings=[9,20.5,39.4];
@@ -98,15 +98,15 @@ window.NightTrain=(()=>{
   const n=starsAt(s);
   if(n>count())gather(n)
  }
- function flower(){
-  if(bloomed||!has(0))return false;
-  bloomed=true;
-  $('#travelBloom')?.classList.add('open');
+ function lamb(){
+  if(settledLamb||!has(0))return false;
+  settledLamb=true;
+  $('#travelLamb')?.classList.add('open');
   return true
  }
  function settle(scene,replayAt){
   visibleStars=scene==='cabin'&&has(7)&&replayAt!=null?starsAt(replayAt):null;
-  lastStars=-1;bloomed=false;goods.classList.remove('lampLit');
+  lastStars=-1;settledLamb=false;goods.classList.remove('lampLit');
   let html='';
   if(scene==='cabin'){
    if(has(7))html+='<div id="travelBottle" class="placed jar">'+J.charm(7)+'<b></b><b></b><b></b></div>';
@@ -117,11 +117,11 @@ window.NightTrain=(()=>{
   }
   if(scene==='pier'){
    if(has(7))gather(3);
-   if(has(0))html+='<div id="travelBloom" class="placed bloom">'+J.charm(0)+'</div>';
+   if(has(0))html+='<div id="travelLamb" class="placed bench-lamb">'+J.charm(0)+'</div>';
    if(data.line.sun)html+='<div class="homeLight"></div>'
   }
   goods.innerHTML=html;
-  if(R.isReduced&&scene==='pier')flower()
+  if(R.isReduced&&scene==='pier')lamb()
  }
  function extra(scene){
   // Hit regions are appended after the large scenic buttons. A drag still belongs to the lens.
@@ -134,7 +134,7 @@ window.NightTrain=(()=>{
   }
   if(scene==='pier'){
    if(data.bag.length)rows.push(['arrivalCase','到站的行李',1270,682,115,138,1273,666,true]);
-   if(has(0))rows.push(['flower','向日葵开了',851,773,97,120,840,752,true]);
+   if(has(0))rows.push(['lamb','摇一摇小羊的铃铛',840,747,139,145,834,686,true]);
    if(data.line.sun)rows.push(['beaconHome','点亮接站牌旁的灯',1258,109,144,173,1258,106,true])
   }
   return rows
@@ -144,30 +144,36 @@ window.NightTrain=(()=>{
   const decals=data.bag.map(i=>canAct(i)?'<button type="button" data-charm="'+i+'" aria-label="'+labels[i]+'">'+J.charm(i)+'<b>'+names[i]+' ›</b></button>':'<span>'+J.charm(i)+names[i]+'</span>').join('');
   const notes=data.bag.map(i=>{
     let msg=memory[i];
-    if(i===0&&scene==='pier')msg='长椅上开了一朵小小的向日葵。';
+    if(i===0&&scene==='pier')msg='小羊坐上了长椅。碰一碰它的金铃铛吧。';
     if(i===4&&scene==='pier')msg='熊妹睡了一路，醒来刚好赶上烟花。';
     if(i===7&&count())msg='收到了 '+count()+' 颗星光。'+(count()===3?'瓶子里的夜空，跟着你到了明年。':'还在路上。');
-    if(i===6&&scene==='pier')msg='最后一段虚线，已经连到了东京湾。';
+    if(i===6&&scene==='pier')msg='第一站到了。下一站，想去哪儿？';
     return '<p>'+msg+'</p>'
   }).join('');
-  return '<div class="bag-goods">'+(decals||'<span>'+J.charm(0)+'阳光</span>')+'</div>'+
-   (notes?'<div class="bag-notes">'+notes+'</div>':'<p class="rail-msg">小太阳的行李牌已经系好啦。轻装上车也很好。</p>')
+  return '<div class="bag-goods">'+(decals||'')+'</div>'+
+   (notes?'<div class="bag-notes">'+notes+'</div>':'<p class="rail-msg">轻装上车，沿途遇到喜欢的东西再带走。</p>')
  }
  function mapBody(scene){
   const step=stops.indexOf(scene);
   const names=['广州','月光海岸','东京湾'],sub=['23:59','沿途','00:00'];
-  return J.head('ROUTE　·　BC-1231','一张去明年的地图')+
+  return J.head('ROUTE　·　BC-1231','跨年路线图')+
    '<div class="night-map"><div class="map-grid"></div><div class="map-compass" aria-hidden="true">✧</div><ol>'+names.map((name,i)=>
     '<li class="'+(i<=step?'traced ':'')+(i===step?'here':'')+'"><i></i><strong>'+name+'</strong><small>'+sub[i]+'</small></li>').join('')+'</ol>'+
     '<span>01　/　WINDOW SEAT</span><b>'+['候车','在途','抵达'][step]+'</b></div>'+
-   '<p class="rail-msg">'+['今晚的第一笔，从广州开始。','月光海岸这一站，只看风景，不下车。','地图上那段虚线，已经走完啦。<br>空白的地方，留给下一趟旅行。'][step]+'</p>'+
-   '<p class="fine">时刻按广州时间标记</p><button class="gold" data-dismiss>把地图折好</button>'
+   '<p class="rail-msg">'+['今晚的第一笔，从广州开始。','月光海岸这一站，只看风景，不下车。','2027 年的第一站是东京湾。<br>下一站，待定。'][step]+'</p>'+
+   '<p class="fine">时刻按广州时间标记</p><div class="row"><button class="ghost" data-dismiss>折好地图</button><button class="gold" id="mapPlans">翻到背面 · 旅行清单</button></div>'
  }
  function filmBody(scene){
   const idx=stops.indexOf(scene);
   return J.head('BC-1231　·　FILM 0'+(idx+1),'沿途的底片')+
    '<div class="travel-print"><img id="snapImage" alt="沿途纪念相片，长按保存"></div><div id="snapChoices">'+['秘密站台','月光海岸','东京湾'].map((name,i)=>'<button data-stop-photo="'+i+'" '+(i>idx?'disabled':'')+'>'+name+'</button>').join('')+'</div>'+
    '<p id="snapNote" aria-live="polite" class="fine">相纸正在显影……</p><div class="row"><button class="ghost" data-dismiss>收好相片</button><a id="saveSnap" class="gold" hidden download="Bread-Cafe-01.png">'+icon('save')+'保存相片</a></div>'
+ }
+ function drawLamb(ctx,img,x,y,w){
+  const f=w/1672;
+  ctx.save();ctx.translate(x+840*f,y+815*f);ctx.scale(f,f);
+  ctx.shadowColor='#351507ae';ctx.shadowBlur=7*f;ctx.shadowOffsetY=5*f;
+  ctx.drawImage(img,-70,-140,140,140);ctx.restore()
  }
  function develop(scene,prepare){
   let run=0;
@@ -176,20 +182,20 @@ window.NightTrain=(()=>{
    const take=++run;if(i<0||i>stops.indexOf(scene))return;
    choices.forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)));
    save.hidden=true;shot.style.opacity='0';text(note,'相纸正在显影……');R.sound('snap');
-   const pic=await prepare(['platform',has(4)?'mate':'cabin','holiday'][i]);
+   const [pic,sheep]=await Promise.all([prepare(['platform',has(4)?'mate':'cabin','holiday'][i]),i===2&&has(0)?prepare('lamb','art/lamb-1.webp'):null]);
    if(!shot.isConnected||take!==run)return;
    if(!pic){text(note,'底片还没送来，再点一次站名试试。');return}
    const canvas=document.createElement('canvas'),w=1220,h=990;
    canvas.width=w;canvas.height=h;
    const c=canvas.getContext('2d');
    c.fillStyle='#fff7e7';c.fillRect(0,0,w,h);
-   c.drawImage(pic,50,47,1120,630);
+   c.drawImage(pic,50,47,1120,630);if(sheep)drawLamb(c,sheep,50,47,1120);
    c.fillStyle='#634631';c.font='27px Georgia,serif';c.fillText('B R E A D   C A F É    /    N° 0'+(i+1),63,750);
    c.textAlign='right';c.fillText(i===2?'01 JAN 2027':'31 DEC 2026',w-64,750);
    c.textAlign='left';c.font='600 47px "Songti SC","STSong","SimSun",serif';c.fillStyle='#263043';
    c.fillText(['秘密站台','月光海岸','东京湾'][i],62,837);
    c.font='34px "Songti SC","STSong","SimSun",serif';c.fillStyle='#785c48';
-   c.fillText(['车还没开，01 号的灯先亮了。',has(4)?'月亮、熊妹，和一整片安静的海。':'月光在海上，给列车铺了一条路。',data.line.sun?'原来，那束光也坐完了全程。':'新年的第一张相片，留给这片烟花。'][i],62,918);
+   c.fillText(['车还没开，01 号的灯先亮了。',has(4)?'月亮、熊妹，和一整片安静的海。':'月光在海上，给列车铺了一条路。','新年的第一张照片，拍到了一个来接站的家伙。'][i],62,918);
    c.strokeStyle='#9c6543';c.lineWidth=4;c.translate(1044,865);c.rotate(-.18);c.beginPath();c.arc(0,0,82,0,Math.PI*2);c.stroke();
    c.fillStyle='#9c6543';c.font='27px Georgia';c.textAlign='center';c.fillText('BC · 1231',0,-8);c.fillText('SEAT 01',0,32);
    try{
@@ -200,5 +206,5 @@ window.NightTrain=(()=>{
   }
   choices.forEach((el,i)=>el.onclick=()=>print(i));print(stops.indexOf(scene))
  }
- return {tick,has,extra,settle,bagBody,starStatus,count,onRoad,timings,flower,mapBody,filmBody,develop}
+ return {tick,has,extra,settle,bagBody,starStatus,count,onRoad,timings,lamb,drawLamb,mapBody,filmBody,develop}
 })()

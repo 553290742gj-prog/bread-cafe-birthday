@@ -294,3 +294,16 @@ a.m-item{text-decoration:none;color:inherit}
 @media (min-width:900px) and (min-aspect-ratio:10/11) and (min-height:820px){
   .home{padding-top:calc(11.5dvh + env(safe-area-inset-top))}
 }
+/* The ticket on the January 1 board. */
+.home-stub[hidden]{display:none}
+.home-stub{position:absolute;right:13px;top:5px;display:grid;grid-template-columns:1fr 30px;grid-template-rows:16px 20px;
+  width:118px;height:43px;padding:2px 0;align-content:center;text-align:center;align-items:center;transform:rotate(-5deg);
+  font:600 11px/1 "Noto Sans SC",sans-serif;color:#392419;letter-spacing:.03em;text-decoration:none;
+  border:3px double #94612e;border-radius:4px;outline:1px solid #f8e0a6;
+  background:linear-gradient(120deg,#fff2cd,#e6b570);box-shadow:1px 5px 11px #0a060851}
+.home-stub span{font:600 11px Georgia;letter-spacing:.12em;color:#8b2e21}
+.home-stub i{grid-row:1/3;grid-column:2;font:italic bold 17px/2 Georgia;border-left:1px dashed #895534}
+.home-stub:active{transform:rotate(-1deg) scale(.97)}
+@media(max-width:370px){.home-stub{right:7px;top:6px;width:96px;grid-template-columns:1fr 25px;font-size:10px}
+ .home-stub~.b-date{font-size:10px;letter-spacing:.09em}
+ .board-links{gap:14px}}

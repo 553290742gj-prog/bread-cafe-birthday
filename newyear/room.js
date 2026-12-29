@@ -168,19 +168,23 @@ const hotspots=[
  ['door','月牙门',21,68,315,419,182,364],
  ['photo','回忆相机',68,479,414,362,420,528],
  ['pack','旅行箱',501,476,637,351,926,675],
- ['release','留下烦恼',1165,455,428,391,1371,528],
+ ['release','不必带走的行李',1165,455,428,391,1371,528],
  ['record','黑胶唱片',897,213,295,205,1060,292],
  ['clock','双城时钟',1747,14,378,258,1946,222],
  ['printer','取票口',1746,314,513,515,2178,559],
  ['coffee','今晚的特调',2260,576,229,230,2448,643],
  ['river','珠江夜色',2447,91,418,285,2581,299],
- ['melody','美乐蒂',2672,362,413,459,2822,789]
+ ['melody','美乐蒂',2672,362,413,459,2822,789],
+ ['returned','翻看跨年车票',2556,765,153,78,2632,804]
 ];
 const point=Object.fromEntries(hotspots.map(o=>[o[0],o]));
 const rail=$('#rail');
 rail.innerHTML=stations.map(([name],i)=>`<button class="tab" data-stop="${i}" aria-label="前往${name}"><i></i>${name}</button>`).join('');
 const tabs=all('.tab');
 $('#spots').innerHTML=hotspots.map(([id,label,x,y,w,h,cx,cy],j)=>`<button class="hot" aria-label="${label}" data-id="${id}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;--x:${cx-x}px;--y:${cy-y}px;--delay:${-(j%7)*.57}s"><span class="pin"><small>${label}</small></span></button>`).join('');
+const stub=$('.hot[data-id=returned]');
+stub.hidden=true;
+stub.innerHTML='<span class="saved-stub"><i>BC–1231</i><b>广州　→　东京</b><em>01</em></span>';
 let cx=stations[4][1],hw=0,fit=1,realWidth=0,viewH=0;
 let quiet=false,ntimer=0,ltimer=0,lookT=0,hideIntroT=0,returnView=null;
 const lens=new Panorama(view,world,rail,{
@@ -239,6 +243,7 @@ for(const el of tabs)el.onclick=()=>{
 function trigger(id){
  if(movie||layer.open||quiet)return;
  hintOff();caption('');lens.stop();sound('tap');
+ if(id==='returned')id='printer';
  if(id==='melody')glance(3300);
  if(id==='photo'){flash();sound('snap')}
  window.Story?.visit(id)
@@ -305,6 +310,8 @@ function textTime(t){
 }
 function updateClaim(){
  const ready=issued&&!data.ticket&&!movie&&!pending;
+ stub.hidden=!(data.ticket&&issued&&data.line?.arrived);
+ main.classList.toggle('stamped',!stub.hidden);
  $('#collect').hidden=!ready;
  $('#onward').hidden=!data.ticket||!issued||movie;
  if(data.ticket&&issued)window.Line?.offer();
@@ -378,13 +385,13 @@ async function cutscene(){
    await fly(1959,Math.abs(cx-1959)>450?1060:670,wide?1.73:1.18,141);
    if(skipMovie)return
  }
- caption('东京的日期，先翻了一页。',2100);await sleep(quietTime(1730));
+ caption('东京的日历，先翻到了下一页。',2100);await sleep(quietTime(1730));
  if(skipMovie)return;
  await fly(2083,quietTime(1250),reduced.matches?1:wide?1.92:1.28,548);
  if(skipMovie)return;
  sound('print');$('#printing').classList.add('live');
  await sleep(reduced.matches?420:2200);if(skipMovie)return;
- sound('glass');caption('有人已经抵达明年了。',2000);
+ sound('glass');caption('看来，有人已经到明年了。',2000);
  await sleep(quietTime(1750));if(!skipMovie)finishShow(false)
 }
 const skip=document.createElement('button');skip.id='skip';skip.hidden=true;skip.textContent='跳过镜头';view.append(skip);skip.onclick=finishShow;
@@ -496,6 +503,11 @@ function init(){
  if(matchMedia('(pointer:fine)').matches)$('#intro span').textContent='拖动或滚动环看';
 
  resize();save();
+ // A journal shortcut never issues a ticket or clears the return location.
+ if(location.hash==='#plans'&&window.TravelList){
+  window.TravelList.open();
+  try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}
+ }
  calibrate();
  const hero=$('#window .still'),show=()=>{
   if(visible)return;

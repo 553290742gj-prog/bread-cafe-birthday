@@ -1,13 +1,14 @@
 /* Bread Café offline cache.
  * Bump VERSION whenever site files change so phones pick up the new copy. */
-const VERSION = "bread-winter26-v20";
+const VERSION = "bread-winter26-v21";
 const CORE = [
   "newyear/", "newyear/index.html", "newyear/art/moon.svg",
-  "newyear/cafe.css?v=g6", "newyear/rail.css?v=r4", "newyear/panorama.js?v=g5",
-  "newyear/room.js?v=g7", "newyear/journey.js?v=g7", "newyear/scenery.js?v=r5",
-  "newyear/night.css?v=1", "newyear/night.js?v=1",
-  "newyear/rail-fx.js?v=r7", "newyear/rail.js?v=r7",
-  "newyear/art/pearl-depth-2.webp",
+  "newyear/cafe.css?v=g8", "newyear/rail.css?v=r4", "newyear/panorama.js?v=g5",
+  "newyear/room.js?v=g8", "newyear/journey.js?v=g8", "newyear/scenery.js?v=r5",
+  "newyear/night.css?v=2", "newyear/night.js?v=2",
+  "newyear/rail-fx.js?v=r8", "newyear/rail.js?v=r8",
+  "newyear/plans.js?v=1", "newyear/art/lamb-1.webp", "newyear/art/sister-2.webp",
+  "newyear/art/souvenirs-1.webp", "newyear/art/pearl-depth-2.webp",
   "newyear/art/pearl-1.webp", "newyear/art/counter-1.webp", "newyear/art/counter-join-2.webp",
   "winter/eve27.css", "winter/eve27.js", "winter/media/walnut27.webp",
   "winter/noel26.css", "winter/noel26.js", "winter/media/cheeks26.webp",
@@ -64,7 +65,7 @@ self.addEventListener("install", e => {
     const c = await caches.open(VERSION);
     // The birthday and Christmas assets did not change in this release.
     const existing = await caches.keys();
-    const previous = ["bread-winter26-v19", "bread-winter26-v18", "bread-winter26-v17"].find(k => existing.includes(k));
+    const previous = ["bread-winter26-v20", "bread-winter26-v19", "bread-winter26-v18", "bread-winter26-v17"].find(k => existing.includes(k));
     const prior = previous ? await caches.open(previous) : null;
     await Promise.all(CORE.map(async u => {
       try {
@@ -79,7 +80,7 @@ self.addEventListener("install", e => {
 
 self.addEventListener("activate", e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (/^bread-(?:v[123]|winter26-v(?:[1-9]|1[0-7]))$/.test(k)) await caches.delete(k);
+    for (const k of await caches.keys()) if (/^bread-(?:v[123]|winter26-v(?:[1-9]|1[0-9]))$/.test(k)) await caches.delete(k);
     await self.clients.claim();
     // music is big: fetched after everything else, in the background
     const c = await caches.open(VERSION);

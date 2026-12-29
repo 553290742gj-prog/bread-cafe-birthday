@@ -131,7 +131,32 @@
   if ([10, 30, 50, 100, 200, 365].includes(visits)) line = `这是你第 ${visits} 次光临 Bread Café！店长默默记下来了。` ;
   $("#bDate").textContent = `${fmt(today)} · 今日特供`;
   const typeText = (el, t) => { clearInterval(el._iv); const a = Array.from(t); let k = 0; el.textContent = ""; el._iv = setInterval(() => { el.textContent = a.slice(0, ++k).join(""); if (k >= a.length) clearInterval(el._iv); }, 32); };
-  typeText($("#bText"), line);
+  // Keep the 2027 greeting tied to the Guangzhou day, including a return via Safari's page cache.
+  const dayOne = Date.parse("2027-01-01T00:00:00+08:00");
+  let greetingDate = "", specialTimer;
+  function displaySpecial() {
+    clearTimeout(specialTimer);
+    const now = params.get("date") ? Date.parse(ymd + "T12:00:00+08:00") : Date.now();
+    if (!Number.isFinite(now)) { typeText($("#bText"), line); return; }
+    const date = new Date(now + 8 * 3600000).toISOString().slice(0,10);
+    const first = date === "2027-01-01", shortcut = $("#trainShortcut");
+    const plans = now >= dayOne && now < dayOne + 365 * 86400000;
+    $("#homeStub").hidden = !first;
+    shortcut.href = plans ? "newyear/#plans" : "newyear/";
+    shortcut.textContent = plans ? "新年旅行清单　›" : "跨年车票　›";
+    if (greetingDate !== date) {
+      const mdNow = date.slice(5);
+      const message = date === ymd ? line : H.special[mdNow] || H.daily[Math.floor((now + 8 * 3600000) / 86400000) % H.daily.length];
+      $("#bDate").textContent = date.replaceAll("-", ".") + " · 今日特供";
+      if (first) $("#hSeason").textContent = "新年 · 营业中";
+      typeText($("#bText"), first ? "早呀，主包。昨晚那趟列车已经到站啦。今天是 2027 年的第一天，想从哪里开始呢？" : message);
+      greetingDate = date;
+    }
+    if (!params.has("date")) specialTimer = setTimeout(displaySpecial, 86400000 - (now + 8 * 3600000) % 86400000 + 30);
+  }
+  displaySpecial();
+  addEventListener("pageshow", displaySpecial);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) displaySpecial(); });
   $("#visitLine").textContent = `第 ${visits} 次光临`;
   if (md === "12-05") setTimeout(() => window.__fxBurst?.(), 600);
 

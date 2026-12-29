@@ -24,7 +24,7 @@ const rooms={
  cabin:{
   title:'月光海岸',mark:'WINDOW SEAT  01',legend:'靠窗的 01 号座位，窗外是月光铺满的海，桌上有玫瑰甜点和一张小卡。',
   views:[['台灯',291,'lamp'],['月光',671,'sun'],['灯塔',1175,'beacon'],['行李',1518,'case']],
-  spots:[['lamp','调暗或点亮台灯',222,586,262,524,225,407],['smallNote','翻开小卡',477,819,229,155,457,797],['rose','玫瑰甜点',740,764,272,186,825,741],['moon','窗外的月亮',590,127,208,210,592,126,true],['beacon','远处的灯塔',1241,257,236,171,1261,310],['case','看看行李',1504,769,321,333,1500,697],['sun','送小太阳一程',754,400,165,151,771,405,true]]
+  spots:[['lamp','调暗或点亮台灯',222,586,262,524,225,407],['smallNote','翻开小卡',477,819,229,155,457,797],['rose','玫瑰甜点',740,764,272,186,825,741],['moon','窗外的月亮',590,127,208,210,592,126,true],['beacon','远处的灯塔',1241,257,236,171,1261,310],['case','看看行李',1504,769,321,333,1500,697],['sun','轻点小太阳',754,400,165,151,771,405,true]]
  },
  pier:{
   title:'抵达 2027',mark:'TOKYO BAY',legend:'东京湾的烟花映在海上。库洛米坐在长椅上，举着写有「主包，这边！」的牌子。',
@@ -468,7 +468,7 @@ async function switchScene(id,opts={}){
  })
  if(id==='platform'){
   checkReturn(R.instant());
-  showHint('1 号站台，开往明年的列车。',3700);
+  showHint('BC-1231 次列车即将出发。\n本次旅程，跨越两个年份。',4400);
   setTimeout(()=>{if(rev===sceneGen&&sameScene(id)&&!lastTouch&&!layer.open&&!still)indicate('gate')},2600)
  }else if(id==='cabin'){
   if(opts.replay)startTrip('replay')
@@ -514,7 +514,7 @@ function startTrip(kind,at=0){
  lastTick='';lastHint=at?Math.floor(at): -1;
  pendingArrival=false;ride={kind,start:pixel()-at*1000,paused:null};awaitingStart=false;lastTouch=0;
  audioWake();videoUpdate();if(elapsed()<5)whistle();
- if(elapsed()<3&&!layer.open)showHint('列车开了。最后一分钟，留给窗外。',3950,'lyric')
+ if(elapsed()<3&&!layer.open)showHint('2026 年的最后一分钟，出发啦。',3950,'lyric')
  syncTime()
 }
 function skipToTen(){
@@ -588,7 +588,7 @@ function syncTime(){
   if(ride?.chimed){
    setCTA('新年快乐',null,'01 号靠窗席','广州 · 新年第一秒',false)
   }else if(ride){
-   setCTA(saved.sun?'再送一束光':'轻点小太阳',sendLight,'01 号靠窗席',mark+'距新年 '+String(left).padStart(2,'0')+' 秒',false)
+   setCTA(saved.sun?'再点一下':'轻点小太阳',sendLight,'01 号靠窗席',mark+'距新年 '+String(left).padStart(2,'0')+' 秒',false)
   }else if(local>=arrive||saved.arrived){
    setCTA('重温跨年',rideAction,'01 号靠窗席','走过最后一分钟')
   }else{
@@ -620,14 +620,12 @@ function draw(t){
   if(phase!==lastHint){
     lastHint=phase;
     if(!layer.open&&!still){
-     if(phase===5&&Math.abs(focusX-729)*scale<width*.48)showHint('玻璃上有两盏灯。\n一盏在桌上，一盏在海上。',4550,'lyric');
-     if(phase===11&&N.has(7)&&N.count()===1&&pixel()-lastTouch>3500)showHint('第一颗星，落进瓶子里了。',3000,'lyric')
-     if(phase===42&&N.has(7)&&pixel()-lastTouch>3500)showHint('三颗星，装好啦。',2580,'lyric')
-     if(phase===16&&!saved.sun)showHint(Math.abs(focusX-FX.spot()[0])<lens.half?'点一点海上的小太阳，送它一程。':'点下方「月光」，海上有一颗小太阳。',3940)
+     // Leave the passing train and the countdown free of automatic subtitles.
+     const idle=pixel()-lastTouch>3900;
+     if(phase===10&&idle)showHint('原来坐这一边，真的能看见海。',3900,'lyric');
      if(phase===25&&activeSound()&&!R.isReduced)R.rustle(3.35,.093,0,560,165);
-     if(phase===30&&pixel()-lastTouch>6500)showHint('原来月亮走得再远，海上也有一条路。',4230,'lyric')
-     if(phase===37&&pixel()-lastTouch>6500&&Math.abs(focusX-beaconX)*scale<width*.48)showHint('灯塔亮了一下。是从明年捎来的信号。',4250,'lyric')
-     if(phase===45)showHint('广州也快到明年了。',3480,'lyric')
+     if(phase===30&&idle)showHint('明年的这个时候，会在哪里呢？',4100,'lyric');
+     if(phase===40&&idle)showHint('还有好多地方，等着你去看看。',3900,'lyric');
      if(phase===49)showHint()
     }
     if(phase%5===0&&ride.kind!=='live'){saved.offset=phase;R.save()}
@@ -691,9 +689,9 @@ async function punch(){
   $('#gate').classList.add('stamping');tip.textContent='车票正在穿过检票口……';sound('paper')
   await sleep(quietTime(562));saved.checked=true;savePlace()
   if(openPage('railGate')&&el.isConnected){
-   sound('stamp');tip.textContent='检好了。01 号，靠窗。';btn.textContent='欢迎上车，主包'
+   sound('stamp');tip.textContent='乘客主包，欢迎上车。祝你接下来的一年，旅途愉快。';btn.textContent='前往 01 号靠窗席'
   }
-  await sleep(quietTime(1160));gateBusy=false;
+  await sleep(quietTime(1860));gateBusy=false;
   if(openPage('railGate')&&el.isConnected)enterSeat()
  }
  btn.onclick=inspect;
@@ -726,12 +724,12 @@ function bag(){
    if(i===2)return dessert();
    close(()=>{
     if(screen==='pier'){
-     if(i===0)return seeFlower();
+     if(i===0)return greetLamb();
      if(i===5)return fourLeaves();
      if(i===1){lens.focus(3,730);showHint('月亮先到了，悄悄挂在站牌上。',3300,'lyric');return}
      showHint(i===4?'熊妹醒啦，赶上了新年的第一场烟花。':'三颗星光，一颗都没落下。',3800,'lyric');return
     }
-    if(i===0){showHint('种子还在睡，等到下一站。',3180,'lyric');return}
+    if(i===0){sound('glass');showHint('听，小羊的铃铛响了。它也想去看烟花。',3180,'lyric');return}
     if(i===4){lens.focus(3,733);engage('sister');return}
     if(i===1){lens.focus(1,720);sendLight();return}
     lens.fly(i===7?821:566,705);engage(i===7?'bottle':'goodLuck')
@@ -740,7 +738,8 @@ function bag(){
 }
 function route(){
  if(!N.has(6))return;
- sound('paper');overlay('railRoute',N.mapBody(screen))
+ sound('paper');overlay('railRoute',N.mapBody(screen));
+ $('#mapPlans').onclick=()=>TravelList.open(route,true)
 }
 function film(){
  if(!N.has(3))return;
@@ -753,11 +752,15 @@ async function fourLeaves(){
   showHint('第四片叶子，是明年送来的好运。',3370,'lyric')
  }
 }
-function seeFlower(){
+function greetLamb(){
  if(!N.has(0)||screen!=='pier')return;
- N.flower();FX.bloom(nowT);sound('glass');
- if(Math.abs(851-focusX)>lens.half*.75)lens.fly(963,625);
- showHint('上车时带的晴天，开花了。',3400,'lyric')
+ N.lamb();sound('glass');
+ if(!R.isReduced){
+  FX.chime(nowT);
+  $('#travelLamb .charm')?.animate([{rotate:'0deg'},{rotate:'-7deg',offset:.27},{rotate:'4deg',offset:.62},{rotate:'0deg'}],{duration:620,easing:'ease-in-out'})
+ }
+ if(Math.abs(840-focusX)>lens.half*.74)lens.fly(915,625);
+ showHint('叮铃！主包的本命年，先收下一点好运。',3400,'lyric')
 }
 function lightUp(){
  litThisStop=true;receivedAt=nowT;
@@ -770,7 +773,7 @@ function lightUp(){
 }
 function watchBench(){
  const inView=(x,y)=>Math.abs(x-focusX)<lens.half-6&&Math.abs(y-lens.y)<height/scale*.5-6;
- if(N.has(0)&&inView(851,765)&&N.flower())FX.bloom(nowT);
+ if(N.has(0)&&inView(840,747)&&N.lamb())FX.chime(nowT);
  if(!saved.sun||litThisStop||followSign||still)return;
  if(!inView(1258,103)||!inView(1134,654))return;
  if(nowT<4.9&&!lastTouch)return;
@@ -793,8 +796,8 @@ function dessert(){
 function littleLetter(){
  sound('paper')
  overlay('railDesk',`${headline('01　·　BY THE WINDOW','甜点旁边的小卡')}
- <div class="train-letter"><p>主包，上车啦？</p><p>在咖啡店说很快回来，结果一不小心，跑到明年去了。</p><p>玫瑰甜点在桌上，毯子在手边。靠窗的这个位置，刚好能看见月亮。</p><p>等车一停，往长椅那边看。</p></div>
- <button class="gold" id="rMoon">看看窗外</button>`);
+ <div class="train-letter"><p>主包，上车啦？</p><p>玫瑰慕斯在桌上，毯子在手边。</p><p>这趟车只有一分钟，记得多看看窗外。</p><p>对了，下车的时候往长椅那边看。</p><p>我举了块挺大的牌子，应该很好认。</p></div>
+  <button class="gold" id="rMoon">看看窗外</button>`);
  $('#rMoon').onclick=()=>close(()=>{lens.focus(1,960);sendLight()})
 }
 function sendLight(event){
@@ -802,13 +805,13 @@ function sendLight(event){
  bump();
  if(event&&Math.abs(focusX-FX.spot()[0])>width*.44/scale)lens.focus(1,740)
  FX.send(nowT);sound('glass');
- const copy=saved.sun?'今晚的月光，也照到了你这边。':'小太阳顺着月光，又往前走了一点。';
+ const copy=saved.sun?'跑得还挺快。':'小太阳也搭上了这趟车。';
  saved.sun=true;savePlace();showHint(copy,3930,'lyric')
 }
 function lightSky(x=330+Math.random()*300,y=114+Math.random()*150){
  if(!sameScene('pier')||layer.open)return
  bump();showHint();
- if(R.isReduced){showHint('愿主包在新的一年，常常有好事发生。',3300);return}
+ if(R.isReduced){showHint('新年第一朵烟花，送给主包。',3300);return}
  if(x>focusX+lens.half||x<focusX-lens.half)x=cap(focusX,48,707)
  FX.fire(x,y,nowT,true);
 }
@@ -822,7 +825,7 @@ function engage(id){
  case 'board':schedule();break
  case 'case':case 'arrivalCase':sound('paper');bag();break;
  case 'beaconHome':lightUp();break;
- case 'flower':seeFlower();break;
+ case 'lamb':greetLamb();break;
  case 'route':route();break;
  case 'film':film();break;
  case 'bottle':
@@ -833,10 +836,10 @@ function engage(id){
  case 'sister':{
   const b=$('[data-rhit=sister]');
   b.classList.remove('tucked');void b.offsetWidth;b.classList.add('tucked');
-  FX.tuck(nowT);sound('glass');showHint('掖好毯子，月光刚好落在熊妹的小星星上。',3650,'lyric');break
+  FX.tuck(nowT);sound('glass');showHint('给熊妹掖好毯子。她已经睡着啦。',3650,'lyric');break
  }
  case 'lamp':
-  root.classList.toggle('dimmed');sound('tap');showHint(root.classList.contains('dimmed')?'灯调暗了，海上的光更清楚了。':'留一盏暖灯，慢慢看。');break
+  root.classList.toggle('dimmed');sound('tap');showHint(root.classList.contains('dimmed')?'灯调暗了，海上的光更清楚了。':'灯亮啦。');break
  case 'moon':case 'sun':sendLight();break
  case 'smallNote':littleLetter();break
  case 'beacon':whistle(true);showHint('灯塔把远处的海岸，照给夜车看。');break
@@ -856,7 +859,7 @@ async function revealSign(){
    saved.sun&&Math.abs(focusX-1258)>lens.half-35;
  if(travel&&!await fly(center,1160,2)){followSign=false;lastTick='';return}
  if(!followSign||rev!==sceneGen||!sameScene('pier')||layer.open)return;
- if(N.has(0)&&N.flower())FX.bloom(nowT);
+ if(N.has(0)&&N.lamb())FX.chime(nowT);
  if(saved.sun&&!litThisStop)lightUp();
  else if(saved.sun&&nowT-receivedAt<3.65)showHint(homeLine,Math.max(900,Math.round(4040-(nowT-receivedAt)*1000)),'lyric');
  const touch=lastTouch;
@@ -872,8 +875,21 @@ function letter(){
  bump();lens.stop();followSign=false;
  sound('paper');readHere=true;saved.letter=true;savePlace();lastTick='';
  overlay('railLetter',`${headline('TOKYO BAY　·　2027','接站牌的背面')}
- <div class="train-letter"><p>主包，新年快乐！</p>${saved.sun?'<p class="echo">'+homeLine+'</p>':''}<p>${saved.sun?'刚才等车的时候，我看了好几次表。':'原来在明年等人，也会忍不住一直看表。'}</p><p>新的一年，小太阳想多学几样本事。每天往月亮那边走一点，再把沿途遇到的好天气，都装进主包的日子里。</p><p>愿你翻开新一年的每一页，都能收获满满的幸福。</p><p>叮当　☀</p></div>
- <div class="row"><button class="ghost" id="watchSky">一起看烟花</button><button class="gold" id="keepBtn">收藏这一程</button></div>`)
+ <div class="train-letter" tabindex="0" role="region" aria-label="接站牌背面的信，可上下滑动阅读">
+   <p>主包，新年快乐！！</p>
+   <p>说好先来明年探探路的，结果我也就比你早到了一个小时。</p>
+   <p>要问我 2027 年怎么样，我还真说不准。<br>不过，开头我挺喜欢的。</p>
+   <p class="echo">因为接到你啦。</p>
+   <p>新的一年，希望主包能多去几个一直想去的地方，多尝几家收藏了很久的小店，也能做成几件以前觉得有点困难的事情。</p>
+   <p>希望今年的某一天，你站在一个特别漂亮的地方，突然想起来……</p>
+   <p class="aside">「诶，去年这个时候，这里还在我的收藏夹里呢。」</p>
+   <p>也希望等到年底再翻相册的时候，会发现这一年原来经历了这么多有意思的事情。</p>
+   <p>对了，除了拍风景，也要记得多拍几张自己。</p>
+   <p class="echo">要是哪天缺个拍照的人，叮当先报个名。</p>
+   <p>2027 年，也请多多关照啦！</p>
+   <p>叮当　☀</p>
+  </div>
+  <div class="row"><button class="ghost" id="watchSky">一起看烟花</button><button class="gold" id="keepBtn">收藏这一程</button></div>`)
  $('#keepBtn').onclick=keepsake;
  $('#watchSky').onclick=()=>close(async()=>{
   if(!sameScene('pier'))return
@@ -884,7 +900,7 @@ function letter(){
 }
 
 async function souvenir(){
- const [pic,train]=await Promise.all([prepare('holiday'),prepare('platform')]);
+ const [pic,train,lamb]=await Promise.all([prepare('holiday'),prepare('platform'),N.has(0)?prepare('lamb','art/lamb-1.webp'):null]);
  if(!pic)return null
  const w=1440,h=2020,cv=document.createElement('canvas');cv.width=w;cv.height=h;
  const ctx=cv.getContext('2d'),gold='#edc985',paper='#ffefcf',ink='#14243b';
@@ -898,9 +914,9 @@ async function souvenir(){
  write('B R E A D   C A F É',90,109,'37px '+roman,paper,'left');
  write('N E W   Y E A R   E X P R E S S',774,111,'24px '+roman);
  write('BC – 1231',1350,109,'38px '+roman,gold,'right');
- ctx.drawImage(pic,78,170,1284,723);border(78,170,1284,723,gold,3)
+ ctx.drawImage(pic,78,170,1284,723);if(lamb)N.drawLamb(ctx,lamb,78,170,1284);border(78,170,1284,723,gold,3)
  write('2 0 2 7',720,996,'80px '+roman);write('主包，新年快乐',720,1108,'600 68px '+cn,paper)
- write(saved.sun?homeLine:'月亮在窗外，小太阳在站台。',720,1201,'41px '+cn);
+ write('愿你的 2027，有很多值得按下快门的瞬间。',720,1201,'42px '+cn);
  ctx.fillStyle=paper;ctx.fillRect(80,1301,1280,560);
  if(train)ctx.drawImage(train,55,88,775,786,109,1332,371,389)
  write('广 州　→　东 京',912,1401,'600 61px '+cn,ink);
@@ -912,15 +928,15 @@ async function souvenir(){
  const pack=data.bag,items=pack.map(i=>({i,label:J.things[i][0]}));
  if(saved.rose)items.push({i:-1,label:'小太阳'});
  if(!items.length){
-  write('带去明年　一窗月光，和一张小小的车票',720,1803,'34px '+cn,ink)
+  write('随身行李　一张车票，和沿途的风景',720,1803,'34px '+cn,ink)
  }else{
   const [sheet,bear]=await Promise.all([
-   pack.some(i=>i!==4)?prepare('stickers','art/souvenirs-1.webp'):null,
+   pack.some(i=>i!==4&&i!==0)?prepare('stickers','art/souvenirs-1.webp'):null,
    hasSister()?prepare('sister','art/sister-2.webp'):null
   ]);
   // Keep printed charms in the same order as the three velvet pockets.
   const line=items.map(({i,label})=>{
-   const img=i===4?bear:sheet;
+   const img=i===0?lamb:i===4?bear:sheet;
    return {i,label,img,width:(img||i===-1?89:0)+34*label.length}
   });
   const total=line.reduce((sum,c)=>sum+c.width+55,185);
@@ -932,16 +948,18 @@ async function souvenir(){
    if(i===-1){
     write('☀',x+35,1803,'59px serif','#bf7b1c');x+=89
    }else if(img){
-    const tile=i===4?img.naturalWidth:img.naturalWidth/4;
-    const tall=i===4?img.naturalHeight:img.naturalHeight/2;
+    const single=i===0||i===4;
+    const tile=single?img.naturalWidth:img.naturalWidth/4;
+    const tall=single?img.naturalHeight:img.naturalHeight/2;
     ctx.fillStyle='#152433';ctx.strokeStyle='#af8346';ctx.lineWidth=2;
     ctx.beginPath();ctx.arc(x+36,1802,40,0,Math.PI*2);ctx.fill();ctx.stroke();
-    ctx.drawImage(img,i===4?0:i%4*tile,i===4?0:(i>>2)*tall,tile,tall,x+2,1768,68,68);x+=89
+    ctx.drawImage(img,single?0:i%4*tile,single?0:(i>>2)*tall,tile,tall,x+2,1768,68,68);x+=89
    }
    write(label,x,1805,'34px '+cn,ink,'left');x=a+width+55
   }
  }
- write('01   /   01      ✦      T O K Y O   B A Y',720,1930,'27px '+roman)
+ write('2027 年的第一站是东京湾。下一站，待定。',720,1911,'34px '+cn,paper);
+ write('Next stop, somewhere new.',720,1954,'italic 29px '+roman)
  return cv.toDataURL('image/png')
 }
 async function keepsake(){
@@ -950,11 +968,13 @@ async function keepsake(){
  <p class="fine" id="rKeepLine">正在冲印纪念票……</p>
  <button id="rPrint" aria-label="放大或缩小跨年纪念票"><img id="rPrintImage" alt="主包的跨年纪念票，东京湾的烟花、接站牌和本次行李"></button>
  <div class="row"><button class="ghost" id="rPlayBack">重温旅程</button><a class="gold" hidden id="rDownload" download="Bread-Cafe-2027.png">${icon('save')}保存原图</a></div>
- <button id="rGreeting" class="bare">翻看接站牌</button>`)
+ <div class="memory-links"><button id="rGreeting">翻看接站牌</button><button id="rSeventh">第七张照片</button><button id="rList">旅行清单</button></div>`)
  const img=$('#rPrintImage'),save=$('#rDownload');
  if(data.bag.length)img.alt='主包的跨年纪念票，东京湾的烟花、接站牌，还有带上车的'+data.bag.map(i=>J.things[i][0]).join('、')+'。'
  $('#rPlayBack').onclick=replay
  $('#rGreeting').onclick=letter;
+ $('#rSeventh').onclick=()=>J.memoryPhoto(keepsake);
+ $('#rList').onclick=()=>TravelList.open(keepsake,true,'返回纪念票');
  $('#rPrint').onclick=()=>$('#pane').classList.toggle('zoomed');
  const src=await souvenir().catch(()=>null)
  if(!openPage('railKeep')||!img.isConnected)return
