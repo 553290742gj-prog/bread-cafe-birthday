@@ -185,7 +185,7 @@ let cx=stations[4][1],hw=0,fit=1,realWidth=0,viewH=0;
 let quiet=false,ntimer=0,ltimer=0,lookT=0,hideIntroT=0,returnView=null;
 const lens=new Panorama(view,world,rail,{
  point:targetAt,reduced:()=>reduced.matches,enabled:()=>!away&&!movie&&!layer.open,
- exclude:'#restore,#collect,#onward,#skip',move:hintOff,end:updateVideo,
+ exclude:'#restore,#collect,#onward,#skip,#boardPass,#rMiss',move:hintOff,end:updateVideo,
  paint(cam){cx=cam.x;hw=cam.half}
 });
 function targetAt(i){
@@ -213,7 +213,7 @@ function caption(t,ms=3400){
  if(t){hintOff();ltimer=setTimeout(()=>el.hidden=true,ms)}
 }
 function glance(ms=3000){
- if(reduced.matches)return;
+ if(reduced.matches||!$('#look').style.backgroundImage)return;
  clearTimeout(lookT);$('#look').classList.add('turned');
  lookT=setTimeout(()=>$('#look').classList.remove('turned'),ms)
 }
@@ -250,7 +250,7 @@ for(const el of all('.hot')){
 function watch(value){
  if(movie||layer.open)return;
  quiet=value;main.classList.toggle('quiet',value);for(const sel of ['header','footer','#spots'])$(sel).inert=value;
- if(value)hintOff();resize();
+ if(value)hintOff();resize();window.NightTrain?.tick(instant());
 }
 $('#watch').onclick=()=>watch(true);$('#restore').onclick=()=>watch(false);
 window.addEventListener('keydown',e=>{
@@ -301,6 +301,7 @@ function textTime(t){
   if(el.textContent!==val)el.textContent=val
  }
  if(layer.open)window.Story?.clockTick(t)
+ window.NightTrain?.tick(t)
 }
 function updateClaim(){
  const ready=issued&&!data.ticket&&!movie&&!pending;
@@ -311,9 +312,12 @@ function updateClaim(){
  $('#printing').classList.toggle('waiting',ready);
  tabs[3].classList.toggle('printOK',ready);
  $('.hot[data-id=printer] small').textContent=data.ticket?'再看车票':ready?'把车票抽出来':'取票口';
+ window.NightTrain?.tick(instant())
 }
 function checkTime(){
  const now=instant();clockSecond=Math.floor(now/1000);sinceStart=now-start;
+ // The 23:00 envelope may have been waiting behind a page or a sleeping tab.
+ if(pending&&sinceStart>=58*60000){pending=false;clearTimeout(queueTimer);updateClaim()}
  textTime(now);midnightDate(now);
  const near=clockKnown&&sinceStart>=-10000&&sinceStart<0;
  main.classList.toggle('soon',near);
@@ -325,7 +329,7 @@ function checkTime(){
   }
  }
  if(!visible||!clockKnown||issued||now<start)return;
- issued=true;
+ issued=true;hintOff();
  // If the player is writing or reading, their scene always takes priority.
  if(!data.ticket&&sinceStart<90000){pending=true;queueShow()}
  updateClaim()
@@ -439,10 +443,11 @@ function weather(time,dt){
  rc.restore()
 }
 let weatherT=0,frameId=0,lastDraw=0,glanceNext=0,visible=false,videoBlocked=false;
-function videoOn(){return !away&&visible&&(!layer.open||layer.dataset.type==='clock')&&!document.hidden&&!reduced.matches&&cx+hw>2421}
+const current=$('#pearlCurrent');
+function videoOn(){return current&&!current.hidden&&!away&&visible&&(!layer.open||layer.dataset.type==='clock')&&!document.hidden&&!reduced.matches&&cx+hw>2421}
 function updateVideo(){
  if(!videoOn()){if(!river.paused)river.pause();return}
- if(!river.getAttribute('src')&&!videoBlocked){river.src='art/pearl-boat-1.mp4';setTimeout(showFerry,4600)}
+ if(!river.getAttribute('src')&&!videoBlocked){river.src='art/pearl-boat-2.mp4';setTimeout(showFerry,4600)}
  if(river.paused&&!videoBlocked){river.muted=true;river.play().catch(e=>{if(e.name!=='AbortError'){videoBlocked=true;showFerry()}})}
 }
 function showFerry(){
@@ -495,8 +500,22 @@ function init(){
  const hero=$('#window .still'),show=()=>{
   if(visible)return;
   visible=true;main.classList.add('arrived');
-  checkTime();drawHands(instant());updateVideo();
-  $('#look').style.backgroundImage='url("art/glance-1.webp")';
+  checkTime();drawHands(instant());
+  // Keep the original window still on slow connections or with an old stylesheet.
+  // Never expose the raw river strip until its foreground mask is ready.
+  if(current){
+   const depth=new Image();
+   depth.onload=()=>{
+    const style=getComputedStyle(current);
+    if((style.maskImage||style.webkitMaskImage||'').includes('pearl-depth-2.webp')){
+     current.hidden=false;updateVideo()
+    }
+   };
+   depth.src='art/pearl-depth-2.webp';
+  }
+  const pose=new Image();
+  pose.onload=()=>{$('#look').style.backgroundImage='url("art/glance-1.webp")'};
+  pose.src='art/glance-1.webp';
   if(!issued){$('#intro').hidden=false;hideIntroT=setTimeout(hintOff,6100)}
   if(!persisted)notify('当前浏览器仅能在本页保留进度。')
  };
@@ -507,6 +526,7 @@ function init(){
 function changeSet(value){
  if(away===value)return;
  away=value;main.inert=away;main.classList.toggle('parked',away);
+ window.NightTrain?.tick(instant());
  if(away){
   hintOff();caption('');lens.reset();clearInterval(bellTimer);
   river.pause();song.pause();haltBackup();level(rainVol,0,.18);cancelAnimationFrame(frameId)

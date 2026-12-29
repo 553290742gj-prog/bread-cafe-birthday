@@ -66,7 +66,149 @@ function surface(t,wide){
   glow(ivory,x,y,7+18*u,a,.68+1.6*u)
  }
 }
-function coast(t,ride,wide,fallback){
+// Special effects in this room use the same image coordinates and clipping as
+// the passing trains. The firework is prepared while the fuse rises, not on zero.
+let first=null,homeAt=-100,flowerAt=-100,jarAt=-100,tuckAt=-100,luckAt=-100,firstLuck=false;
+function midnightGlass(s,opts){
+ if(s==null||s<-.83||s>2)return;
+ if(!first){
+  const x=cap(opts.x+Math.min(112,opts.view*.14),246,1180);
+  const y=cap((opts.y||470)-290,152,268);
+  first={x,y,lead:.81,r:168,drift:8,dur:0,groups:[]};
+  shell(first,'gold',91,169,'willow',3.6,24);
+  shell(first,'lemon',62,138,'peony',2.4,16);
+  shell(first,'white',36,65,'peony',1.8,25)
+ }
+ const {x,y}=first;
+ if(s<0){
+  const p=cap((s+.81)/.81);
+  for(let i=0;i<26;i++){
+   const f=p-i*.012;if(f<0)break;
+   const u=1-f,r=1-i/26;
+   const px=x-37*u+8*Math.sin(f*Math.PI),py=y+(315-y)*u**1.6;
+   glow(honey,px,py,5*r,Math.min(1,r*1.2),10*r);
+   if(!i){glow(ivory,px,py,6,1);glow(honey,px,py,29,.67)}
+  }
+  return
+ }
+ const heat=Math.exp(-s*4.1);
+ g.save();
+ g.beginPath();g.rect(0,0,1440,314);g.clip();
+ glow(honey,x,y,264,.25+.46*heat);
+ glow(ivory,x,y,100,heat);glow(ivory,x,y,200,heat,5);
+ glow(honey,x,y,19,heat,106);
+ for(const group of first.groups)scatter(first,group,s);
+ g.restore();
+ // Broken amber on the water, below the exploding shell.
+ for(let j=0;j<74;j++){
+  const [a,b,z,d]=beams[j];
+  glow(honey,x+Math.sin(a+s*1.3)*(12+87*b),330+201*b,5+24*z,(1-b)*(.44+.24*Math.sin(a*6+s*7.5))*(.7+heat),1.3+2*d)
+ }
+}
+function starFlight(progress,which){
+ if(progress<=0||progress>=2.45)return;
+ const x0=[748,575,792][which],y0=[114,152,103][which];
+ const toY=637;
+ for(let j=0;j<26;j++){
+  const f=(progress-j*.018)/1.64;
+  if(f<0||f>1)continue;
+  const p=ease(f),a=1-j/26;
+  const x=x0+(886-x0)*p+Math.sin(f*Math.PI)*([106,29,92][which]),y=y0+(toY-y0)*p*p;
+  glow(j%3?honey:ivory,x+Math.sin(j*2.3)*j*.28,y,2+4*a,.9*a);
+  if(!j){glow(honey,x,y,39,.77);glint(x,y,12,'#fff4cd',.98)}
+ }
+ const k=cap(1-Math.abs(progress-1.68)*1.65);
+ glow(honey,886,675,89,k);glow(honey,886,731,74,.6*k,14)
+}
+function cabinMemories(t,ride,wide){
+ const N=window.NightTrain;
+ g.save();g.globalCompositeOperation='lighter';
+ if(N.has(7)){
+  for(let i=0;i<3;i++)if(ride!=null)starFlight(ride-N.timings[i],i)
+  const sparkle=cap(1-(t-jarAt)/1.36);
+  glow(honey,886,687,60,.045*N.count()+.5*sparkle);
+  if(sparkle)for(let j=0;j<9;j++){
+   const p=(t-jarAt)*(1+j*.035),x=886+Math.sin(j*7.32)*34*p;
+   glint(x,671-56*p-15*Math.cos(j),4+3*Math.cos(j*4),'#fff1ad',sparkle)
+  }
+ }
+ const tuck=cap(1-(t-tuckAt)/2.1);
+ if(N.has(4)&&tuck>0){
+  const x=1338+(wide?78:0),y=503-(wide?37:0);
+  glow(honey,x,y,53,.74*tuck);glint(x,y,20*tuck,'#ffefc0',tuck)
+ }
+ if(N.has(5)){
+  const p=cap(1-(t-luckAt)/2);
+  glow(paint.ice.hot,566,820,56,.47*p);
+  if(p>0)for(let k=0;k<4;k++){
+   const v=1-p,a=k*T/4+v*1.7;
+   glint(566+Math.cos(a)*(14+v*61),820+Math.sin(a)*(14+v*61)-v*82,5+p*6,'#baffdc',p)
+  }
+ }
+ g.restore()
+}
+function moonRibbon(t,ride){
+ const amount=.3+Math.sin(t*1.51)*.14+.55*cap(1-Math.abs(t-litAt-3.72)*.68);
+ g.save();g.strokeStyle='#fff2b9';g.lineWidth=1.25;
+ for(let j=0;j<2;j++){
+  const a=t*.25+j*Math.PI,r=69+5*j+Math.cos(t*.91)*3;
+  g.globalAlpha=amount*.88;g.beginPath();g.arc(592,122,r,a,a+2.02);g.stroke();
+  const x=592+Math.cos(a)*r,y=122+Math.sin(a)*r;
+  glow(ivory,x,y,18,amount);glint(x,y,9,'#fff3c7',.53+amount*.42)
+ }
+ g.restore()
+}
+function receiveLight(t){
+ const s=t-homeAt;
+ if(s<0||s>6)return;
+ g.save();g.globalCompositeOperation='lighter';
+ const a=cap(1-s/1.23);
+ glow(honey,1134,654,76,a);glow(ivory,1134,654,14,a);
+ for(let j=0;j<46;j++){
+   const f=(s-.16-j*.012)/1.57;if(f<0||f>1)continue;
+   const u=ease(f),v=1-u,r=1-j/46;
+   // The glimmer sweeps around the outside of the satchel, clear of the face.
+   const x=1134*v*v*v+3*1362*v*v*u+3*1375*v*u*u+1258*u*u*u;
+   const y=654*v*v*v+3*602*v*v*u+3*260*v*u*u+102*u*u*u;
+   glow(honey,x+Math.sin(j*7.45)*j*.33,y+Math.cos(j*1.26)*j*.19,3+r*4,r);
+   if(!j){glow(honey,x,y,50,.98);glow(ivory,x,y,13,1);glint(x,y,19,'#fff1c8',1)}
+ }
+ const pulse=cap((s-1.41)/.37)*cap((5.8-s)/3.84);
+ glow(honey,1258,101,312,.79*pulse);glow(ivory,1258,104,109,.65*pulse);
+ glow(honey,1334,427,103,.23*pulse,330);glow(honey,1144,648,127,.42*pulse,73);
+ glow(honey,1365,810,243,.3*pulse,60);
+ if(pulse>0)for(let i=0;i<13;i++){
+  const angle=i*2.41+s*.18,dist=31+(s-1.4)*(15+i*1.39);
+  glow(honey,1258+dist*Math.cos(angle),102+dist*Math.sin(angle),3+i*.35,pulse*.78)
+ }
+ g.restore()
+}
+function pierMemories(t){
+ const N=window.NightTrain;
+ if(N.has(5)&&!firstLuck&&t>3.55){lucky(t);firstLuck=true}
+ if(Cafe.data.line.sun)receiveLight(t);
+ if(!N.has(0)||t<flowerAt||t>flowerAt+4)return;
+ g.save();g.globalCompositeOperation='lighter';
+ const p=t-flowerAt,k=Math.sin(cap(p/3.65)*Math.PI);
+ glow(honey,853,755,91,.55*k);
+ for(let i=0;i<12;i++){
+  const a=i*3.831+p*.34,d=p*(9+i*.67);
+  glint(849+Math.sin(a)*(24+d),755+Math.cos(a)*(22+d)-p*13,2+i*.34,'#ffdb85',k)
+ }
+ g.restore()
+}
+function lucky(t){
+ if(!Number.isFinite(t)||t-luckAt<1.6)return;
+ luckAt=t;
+ for(let j=0;j<4;j++){
+   const a=j*Math.PI/2+Math.PI/4;
+   const b={x:344+Math.sin(a)*48,y:186+Math.cos(a)*48,start:t+.4+j*.055,dur:0,groups:[],lead:.37,drift:3};
+   shell(b,'jade',42,53,'peony',1.92,14);shell(b,'lemon',17,27,'peony',1.55,12);
+   if(fireworks.length<14)fireworks.push(b)
+ }
+}
+
+function coast(t,ride,wide,fallback,opts){
  const twilight=ride===null?0:cap(ride/4)
  const progress=clicked?ease((t-litAt)/4):0;
  const arc=ride===null?0:cap((ride-10)/39);
@@ -88,6 +230,7 @@ function coast(t,ride,wide,fallback){
    const blip=Math.max(0,Math.sin((d*t+s)*5.5));
    glow(ivory,588+(a-.48)*(84+b*160),330+272*b-(wide?9:0),4+s*16,blip*.36,1.15+b*1.4);
  }
+ if(window.NightTrain.has(1))moonRibbon(t,ride);
  // Sweeping beacon on the far headland.
  if(fallback)surface(t,wide);
  beacon=window.RailScenery?.coast(ride,wide)||[1251,264];
@@ -138,6 +281,7 @@ function coast(t,ride,wide,fallback){
   const grad=g.createLinearGradient(tx,ty,tx+200,ty-47);grad.addColorStop(0,'#e3eaff');grad.addColorStop(1,'#a2cfff00');g.strokeStyle=grad;
   g.beginPath();g.moveTo(tx,ty);g.lineTo(tx+200,ty-47);g.stroke();glow(ivory,tx,ty,13,Math.sin(k*Math.PI))
  }
+ midnightGlass(opts.burst,opts);
  g.restore();
  // The sun, glints, water reflection and launched light share one depth.
  // Draw all nearby objects last, letting their own silhouettes cut the light.
@@ -146,6 +290,14 @@ function coast(t,ride,wide,fallback){
  if(twilight>0){
   const sweep=((t*.12+.43)%1)*2050-120;
   glow(honey,sweep,612,53,.095*twilight,440)
+ }
+ cabinMemories(t,ride,wide);
+ if(opts.burst!=null&&opts.burst>=0){
+   const a=Math.exp(-opts.burst*2.34);
+   g.save();g.globalCompositeOperation='lighter';
+   glow(honey,opts.x,460,1240,.49*a,810);
+   glow(honey,859,765,583,.41*a,152);glow(honey,1358,515,339,.38*a,506);
+   glow(ivory,465,81,634,.14*a,440);g.restore()
  }
 }
 
@@ -168,7 +320,7 @@ function tip(rgb,size,glitter){
 }
 const fireworks=[],paint={};
 for(const [name,rgb] of Object.entries({
- gold:'255,170,58',lemon:'255,220,125',white:'255,244,217',rose:'255,67,119',
+ jade:'74,239,151',gold:'255,170,58',lemon:'255,220,125',white:'255,244,217',rose:'255,67,119',
  lilac:'196,118,255',blue:'76,159,255',ice:'93,244,234',apricot:'255,115,68'
 }))paint[name]={color:'rgb('+rgb+')',hot:sprite(rgb),air:sprite(rgb,true),tips:[tip(rgb,.69),tip(rgb,1),tip(rgb,1,true)]};
 const skyline=new Path2D('M-576 0H652L749 72 847 179 887 242 921 260 914 302 821 316 761 260 722 261 684 282 681 323 713 360 767 373 790 438 670 467 509 461 445 430 364 455 266 473 236 470 221 369 200 461 145 467 0 477 -576 452Z');
@@ -397,15 +549,18 @@ function extent(id,opts){
 function clear(){
  g.resetTransform();g.clearRect(0,0,c.width,c.height);
  fireworks.length=0;seq=phrase=cycle=0;
- manualAt=-10;clicked=false;litAt=-100;center=[710,389]
+ manualAt=-10;clicked=false;litAt=-100;center=[710,389];
+ first=null;firstLuck=false;homeAt=flowerAt=jarAt=tuckAt=luckAt=-100
 }
 function render(id,t,value,opts){
  extent(id,opts);
  g.clearRect(from,0,spanWidth,941);g.save()
  if(id==='platform')platform(t,opts.badge)
- else if(id==='cabin')coast(t,value,!!opts.wide,opts.fallback)
- else if(id==='pier')pier(t,opts.boom)
+ else if(id==='cabin')coast(t,value,!!opts.wide,opts.fallback,opts)
+ else if(id==='pier'){pier(t,opts.boom);pierMemories(t)}
  g.restore()
 }
-return {render,clear,fire,encore(t){cycle=t-.34;phrase=0},send(t){litAt=t;clicked=true},spot(){return center},beacon(){return beacon}}
+return {render,clear,fire,lucky,
+ receive(t){homeAt=t},bloom(t){flowerAt=t},jar(t){jarAt=t},tuck(t){tuckAt=t},luck(t){luckAt=t},
+ encore(t){cycle=t-.34;phrase=0},send(t){litAt=t;clicked=true},spot(){return center},beacon(){return beacon}}
 })()

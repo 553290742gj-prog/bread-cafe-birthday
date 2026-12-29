@@ -1,11 +1,13 @@
 /* Bread Café offline cache.
  * Bump VERSION whenever site files change so phones pick up the new copy. */
-const VERSION = "bread-winter26-v18";
+const VERSION = "bread-winter26-v20";
 const CORE = [
   "newyear/", "newyear/index.html", "newyear/art/moon.svg",
-  "newyear/cafe.css?v=g5", "newyear/rail.css?v=r4", "newyear/panorama.js?v=g5",
-  "newyear/room.js?v=g5", "newyear/journey.js?v=g5", "newyear/scenery.js?v=r5",
-  "newyear/rail-fx.js?v=r4", "newyear/rail.js?v=r4",
+  "newyear/cafe.css?v=g6", "newyear/rail.css?v=r4", "newyear/panorama.js?v=g5",
+  "newyear/room.js?v=g7", "newyear/journey.js?v=g7", "newyear/scenery.js?v=r5",
+  "newyear/night.css?v=1", "newyear/night.js?v=1",
+  "newyear/rail-fx.js?v=r7", "newyear/rail.js?v=r7",
+  "newyear/art/pearl-depth-2.webp",
   "newyear/art/pearl-1.webp", "newyear/art/counter-1.webp", "newyear/art/counter-join-2.webp",
   "winter/eve27.css", "winter/eve27.js", "winter/media/walnut27.webp",
   "winter/noel26.css", "winter/noel26.js", "winter/media/cheeks26.webp",
@@ -61,7 +63,9 @@ self.addEventListener("install", e => {
   e.waitUntil((async () => {
     const c = await caches.open(VERSION);
     // The birthday and Christmas assets did not change in this release.
-    const prior = await caches.has("bread-winter26-v17") ? await caches.open("bread-winter26-v17") : null;
+    const existing = await caches.keys();
+    const previous = ["bread-winter26-v19", "bread-winter26-v18", "bread-winter26-v17"].find(k => existing.includes(k));
+    const prior = previous ? await caches.open(previous) : null;
     await Promise.all(CORE.map(async u => {
       try {
         const old = prior && /^(?:2026|winter|assets)\//.test(u) && await prior.match(u);

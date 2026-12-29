@@ -18,14 +18,16 @@
 <title>来自明年的一张车票 · Bread Café</title>
 <link rel="icon" href="art/moon.svg" type="image/svg+xml">
 <link rel="preload" href="art/pearl-1.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="cafe.css?v=g5">
+<link rel="stylesheet" href="cafe.css?v=g6">
 <link rel="stylesheet" href="rail.css?v=r4">
+<link rel="stylesheet" href="night.css?v=1">
 <script defer src="panorama.js?v=g5"></script>
-<script defer src="room.js?v=g5"></script>
-<script defer src="journey.js?v=g5"></script>
+<script defer src="room.js?v=g7"></script>
+<script defer src="journey.js?v=g7"></script>
 <script defer src="scenery.js?v=r5"></script>
-<script defer src="rail-fx.js?v=r4"></script>
-<script defer src="rail.js?v=r4"></script>
+<script defer src="night.js?v=1"></script>
+<script defer src="rail-fx.js?v=r7"></script>
+<script defer src="rail.js?v=r7"></script>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -65,9 +67,11 @@
       <div id="window" class="wall">
         <img class="still" src="art/pearl-1.webp" fetchpriority="high" alt="广州塔和珠江映在雨窗上。美乐蒂抱着小信封，等候出票机的消息。" draggable="false">
         <img class="counterJoin" src="art/counter-join-2.webp" alt="" aria-hidden="true" draggable="false">
-        <video id="river" preload="none" loop muted playsinline webkit-playsinline aria-hidden="true" disablepictureinpicture></video>
-        <div id="channel" aria-hidden="true"><div class="ferry"><i></i></div></div>
         <div id="look" aria-hidden="true"></div>
+        <div id="pearlCurrent" aria-hidden="true" hidden>
+          <video id="river" preload="none" loop muted playsinline webkit-playsinline disablepictureinpicture></video>
+          <div id="channel"><div class="ferry"><i></i></div></div>
+        </div>
         <div class="lamp"></div><div id="tower"></div>
         <canvas id="dial" width="816" height="448" aria-hidden="true"></canvas>
         <div class="dates" aria-hidden="true"><b>2026.12.31</b><b id="flipDate">2026.12.31</b></div>
@@ -86,6 +90,11 @@
     <button id="restore" aria-label="恢复界面" class="round"><svg><use href="#i-hide"/></svg></button>
     <button id="collect" hidden></button>
     <button id="onward" class="gold" hidden></button>
+    <button id="boardPass" hidden>
+      <span class="pass-time"><small>BC – 1231</small><b id="passClock"></b></span>
+      <span class="pass-call"><small id="passNote"></small><b id="passAction"></b></span>
+      <svg aria-hidden="true"><use href="#i-right"/></svg>
+    </button>
   </section>
   <footer>
     <div class="way">
@@ -118,12 +127,18 @@
         </div>
       </div>
       <canvas id="rLight" width="1672" height="941" aria-hidden="true"></canvas>
+      <div id="travelGoods" aria-hidden="true"></div>
       <div id="rSpots"></div>
     </div>
     <div class="r-shades"></div>
     <button id="rRestore" class="round" aria-label="恢复界面" hidden><svg><use href="#i-hide"/></svg></button>
     <div id="rLine" aria-live="polite" hidden></div>
     <div id="rCount" hidden></div>
+    <div id="rYear" hidden aria-live="polite">2027</div>
+    <div id="rMiss" hidden>
+      <button id="rCatchup"><svg aria-hidden="true"><use href="#i-time"/></svg><span id="rCatchCopy">补看刚才那一分钟</span></button>
+      <button id="rMissClose" aria-label="收起补看提醒"><svg aria-hidden="true"><use href="#i-cross"/></svg></button>
+    </div>
     <button id="rSkip" hidden>到最后十秒</button>
   </div>
   <div class="r-bottom">

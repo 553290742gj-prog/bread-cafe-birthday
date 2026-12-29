@@ -18,7 +18,7 @@ function present(type,html){
  if(!change){layer.showModal();layer.scrollTop=0;pane.scrollTop=0}
  else {pane.scrollTop=0;$('#close').focus({preventScroll:true})}
  pane.classList.remove('fresh');void pane.offsetWidth;pane.classList.add('fresh');
- R.updateVideo();
+ R.updateVideo();window.NightTrain?.tick(R.instant());
  for(const b of all('[data-open]'))b.onclick=()=>{sound('tap');visit(b.dataset.open)};
  for(const b of all('[data-dismiss]'))b.onclick=()=>close();
 }
@@ -55,7 +55,7 @@ function guide(){
   return `<button class="line-item ${has(id)?'done':''}" data-open="${id}">${icon(ic)}<span><b>${t}</b><small>${s}</small></span>${icon(has(id)?'tick':'right')}</button>`
  }).join('');
  present('guide',`${head('TRAVEL JOURNAL','旅行手记')}
- <p class="sub">随意逛逛，车票会准时寄来。</p><div class="list">${list}</div>${data.ticket?'<button class="gold transfer" data-open="rail">'+window.Line.label()+'　›</button>':''}
+ <p id="guideLead" class="sub"></p><div class="list">${list}</div>${data.ticket?'<button class="gold transfer" data-open="rail">'+window.Line.label()+'　›</button>':''}
  <div class="quick"><button data-open="coffee">${icon('coffee')}今日特调</button><button data-open="clock">${icon('time')}双城时钟</button><button data-open="record">${icon('vinyl')}唱片</button></div>
  <p class="fine">${R.persisted?'这本手记保存在此浏览器。':'当前仅在本页内记录。'}</p>`)
 }
@@ -198,7 +198,8 @@ function pack(){
   for(const x of all('.tile'))x.setAttribute('aria-pressed',String(items.includes(+x.dataset.item)));
   for(const b of all('[data-remove]'))b.onclick=()=>toggle(+b.dataset.remove);
   btn.textContent='扣好行李箱　'+items.length+'/3';
-  btn.disabled=!items.length
+  btn.disabled=!items.length;
+  window.NightTrain?.tick(R.instant())
  }
  function toggle(k,drag=false){
    if(items.includes(k)){
@@ -262,6 +263,7 @@ function release(){
  <p class="fine" id="privateNote">写下的内容只在当前纸条上，离开就消失。</p>
  <button class="gold" id="turnCrank">转动手柄</button>`);
  const id=page,paper=$('#thought'),b=$('#turnCrank');
+ paper.oninput=()=>window.NightTrain?.tick(R.instant());
  $('.cutter').onclick=()=>{if(!b.disabled)b.click()};
  b.onclick=async()=>{
   if(b.disabled)return;
@@ -273,7 +275,7 @@ function release(){
   await sleep(quietTime(360));if(id!==page)return;
   $('#fold').classList.add('clear');$('#privateNote').textContent='';$('#privateNote').hidden=true;
   $('#fold').insertAdjacentHTML('beforeend','<div class="loose"><img src="art/moon.svg" alt=""><p>这些就不带去明年啦。</p></div>');
-  b.textContent='轻装出发';b.disabled=false;b.onclick=()=>close()
+  b.textContent='轻装出发';b.disabled=false;b.onclick=()=>close();window.NightTrain?.tick(R.instant())
  }
 }
 function visit(id){
