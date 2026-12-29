@@ -39,8 +39,7 @@
 /* A single continuous painting for each wide scene. Align the pier, lamp,
    moon and seat to the coordinates used for the foreground effects. */
 [data-place=cabin] #rWing{left:-526px}
-[data-place=cabin] .expanded #seascape{top:167px;left:103px}
-[data-place=cabin] .expanded #glassView{clip-path:path("M250 0H879L1342 100Q1395 112 1397 178L1397 254Q1351 313 1331 484Q1328 512 1290 518Q779 605 246 675L246 593Q267 591 287 574Q315 590 330 575Q355 587 369 554C343 501 320 429 292 395Q299 373 242 367Q255 326 230 326Q206 326 216 367Q163 369 165 395C140 436 123 483 109 515L109 319Q177 203 250 0Z")}
+[data-place=cabin] .expanded #horizon{top:-9px}
 [data-place=cabin] .expanded [data-rhit=sister]{transform:translate(81px,-39px)}
 [data-place=cabin] .expanded [data-rhit=case]{margin-left:106px;margin-top:-47px;width:296px!important}
 [data-place=cabin] .expanded [data-rhit=case] .pin{margin-left:-67px}
@@ -49,19 +48,19 @@
 @media(prefers-reduced-motion:reduce){
  [data-place=pier] #rWorld.wide.expanded #rArt{opacity:1;--cut:linear-gradient(90deg,transparent,#000 6%,#000 82%,transparent 85.5%);-webkit-mask-image:var(--cut);mask-image:var(--cut)}
 }
-#glassView{overflow:hidden;clip-path:path("M 113 326 L 192 176 H 1415 L 1413 275 Q 1359 327 1344 492 Q 1344 522 1318 527 Q 800 611 234 679 L 234 598 Q 264 595 271 576 Q 317 593 356 551 L 311 429 Q 301 404 272 398 Q 265 373 235 373 Q 236 329 212 332 Q 192 332 193 373 Q 156 373 154 400 L 125 426 L 122 371 Z")}
-#seascape{position:absolute;width:1312px;height:512px;left:104px;top:176px;opacity:0;transition:opacity 1.3s;pointer-events:none}
-/* Hide decoder-dependent range shifts where the video meets the still sky and lamp. */
-#seascape{
- --seam:linear-gradient(180deg,transparent 1%,#000 20%),radial-gradient(ellipse 194px 183px at 90px 308px,transparent 72%,#000 98%),linear-gradient(90deg,transparent,#000 9%,#000 90%,transparent);
- -webkit-mask-image:var(--seam);-webkit-mask-composite:source-in;
- mask-image:var(--seam);mask-composite:intersect
-}
+/* The ridge, waves and promontory are independent planes inside the same
+   glass opening used for the train and the bridge in scenery.js. */
+#glassView{overflow:hidden;opacity:0;transition:opacity .64s;clip-path:var(--aperture,inset(100%))}
+.expanded #glassView{clip-path:var(--wide-aperture,inset(100%))}
+#glassView.ready{opacity:1}
+#horizon{position:absolute;inset:0;--fade:linear-gradient(176deg,transparent 214px,#000 280px);-webkit-mask-image:var(--fade);mask-image:var(--fade)}
+#farCoast,#headland,#water,#seascape,#swell{position:absolute;max-width:none;pointer-events:none}
+#farCoast{width:1810px;height:464px;top:-30px;left:-280px}
+#headland{width:531px;height:177px;left:706px;top:214px}
+#water{left:88px;top:327px;width:1344px;height:368px;--blend:linear-gradient(transparent,#000a 4px,#000d 22px,#000 70px);-webkit-mask-image:var(--blend);mask-image:var(--blend)}
+#swell,#seascape{width:100%;height:100%;inset:0}
+#seascape{opacity:0;transition:opacity .5s}
 #seascape.moving{opacity:1}
-.nearPines{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.nearPines:before{content:"";position:absolute;inset:280px auto 0 0;width:1250px;height:425px;background:var(--trees) center bottom/contain no-repeat;transform:translateX(-110%);will-change:transform}
-.nearPines.drift:before{animation:nearby 9s linear infinite}
-@keyframes nearby{0%,20%{transform:translateX(-110%)}95%,100%{transform:translateX(120%)}}
 .r-shades{background:linear-gradient(180deg,#040b173d,transparent 14%,transparent 83%,#050a155e);box-shadow:inset 0 0 44px #0406162c}
 #rSpots{pointer-events:auto}
 #rWorld .hot{touch-action:none}
@@ -70,6 +69,8 @@
 #rWorld .called .pin small,#rWorld .hot:focus-visible .pin small{opacity:1;transform:translate(-50%,0)}
 #rWorld .hot.r-plain .pin{display:none}
 #rWorld .hot.r-plain{cursor:pointer}
+#rWorld [data-rhit=beacon] .pin{opacity:0}
+#rWorld [data-rhit=beacon]:is(:focus-visible,.called) .pin{opacity:1}
  #express.reading #rSpots .pin{opacity:.16}
  #express.reading #rSpots :is(.called,:focus-visible) .pin{opacity:1}
 #rLine{position:absolute;bottom:4.5%;left:50%;min-width:5em;max-width:min(92%,600px);width:max-content;transform:translateX(-50%);font:500 clamp(13px,1.28vw,16px)/1.88 var(--cn);color:#fff0d1;letter-spacing:.06em;white-space:pre-line;pointer-events:none;text-align:center;z-index:3;text-wrap:pretty;text-shadow:0 1px 4px #150b04,0 2px 8px #09070b;background:#080f1cce;border:1px solid #fbce843f;border-radius:18px;padding:8px 19px;opacity:0;transition:opacity .32s}
@@ -178,7 +179,7 @@
  #rTimes span{display:block;margin:2px 0}
  #rTimes b{font-size:13px;padding-left:1px}
  .r-bottom{min-height:calc(119px + var(--sb));flex-direction:column;gap:1px;padding-bottom:calc(11px + var(--sb))}
- #rRail{position:static;width:min(100%,510px);margin:3px auto 0;height:52px}
+ #rRail{position:relative;top:auto;bottom:auto;width:min(100%,510px);margin:3px auto 0;height:52px}
  #rRail button{font-size:12px;gap:7px}
  #rRail button:before,#rRail button:after{top:calc(50% - 12px)}
  #rAction{min-width:132px;padding:10px 17px;min-height:43px;font-size:13px}
@@ -249,8 +250,8 @@
 @media(prefers-reduced-motion:reduce){
  #rWorld [data-rhit=sun]:after{content:"☀";position:absolute;inset:0;display:grid;place-content:center;font:48px/1 var(--roman);color:#fff3bd;text-shadow:0 0 7px #ffbf42,0 0 24px #fdb33a}
  #rCurtain,#rLine,.r-bar,.r-bottom,#roseDetail img,#rArt{transition-duration:0s}
- #rLight,#seascape{visibility:hidden}
- #rCurtain.in>*,#gate.stamping #validate,#rCount i,.nearPines.drift:before{animation:none}
+ #rLight,#glassView{visibility:hidden}
+ #rCurtain.in>*,#gate.stamping #validate,#rCount i{animation:none}
  #gate.stamping .admit{transition:none}
 }
 

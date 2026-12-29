@@ -118,12 +118,7 @@ function record(){
 }
 function river(){
  R.caption('珠江上的船，正慢慢驶向下一座桥。',4000);
- R.fly(2743,1200,R.isReduced?1:1.28,285).then(ok=>{
-  if(!ok||layer.open||R.isMovie)return;
-  const done=()=>{if(!layer.open&&!R.isMovie)R.go(4,false)};
-  const t=setTimeout(done,5100);
-  window.addEventListener('pointerdown',()=>clearTimeout(t),{once:true})
- })
+ R.indicate('river',2300)
 }
 // Keep just one face visible, even where WebKit flattens nested 3D layers.
 function flipCard(card){

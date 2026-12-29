@@ -44,6 +44,7 @@ header{padding-top:var(--st);display:flex;align-items:center;justify-content:spa
 .guideButton{display:none}
 #view{position:relative;flex:1;min-height:0;background:linear-gradient(#09162b,#221410);overflow:hidden;touch-action:none;cursor:grab;contain:layout paint;isolation:isolate}
 #view:active{cursor:grabbing}
+@supports(overflow:clip){#view{overflow:clip}}
 #set{position:absolute;top:0;left:0;width:3344px;height:941px;transform-origin:top left;opacity:0;transition:opacity .5s;will-change:transform}
 #cabin.arrived #set{opacity:1}
 .wall,.still,.fringe,#spots,#look,#printing,.glint{position:absolute;inset:0;pointer-events:none}
@@ -124,7 +125,13 @@ header{padding-top:var(--st);display:flex;align-items:center;justify-content:spa
 #fx{position:fixed;z-index:8;inset:0;width:100%;height:100%;pointer-events:none}
 footer{display:flex;align-items:center;justify-content:center;padding-bottom:var(--sb);min-height:calc(clamp(78px,9vh,99px) + var(--sb));background:linear-gradient(#1f150f,#130e0b);border-top:1px solid #e4b3714f}
 #rail{position:relative;align-self:center;width:min(44vw,630px);justify-content:space-between}
-#rail:before{position:absolute;top:13px;height:1px;left:10%;right:10%;background:linear-gradient(90deg,#b38c544d,#dcaf6d9a,#b38c544d);content:""}
+/* The round glint travels continuously. Only a selected destination gets a filled diamond. */
+:is(#rail,#rRail)[data-mode=free]:after{
+ content:"";position:absolute;left:0;top:calc(var(--row,13px) - 4px);width:100%;height:8px;
+ pointer-events:none;background:radial-gradient(circle at center,#fffce1 1.2px,#ffc774 2px,#edb65e70 3px,transparent 4px);
+ transform:translate3d(var(--cursor,0%),0,0)
+}
+#rail:before{position:absolute;top:var(--row,13px);height:1px;left:10%;right:10%;background:linear-gradient(90deg,#b38c544d,#dcaf6d9a,#b38c544d);content:""}
 .tab{color:#d2bb9b;display:flex;flex-direction:column;position:relative;font-size:13px;letter-spacing:.1em;gap:7px;flex:1;height:56px;transition:color .28s;padding:5px 0}
 .tab i{width:9px;height:9px;display:block;transform:rotate(45deg);border:1px solid #c8a16b;background:#34251b;margin-bottom:3px;box-shadow:0 0 0 4px #1d140f;transition:box-shadow .35s}
 .tab[aria-current=true]{color:#ffe7b3;font-weight:600}
@@ -178,7 +185,7 @@ footer{display:flex;align-items:center;justify-content:center;padding-bottom:var
  .way button{font-size:11px;gap:5px}
  #rail{width:min(50%,500px);margin:0}
  .tab{font-size:12px;gap:6px;height:44px;letter-spacing:.02em}.tab i{width:6px;height:6px;margin-bottom:1px}
- #rail:before{top:10px}
+ #rail:before{top:var(--row,10px)}
  #timeInfo{font-size:11px;white-space:pre-line}
  #journal{border:0;padding:0}
  #journal span{display:none}

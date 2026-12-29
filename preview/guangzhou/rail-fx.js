@@ -14,7 +14,7 @@ const honey=sprite('255,180,72'),ivory=sprite('248,249,255'),haze=sprite('164,19
 const fogs=Array.from({length:41},()=>[rand(),rand(),rand(),rand()]),rain=Array.from({length:174},()=>[rand(),rand(),rand(),rand()])
 const lights=Array.from({length:90},()=>[rand(),rand(),rand(),rand()])
 const beams=Array.from({length:90},()=>[rand()*T,rand(),rand(),rand()])
-let center=[707,393],litAt=-100,clicked=false
+let center=[707,393],beacon=[1251,264],litAt=-100,clicked=false
 function glow(s,x,y,r,a=1,h=r){
  if(a<=0||r<=0||h<=0||x+r<from||x-r>to)return;
  g.globalAlpha=cap(a);g.drawImage(s,x-r,y-h,r*2,h*2)
@@ -56,16 +56,27 @@ function platform(t,noted){
  }
  flurries(t,123)
 }
-function coast(t,ride,wide){
+// Under low-power playback restrictions the picture still has a moving
+// specular path. Crests disperse with distance, then fade into the troughs.
+function surface(t,wide){
+ for(let i=0;i<120;i++){
+  const u=(i*.61803399+t*.063)%1,phase=2.42*i+.83*t;
+  const y=329+263*u*u-(wide?9:0),x=588+Math.sin(phase*.45)*(36+u*68);
+  const a=.4*Math.sin(u*Math.PI)**2*(.5+.5*Math.sin(phase*5));
+  glow(ivory,x,y,7+18*u,a,.68+1.6*u)
+ }
+}
+function coast(t,ride,wide,fallback){
  const twilight=ride===null?0:cap(ride/4)
  const progress=clicked?ease((t-litAt)/4):0;
- const arc=ride===null?.08:cap((ride-10)/39);
+ const arc=ride===null?0:cap((ride-10)/39);
  const approach=ease(arc),hover=2.9*Math.sin(t*1.7);
- const x=783-158*approach-31*progress+Math.sin(t*.31)*10, y=407-53*approach+hover-progress*31;
+ const x=783-158*approach-31*progress+Math.sin(t*.31)*10, y=413-27*approach+hover-progress*18-(wide?9:0);
  center=[x,y]
  g.globalCompositeOperation='lighter'
  glow(honey,211,497,210,.21+.038*Math.sin(t*.74));
  glow(honey,1620,97,80,.2);glow(honey,742,770,106,.1,69);
+ g.save();window.RailScenery?.clip(g,wide);
  glow(ivory,592,122,234,.12+Math.sin(t*.96)*.025+progress*.09);
  for(const [a,b,d,s] of lights){
    const sx=282+a*948,sy=b*218;
@@ -75,15 +86,23 @@ function coast(t,ride,wide){
  }
  for(const [a,b,d,s] of lights){
    const blip=Math.max(0,Math.sin((d*t+s)*5.5));
-   glow(ivory,588+(a-.48)*(84+b*160),330+272*b,(4+s*16),blip*.46,1.15+b*1.4);
+   glow(ivory,588+(a-.48)*(84+b*160),330+272*b-(wide?9:0),4+s*16,blip*.36,1.15+b*1.4);
  }
  // Sweeping beacon on the far headland.
- const beam=Math.sin(.72*t+.14),fx=1251,fy=264;
- glow(honey,fx,fy,45,.22+.66*Math.pow(Math.max(0,1-Math.abs(beam)),5))
+ if(fallback)surface(t,wide);
+ beacon=window.RailScenery?.coast(ride,wide)||[1251,264];
+ const beam=Math.sin(.72*t+.14),[fx,fy]=beacon;
+ glint(fx,fy,6.5+3*(1-Math.abs(beam)),'#fff3d1',.78);
+ const sweepStrength=.22+.66*Math.pow(Math.max(0,1-Math.abs(beam)),5);
+ glow(honey,fx,fy,45,sweepStrength);
+ for(let i=0;i<16;i++){
+  const p=i/16,wx=fx+Math.sin(t*1.7+i*7.4)*(2+p*11);
+  const wy=fy+115+47*p*p+1.6*Math.sin(i*16-t*2.2);
+  glow(honey,wx,wy,6+p*6,(1-p)*(.16+sweepStrength*.63)*(.65+.35*Math.cos(t*4+i*i)),1.7)
+ }
  g.save();g.translate(fx,fy);g.scale(beam<0?1:-1,1);const bg=g.createLinearGradient(0,0,-320,0);
  bg.addColorStop(0,'#f3e4c899');bg.addColorStop(1,'#d2e0ff00');
  g.fillStyle=bg;g.globalAlpha=Math.abs(beam)*.4;g.beginPath();g.moveTo(0,0);g.lineTo(-310,-23);g.lineTo(-310,38);g.fill();g.restore();
- if(ride!==null)window.RailScenery?.draw(g,ride,wide);
  for(let j=0;j<25;j++){
    const tail=(t*.28+j/25)%1,px=x+tail*(107+19*twilight),py=y-tail*47+Math.cos(t+j)*4;
    glow(honey,px,py,2+4.8*(1-tail),.81*(1-tail))
@@ -119,6 +138,10 @@ function coast(t,ride,wide){
   const grad=g.createLinearGradient(tx,ty,tx+200,ty-47);grad.addColorStop(0,'#e3eaff');grad.addColorStop(1,'#a2cfff00');g.strokeStyle=grad;
   g.beginPath();g.moveTo(tx,ty);g.lineTo(tx+200,ty-47);g.stroke();glow(ivory,tx,ty,13,Math.sin(k*Math.PI))
  }
+ g.restore();
+ // The sun, glints, water reflection and launched light share one depth.
+ // Draw all nearby objects last, letting their own silhouettes cut the light.
+ if(ride!==null)window.RailScenery?.draw(g,ride,wide);
  g.globalCompositeOperation='source-over'
  if(twilight>0){
   const sweep=((t*.12+.43)%1)*2050-120;
@@ -357,7 +380,9 @@ let from=0,to=1672,resolution=1,spanWidth=1672;
 function extent(id,opts){
  wing=id==='pier'&&opts.wide?576:0;
  const full=1672+wing;
- const width=Math.min(full,Math.ceil(opts.view)+192);
+ // Pinch changes the visible width every frame. Reserve an unzoomed
+ // strip so zooming never has to reallocate a canvas for every finger move.
+ const width=Math.min(full,Math.ceil(opts.budget??opts.view)+192);
  const left=cap(Math.round(opts.x-width*.5),-wing,1672-width);
  const ratio=cap(Math.ceil(opts.density*16)/16,.72,1);
  if(spanWidth!==width||resolution!==ratio){
@@ -378,9 +403,9 @@ function render(id,t,value,opts){
  extent(id,opts);
  g.clearRect(from,0,spanWidth,941);g.save()
  if(id==='platform')platform(t,opts.badge)
- else if(id==='cabin')coast(t,value,!!opts.wide)
+ else if(id==='cabin')coast(t,value,!!opts.wide,opts.fallback)
  else if(id==='pier')pier(t,opts.boom)
  g.restore()
 }
-return {render,clear,fire,encore(t){cycle=t-.34;phrase=0},send(t){litAt=t;clicked=true},spot(){return center}}
+return {render,clear,fire,encore(t){cycle=t-.34;phrase=0},send(t){litAt=t;clicked=true},spot(){return center},beacon(){return beacon}}
 })()

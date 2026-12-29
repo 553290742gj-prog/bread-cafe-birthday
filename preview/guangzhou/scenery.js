@@ -8,11 +8,41 @@ window.RailScenery=(()=>{
  const metres=s=>20*(s<6?s*s/12:s>52?49+(s-52)*(1-(s-52)/16):s-3);
  const speed=s=>clamp(Math.min(s/6,(60-s)/8));
  const pos=(dist,depth)=>{const u=dist*825/depth;return 725+u/(1+.000041*u)};
- const glass=[
-  new Path2D('M236 0H900L1371 106Q1413 117 1413 183L1413 275Q1359 327 1344 492Q1344 522 1318 527Q800 611 234 679L234 598Q264 595 271 576Q317 593 356 551L311 429Q301 404 272 398Q265 373 235 373Q236 329 212 332Q192 332 193 373Q156 373 154 400L125 426L122 371L113 326Q189 191 236 0Z'),
-  new Path2D('M250 0H879L1342 100Q1395 112 1397 178L1397 254Q1351 313 1331 484Q1328 512 1290 518Q779 605 246 675L246 593Q267 591 287 574Q315 590 330 575Q355 587 369 554C343 501 320 429 292 395Q299 373 242 367Q255 326 230 326Q206 326 216 367Q163 369 165 395C140 436 123 483 109 515L109 319Q177 203 250 0Z')
+ const openings=[
+  'M236 0H900L1371 106Q1413 117 1413 183L1413 275Q1359 327 1344 492Q1344 522 1318 527Q800 611 234 679L234 598Q264 595 271 576Q317 593 356 551L311 429Q301 404 272 398Q265 373 235 373Q236 329 212 332Q192 332 193 373Q156 373 154 400L125 426L122 371L113 326Q189 191 236 0ZM93 586Q141 608 157 587Q169 594 192 594L193 680Q112 674 93 586Z',
+  'M250 0H879L1342 100Q1395 112 1397 178L1397 254Q1351 313 1331 484Q1328 512 1290 518Q779 605 246 675L246 593Q267 591 287 574Q315 590 330 575Q355 587 369 554C343 501 320 429 292 395Q299 373 242 367Q255 326 230 326Q206 326 216 367Q163 369 165 395C140 436 123 483 109 515L109 319Q177 203 250 0ZM122 581Q150 594 174 580Q187 592 211 592L210 674Q146 660 122 581Z'
  ];
+ const glass=openings.map(path=>new Path2D(path));
+ const pane=document.getElementById('glassView'),ridge=document.getElementById('farCoast');
+ const promontory=document.getElementById('headland'),sea=document.getElementById('swell');
+ pane.style.setProperty('--aperture','path("'+openings[0]+'")');
+ pane.style.setProperty('--wide-aperture','path("'+openings[1]+'")');
  const plates={};
+ let preparing=false,ready=false,lastDistance=-1;
+ // Only unveil the new plates together. Until then the cabin still has
+ // its original view, including its lighthouse, even on a slow connection.
+ function prepareCoast(){
+  if(ready||preparing||!CSS.supports('clip-path','path("M0 0H1V1Z")'))return;
+  preparing=true;
+  const load=(img,name)=>{
+   img.decoding='async';img.src='art/line/'+name+'-1.webp';
+   return img.decode()
+  };
+  Promise.all([load(ridge,'range'),load(promontory,'headland'),load(sea,'tide')]).then(()=>{
+   ready=true;pane.classList.add('ready')
+  }).catch(()=>{preparing=false})
+ }
+ function coast(s,wide){
+  const y=wide?-9:0;
+  if(!ready)return [1251,264+y];
+  const distance=metres(s??0)/metres(60);
+  if(lastDistance!==distance){
+   lastDistance=distance;
+   ridge.style.transform='translate3d('+(distance*276).toFixed(2)+'px,0,0)';
+   promontory.style.transform='translate3d('+(distance*398).toFixed(2)+'px,0,0)'
+  }
+  return [897+398*distance,259+y]
+ }
  let amber,streak,blue;
  function halo(rgb,hard=0){
   const cn=document.createElement('canvas');cn.width=cn.height=144;
@@ -22,7 +52,8 @@ window.RailScenery=(()=>{
  }
  function prepare(){
   if(!amber){amber=halo('255,158,54',1);streak=halo('255,226,156',1);blue=halo('129,196,245')}
-  for(const name of ['shores','overnight']){
+  prepareCoast();
+  for(const name of ['shores','overnight','pines']){
    if(plates[name])continue;
    const img=new Image();img.decoding='async';img.fetchPriority='low';plates[name]=img;
    img.onerror=()=>{delete plates[name]};img.src='art/line/'+name+'-1.webp'
@@ -84,7 +115,7 @@ window.RailScenery=(()=>{
    const x=pos(d+3-20*j,15.7);
    if(x<0||x>1550)continue;
    const y=201-(x-725)*.023,arm=73;
-   g.globalAlpha=.8*aa;
+   g.globalAlpha=aa;
    stroke(g,'#090f19',19,x+arm,y+1,x+arm-1,765);
    stroke(g,'#50637e',2.7,x+arm-8,y,x+arm-9,765);
    stroke(g,'#152135',10,x-14,y,x+arm+7,y);
@@ -125,7 +156,7 @@ window.RailScenery=(()=>{
    if(x>1460||nx<65)continue;
    const ledge=t=>525-t*.039;
    const base=ledge(x),top=80-(x-720)*.026;
-   g.globalAlpha=.86*k;
+   g.globalAlpha=k;
    stroke(g,'#0c183e59',46,x-7,base,nx-7,top-61);
    stroke(g,'#060f2560',48,x-7,top-140,x-7,base+180);
    stroke(g,'#182940',31,x,base,nx,ledge(nx));
@@ -180,13 +211,30 @@ window.RailScenery=(()=>{
    passes.push(840+300*Math.cos(dt*3.7),shimmer*.48)
   }
  }
- function draw(g,s,wide){
+ // Each group of shore pines is rooted below the sill, nearer than the
+ // village. Let the needles and gaps in the branches occlude light optically.
+ const stands=[[4.9,19,1130,755,1],[13.55,24,1460,748,-1],[16.2,17,985,724,1],
+  [31.9,22,1230,716,1],[36.3,16,1340,787,-1],[42.6,26,1080,733,1],[47.25,21,1380,740,-1]];
+ function trees(g,d){
+  const p=plates.pines;
+  if(!p?.naturalWidth)return;
+  for(const [at,z,w,floor,flip] of stands){
+   const dz=d-metres(at);
+   if(Math.abs(dz)>z*2.1)continue;
+   const x=pos(dz,z),h=w*p.naturalHeight/p.naturalWidth;
+   if(x-w*.5>1430||x+w*.5<83)continue;
+   g.save();g.translate(x,floor-(x-725)*.052);g.scale(flip,1);
+   g.globalAlpha=1;g.drawImage(p,-w/2,-h,w,h);
+   g.globalAlpha=.25;g.drawImage(p,-w/2-flip*4,-h,w,h);g.restore()
+  }
+ }
+ function draw(g,s,wide,picking=false){
   if(s==null||s<0||s>53)return;
   if(!amber)prepare();
   const d=metres(s),passes=[];
   g.save();g.globalCompositeOperation='source-over';g.clip(glass[+wide]);
   // Moonlit shore, village and bridges are separate depth planes.
-  town(g,d,s,false);town(g,d,s,true);
+  town(g,d,s,false);town(g,d,s,true);trees(g,d);
   const bridge=range(s,17.65,24.5,.68);
   const local=range(s,0,7.9,1.1);
   const crossing=range(s,24.8,31,.58);
@@ -200,7 +248,7 @@ window.RailScenery=(()=>{
    const diff=d-metres(at);
    if(Math.abs(diff)>depth)continue;
    const x=pos(diff,depth),ty=y-(x-720)*.031;
-   g.globalAlpha=.87;
+   g.globalAlpha=1;
    stroke(g,'#101722',14,x,ty+14,x+2,708);
    stroke(g,'#475b6e',2,x+6,ty+36,x+7,676);
    g.fillStyle='#101723';g.fillRect(x-17,ty-15,34,54);
@@ -208,6 +256,7 @@ window.RailScenery=(()=>{
    lamp(g,x,ty,.86,.83);
    passes.push(x,.86)
   }
+  if(picking){g.restore();return}
   // Travelling highlights on the near glass continue if inline video is blocked.
   const f=speed(s)*range(s,0,52,2.2);g.globalCompositeOperation='lighter';
   for(let i=0;i<7;i++){
@@ -218,5 +267,18 @@ window.RailScenery=(()=>{
   for(let i=0;i<passes.length;i+=2)spill(g,passes[i],passes[i+1]);
   g.restore()
  }
- return{prepare,draw}
+ // No framebuffer readback in the animation loop. For a direct tap only,
+ // re-evaluate the same foreground at one point, including transparent gaps.
+ let probe;
+ function covered(x,y,s,wide){
+  if(s==null||s>53)return false;
+  if(!probe){
+   const c=document.createElement('canvas');c.width=c.height=1;
+   probe=c.getContext('2d',{willReadFrequently:true})
+  }
+  probe.resetTransform();probe.clearRect(0,0,1,1);probe.translate(.5-x,.5-y);
+  draw(probe,s,wide,true);
+  return probe.getImageData(0,0,1,1).data[3]>175
+ }
+ return{prepare,draw,coast,covered,clip(g,wide){g.clip(glass[+wide])}}
 })()

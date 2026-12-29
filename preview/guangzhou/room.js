@@ -184,12 +184,13 @@ const rail=$('#rail');
 rail.innerHTML=stations.map(([name],i)=>`<button class="tab" data-stop="${i}" aria-label="前往${name}"><i></i>${name}</button>`).join('');
 const tabs=all('.tab');
 $('#spots').innerHTML=hotspots.map(([id,label,x,y,w,h,cx,cy],j)=>`<button class="hot" aria-label="${label}" data-id="${id}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;--x:${cx-x}px;--y:${cy-y}px;--delay:${-(j%7)*.57}s"><span class="pin"><small>${label}</small></span></button>`).join('');
-let stops=4,cx=stations[4][1],scale=1,hw=0,dy=0,fit=1,realWidth=0,viewH=0;
-let camRun=0,animating=false,drag=null,quiet=false,suppress=false,ntimer=0,ltimer=0,lookT=0,hideIntroT=0;
-function clipCenter(x,s=scale){
- const half=realWidth*.5/s;
- return clamp(x,half,3344-half)
-}
+let cx=stations[4][1],hw=0,fit=1,realWidth=0,viewH=0;
+let quiet=false,ntimer=0,ltimer=0,lookT=0,hideIntroT=0,returnView=null;
+const lens=new Panorama(view,world,rail,{
+ point:targetAt,reduced:()=>reduced.matches,enabled:()=>!away&&!movie&&!layer.open,
+ exclude:'#restore,#collect,#onward,#skip',move:hintOff,end:updateVideo,
+ paint(cam){cx=cam.x;hw=cam.half}
+});
 function targetAt(i){
  if(i===3&&realWidth/fit<490)return 1984;
  if(i!==4)return stations[i][1];
@@ -197,43 +198,14 @@ function targetAt(i){
  if(half<=499||half>=836)return stations[4][1];
  return stations[4][1]-Math.min(286,(half-499)*1.12)
 }
-function active(i){
- if(stops===i&&tabs[i].hasAttribute('aria-current'))return;
- stops=i;tabs.forEach((t,n)=>t.setAttribute('aria-current',n===i?'true':'false'));
-}
-function nearest(x){
- let delta=Infinity,which=0;
- stations.forEach((p,i)=>{const d=Math.abs(targetAt(i)-x);if(d<delta){delta=d;which=i}});
- return which
-}
-function place(x,s=fit,offset=0){
- scale=s;hw=realWidth*.5/scale;cx=clipCenter(x,scale);dy=clamp((viewH-941*scale)*.5+offset,viewH-941*scale,0);
- world.style.transform=`translate3d(${(realWidth*.5-cx*scale).toFixed(2)}px,${dy.toFixed(2)}px,0) scale(${scale})`;
-}
 function resize(){
- realWidth=view.clientWidth;viewH=view.clientHeight;
- if(!realWidth||!viewH)return;
- fit=Math.max(viewH/941,realWidth/2680);
- world.style.setProperty('--inv',1/fit);
- stopPan();place(targetAt(stops));clockSecond=-1;updateVideo();
+ const {width:w,height:h}=view.getBoundingClientRect();
+ if(!w||!h||away)return;
+ realWidth=w;viewH=h;fit=Math.max(h/941,w/2680);
+ lens.layout(w,h,fit,0,3344,lens.width?null:targetAt(4));clockSecond=-1;updateVideo()
 }
-function stopPan(){++camRun;animating=false}
-function fly(x,dur=800,z=1,y=470){
- const c=++camRun,ts=performance.now(),from=cx,s0=scale,to=clipCenter(x,fit*z),vt=clamp(viewH*.5-y*fit*z,viewH-941*fit*z,0),y0=dy;
- const reducedTime=quietTime(dur);animating=true;
- return new Promise(resolve=>{
-  const tick=t=>{
-   if(c!==camRun){resolve(false);return}
-   const p=clamp((t-ts)/Math.max(1,reducedTime)),ease=(1-Math.cos(Math.PI*p))*.5;
-   const s=s0+(fit*z-s0)*ease;
-   place(from+(to-from)*ease,s,y0+(vt-y0)*ease-(viewH-941*s)*.5);
-   if(p<1)requestAnimationFrame(tick);
-   else{animating=false;updateVideo();resolve(true)}
-  };
-  requestAnimationFrame(tick)
- })
-}
-function homeCam(){return fly(targetAt(stops),650)}
+if(!CSS.supports('overflow','clip'))view.addEventListener('scroll',()=>{view.scrollTop=view.scrollLeft=0},{passive:true});
+const fly=(x,dur,z,y)=>lens.fly(x,dur,z,y);
 function hintOff(){clearTimeout(hideIntroT);$('#intro').hidden=true}
 function notify(t,ms=2600){
  clearTimeout(ntimer);$('#notice').textContent=t;
@@ -258,57 +230,26 @@ function indicate(id,ms=1700){
 }
 async function go(i,cue=true){
  hintOff();if(movie)return;
- const target=stations[i],x=targetAt(i),to=clipCenter(x,fit),close=Math.abs(to-cx)*fit<33;
- active(i);if(cue)sound('tap');
- if(!close||Math.abs(scale-fit)>.0001){if(!await fly(x,clamp(440+Math.abs(cx-to)*.26,480,1190)))return}
- if(cue)indicate(target[2])
+ const dx=Math.abs(cx-targetAt(i));
+ if(cue)sound('tap');
+ if(await lens.focus(i,clamp(320+dx*.31,340,1120))&&cue)indicate(stations[i][2])
 }
 for(const el of tabs)el.onclick=()=>{
  const i=+el.dataset.stop;if(movie)return;
- if(i===stops&&!animating&&Math.abs(cx-clipCenter(targetAt(i),fit))*fit<38)trigger(stations[i][2]);
+ if(i===lens.lock&&!lens.moving)trigger(stations[i][2]);
  else go(i)
 };
 function trigger(id){
- if(movie||layer.open||suppress||quiet)return;
- hintOff();caption('');stopPan();sound('tap');
+ if(movie||layer.open||quiet)return;
+ hintOff();caption('');lens.stop();sound('tap');
  if(id==='melody')glance(3300);
  if(id==='photo'){flash();sound('snap')}
  window.Story?.visit(id)
 }
 for(const el of all('.hot')){
  el.onclick=()=>trigger(el.dataset.id);
- el.onfocus=()=>{if(el.matches(':focus-visible')&&!movie){const a=point[el.dataset.id];if(a[6]<cx-hw+22||a[6]>cx+hw-22){active(nearest(a[6]));fly(a[6],470)}}}
+ el.onfocus=()=>{if(el.matches(':focus-visible')&&!movie){const a=point[el.dataset.id];if(a[6]<cx-hw+22||a[6]>cx+hw-22){fly(a[6],470)}}}
 }
-view.addEventListener('pointerdown',e=>{
- if(movie||e.target.closest('#restore,#collect,#onward')||!e.isPrimary||e.button!==0)return;
- stopPan();drag={id:e.pointerId,x:e.clientX,y:e.clientY,prev:e.clientX,t:performance.now(),v:0,from:cx,moved:false};
-});
-view.addEventListener('pointermove',e=>{
- if(!drag||e.pointerId!==drag.id)return;
- const dx=e.clientX-drag.x,t=performance.now();
- if(!drag.moved){
-  if(Math.abs(dx)<6)return;
-  drag.moved=true;hintOff();view.setPointerCapture?.(drag.id)
- }
- const dt=Math.max(6,t-drag.t);drag.v=.48*drag.v+.52*(e.clientX-drag.prev)/dt;drag.prev=e.clientX;drag.t=t;
- place(drag.from-dx/fit);active(nearest(cx))
-});
-function dragEnd(e){
- // Touch implicitly captures the nested button first. Moving capture to the scene
- // dispatches a bubbling lostpointercapture on that button, not a finger lift.
- if(e.type==='lostpointercapture'&&e.target!==view)return;
- if(!drag||e.pointerId!==drag.id)return;
- const d=drag;drag=null;
- if(!d.moved){if(Math.abs(scale-fit)>.0001&&!layer.open&&!movie)homeCam();return}
- suppress=true;setTimeout(()=>suppress=false,80);
- const v=performance.now()-d.t>75?0:d.v;
- const end=clipCenter(cx-clamp(v*190,-realWidth*.9,realWidth*.9)/fit,fit);
- const idx=nearest(end);active(idx);
- const target=clipCenter(targetAt(idx),fit);
- const snap=Math.abs(end-target)*fit<Math.min(124,realWidth*.27);
- fly(snap?target:end,snap?480:360)
-}
-for(const name of ['pointerup','pointercancel','lostpointercapture'])window.addEventListener(name,dragEnd);
 function watch(value){
  if(movie||layer.open)return;
  quiet=value;main.classList.toggle('quiet',value);for(const sel of ['header','footer','#spots'])$(sel).inert=value;
@@ -319,7 +260,7 @@ window.addEventListener('keydown',e=>{
  if(away||layer.open)return;
  if(e.key==='Escape'&&quiet)watch(false);
  if(movie)return;
- if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(clamp(stops+(e.key==='ArrowRight'?1:-1),0,4))}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(clamp((lens.free?lens.nearest:lens.lock)+(e.key==='ArrowRight'?1:-1),0,4))}
 });
 $('#cities').onclick=$('#status').onclick=()=>trigger('clock');
 $('#journal').onclick=$('#guide').onclick=()=>trigger('guide');
@@ -382,9 +323,9 @@ function checkTime(){
  main.classList.toggle('soon',near);
  if(near&&!flowed){
   flowed=true;
-  if(!layer.open&&!quiet&&!drag){
+  if(!layer.open&&!quiet&&!lens.held){
    notify('东京的钟快到零点了。',2500);
-   if((gesture||test)&&!reduced.matches){active(3);fly(1954,1350);indicate('clock',2900)}
+   if(gesture||test)indicate('clock',2900)
   }
  }
  if(!visible||!clockKnown||issued||now<start)return;
@@ -396,7 +337,7 @@ function checkTime(){
 function queueShow(){
  clearTimeout(queueTimer);
  if(!pending||movie||data.ticket)return;
- if(layer.open||quiet||document.hidden||drag){queueTimer=setTimeout(queueShow,380);return}
+ if(layer.open||quiet||document.hidden||lens.held){queueTimer=setTimeout(queueShow,380);return}
  pending=false;cutscene()
 }
 let bellTimer;
@@ -425,12 +366,13 @@ function midnightDate(t){
 function finishShow(early=true){
  if(!movie)return;
  skipMovie=true;movie=false;main.classList.remove('film');$('#printing').classList.remove('live');
- $('#skip').hidden=true;caption('');updateClaim();active(3);homeCam();midnightDate(instant());if(early)clearInterval(bellTimer)
+ $('#skip').hidden=true;caption('');updateClaim();midnightDate(instant());if(early)clearInterval(bellTimer);
+ if(returnView)lens.restore(returnView,early?300:660);returnView=null
 }
 async function cutscene(){
  if(movie||data.ticket)return;
  movie=true;skipMovie=false;hintOff();main.classList.add('film');$('#skip').hidden=false;
- updateClaim();active(3);midnight();midnightDate(instant());glance(7200);
+ returnView=lens.remember();updateClaim();midnight();midnightDate(instant());glance(7200);
  const wide=realWidth/viewH>1.25;
  if(!reduced.matches){
    await fly(1959,Math.abs(cx-1959)>450?1060:670,wide?1.73:1.18,141);
@@ -448,7 +390,7 @@ async function cutscene(){
 const skip=document.createElement('button');skip.id='skip';skip.hidden=true;skip.textContent='跳过镜头';view.append(skip);skip.onclick=finishShow;
 $('#collect').onclick=()=>trigger('printer');
 function afterClose(){
- if(scale!==fit||animating)homeCam();updateClaim();
+ updateClaim();
  if(pending)queueTimer=setTimeout(queueShow,420);
  updateVideo()
 }
@@ -532,7 +474,7 @@ function frame(t){
 function resume(){
  cancelAnimationFrame(frameId);
  if(document.hidden){
-  river.pause();song.pause();haltBackup();level(mix,0,.02);backAt={wall:Date.now(),utc:instant()};
+  lens.reset();river.pause();song.pause();haltBackup();level(mix,0,.02);backAt={wall:Date.now(),utc:instant()};
   if(movie)finishShow();clearInterval(bellTimer);
   return
  }
@@ -550,9 +492,10 @@ window.addEventListener('resize',resize);
 new ResizeObserver(resize).observe(view);
 reduced.addEventListener?.('change',()=>{updateVideo();rc.clearRect(0,0,rain.width,rain.height)});
 function init(){
+ if(matchMedia('(pointer:fine)').matches)$('#intro span').textContent='拖动或滚动环看';
  document.documentElement.classList.toggle('is-test',test);
  if(test)document.title='跨年预演 · '+document.title;
- resize();save();active(4);
+ resize();save();
  if(!test)calibrate();
  const hero=$('#window .still'),show=()=>{
   if(visible)return;
@@ -571,7 +514,7 @@ function changeSet(value){
  if(away===value)return;
  away=value;main.inert=away;main.classList.toggle('parked',away);
  if(away){
-  hintOff();caption('');stopPan();clearInterval(bellTimer);
+  hintOff();caption('');lens.reset();clearInterval(bellTimer);
   river.pause();song.pause();haltBackup();level(rainVol,0,.18);cancelAnimationFrame(frameId)
  }else{
   level(rainVol,.034,.46);resize();updateClaim();resume()

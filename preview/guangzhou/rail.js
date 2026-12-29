@@ -6,6 +6,8 @@ const R=Cafe, J=Story, FX=CoastFX;
 const {$,all,data,layer,icon,sound,sleep,quietTime,parts}=R;
 const home=$('#cabin'),root=$('#express'),stage=$('#rStage'),world=$('#rWorld'),light=$('#rLight'),movie=$('#seascape'),curtain=$('#rCurtain');
 const {present,close,openPage,head}=J;
+const glass=$('#glassView');
+let sunHit,beaconHit,drawnTime=null;
 const SRC='art/line/', music=SRC+'moon-track-1.mp3?postmark=express', file=k=>SRC+k+'-1.webp';
 const depart=R.start+59*60000,arrive=depart+60000;
 const cap=(a,l=0,h=1)=>Math.min(h,Math.max(l,a)),lerp=(a,b,v)=>a+(b-a)*v;
@@ -45,8 +47,8 @@ const meta={
  home:['广州咖啡店','BREAD CAFÉ']
 }
 let screen='',switching=false,timer=0,sceneGen=0,startedAt=0,paintAt=0,nowT=0;
-let active=false,still=false,captionTimer,vanish,zoomId=0,drag=null,current=0,moving=false,lastTouch=0;
-let width=1,height=1,scale=1,leftEdge=0,rightEdge=1672,focusX=0,clickSuppressed=0;
+let active=false,still=false,captionTimer,vanish,lastTouch=0;
+let width=1,height=1,scale=1,focusX=0;
 let ride=null,pendingArrival=false,gateBusy=false,lastTick='',lastNum='',lastHint=-1,awaitingStart=false;
 let videoPromise=false,lastFx=-1,followSign=false;
 let soundClock=0,lastWheel=0,lastBoom=-2,primed=false;
@@ -196,20 +198,15 @@ function changeQuiet(x){
  sizeView()
 }
 function room(){return rooms[screen]}
-function setFocus(i){
- if(current===i&&$('#rRail [aria-current=true]'))return;
- current=i;for(const el of all('#rRail button'))el.setAttribute('aria-current',String(+el.dataset.view===i))
-}
-function nearest(x){
- const pts=room().views;let n=0;
- for(let i=1;i<pts.length;i++)if(Math.abs(pts[i][1]-x)<Math.abs(pts[n][1]-x))n=i
- return n
-}
-function place(x){
- focusX=cap(x,leftEdge,rightEdge);
- world.style.transform='translate3d('+(width*.5-focusX*scale).toFixed(2)+'px,'+((height-941*scale)/2).toFixed(2)+'px,0) scale('+scale+')'
-}
-let wingScene='';
+const rail=$('#rRail');
+const lens=new Panorama(stage,world,rail,{
+ point:i=>room().views[i][2]==='beacon'?beaconX:room().views[i][1],
+ enabled:()=>active&&!switching&&!layer.open,exclude:'#rSkip,#rRestore',
+ reduced:()=>R.isReduced,start:bump,move:()=>showHint(),
+ paint(cam){focusX=cam.x;scale=cam.scale}
+});
+let wingScene='',beaconX=1251;
+const fly=(x,ms,idx)=>lens.fly(x,ms,1,470.5,idx);
 function panorama(wide){
  const wing=$('#rWing');
  const key=wide?(room()===sharedSeat?'mate':screen):'';
@@ -217,40 +214,24 @@ function panorama(wide){
   wingScene=key;world.classList.remove('expanded');
   if(key){
    wing.onload=()=>{if(wingScene===key&&wing.naturalWidth){
-     world.classList.add('expanded');fullPlate()
+     world.classList.add('expanded');sizeView()
    }};
-   wing.onerror=()=>{if(wingScene===key){world.classList.remove('expanded');fullPlate()}};
+   wing.onerror=()=>{if(wingScene===key){world.classList.remove('expanded');sizeView()}};
    wing.src=file('pan-'+key);
   }
  }
- fullPlate()
 }
-function fullPlate(){
- const fits=screen==='platform'?2760:2720;
- stage.classList.toggle('full',width<=scale*1672||world.classList.contains('expanded')&&width<=scale*fits)
-}
-function sizeView(){
+function sizeView(first=false){
  if(!active||!screen)return;
- width=stage.clientWidth;height=stage.clientHeight;if(!width||!height)return;
- scale=height/941;const half=width*.5/scale;
- leftEdge=Math.min(836,half);rightEdge=1672-leftEdge;
- world.style.setProperty('--inv',String(1/scale));
- stopFly();place(room().views[current][1]);world.classList.toggle('wide',half>836);panorama(half>836)
-}
-function stopFly(){zoomId++;moving=false}
-function fly(x,ms=920,idx=nearest(x)){
- const id=++zoomId,from=focusX,to=cap(x,leftEdge,rightEdge),start=pixel();
- setFocus(idx);ms=R.isReduced?0:ms;moving=true;
- return new Promise(resolve=>{
-  function next(t){
-   if(id!==zoomId||!active)return resolve(false);
-   const p=ms?cap((t-start)/ms):1;
-   place(lerp(from,to,(1-Math.cos(p*Math.PI))*.5));
-   if(p<1)requestAnimationFrame(next);
-   else{moving=false;resolve(true)}
-  }
-  requestAnimationFrame(next)
- })
+ ({width,height}=stage.getBoundingClientRect());if(!width||!height)return;
+ const fit=height/941,wide=width>fit*1672;
+ world.classList.toggle('wide',wide);panorama(wide);
+ const extra=wide&&world.classList.contains('expanded');
+ const left=extra?(screen==='platform'?-555:screen==='pier'?-530:-526):0;
+ const span=extra?2823:1672;
+ stage.classList.toggle('full',width<=fit*span);
+ const initial=wide?836:room().views[screen==='cabin'?1:0][1];
+ lens.layout(width,height,extra?Math.max(fit,width/span):fit,left,left+span,first===true?initial:null)
 }
 function indicate(id){
  const b=$('[data-rhit="'+id+'"]');if(!b)return;
@@ -264,46 +245,27 @@ function wireView(){
  $('#rRail').innerHTML=cfg.views.map(([name],i)=>`<button data-view="${i}"><i></i>${name}</button>`).join('')
  for(const el of all('#rRail button'))el.onclick=async()=>{
   if(switching)return;
-  bump();showHint();const i=+el.dataset.view, [,x,id]=cfg.views[i];
-  const close=Math.abs(cap(x,leftEdge,rightEdge)-focusX)*scale<21;
-  if(!moving&&(close&&i===current||leftEdge===rightEdge)){setFocus(i);return engage(id)}
-  sound('tap');if(await fly(x,760,i)){indicate(id);if(id==='spark')lightSky(388,200)}
+  bump();showHint();const i=+el.dataset.view, [,,id]=cfg.views[i];
+  if(!lens.moving&&i===lens.lock)return engage(id)
+  sound('tap');if(await lens.focus(i,685)){indicate(id);if(id==='spark')lightSky(388,200)}
  }
  $('#rSpots').innerHTML=cfg.spots.map(([id,copy,x,y,w,h,px,py,plain],i)=>`<button aria-label="${copy}" class="hot ${plain?'r-plain':''}" data-rhit="${id}" style="left:${x-w/2}px;top:${y-h/2}px;width:${w}px;height:${h}px;--x:${px-x+w/2}px;--y:${py-y+h/2}px;--delay:${-i*.49}s"><span class="pin"><small>${copy}</small></span></button>`).join('')
+ sunHit=$('[data-rhit=sun]');beaconHit=$('[data-rhit=beacon]');
  for(const el of all('#rSpots button')){
-   el.onclick=()=>{if(pixel()>=clickSuppressed)engage(el.dataset.rhit)};
-   el.onfocus=()=>{if(el.matches(':focus-visible')&&!switching){const x=room().spots.find(p=>p[0]===el.dataset.rhit)[2];if(Math.abs(focusX-x)*scale>width/2-45)fly(x,425)}}
+   el.onclick=e=>{
+    if(e.detail&&!R.isReduced&&(el===sunHit||el===beaconHit)){
+     const [x,y]=el===sunHit?FX.spot():FX.beacon();
+     if(window.RailScenery?.covered(x,y,drawnTime,world.classList.contains('expanded')))return
+    }
+    engage(el.dataset.rhit)
+   };
+   el.onfocus=()=>{if(el.matches(':focus-visible')&&!switching){const id=el.dataset.rhit,x=id==='beacon'?beaconX:id==='sun'?FX.spot()[0]:room().spots.find(p=>p[0]===id)[2];if(Math.abs(focusX-x)*scale>width/2-45)fly(x,425)}}
  }
- setFocus(current);sizeView()
+ sizeView(true)
 }
 
-stage.addEventListener('pointerdown',e=>{
- if(!active||switching||e.button!==0||!e.isPrimary||e.target.closest('#rSkip,#rRestore'))return;
- bump();stopFly();
- drag={id:e.pointerId,x:e.clientX,prev:e.clientX,cx:focusX,pt:pixel(),v:0,moved:false}
-})
-stage.addEventListener('pointermove',e=>{
- const d=drag;if(!d||d.id!==e.pointerId)return
- const dx=e.clientX-d.x;
- if(!d.moved&&Math.abs(dx)<7)return;
- if(!d.moved){stage.setPointerCapture(d.id);d.moved=true;showHint()}
- const t=pixel();d.v=d.v*.47+.53*(e.clientX-d.prev)/Math.max(6,t-d.pt);d.prev=e.clientX;d.pt=t;
- place(d.cx-dx/scale);if(leftEdge!==rightEdge)setFocus(nearest(focusX))
-})
-function lift(e){
- if(!drag||drag.id!==e.pointerId||e.type==='lostpointercapture'&&e.target!==stage)return
- const d=drag;drag=null;
- if(!d.moved)return;
- clickSuppressed=pixel()+180
- if(leftEdge===rightEdge)return;
- const v=pixel()-d.pt<90?d.v:0;
- const end=cap(focusX-cap(v*170,-width*.63,width*.63)/scale,leftEdge,rightEdge)
- const index=nearest(end),x=room().views[index][1]
- fly(Math.abs(end-x)*scale<83?x:end,478,index)
-}
-for(const k of ['pointerup','pointercancel','lostpointercapture'])window.addEventListener(k,lift)
 stage.addEventListener('click',e=>{
- if(!sameScene('pier')||still||pixel()<clickSuppressed||e.target.closest('button'))return;
+ if(!sameScene('pier')||still||e.target.closest('button'))return;
  const b=world.getBoundingClientRect();const x=(e.clientX-b.left)/scale,y=(e.clientY-b.top)/scale
  if(x<760&&y<530)lightSky(x,y)
  else if(x>720&&x<1280)engage('greeting')
@@ -312,16 +274,17 @@ stage.addEventListener('click',e=>{
 // Focus restoration after a modal must not scroll the 1672 × 941 scene on older WebKit.
 if(!CSS.supports('overflow','clip'))stage.addEventListener('scroll',()=>{stage.scrollTop=stage.scrollLeft=0},{passive:true})
 new ResizeObserver(sizeView).observe(stage)
-function videoShouldPlay(){return active&&screen==='cabin'&&ride&&ride.paused==null&&!document.hidden&&!R.isReduced&&!pendingArrival}
-function fallbackMotion(){if(videoShouldPlay()&&!movie.classList.contains('moving'))$('.nearPines').classList.add('drift')}
+function videoShouldPlay(){return active&&screen==='cabin'&&!layer.open&&ride?.paused==null&&!document.hidden&&!R.isReduced&&!pendingArrival}
+function fallbackMotion(){if(videoShouldPlay()&&!movie.classList.contains('moving'))glass.classList.add('drift')}
 function videoStalled(){if(!videoShouldPlay())return;movie.classList.remove('moving');fallbackMotion()}
 function preloadMovie(){
- if(R.isReduced||movie.getAttribute('src'))return;
+ if(R.isReduced)return;
  window.RailScenery?.prepare();
- movie.preload='auto';movie.src=SRC+'coast-1.mp4';movie.muted=true
+ if(movie.getAttribute('src'))return;
+ movie.muted=true;movie.preload='auto';movie.src=SRC+'tide-1.mp4'
 }
 function videoUpdate(){
- if(!videoShouldPlay()){movie.pause();$('.nearPines').classList.remove('drift');return}
+ if(!videoShouldPlay()){movie.pause();glass.classList.remove('drift');return}
  preloadMovie()
  if(movie.error){fallbackMotion();return}
  if(movie.paused&&!videoPromise){
@@ -332,7 +295,7 @@ function videoUpdate(){
 }
 movie.addEventListener('playing',()=>{
  if(!videoShouldPlay()){movie.pause();return}
- movie.classList.add('moving');$('.nearPines').classList.remove('drift')
+ movie.classList.add('moving');glass.classList.remove('drift')
 })
 movie.addEventListener('error',videoStalled)
 movie.addEventListener('waiting',()=>{
@@ -349,12 +312,11 @@ function offerFailure(id){
 }
 async function switchScene(id,opts={}){
  if(switching)return;
- switching=true;const rev=++sceneGen;lastTick='';lastNum='';lastHint=-1;drag=null;
+ switching=true;const rev=++sceneGen;lastTick='';lastNum='';lastHint=-1;lens.reset();
  const dest=id==='home'?'':id
  const viewName=dest==='pier'&&R.isReduced?'holiday':dest==='cabin'&&hasSister()?'mate':dest;
  const load=dest?prepare(viewName):null;
  if(still)changeQuiet(false);
- if(active)stopFly()
  const [title,code]=meta[id];
  $('#rStop').textContent=title;$('#rShort').textContent=code;
  curtain.hidden=false;void curtain.offsetWidth;curtain.classList.add('in');showHint();
@@ -376,11 +338,10 @@ async function switchScene(id,opts={}){
   const art=$('#rArt');root.hidden=false;root.dataset.place=id;root.classList.remove('load-error');
   $('#rLine').onclick=null;$('#rLine').style.removeProperty('pointer-events');
   root.style.setProperty('--vista','url("'+file(viewName)+'")');
-  root.style.setProperty('--trees','url("'+file('pines')+'")');
   art.src=file(viewName);$('#glassView').hidden=id!=='cabin';
-  if(id!=='cabin')movie.classList.remove('moving')
+  if(id!=='cabin'){movie.pause();movie.classList.remove('moving')}
   $('#rCount').hidden=true;$('#rSkip').hidden=true;$('#rMeter').hidden=true;
-  current=id==='platform'?0:id==='cabin'?1:0;
+  beaconX=1251;
   if(id==='pier'){saved.arrived=true;saved.delayed=false;saved.offset=0}
   if(id==='cabin'&&opts.boarded){saved.checked=true;saved.started=saved.started||false}
   if(id==='platform'){prepare('pass');prepare(hasSister()?'mate':'cabin')}
@@ -415,7 +376,7 @@ async function switchScene(id,opts={}){
  })
  if(id==='platform'){
   showHint('1 号站台，开往明年的列车。',3700);
-  setTimeout(()=>{if(sameScene(id)&&!lastTouch&&!layer.open&&!still&&leftEdge!==rightEdge)fly(649,2460,1).then(ok=>{if(ok)indicate('gate')})},2600)
+  setTimeout(()=>{if(rev===sceneGen&&sameScene(id)&&!lastTouch&&!layer.open&&!still)indicate('gate')},2600)
  }else if(id==='cabin'){
   if(opts.replay)startTrip('replay')
   else if(saved.delayed&&!saved.arrived){startTrip(R.test?'test':'replay',cap(saved.offset||0,0,59))}
@@ -424,10 +385,9 @@ async function switchScene(id,opts={}){
   else showHint('靠窗的位置，果然留着。',3450)
  }else{
   if(!opts.restore)showHint('主包，新年快乐。',3520,'lyric')
-  if(opts.restore){place(987);setFocus(2)}
+  if(opts.restore)lens.fly(987,0)
   else if(!R.isReduced){
     setTimeout(()=>{if(rev===sceneGen&&sameScene(id)&&!lastTouch&&!layer.open&&!still)showHint('轻点夜空，再放一朵烟花。',2900)},4030)
-    setTimeout(()=>{if(rev===sceneGen&&sameScene(id)&&!lastTouch&&!layer.open&&!still&&leftEdge!==rightEdge)fly(997,3100,2)},7490)
   }
  }
  syncTime()
@@ -452,8 +412,6 @@ function startTrip(kind,at=0){
  lastTick='';lastHint=at?Math.floor(at): -1;
  pendingArrival=false;ride={kind,start:pixel()-at*1000,paused:null};awaitingStart=false;lastTouch=0;
  if(R.test)R.cue(depart+at*1000)
- if(kind!=='live'&&movie.readyState>0)movie.currentTime=0;
- if(!R.isReduced&&!layer.open&&!drag)fly(667,1600,1)
  audioWake();videoUpdate();if(elapsed()<5)whistle();
  if(elapsed()<3&&!layer.open)showHint('列车开了。最后一分钟，留给窗外。',3950,'lyric')
  syncTime()
@@ -466,7 +424,7 @@ function skipToTen(){
 }
 function completeTrip(){
  if(screen!=='cabin'||switching)return
- if(layer.open||document.hidden||drag){pendingArrival=true;quietCue();movie.pause();return}
+ if(layer.open||document.hidden||lens.held){pendingArrival=true;quietCue();movie.pause();return}
  pendingArrival=false;quietCue();if(R.test)R.cue(arrive)
  switchScene('pier')
 }
@@ -525,7 +483,7 @@ function draw(t){
    if(R.instant()<arrive)startTrip('live');
    else pendingArrival=true
   }
-  if((pendingArrival||ride&&elapsed()>=60)&&(!pendingArrival||!layer.open&&!drag)){completeTrip();if(switching)return}
+  if((pendingArrival||ride&&elapsed()>=60)&&(!pendingArrival||!layer.open&&!lens.held)){completeTrip();if(switching)return}
  }
  syncTime()
  const value=elapsed();
@@ -534,29 +492,26 @@ function draw(t){
   if(phase!==lastHint){
     lastHint=phase;
     if(!layer.open&&!still){
-     const follow=lastTouch===0&&!drag&&!moving&&leftEdge!==rightEdge&&!R.isReduced;
-     if(phase===3&&follow&&room()===sharedSeat)fly(1324,2800,3)
-     if(phase===7&&follow&&room()===sharedSeat)fly(632,3000,1)
-     if(phase===7&&(room()===seat||leftEdge===rightEdge))showHint('玻璃上有两盏灯。\n一盏在桌上，一盏在海上。',4550,'lyric');
-     if(phase===16&&!saved.sun)showHint('点一点海上的小太阳，送它一程。',3940)
+     if(phase===5&&Math.abs(focusX-729)*scale<width*.48)showHint('玻璃上有两盏灯。\n一盏在桌上，一盏在海上。',4550,'lyric');
+     if(phase===16&&!saved.sun)showHint(Math.abs(focusX-FX.spot()[0])<lens.half?'点一点海上的小太阳，送它一程。':'点下方「月光」，海上有一颗小太阳。',3940)
      if(phase===25&&activeSound()&&!R.isReduced)R.rustle(3.35,.093,0,560,165);
      if(phase===30&&pixel()-lastTouch>6500)showHint('原来月亮走得再远，海上也有一条路。',4230,'lyric')
-     if(phase===34&&follow)fly(room().views[2][1],3100,2)
-     if(phase===37&&pixel()-lastTouch>6500&&Math.abs(focusX-1251)*scale<width*.48)showHint('灯塔亮了一下。是从明年捎来的信号。',4250,'lyric')
-     if(phase===40&&follow)fly(663,4100,1)
+     if(phase===37&&pixel()-lastTouch>6500&&Math.abs(focusX-beaconX)*scale<width*.48)showHint('灯塔亮了一下。是从明年捎来的信号。',4250,'lyric')
      if(phase===45)showHint('广州也快到明年了。',3480,'lyric')
      if(phase===49)showHint()
-     if(phase===50&&!drag&&!R.isReduced&&pixel()-lastTouch>2000)fly(646,1430,1)
     }
     if(phase%5===0&&ride.kind!=='live'){saved.offset=phase;R.save()}
    }
    wheel(nowT,value)
  }
- if(!R.isReduced&&t-paintAt>(layer.open?126:moving||drag||screen==='pier'||screen==='cabin'&&ride&&value<52?14:30)){
-   paintAt=t;FX.render(screen,nowT,value,{badge:nowT<lastFx,boom:fireworksAudio,wide:world.classList.contains('expanded'),x:focusX,view:width/scale,density:scale*(window.devicePixelRatio||1)})
+ if(!R.isReduced&&t-paintAt>(layer.open?126:lens.moving||lens.held||screen==='pier'||screen==='cabin'&&ride&&value<52?14:30)){
+   paintAt=t;FX.render(screen,nowT,value,{fallback:!movie.classList.contains('moving'),badge:nowT<lastFx,boom:fireworksAudio,wide:world.classList.contains('expanded'),x:focusX,view:width/scale,budget:width/lens.fit,density:scale*(window.devicePixelRatio||1)})
    if(screen==='cabin'){
-    const hit=$('[data-rhit=sun]'),[x,y]=FX.spot();
-    if(hit)hit.style.transform='translate('+(x-754).toFixed(2)+'px,'+(y-400).toFixed(2)+'px)'
+    drawnTime=value;
+    const [x,y]=FX.spot(),[bx,by]=FX.beacon();
+    if(sunHit)sunHit.style.transform='translate3d('+(x-754).toFixed(2)+'px,'+(y-400).toFixed(2)+'px,0)';
+    if(beaconHit)beaconHit.style.transform='translate3d('+(bx-1241).toFixed(2)+'px,'+(by-257).toFixed(2)+'px,0)';
+    if(beaconX!==bx){beaconX=bx;if(lens.lock===2)lens.follow();else if(lens.free)lens.track()}
    }
  }
 }
@@ -588,7 +543,7 @@ function schedule(){
 }
 async function punch(){
  if(gateBusy||!sameScene('platform'))return;
- stopFly();
+ lens.stop();
  overlay('railGate',`${headline('PLATFORM 01　·　BC-1231','月牙检票口')}
  <p class="sub" id="gateTip">把车票向上推，送进黄铜色的窄缝。</p>
  <div id="gate"><img class="faceplate" alt="带月牙的黄铜检票口" src="${file('pass')}">
@@ -656,12 +611,12 @@ function littleLetter(){
  overlay('railDesk',`${headline('01　·　BY THE WINDOW','甜点旁边的小卡')}
  <div class="train-letter"><p>主包，上车啦？</p><p>在咖啡店说很快回来，结果一不小心，跑到明年去了。</p><p>玫瑰甜点在桌上，毯子在手边。靠窗的这个位置，刚好能看见月亮。</p><p>等车一停，往长椅那边看。</p></div>
  <button class="gold" id="rMoon">看看窗外</button>`);
- $('#rMoon').onclick=()=>close(()=>{fly(648,1240,1);sendLight()})
+ $('#rMoon').onclick=()=>close(()=>{lens.focus(1,960);sendLight()})
 }
-function sendLight(){
+function sendLight(event){
  if(!sameScene('cabin')||layer.open)return
  bump();
- if(Math.abs(focusX-659)>width*.4/scale&&leftEdge!==rightEdge)fly(641,940,1)
+ if(event&&Math.abs(focusX-FX.spot()[0])>width*.44/scale)lens.focus(1,740)
  FX.send(nowT);sound('glass');
  const copy=saved.sun?'今晚的月光，也照到了你这边。':'小太阳顺着月光，又往前走了一点。';
  saved.sun=true;savePlace();showHint(copy,3930,'lyric')
@@ -670,7 +625,7 @@ function lightSky(x=330+Math.random()*300,y=114+Math.random()*150){
  if(!sameScene('pier')||layer.open)return
  bump();showHint();
  if(R.isReduced){showHint('愿主包在新的一年，常常有好事发生。',3300);return}
- if(x>focusX+width*.501/scale||x<focusX-width*.501/scale)fly(448,1000,1)
+ if(x>focusX+lens.half||x<focusX-lens.half)x=cap(focusX,48,707)
  FX.fire(x,y,nowT,true);
 }
 function engage(id){
@@ -706,13 +661,13 @@ async function revealSign(){
   const seen=await fly(997,1270,2);
   if(seen)await trans(620)
   followSign=false;
-  if(!seen||!sameScene('pier')||layer.open||current!==2)return
+  if(!seen||!sameScene('pier')||layer.open||lens.lock!==2)return
  }
  letter()
 }
 function letter(){
  if(!sameScene('pier'))return
- bump();stopFly()
+ bump();lens.stop()
  sound('paper');saved.letter=true;savePlace();lastTick='';
  overlay('railLetter',`${headline('TOKYO BAY　·　2027','接站牌的背面')}
  <div class="train-letter"><p>主包，新年快乐！</p><p>原来在明年等人，也会忍不住一直看表。</p><p>新的一年，小太阳想多学几样本事。每天往月亮那边走一点，再把沿途遇到的好天气，都装进主包的日子里。</p><p>愿你翻开新一年的每一页，都能收获满满的幸福。</p><p>叮当　☀</p></div>
@@ -720,7 +675,7 @@ function letter(){
  $('#keepBtn').onclick=keepsake;
  $('#watchSky').onclick=()=>close(async()=>{
   if(!sameScene('pier'))return
-  if(await fly(387,1530,1)){
+  if(await lens.focus(1,1530)){
     if(R.isReduced)lightSky(359,192);else FX.encore(nowT)
    }
  })
@@ -818,7 +773,7 @@ window.addEventListener('keydown',e=>{
  if(!active||switching||layer.open)return;
  if(e.key==='Escape'){if(still)changeQuiet(false);else back();return}
  if(!still&&['ArrowRight','ArrowLeft'].includes(e.key)){
-   e.preventDefault();bump();const i=cap(current+(e.key==='ArrowRight'?1:-1),0,room().views.length-1);fly(room().views[i][1],750,i)
+   e.preventDefault();bump();const i=cap((lens.free?lens.nearest:lens.lock)+(e.key==='ArrowRight'?1:-1),0,room().views.length-1);lens.focus(i,750)
  }
 })
 function visibility(){
@@ -826,13 +781,17 @@ function visibility(){
  cancelAnimationFrame(timer);
  if(document.hidden){
   if(ride&&ride.kind!=='live'){saved.offset=elapsed();savePlace()}
-  onHold();quietCue();movie.pause();drag=null;return
+  onHold();quietCue();movie.pause();lens.reset();return
  }
  resumeRide();lastTick='';videoUpdate();audioWake();draw(pixel())
 }
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',()=>{
  if(!active)return;
- if(R.isReduced){stopFly();FX.clear();movie.classList.remove('moving')}
+ if(R.isReduced){
+  lens.stop();FX.clear();movie.classList.remove('moving');beaconX=1251;
+  sunHit?.style.removeProperty('transform');beaconHit?.style.removeProperty('transform');
+  if(lens.lock===2)lens.follow()
+ }
  if(screen==='pier')$('#rArt').src=file(R.isReduced?'holiday':'pier')
  videoUpdate()
 })
