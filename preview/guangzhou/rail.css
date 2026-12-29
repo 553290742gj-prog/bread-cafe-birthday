@@ -33,6 +33,12 @@
 #rArt{transition:opacity .4s}
 #glassView{overflow:hidden;clip-path:path("M 113 326 L 192 176 H 1415 L 1413 275 Q 1359 327 1344 492 Q 1344 522 1318 527 Q 800 611 234 679 L 234 598 Q 264 595 271 576 Q 317 593 356 551 L 311 429 Q 301 404 272 398 Q 265 373 235 373 Q 236 329 212 332 Q 192 332 193 373 Q 156 373 154 400 L 125 426 L 122 371 Z")}
 #seascape{position:absolute;width:1312px;height:512px;left:104px;top:176px;opacity:0;transition:opacity 1.3s;pointer-events:none}
+/* Hide decoder-dependent range shifts where the video meets the still sky and lamp. */
+#seascape{
+ --seam:linear-gradient(180deg,transparent 1%,#000 20%),radial-gradient(ellipse 194px 183px at 90px 308px,transparent 72%,#000 98%),linear-gradient(90deg,transparent,#000 9%,#000 90%,transparent);
+ -webkit-mask-image:var(--seam);-webkit-mask-composite:source-in;
+ mask-image:var(--seam);mask-composite:intersect
+}
 #seascape.moving{opacity:1}
 .nearPines{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .nearPines:before{content:"";position:absolute;inset:280px auto 0 0;width:1250px;height:425px;background:var(--trees) center bottom/contain no-repeat;transform:translateX(-110%);will-change:transform}
