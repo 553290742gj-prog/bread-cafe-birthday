@@ -47,10 +47,14 @@ async function calibrate(){
  try{
   // A unique request avoids cached Date headers, including the older site worker.
   const res=await fetch('index.html?postmark='+Date.now(),{method:'HEAD',cache:'no-store',signal:ctl.signal});
+  const delay=performance.now()-t;
   const stamp=Date.parse(res.headers.get('date')),age=Number(res.headers.get('age')||0);
-  if(!res.ok||!Number.isFinite(stamp)||age>5)throw Error('no fresh server time');
-  const measured=stamp+age*1000+500+(performance.now()-t)/2;
-  anchor(measured);calibrated=true;
+  // Pages can serve a cached file with a fresh Date. Age describes the file, not the clock.
+  // Use the edge request's finer timestamp only when the two server headers agree.
+  const edge=Number(/^S(\d{10}(?:\.\d+)?)(?:,|$)/.exec(res.headers.get('x-timer')||'')?.[1])*1000;
+  const freshEdge=Number.isFinite(edge)&&Math.abs(edge-stamp)<2000;
+  if(!res.ok||!Number.isFinite(stamp)||delay>2800||(!freshEdge&&age>1))throw Error('no fresh server time');
+  anchor((freshEdge?edge:stamp+500)+delay/2);calibrated=true;
  }catch{ if(!calibrated)anchor(Date.now()) }
  finally{clearTimeout(tid);refreshing=false;clockKnown=true;checkTime()}
 }
