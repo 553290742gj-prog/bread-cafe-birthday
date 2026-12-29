@@ -1,0 +1,747 @@
+'use strict';
+// BC-1231. The server clock determines the actual ride. A rehearsal or a replay
+// owns a separate elapsed timer which can pause without altering the real date.
+window.Line=(()=>{
+const R=Cafe, J=Story, FX=CoastFX;
+const {$,all,data,layer,icon,sound,sleep,quietTime,parts}=R;
+const home=$('#cabin'),root=$('#express'),stage=$('#rStage'),world=$('#rWorld'),light=$('#rLight'),movie=$('#seascape'),curtain=$('#rCurtain');
+const {present,close,openPage,head}=J;
+const SRC='art/line/', music=SRC+'moon-track-1.mp3?postmark=express', file=k=>SRC+k+'-1.webp';
+const depart=R.start+59*60000,arrive=depart+60000;
+const cap=(a,l=0,h=1)=>Math.min(h,Math.max(l,a)),lerp=(a,b,v)=>a+(b-a)*v;
+const saved=typeof data.line==='object'&&data.line?data.line:{};
+data.line=saved;
+const rooms={
+ platform:{
+  title:'秘密站台',mark:'PLATFORM  01',legend:'BC-1231 次列车停在灯下，长椅上放着挂有小太阳行李牌的皮箱。',
+  views:[['车头',367,'badge'],['车门',769,'gate'],['长椅',1403,'case']],
+  spots:[['badge','点亮车灯',333,462,396,318,434,417],['gate','检票上车',736,523,218,461,727,582],['case','太阳行李牌',1473,748,320,266,1420,712],['board','列车时刻',1366,175,399,208,1343,252]]
+ },
+ cabin:{
+  title:'月光海岸',mark:'WINDOW SEAT  01',legend:'靠窗的 01 号座位，窗外是月光铺满的海，桌上有玫瑰甜点和一张小卡。',
+  views:[['台灯',291,'lamp'],['月光',671,'sun'],['灯塔',1175,'beacon'],['行李',1518,'case']],
+  spots:[['lamp','调暗或点亮台灯',222,586,262,524,225,407],['smallNote','翻开小卡',477,819,229,155,457,797],['rose','玫瑰甜点',740,764,272,186,825,741],['moon','窗外的月亮',590,127,208,210,592,126,true],['beacon','远处的灯塔',1241,257,236,171,1261,310],['case','看看行李',1504,769,321,333,1500,697],['sun','送小太阳一程',754,400,165,151,771,405,true]]
+ },
+ pier:{
+  title:'抵达 2027',mark:'TOKYO BAY',legend:'东京湾的烟花映在海上。库洛米坐在长椅上，举着写有「主包，这边！」的牌子。',
+  views:[['东京塔',253,'tower'],['烟花',563,'spark'],['接站',991,'greeting'],['站牌',1399,'mark']],
+  spots:[['tower','东京塔的灯',232,464,212,203,250,530,true],['greeting','主包，这边！',1026,579,487,598,1144,614,true],['mark','新年的站牌',1538,175,227,182,1446,202,true]]
+ }
+};
+const meta={
+ platform:['秘密站台','BC-1231　·　PLATFORM 01'],
+ cabin:['01 号靠窗席','THE MOONLIT COAST'],
+ pier:['新年快乐，主包','2027　·　TOKYO BAY'],
+ home:['广州咖啡店','BREAD CAFÉ']
+}
+let screen='',switching=false,timer=0,sceneGen=0,startedAt=0,paintAt=0,nowT=0;
+let active=false,still=false,captionTimer,vanish,zoomId=0,drag=null,current=0,moving=false,lastTouch=0;
+let width=1,height=1,scale=1,leftEdge=0,rightEdge=1672,focusX=0,clickSuppressed=0;
+let ride=null,pendingArrival=false,gateBusy=false,lastTick='',lastNum='',lastHint=-1,awaitingStart=false;
+let videoPromise=false,lastFx=-1,followSign=false;
+let soundClock=0,lastWheel=0,lastBoom=-2,primed=false;
+// Sound. The kinetic effects share the sound setting and interact only with the
+// volume of this scene. The 55 second cue begins after the five second departure.
+let score,player,scoreFetching=false,wind,ambience,filter,anchorAudio,startedMusic=false,bufferFailed=false;
+const fallback=new Audio();fallback.preload='none';
+const synth=()=>R.context&&R.master&&R.noise;
+function sourceTime(){return ride?elapsed()-5:-5}
+function activeSound(){return active&&!R.muted&&!document.hidden&&(!ride||ride.paused==null)}
+function audioLoad(){
+ if(score||scoreFetching||bufferFailed||R.muted||!active||!synth())return;
+ const ac=R.context;scoreFetching=true;
+ fetch(music).then(r=>{if(!r.ok)throw Error('missing');return r.arrayBuffer()})
+  .then(b=>ac.decodeAudioData(b)).then(buffer=>{score=buffer;scoreFetching=false;musicSync()})
+  .catch(()=>{bufferFailed=true;scoreFetching=false;fallback.src=music;musicSync()})
+}
+function quietCue(){
+ if(player){player.onended=null;try{player.stop()}catch{}player.disconnect();player=null}
+ fallback.pause();startedMusic=false
+}
+function musicSync(){
+ const sec=sourceTime();
+ if(!activeSound()||screen!=='cabin'||!ride||sec<0||sec>=54.95){if(player||startedMusic)quietCue();return}
+ if(score&&synth()){
+  const ac=R.context;
+  if(ac.state!=='running')return;
+  if(player&&Math.abs((ac.currentTime-anchorAudio)-sec)<.45)return;
+  quietCue();
+  const voice=ac.createBufferSource(),gain=ac.createGain();
+  voice.buffer=score;voice.connect(gain).connect(R.master);
+  gain.gain.setValueAtTime(0,ac.currentTime);gain.gain.linearRampToValueAtTime(1,ac.currentTime+.22);
+  anchorAudio=ac.currentTime-sec;player=voice;
+  voice.start(0,Math.min(score.duration-.03,sec));voice.onended=()=>{if(player===voice)player=null;voice.disconnect()};
+ }else if(fallback.src&&!startedMusic){
+   startedMusic=true;
+   try{fallback.currentTime=sec;fallback.volume=.68;fallback.play().catch(()=>{startedMusic=false})}catch{startedMusic=false}
+ }
+}
+function muteTracks(){
+ quietCue();
+ if(wind){try{wind.stop()}catch{}wind.disconnect();wind=null}
+ if(ambience)ambience.disconnect();
+ ambience=null
+}
+function audioWake(){
+ if(!activeSound())return;
+ if(synth()){
+  const ac=R.context;
+  if(!wind){
+   wind=ac.createBufferSource();wind.buffer=R.noise;wind.loop=true;
+   filter=ac.createBiquadFilter();filter.type='lowpass';filter.frequency.value=420;
+   ambience=ac.createGain();ambience.gain.value=0;
+   wind.connect(filter).connect(ambience).connect(R.master);wind.start()
+  }
+  const speed=ride?cap(elapsed()/5):0;
+  filter.frequency.setTargetAtTime(screen==='cabin'?180+speed*170:650,ac.currentTime,.37);
+  ambience.gain.setTargetAtTime(screen==='cabin'?.009+.072*speed:.021,ac.currentTime,.26);
+  if(screen!=='pier')audioLoad()
+ }else if(!fallback.src){fallback.src=music;fallback.preload='auto'}
+ musicSync()
+}
+function audioUICheck(){
+ $('#rSound').innerHTML=icon(R.muted?'off':'sound');
+ $('#rSound').setAttribute('aria-label',R.muted?'开启声音':'关闭声音');
+ $('#rSound').setAttribute('aria-pressed',String(!R.muted))
+}
+function whistle(quiet=false){
+ if(!activeSound()||!synth())return;
+ const ac=R.context,t=ac.currentTime;
+ const len=quiet?1.14:1.95;
+ for(const [freq,amt] of [[347,.056],[441,.043],[510,.018],[691,.023],[1038,.006]]){
+  const a=ac.createOscillator(),amp=ac.createGain();a.connect(amp).connect(R.master);
+  a.frequency.value=freq*.96;a.frequency.exponentialRampToValueAtTime(freq,t+.31);
+  a.frequency.linearRampToValueAtTime(freq*.991,t+len*.77);a.frequency.exponentialRampToValueAtTime(freq*.94,t+len);
+  amp.gain.value=.0001;amp.gain.exponentialRampToValueAtTime(amt*(quiet?.29:1),t+.23);
+  amp.gain.setTargetAtTime(0,t+len*.53,.28);a.start();a.stop(t+len+.3)
+ }
+ R.rustle(1.48,.08,0,650,1360)
+}
+function fireworksAudio(){
+ if(!activeSound()||nowT-lastBoom<.63)return;lastBoom=nowT;
+ const dt=.32+Math.random()*.41;
+ R.rustle(.66,.18,dt,289,106);R.strike(135,.8,.105,dt,36);
+ for(let j=0;j<7;j++)R.rustle(.19,.022,dt+.2+j*.045,2290,740)
+}
+function wheel(t,v){
+ if(!activeSound()||v==null||v>59)return;
+ const speed=cap(Math.min(v/6,(60-v)/8),.04,1);
+ if(t-lastWheel>.55+(1-speed)*.95){
+  lastWheel=t;
+  R.rustle(.134,.069*speed,0,367,93);R.strike(83,.112,.035*speed,0,44,'triangle');
+  R.rustle(.112,.058*speed,.135,390,110);
+ }
+ if(t-soundClock>.7){soundClock=t;audioWake()}
+}
+// Do not download the journey from the café until a ticket is issued.
+const bitmapCache=new Map()
+function prepare(name){
+ if(!bitmapCache.has(name)){
+  const img=new Image();img.decoding='async';img.src=file(name);
+  const work=img.decode().then(()=>img).catch(()=>{bitmapCache.delete(name);return null});
+  bitmapCache.set(name,work)
+ }
+ return bitmapCache.get(name)
+}
+function offer(){
+ const b=$('#onward');b.innerHTML=icon('door')+label()+'　›'
+ if(!data.ticket||!R.ticketReady||active)return;
+ const resume=saved.active&&saved.place;
+ if(!primed){
+  primed=true;prepare('platform');
+  if(resume&&Object.prototype.hasOwnProperty.call(rooms,resume))setTimeout(()=>{if(!active&&!layer.open)open()},180)
+ }
+}
+function label(){return saved.arrived?'回到接站的地方':saved.checked?'回到靠窗席':'推开月牙门'}
+function savePlace(){
+ saved.active=active;
+ if(active)saved.place=screen;
+ R.save()
+}
+const pixel=()=>performance.now();
+function elapsed(){
+ if(!ride)return null;
+ if(ride.kind==='live')return cap((R.instant()-depart)/1000,0,60)
+ return cap(((ride.paused??pixel())-ride.start)/1000,0,60)
+}
+function onHold(){
+ if(ride&&ride.kind!=='live'&&ride.paused==null)ride.paused=pixel()
+}
+function resumeRide(){
+ if(!ride||ride.paused==null||layer.open||document.hidden||!active)return
+ ride.start+=pixel()-ride.paused;ride.paused=null
+}
+function showHint(content='',ms=3300,kind=''){
+ clearTimeout(captionTimer);clearTimeout(vanish);
+ root.classList.toggle('reading',kind==='lyric'&&!!content);
+ const el=$('#rLine');el.hidden=!content;el.textContent=content;el.className=kind;
+ if(!content)return;
+ requestAnimationFrame(()=>el.classList.add('in'))
+ captionTimer=setTimeout(()=>{el.classList.remove('in');root.classList.remove('reading');vanish=setTimeout(()=>{el.hidden=true},350)},ms)
+}
+function trans(ms){return new Promise(ok=>setTimeout(ok,R.isReduced?38:ms))}
+function changeQuiet(x){
+ still=x;$('#rRestore').hidden=!x;root.classList.toggle('silent',x)
+ for(const i of ['.r-bar','.r-bottom','#rSpots','#rSkip'])$(i).inert=x;
+ sizeView()
+}
+function room(){return rooms[screen]}
+function setFocus(i){
+ if(current===i&&$('#rRail [aria-current=true]'))return;
+ current=i;for(const el of all('#rRail button'))el.setAttribute('aria-current',String(+el.dataset.view===i))
+}
+function nearest(x){
+ const pts=room().views;let n=0;
+ for(let i=1;i<pts.length;i++)if(Math.abs(pts[i][1]-x)<Math.abs(pts[n][1]-x))n=i
+ return n
+}
+function place(x){
+ focusX=cap(x,leftEdge,rightEdge);
+ world.style.transform='translate3d('+(width*.5-focusX*scale).toFixed(2)+'px,'+((height-941*scale)/2).toFixed(2)+'px,0) scale('+scale+')'
+}
+function sizeView(){
+ if(!active||!screen)return;
+ width=stage.clientWidth;height=stage.clientHeight;if(!width||!height)return;
+ scale=height/941;const half=width*.5/scale;
+ leftEdge=Math.min(836,half);rightEdge=1672-leftEdge;
+ world.style.setProperty('--inv',String(1/scale));
+ stopFly();place(room().views[current][1]);world.classList.toggle('wide',half>836)
+}
+function stopFly(){zoomId++;moving=false}
+function fly(x,ms=920,idx=nearest(x)){
+ const id=++zoomId,from=focusX,to=cap(x,leftEdge,rightEdge),start=pixel();
+ setFocus(idx);ms=R.isReduced?0:ms;moving=true;
+ return new Promise(resolve=>{
+  function next(t){
+   if(id!==zoomId||!active)return resolve(false);
+   const p=ms?cap((t-start)/ms):1;
+   place(lerp(from,to,(1-Math.cos(p*Math.PI))*.5));
+   if(p<1)requestAnimationFrame(next);
+   else{moving=false;resolve(true)}
+  }
+  requestAnimationFrame(next)
+ })
+}
+function indicate(id){
+ const b=$('[data-rhit="'+id+'"]');if(!b)return;
+ b.classList.add('called');setTimeout(()=>b.classList.remove('called'),1900)
+}
+function bump(){lastTouch=pixel()}
+function sameScene(id){return active&&!switching&&screen===id}
+function wireView(){
+ const cfg=room();
+ $('#rName').textContent=cfg.title;$('#rCode').textContent=cfg.mark;$('#rArt').alt=cfg.legend;
+ $('#rRail').innerHTML=cfg.views.map(([name],i)=>`<button data-view="${i}"><i></i>${name}</button>`).join('')
+ for(const el of all('#rRail button'))el.onclick=async()=>{
+  if(switching)return;
+  bump();showHint();const i=+el.dataset.view, [,x,id]=cfg.views[i];
+  const close=Math.abs(cap(x,leftEdge,rightEdge)-focusX)*scale<21;
+  if(!moving&&(close&&i===current||leftEdge===rightEdge)){setFocus(i);return engage(id)}
+  sound('tap');if(await fly(x,760,i)){indicate(id);if(id==='spark')FX.fire(388,200,nowT,true)}
+ }
+ $('#rSpots').innerHTML=cfg.spots.map(([id,copy,x,y,w,h,px,py,plain],i)=>`<button aria-label="${copy}" class="hot ${plain?'r-plain':''}" data-rhit="${id}" style="left:${x-w/2}px;top:${y-h/2}px;width:${w}px;height:${h}px;--x:${px-x+w/2}px;--y:${py-y+h/2}px;--delay:${-i*.49}s"><span class="pin"><small>${copy}</small></span></button>`).join('')
+ for(const el of all('#rSpots button')){
+   el.onclick=()=>{if(pixel()>=clickSuppressed)engage(el.dataset.rhit)};
+   el.onfocus=()=>{if(el.matches(':focus-visible')&&!switching){const x=room().spots.find(p=>p[0]===el.dataset.rhit)[2];if(Math.abs(focusX-x)*scale>width/2-45)fly(x,425)}}
+ }
+ setFocus(current);sizeView()
+}
+
+stage.addEventListener('pointerdown',e=>{
+ if(!active||switching||e.button!==0||!e.isPrimary||e.target.closest('#rSkip,#rRestore'))return;
+ bump();stopFly();
+ drag={id:e.pointerId,x:e.clientX,prev:e.clientX,cx:focusX,pt:pixel(),v:0,moved:false}
+})
+stage.addEventListener('pointermove',e=>{
+ const d=drag;if(!d||d.id!==e.pointerId)return
+ const dx=e.clientX-d.x;
+ if(!d.moved&&Math.abs(dx)<7)return;
+ if(!d.moved){stage.setPointerCapture(d.id);d.moved=true;showHint()}
+ const t=pixel();d.v=d.v*.47+.53*(e.clientX-d.prev)/Math.max(6,t-d.pt);d.prev=e.clientX;d.pt=t;
+ place(d.cx-dx/scale);if(leftEdge!==rightEdge)setFocus(nearest(focusX))
+})
+function lift(e){
+ if(!drag||drag.id!==e.pointerId||e.type==='lostpointercapture'&&e.target!==stage)return
+ const d=drag;drag=null;
+ if(!d.moved)return;
+ clickSuppressed=pixel()+180
+ if(leftEdge===rightEdge)return;
+ const v=pixel()-d.pt<90?d.v:0;
+ const end=cap(focusX-cap(v*170,-width*.63,width*.63)/scale,leftEdge,rightEdge)
+ const index=nearest(end),x=room().views[index][1]
+ fly(Math.abs(end-x)*scale<83?x:end,478,index)
+}
+for(const k of ['pointerup','pointercancel','lostpointercapture'])window.addEventListener(k,lift)
+stage.addEventListener('click',e=>{
+ if(!sameScene('pier')||still||pixel()<clickSuppressed||e.target.closest('button'))return;
+ const b=world.getBoundingClientRect();const x=(e.clientX-b.left)/scale,y=(e.clientY-b.top)/scale
+ if(x<760&&y<530)lightSky(x,y)
+ else if(x>720&&x<1280)engage('greeting')
+ else lightSky()
+})
+// Focus restoration after a modal must not scroll the 1672 × 941 scene on older WebKit.
+if(!CSS.supports('overflow','clip'))stage.addEventListener('scroll',()=>{stage.scrollTop=stage.scrollLeft=0},{passive:true})
+new ResizeObserver(sizeView).observe(stage)
+function videoShouldPlay(){return active&&screen==='cabin'&&ride&&ride.paused==null&&!document.hidden&&!R.isReduced&&!pendingArrival}
+function fallbackMotion(){if(videoShouldPlay()&&!movie.classList.contains('moving'))$('.nearPines').classList.add('drift')}
+function videoStalled(){if(!videoShouldPlay())return;movie.classList.remove('moving');fallbackMotion()}
+function preloadMovie(){
+ if(R.isReduced||movie.getAttribute('src'))return;
+ movie.preload='auto';movie.src=SRC+'coast-1.mp4';movie.muted=true
+}
+function videoUpdate(){
+ if(!videoShouldPlay()){movie.pause();$('.nearPines').classList.remove('drift');return}
+ preloadMovie()
+ if(movie.error){fallbackMotion();return}
+ if(movie.paused&&!videoPromise){
+   videoPromise=true;movie.muted=true;
+   movie.play().catch(()=>{movie.classList.remove('moving');fallbackMotion()}).finally(()=>{videoPromise=false})
+   setTimeout(fallbackMotion,2600)
+ }
+}
+movie.addEventListener('playing',()=>{
+ if(!videoShouldPlay()){movie.pause();return}
+ movie.classList.add('moving');$('.nearPines').classList.remove('drift')
+})
+movie.addEventListener('error',videoStalled)
+movie.addEventListener('waiting',()=>{
+ const at=movie.currentTime;
+ setTimeout(()=>{if(movie.readyState<3&&movie.currentTime===at)videoStalled()},1800)
+})
+function offerFailure(id){
+ showHint('画面正在路上，点这里重新加载。',60000)
+ const el=$('#rLine');root.classList.add('load-error');el.style.pointerEvents='auto'
+ el.onclick=()=>{
+  el.onclick=null;el.style.removeProperty('pointer-events');root.classList.remove('load-error')
+  prepare(id).then(img=>{if(!sameScene(id))return;if(img){$('#rArt').src=img.src;showHint()}else offerFailure(id)})
+ }
+}
+async function switchScene(id,opts={}){
+ if(switching)return;
+ switching=true;const rev=++sceneGen;lastTick='';lastNum='';lastHint=-1;drag=null;
+ const dest=id==='home'?'':id
+ const viewName=dest==='pier'&&R.isReduced?'holiday':dest,load=dest?prepare(viewName):null;
+ if(still)changeQuiet(false);
+ if(active)stopFly()
+ const [title,code]=meta[id];
+ $('#rStop').textContent=title;$('#rShort').textContent=code;
+ curtain.hidden=false;void curtain.offsetWidth;curtain.classList.add('in');showHint();
+ if(!opts.silent)sound(id==='pier'?'bell':'paper');
+ await trans(488);if(rev!==sceneGen)return
+ cancelAnimationFrame(timer);FX.clear();
+ const wasActive=active;active=!!dest;
+ if(!active){
+  if(ride&&ride.kind!=='live'){saved.offset=pendingArrival?0:elapsed();saved.delayed=true}
+  muteTracks();movie.pause();movie.classList.remove('moving');
+  root.hidden=true;pendingArrival=false;ride=null;screen='';savePlace();
+  R.changeSet(false);bump()
+ }else{
+  if(!wasActive)R.changeSet(true)
+  screen=dest;lastFx=-1;followSign=false;
+  awaitingStart=id==='cabin'&&!R.test&&!opts.replay&&!saved.arrived&&!saved.delayed&&R.instant()<arrive;
+  if(id!=='cabin'){ride=null;quietCue();pendingArrival=false}
+  const art=$('#rArt');root.hidden=false;root.dataset.place=id;root.classList.remove('load-error');
+  $('#rLine').onclick=null;$('#rLine').style.removeProperty('pointer-events');
+  root.style.setProperty('--vista','url("'+file(viewName)+'")');
+  root.style.setProperty('--trees','url("'+file('pines')+'")');
+  art.src=file(viewName);$('#glassView').hidden=id!=='cabin';
+  if(id!=='cabin')movie.classList.remove('moving')
+  $('#rCount').hidden=true;$('#rSkip').hidden=true;$('#rMeter').hidden=true;
+  current=id==='platform'?0:id==='cabin'?1:0;
+  if(id==='pier'){saved.arrived=true;saved.delayed=false;saved.offset=0}
+  if(id==='cabin'&&opts.boarded){saved.checked=true;saved.started=saved.started||false}
+  if(id==='platform'){prepare('pass');prepare('cabin')}
+  if(id==='cabin'){preloadMovie();prepare('rose');prepare('pier')}
+  if(id==='pier')prepare('holiday')
+  audioUICheck();wireView();savePlace();startedAt=pixel();nowT=0;lastBoom=-3;
+  root.classList.remove('dimmed')
+  activeSound()&&audioWake();
+  await Promise.race([load,sleep(1800)]);
+  if(rev!==sceneGen)return
+  startedAt=pixel();soundClock=-1;lastWheel=0;pendingArrival=false
+  syncTime();videoUpdate();cancelAnimationFrame(timer);draw(pixel())
+ }
+ await trans(dest?690:180);
+ curtain.classList.remove('in');
+ if(active){$('#rName').focus({preventScroll:true});lastTouch=0}
+ await trans(460);curtain.hidden=true;switching=false;
+ if(!active){
+  if($('#onward').hidden===false)$('#onward').focus({preventScroll:true});
+  return
+ }
+ load.then(img=>{if(!img&&sameScene(dest))offerFailure(dest)})
+ if(id==='platform'){
+  showHint('1 号站台，开往明年的列车。',3700);
+  setTimeout(()=>{if(sameScene(id)&&!lastTouch&&!layer.open&&!still&&leftEdge!==rightEdge)fly(649,2460,1).then(ok=>{if(ok)indicate('gate')})},2600)
+ }else if(id==='cabin'){
+  if(opts.replay)startTrip('replay')
+  else if(saved.delayed&&!saved.arrived){startTrip(R.test?'test':'replay',cap(saved.offset||0,0,59))}
+  else if((saved.started||awaitingStart)&&!saved.arrived&&!R.test&&R.instant()>=arrive)completeTrip()
+  else if(!R.test&&R.instant()>=depart&&R.instant()<arrive&&!saved.arrived)startTrip('live')
+  else showHint('靠窗的位置，果然留着。',3450)
+ }else{
+  if(!opts.restore)showHint('主包，新年快乐。',3800,'lyric')
+  if(opts.restore){place(987);setFocus(2)}
+  else setTimeout(()=>{if(sameScene(id)&&!lastTouch&&!layer.open&&!still)fly(997,3260,2)},2900)
+ }
+ syncTime()
+}
+function open(){
+ if(active||switching||!data.ticket||!R.ticketReady)return
+ const dest=saved.arrived?'pier':saved.checked?'cabin':'platform'
+ const enter=()=>switchScene(dest,{restore:!!saved.arrived})
+ if(layer.open)close(enter);else enter()
+}
+function back(){if(!active||switching)return;switchScene('home')}
+function setCTA(text,fn,sub,detail,arrow=true){
+ const el=$('#rAction');
+ if(el.dataset.caption!==text){el.innerHTML=text+(arrow?icon('right'):'');el.dataset.caption=text}
+ el.onclick=fn;
+ if($('#rBookTitle').textContent!==sub)$('#rBookTitle').textContent=sub
+ if($('#rBookLine').textContent!==detail)$('#rBookLine').textContent=detail
+}
+function startTrip(kind,at=0){
+ if(!sameScene('cabin')||ride)return
+ saved.started=true;saved.delayed=kind!=='live';saved.offset=at;R.save();
+ lastTick='';lastHint=at?Math.floor(at): -1;
+ pendingArrival=false;ride={kind,start:pixel()-at*1000,paused:null};awaitingStart=false;lastTouch=0;
+ if(R.test)R.cue(depart+at*1000)
+ if(kind!=='live'&&movie.readyState>0)movie.currentTime=0;
+ if(!R.isReduced&&!layer.open&&!drag)fly(667,1600,1)
+ audioWake();videoUpdate();if(elapsed()<5)whistle();
+ if(elapsed()<3&&!layer.open)showHint('列车开了。最后一分钟，留给窗外。',3950,'lyric')
+ syncTime()
+}
+function skipToTen(){
+ if(!ride||ride.kind==='live'||elapsed()>=50)return;
+ ride.start=pixel()-50000;lastHint=49;lastTick='';
+ if(R.test)R.cue(depart+50000)
+ showHint();musicSync();syncTime()
+}
+function completeTrip(){
+ if(screen!=='cabin'||switching)return
+ if(layer.open||document.hidden||drag){pendingArrival=true;quietCue();movie.pause();return}
+ pendingArrival=false;quietCue();if(R.test)R.cue(arrive)
+ switchScene('pier')
+}
+function checkOpen(){if(saved.checked)enterSeat();else punch()}
+function enterSeat(){
+ if(layer.open)close(()=>switchScene('cabin',{boarded:true}))
+ else switchScene('cabin',{boarded:true})
+}
+function rideAction(){
+ if(ride)return sendLight()
+ if(!R.test&&R.instant()<depart&&!saved.arrived)return schedule()
+ startTrip(R.test?'test':'replay')
+}
+function timing(){
+ if(!ride)return R.test?(screen==='pier'?arrive+Math.max(0,nowT)*1000:depart-1000):R.instant()
+ return ride.kind==='live'?R.instant():depart+elapsed()*1000
+}
+function syncTime(){
+ if(!active)return
+ const value=elapsed(),local=timing(),timerKey=[Math.floor(local/1000),screen,!!ride,Math.floor(value??0),saved.sun,saved.checked,saved.letter,!!layer.open].join('|')
+ if(timerKey===lastTick)return;lastTick=timerKey
+ const pct=cap((value??0)/60),near=ride&&value>=50;
+ const left=Math.max(0,60-Math.floor(value??0))
+ const a=parts(8,local),b=parts(9,local);
+ $('#rGz').textContent=ride?a.time:a.hm;$('#rJp').textContent=ride?b.time:b.hm
+ $('#rTimes').setAttribute('aria-label','查看时刻表。广州 '+a.time+'，东京 '+b.time);
+ const out=$('#rCount')
+ $('#rMeter').hidden=!ride;$('#rMeter').style.setProperty('--time',pct)
+ $('#rSkip').hidden=!ride||ride.kind==='live'||value>=49
+ if(near&&left>0&&!layer.open){
+   if(lastNum!==left||out.hidden){lastNum=left;out.hidden=false;out.innerHTML='<small>距广州新年</small><i>'+left+'</i>';
+    if(!still&&left>1)sound('tap')}
+ }else out.hidden=true
+ const mark=R.test?'预演 · ':ride?.kind==='replay'?'回看 · ':''
+ if(screen==='platform'){
+  setCTA(saved.checked?'回到车厢':'检票上车',checkOpen,'BC-1231　广州 → 东京',mark+'23:59 发车　·　01 号')
+ }else if(screen==='cabin'){
+  if(ride){
+   setCTA(saved.sun?'再送一束光':'轻点小太阳',sendLight,'01 号靠窗席',mark+'距新年 '+String(left).padStart(2,'0')+' 秒',false)
+  }else if(R.test||local>=arrive||saved.arrived){
+   setCTA(R.test?'鸣笛发车':'重温跨年',rideAction,'01 号靠窗席',R.test?'预演 · 坐好后发车':'走过最后一分钟')
+  }else{
+   const wait=Math.max(0,Math.ceil((depart-local)/1000));
+   setCTA('列车时刻',schedule,'01 号靠窗席','距发车 '+Math.floor(wait/60)+' 分 '+String(wait%60).padStart(2,'0')+' 秒');
+  }
+ }else if(screen==='pier'){
+  setCTA(saved.letter?'收藏这一程':'看看接站牌',saved.letter?keepsake:revealSign,'新年第一站',R.test?'预演 · 2027.01.01':'2027.01.01 · 东京湾')
+ }
+}
+function draw(t){
+ if(!active||document.hidden)return
+ timer=requestAnimationFrame(draw);
+ nowT=(t-startedAt)*.001;
+ if(screen==='cabin'&&!switching){
+  if(!ride&&awaitingStart&&R.instant()>=depart){
+   if(R.instant()<arrive)startTrip('live');
+   else pendingArrival=true
+  }
+  if((pendingArrival||ride&&elapsed()>=60)&&(!pendingArrival||!layer.open&&!drag)){completeTrip();if(switching)return}
+ }
+ syncTime()
+ const value=elapsed();
+ if(ride&&!switching&&!pendingArrival){
+  const phase=Math.floor(value);
+  if(phase!==lastHint){
+    lastHint=phase;
+    if(!layer.open&&!still){
+     if(phase===7)showHint('玻璃上有两盏灯。\n一盏在桌上，一盏在海上。',4550,'lyric');
+     if(phase===16&&!saved.sun)showHint('点一点海上的小太阳，送它一程。',3940)
+     if(phase===26&&pixel()-lastTouch>6500)showHint('原来月亮走得再远，海上也有一条路。',4230,'lyric')
+     if(phase===37&&pixel()-lastTouch>6500)showHint('灯塔亮了一下。是从明年捎来的信号。',4250,'lyric')
+     if(phase===45)showHint('广州也快到明年了。',3480,'lyric')
+     if(phase===49)showHint()
+     if(phase===50&&!drag)fly(646,1430,1)
+    }
+    if(phase%5===0&&ride.kind!=='live'){saved.offset=phase;R.save()}
+   }
+   wheel(nowT,value)
+ }
+ if(!R.isReduced&&t-paintAt>(layer.open?126:32)){
+   paintAt=t;FX.render(screen,nowT,value,{badge:nowT<lastFx,boom:fireworksAudio})
+   if(screen==='cabin'){
+    const hit=$('[data-rhit=sun]'),[x,y]=FX.spot();
+    if(hit)hit.style.transform='translate('+(x-754).toFixed(2)+'px,'+(y-400).toFixed(2)+'px)'
+   }
+ }
+}
+
+// Overlays never discard an open note when the real clock crosses midnight.
+function overlay(type,html){
+ if(!active||switching)return;
+ showHint();onHold();quietCue();present(type,html);videoUpdate();lastTick='';
+ if(ambience&&synth())ambience.gain.setTargetAtTime(.012,R.context.currentTime,.17)
+}
+function afterReading(){
+ if(!active||layer.open)return;
+ resumeRide();lastTick='';videoUpdate();audioWake()
+ if(pendingArrival)completeTrip()
+}
+layer.addEventListener('close',afterReading)
+const headline=(id,title)=>head(id,title)
+function schedule(){
+ if(!active||switching)return
+ const time=timing(),a=parts(8,time),b=parts(9,time);
+ const foot=R.test?(screen==='pier'?'已经到站，可以随时重温旅程。':ride?'预演已暂停，合上时刻表后继续。':'预演中，坐好后点「鸣笛发车」。'):ride?.kind==='replay'||saved.arrived?'这是已经走过的那一分钟，可以随时重温。':time<depart?'可以先上车等候。广州时间 23:59 准时发车。':time>=arrive?'错过了发车也没关系，这一分钟替主包留着。':'列车正在驶向新年。';
+ overlay('railTime',`${headline('BC-1231　·　TIMETABLE','跨年的最后一班车')}
+ <p class="sub">广州 ${a.hm}　·　东京 ${b.hm}</p>
+ <ol class="timetable">${[['23:00','东京零点，车票寄到广州'],['23:59','广州出发，驶过月光海岸'],['00:00','广州跨年，东京湾有人接站']].map(([t,x],i)=>`<li><b>${t}</b><span>${x}</span></li>`).join('')}</ol>
+ <p class="fine">时刻表均为广州时间。${foot}</p>
+ <div class="row"><button id="rScheduleHome" class="ghost">回咖啡店</button><button class="gold" id="rNext">${screen==='platform'?'检票上车':screen==='pier'?'重温旅程':'回到座位'}</button></div>`);
+ $('#rScheduleHome').onclick=()=>close(back)
+ $('#rNext').onclick=()=>{if(screen==='platform')checkOpen();else if(screen==='pier')close(()=>switchScene('cabin',{replay:true}));else close()}
+}
+async function punch(){
+ if(gateBusy||!sameScene('platform'))return;
+ stopFly();
+ overlay('railGate',`${headline('PLATFORM 01　·　BC-1231','月牙检票口')}
+ <p class="sub" id="gateTip">把车票向上推，送进黄铜色的窄缝。</p>
+ <div id="gate"><img class="faceplate" alt="带月牙的黄铜检票口" src="${file('pass')}">
+ <div class="feeder"><button id="validate" aria-label="向上推或点一下检票" disabled>
+ <img id="passCard" alt="广州至东京，主包的 01 号靠窗席"><span class="admit">已检票<small>12.31</small></span></button></div></div>
+ <button id="checkIn" class="gold" disabled>${icon('ticket')}检票上车</button>`)
+ const el=$('#validate'),tip=$('#gateTip'),btn=$('#checkIn'),card=await J.ticket()
+ if(!openPage('railGate')||!el.isConnected)return
+ $('#passCard').src=card.front;btn.disabled=false;el.disabled=false;
+ let start=null,d=0,block=false;
+ async function inspect(){
+  if(gateBusy||!openPage('railGate'))return;
+  gateBusy=true;start=null;el.disabled=true;btn.disabled=true;
+  $('#gate').classList.add('stamping');tip.textContent='车票正在穿过检票口……';sound('paper')
+  await sleep(quietTime(562));saved.checked=true;savePlace()
+  if(openPage('railGate')&&el.isConnected){
+   sound('stamp');tip.textContent='检好了。01 号，靠窗。';btn.textContent='欢迎上车，主包'
+  }
+  await sleep(quietTime(1160));gateBusy=false;
+  if(openPage('railGate')&&el.isConnected)enterSeat()
+ }
+ btn.onclick=inspect;
+ el.onpointerdown=e=>{if(!e.isPrimary||gateBusy)return;d=0;block=false;start=e.clientY;el.classList.add('pulling');el.setPointerCapture(e.pointerId)}
+ el.onpointermove=e=>{
+  if(start===null||gateBusy)return;
+  d=cap(start-e.clientY,0,el.clientHeight*.8)
+  el.style.setProperty('--insert',-d+'px')
+ }
+ function cancel(){start=null;el.classList.remove('pulling');el.style.setProperty('--insert','0px')}
+ el.onpointercancel=cancel;
+ el.onpointerup=()=>{
+  if(start===null)return;
+  block=d>6;start=null;el.classList.remove('pulling')
+  if(d>Math.min(44,el.clientHeight*.22)||d<6)inspect()
+  else cancel()
+ }
+ el.onclick=e=>{if(!e.detail||!block)inspect()}
+}
+function bag(){
+ const names=data.bag.map(i=>J.things[i][0]).join('、');
+ const display=data.bag.length?'你在咖啡店选的'+names+'，一件都没落下。':'小太阳的行李牌已经系好了。想带点什么，可以再回一趟咖啡店。';
+ overlay('railBag',`${headline('LEFT LUGGAGE　·　01','带去明年的行李')}
+ <div class="bag-goods">${data.bag.length?data.bag.map(i=>`<span>${J.charm(i)}${J.things[i][0]}</span>`).join(''):`<span>${J.charm(0)}阳光</span>`}</div>
+ <p class="rail-msg">${display}</p>
+ <p class="fine">${saved.rose?'行李牌的背面，多了一颗金色小太阳。':'那条粉色丝带下，挂着一枚小太阳。'}</p>
+ <div class="row">${!ride?'<button id="rPack" class="ghost">换件行李</button>':''}<button data-dismiss class="gold">收好啦</button></div>`)
+ if($('#rPack'))$('#rPack').onclick=()=>close(async()=>{await switchScene('home');if(!active&&!layer.open)R.trigger('pack')})
+}
+function dessert(){
+ const first=!saved.rose;
+ overlay('railRose',`${headline('WINDOW SEAT　·　01','给主包留的玫瑰慕斯')}
+ <button id="roseDetail" class="${first?'':'tasted'}" aria-label="尝一口玫瑰慕斯"><img src="${file('rose')}" alt="玫瑰慕斯里藏着酸甜的覆盆子，盘里还有一枚金色小太阳。"></button>
+ <p class="rail-msg" id="roseText">${first?'玫瑰的香气，下面还藏着一点酸。':'是覆盆子夹心。盘底还藏了一颗小太阳。'}</p>
+ <button class="gold" id="taste">${first?'尝一口':'收好小太阳'}</button>`)
+ function taste(){
+  if(saved.rose){close(()=>showHint('把小太阳放进了行李箱。',3100));return}
+  sound('glass');$('#roseDetail').classList.add('tasted')
+  saved.rose=true;savePlace();$('#roseText').textContent='果然是酸酸甜甜的覆盆子。盘底还藏了一颗小太阳。';
+  $('#taste').textContent='收好小太阳'
+ }
+ $('#roseDetail').onclick=$('#taste').onclick=taste
+}
+function littleLetter(){
+ sound('paper')
+ overlay('railDesk',`${headline('01　·　BY THE WINDOW','甜点旁边的小卡')}
+ <div class="train-letter"><p>主包，上车啦？</p><p>在咖啡店说很快回来，结果一不小心，跑到明年去了。</p><p>玫瑰甜点在桌上，毯子在手边。靠窗的这个位置，刚好能看见月亮。</p><p>等车一停，往长椅那边看。</p></div>
+ <button class="gold" id="rMoon">看看窗外</button>`);
+ $('#rMoon').onclick=()=>close(()=>{fly(648,1240,1);sendLight()})
+}
+function sendLight(){
+ if(!sameScene('cabin')||layer.open)return
+ if(Math.abs(focusX-659)>width*.4/scale&&leftEdge!==rightEdge)fly(641,940,1)
+ FX.send(nowT);sound('glass');
+ const copy=saved.sun?'今晚的月光，也照到了你这边。':'小太阳顺着月光，又往前走了一点。';
+ saved.sun=true;savePlace();showHint(copy,3930,'lyric')
+}
+function lightSky(x=330+Math.random()*300,y=114+Math.random()*150){
+ if(!sameScene('pier')||layer.open)return
+ if(R.isReduced){showHint('愿主包在新的一年，常常有好事发生。',3300);return}
+ if(x>focusX+width*.45/scale||x<focusX-width*.45/scale)fly(448,1000,1)
+ FX.fire(x,y,nowT,true);
+}
+function engage(id){
+ if(switching||layer.open||still||!active)return
+ bump()
+ switch(id){
+ case 'badge':
+  lastFx=nowT+2.8;whistle(true);showHint('BC-1231。月牙亮了，列车也醒了。',3300);break
+ case 'gate':sound('tap');checkOpen();break
+ case 'board':schedule();break
+ case 'case':sound('paper');bag();break
+ case 'lamp':
+  root.classList.toggle('dimmed');sound('tap');showHint(root.classList.contains('dimmed')?'灯调暗了，海上的光更清楚了。':'留一盏暖灯，慢慢看。');break
+ case 'moon':case 'sun':sendLight();break
+ case 'smallNote':littleLetter();break
+ case 'beacon':whistle(true);showHint('灯塔把远处的海岸，照给夜车看。');break
+ case 'rose':dessert();break
+ case 'spark':case 'tower':lightSky(id==='tower'?233:489,164);break
+ case 'mark':keepsake();break
+ case 'greeting':letter();break
+ }
+}
+async function revealSign(){
+ if(!sameScene('pier')||layer.open||followSign)return
+ bump();showHint();
+ if(Math.abs(focusX-990)*scale>width*.27){
+  followSign=true;
+  const seen=await fly(997,1270,2);
+  if(seen)await trans(620)
+  followSign=false;
+  if(!seen||!sameScene('pier')||layer.open||current!==2)return
+ }
+ letter()
+}
+function letter(){
+ if(!sameScene('pier'))return
+ bump();stopFly()
+ sound('paper');saved.letter=true;savePlace();lastTick='';
+ overlay('railLetter',`${headline('TOKYO BAY　·　2027','接站牌的背面')}
+ <div class="train-letter"><p>主包，新年快乐！</p><p>原来在明年等人，也会忍不住一直看表。</p><p>新的一年，小太阳想多学几样本事。每天往月亮那边走一点，再把沿途遇到的好天气，都装进主包的日子里。</p><p>愿你翻开新一年的每一页，都能收获满满的幸福。</p><p>叮当　☀</p></div>
+ <div class="row"><button class="ghost" id="watchSky">一起看烟花</button><button class="gold" id="keepBtn">收藏这一程</button></div>`)
+ $('#keepBtn').onclick=keepsake;
+ $('#watchSky').onclick=()=>close(async()=>{
+  if(!sameScene('pier'))return
+  if(await fly(387,1530,1))lightSky(359,192)
+ })
+}
+
+async function souvenir(){
+ const [pic,train]=await Promise.all([prepare('holiday'),prepare('platform')]);
+ if(!pic)return null
+ const w=1440,h=2020,cv=document.createElement('canvas');cv.width=w;cv.height=h;
+ const ctx=cv.getContext('2d'),gold='#edc985',paper='#ffefcf',ink='#14243b';
+ const cn='"Songti SC","STSong","SimSun",serif',roman='"Baskerville",Georgia,serif';
+ function write(s,x,y,font,col=gold,align='center'){
+  ctx.font=font;ctx.fillStyle=col;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(s,x,y)
+ }
+ function border(x,y,w,h,col,line=2){ctx.strokeStyle=col;ctx.lineWidth=line;ctx.strokeRect(x,y,w,h)}
+ const bg=ctx.createLinearGradient(40,0,1116,h);bg.addColorStop(0,'#1e3753');bg.addColorStop(.55,'#09172c');bg.addColorStop(1,'#142939')
+ ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);border(31,31,w-62,h-62,gold,3);border(43,43,w-86,h-86,'#ba9d6c');
+ write('B R E A D   C A F É',90,109,'37px '+roman,paper,'left');
+ write('N E W   Y E A R   E X P R E S S',774,111,'24px '+roman);
+ write('BC – 1231',1350,109,'38px '+roman,gold,'right');
+ ctx.drawImage(pic,78,170,1284,723);border(78,170,1284,723,gold,3)
+ write('2 0 2 7',720,996,'80px '+roman);write('主包，新年快乐',720,1108,'600 68px '+cn,paper)
+ write('月亮在窗外，小太阳在站台。',720,1201,'41px '+cn);
+ ctx.fillStyle=paper;ctx.fillRect(80,1301,1280,560);
+ if(train)ctx.drawImage(train,55,88,775,786,109,1332,371,389)
+ write('广 州　→　东 京',912,1401,'600 61px '+cn,ink);
+ write('GUANGZHOU      /      TOKYO',912,1464,'29px '+roman,'#8a6234')
+ write('12.31   23:59      ·      01.01   00:00',912,1555,'43px '+roman,ink);
+ write('01 号靠窗席    /    广州时间',912,1617,'33px '+cn,ink)
+ write('主包的跨年纪念票',912,1690,'500 37px '+cn,ink)
+ ctx.beginPath();ctx.setLineDash([14,10]);ctx.moveTo(94,1745);ctx.lineTo(1345,1745);ctx.strokeStyle='#a88054';ctx.stroke()
+ const chosen=data.bag.map(i=>J.things[i][0]);
+ if(saved.rose)chosen.push('小太阳');
+ write(chosen.length?'带去明年　'+chosen.join('　·　'):'带去明年　一窗月光，和一张小小的车票',720,1803,'34px '+cn,ink)
+ write('01   /   01      ✦      T O K Y O   B A Y',720,1930,'27px '+roman)
+ return cv.toDataURL('image/png')
+}
+async function keepsake(){
+ if(!sameScene('pier'))return
+ overlay('railKeep',`${headline('BREAD CAFÉ　·　2027','收藏这一程')}
+ <p class="fine" id="rKeepLine">正在冲印纪念票……</p>
+ <button id="rPrint" aria-label="放大或缩小跨年纪念票"><img id="rPrintImage" alt="主包的跨年纪念票，东京湾的烟花、接站牌和本次行李"></button>
+ <div class="row"><button class="ghost" id="rPlayBack">重温旅程</button><a class="gold" hidden id="rDownload" download="Bread-Cafe-2027.png">${icon('save')}保存原图</a></div>
+ <button id="rGreeting" class="bare">翻看接站牌</button>`)
+ const img=$('#rPrintImage'),save=$('#rDownload')
+ $('#rPlayBack').onclick=()=>close(()=>switchScene('cabin',{replay:true}))
+ $('#rGreeting').onclick=letter;
+ $('#rPrint').onclick=()=>$('#pane').classList.toggle('zoomed');
+ const src=await souvenir().catch(()=>null)
+ if(!openPage('railKeep')||!img.isConnected)return
+ if(!src){$('#rKeepLine').textContent='没能加载烟花照片，轻点重试。';$('#rPrint').textContent='再试一次';$('#rPrint').onclick=keepsake;return}
+ $('#rKeepLine').textContent='长按图片保存，也可以点一下放大。'
+ img.src=save.href=src;save.hidden=false;sound('snap')
+}
+$('#rHome').onclick=back;$('#rTimes').onclick=schedule;$('#onward').onclick=open
+$('#rSound').onclick=()=>{
+ R.toggleAudio();audioUICheck()
+ if(R.muted)muteTracks();else audioWake()
+ showHint(R.muted?'已静音':'已打开声音',1700)
+}
+$('#rWatch').onclick=()=>changeQuiet(true);$('#rRestore').onclick=()=>changeQuiet(false)
+$('#rSkip').onclick=skipToTen
+$('#rBook').onclick=()=>{if(screen==='pier')revealSign();else schedule()}
+window.addEventListener('keydown',e=>{
+ if(!active||switching||layer.open)return;
+ if(e.key==='Escape'){if(still)changeQuiet(false);else back();return}
+ if(!still&&['ArrowRight','ArrowLeft'].includes(e.key)){
+   e.preventDefault();bump();const i=cap(current+(e.key==='ArrowRight'?1:-1),0,room().views.length-1);fly(room().views[i][1],750,i)
+ }
+})
+function visibility(){
+ if(!active)return;
+ cancelAnimationFrame(timer);
+ if(document.hidden){
+  if(ride&&ride.kind!=='live'){saved.offset=elapsed();savePlace()}
+  onHold();quietCue();movie.pause();drag=null;return
+ }
+ resumeRide();lastTick='';videoUpdate();audioWake();draw(pixel())
+}
+document.addEventListener('visibilitychange',visibility)
+window.addEventListener('pagehide',()=>{if(active){onHold();quietCue();movie.pause();cancelAnimationFrame(timer)}})
+window.addEventListener('pageshow',e=>{if(e.persisted)visibility()})
+window.addEventListener('resize',sizeView)
+return {open,offer,label,audioWake}
+})()

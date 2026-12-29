@@ -13,6 +13,7 @@ function present(type,html){
  if(leaving)return;
  const change=layer.open;
  page++;layer.dataset.type=type;pane.classList.remove('zoomed');
+ $('#close').setAttribute('aria-label',type.startsWith('rail')?'返回旅程':'返回咖啡店');
  body.innerHTML=html;
  if(!change){layer.showModal();layer.scrollTop=0;pane.scrollTop=0}
  else {pane.scrollTop=0;$('#close').focus({preventScroll:true})}
@@ -54,7 +55,7 @@ function guide(){
   return `<button class="line-item ${has(id)?'done':''}" data-open="${id}">${icon(ic)}<span><b>${t}</b><small>${s}</small></span>${icon(has(id)?'tick':'right')}</button>`
  }).join('');
  present('guide',`${head('TRAVEL JOURNAL','旅行手记')}
- <p class="sub">随意逛逛，车票会准时寄来。</p><div class="list">${list}</div>
+ <p class="sub">随意逛逛，车票会准时寄来。</p><div class="list">${list}</div>${data.ticket?'<button class="gold transfer" data-open="rail">'+window.Line.label()+'　›</button>':''}
  <div class="quick"><button data-open="coffee">${icon('coffee')}今日特调</button><button data-open="clock">${icon('time')}双城时钟</button><button data-open="record">${icon('vinyl')}唱片</button></div>
  <p class="fine">${R.persisted?'这本手记保存在此浏览器。':'当前仅在本页内记录。'}${R.test?'预演和实时时钟的记录互相独立。':''}</p>`)
 }
@@ -66,6 +67,7 @@ function clockTick(t){
  $('#cal').textContent=R.test?'正在预演 · 广州时间 12 月 31 日晚 11 点出票':R.liveClock?'已联网校时 · 两地相差一小时':'当前按设备时间显示';
  $('#showPrint').hidden=!ready;
  $('#showPrint').textContent=R.printing?'去看出票':data.ticket?'再看一眼车票':'去取车票';
+ if($('#fastPrint'))$('#fastPrint').hidden=ready;
  $('#departMode').hidden=R.test||ready
 }
 function clock(){
@@ -74,11 +76,16 @@ function clock(){
  <div class="zones">${zone(8,'广州')}${zone(9,'东京')}</div>${stars}
  <div id="clockLead"></div><div id="until"></div><p id="cal" class="fine"></p>
  <button class="gold" id="showPrint" hidden></button>
- <button class="ghost" id="departMode" hidden>预演东京零点 · 30 秒</button>
+ <button class="ghost" id="departMode" hidden>预演双城跨年 · 30 秒出票</button>
  ${R.test?'<div class="row"><button class="bare" id="again">重新预演</button><button class="bare" id="normal">回到实时时钟</button></div>':''}`);
  $('#showPrint').onclick=()=>close(()=>{if(!R.printing)R.trigger('printer')});
  $('#departMode').onclick=()=>{const u=new URL(location.href);u.searchParams.set('countdown','1');location.assign(u.href)};
- if(R.test){$('#normal').onclick=()=>{const u=new URL(location.href);u.searchParams.delete('countdown');location.replace(u.href)};$('#again').onclick=()=>location.reload()}
+ if(R.test){
+  if(!R.ticketReady){
+   const fast=document.createElement('button');fast.id='fastPrint';fast.className='gold';fast.textContent='直接看出票';
+   fast.onclick=()=>close(()=>R.cue(R.start));$('#showPrint').after(fast)
+  }
+  $('#normal').onclick=()=>{const u=new URL(location.href);u.searchParams.delete('countdown');location.replace(u.href)};$('#again').onclick=()=>location.reload()}
  clockTick(R.instant());R.drawHands(R.instant())
 }
 function note(){
@@ -133,11 +140,12 @@ function flipCard(card){
  }
 }
 function door(){
+ if(data.ticket)return window.Line.open();
  present('door',`${head('PLATFORM　·　01','月牙门的另一边')}
  <div class="railcut"></div>
- <p class="copy">${data.ticket?'你听，门后传来了一声汽笛。<br>这趟列车的下一站，是秘密站台。':'门后传来很轻的车轮声。<br>黄铜门把上，刻着和出票机一样的月牙。'}</p>
- <p class="fine">本次预览停在广州咖啡店。</p>
- <button class="gold" data-open="printer">${data.ticket?'翻看车票':R.ticketReady?'去取车票':'去看出票机'}</button>`)
+ <p class="copy">门后传来很轻的车轮声。<br>黄铜门把上，刻着和出票机一样的月牙。</p>
+ <p class="fine">领到车票，就能从这里走进 1 号站台。</p>
+ <button class="gold" data-open="printer">${R.ticketReady?'去取车票':'去看出票机'}</button>`)
 }
 const album=[
  ['winter/media/tokyo-d52d1fb260.webp','12.05','装着东京塔的雪','那场雪小到能捧在手里。\\n轻轻一碰，又能下一整夜。','globe'],
@@ -296,6 +304,7 @@ function visit(id){
   case 'record':return record();
   case 'coffee':return coffee();
   case 'door':return door();
+  case 'rail':return window.Line.open();
   case 'river':return river();
   case 'printer':return enterPrint()
  }
@@ -408,7 +417,8 @@ async function showTicket(fresh=false){
  present('ticket',`${head('BC-1231　·　01','主包的靠窗席')}
  <button id="card" aria-label="翻到车票背面"><span class="cardInner"></span></button>
  <div class="under" id="tip">点一下车票，看看背面。</div>
- <div class="row"><button class="ghost" id="flip">${icon('flip')}翻面</button><button id="save" class="gold" disabled>${icon('save')}保存车票</button></div>
+ <div class="row"><button class="ghost" id="flip">${icon('flip')}翻面</button><button id="save" class="ghost" disabled>${icon('save')}保存车票</button></div>
+ <button class="gold transfer" id="toPlatform" data-open="rail">${icon('door')}${window.Line.label()}　›</button>
  <button class="bare" data-dismiss>回到咖啡店</button>`);
  const id=page;
  if(!ticketSet||!ticketSet.illustrated)ticketSet=await buildTicket();
@@ -431,5 +441,9 @@ async function showTicket(fresh=false){
  };
  if(fresh)sparkles()
 }
-return {visit,clockTick}
+async function ticket(){
+ if(!ticketSet||!ticketSet.illustrated)ticketSet=await buildTicket();
+ return ticketSet
+}
+return {visit,clockTick,head,present,close,openPage,charm,things,ticket}
 })();

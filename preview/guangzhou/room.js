@@ -19,7 +19,7 @@ const saved=get(key);
 const data={did:[],bag:[],page:0,packed:false,ticket:false,...(saved||{})};
 data.did=Array.isArray(data.did)?data.did.filter(v=>typeof v==='string'):[];
 data.bag=Array.isArray(data.bag)?[...new Set(data.bag.filter(v=>Number.isInteger(v)&&v>=0&&v<8))].slice(0,3):[];
-if(test){ data.ticket=false; data.did=data.did.filter(k=>k!=='printer') }
+if(test){ delete data.line;data.ticket=false; data.did=data.did.filter(k=>k!=='printer') }
 const progress=['melody','photo','pack','release','printer'];
 const has=id=>data.did.includes(id);
 let persisted=true;
@@ -31,7 +31,7 @@ function save(){
 function mark(id){if(!has(id))data.did.push(id);save();if(id==='printer')updateClaim()}
 
 let baseMs=Date.now(), baseT=performance.now(), clockKnown=false, calibrated=false, refreshing=false;
-let gesture=false, movie=false, pending=false, skipMovie=false;
+let away=false, gesture=false, movie=false, pending=false, skipMovie=false;
 let sinceStart=0, issued=false, clockSecond=-1, queueTimer=0, backAt=null;
 const instant=()=>baseMs+performance.now()-baseT;
 const parts=(zone,t=instant())=>{
@@ -73,7 +73,7 @@ function haltBackup(){
 }
 let alternative;
 async function useBackup(){
- if(!started||loadingScore||backupPlayer||noPlayer||!soundOn||document.hidden)return;
+ if(away||!started||loadingScore||backupPlayer||noPlayer||!soundOn||document.hidden)return;
  if(!ac){noPlayer=true;playing=false;audioUI();return}
  loadingScore=true;
  try{
@@ -82,7 +82,7 @@ async function useBackup(){
     if(!res.ok)throw Error('music unavailable');
     alternative=await ac.decodeAudioData(await res.arrayBuffer());
    }
-   if(!song.paused||!soundOn||document.hidden)return;
+   if(away||!song.paused||!soundOn||document.hidden)return;
    const player=ac.createBufferSource();player.buffer=alternative;player.loop=true;player.connect(mix);
    player.start(0,scorePausedAt);backupPlayer=player;scoreStartedAt=ac.currentTime-scorePausedAt;playing=true;
  }catch{noPlayer=true}finally{loadingScore=false;audioUI()}
@@ -117,16 +117,17 @@ function startAudio(){
  audioInit();
  if(ac&&ac.state!=='running')ac.resume().catch(()=>{});
  level(mix,.66,.08);
+ if(away){window.Line?.audioWake();return}
  try{song.volume=.76}catch{}
  if(!song.paused||backupPlayer||noPlayer)return;
  if(alternative||song.error){useBackup();return}
  song.play().catch(e=>{playing=false;audioUI();if(e.name!=='NotAllowedError'&&e.name!=='AbortError')useBackup()});
 }
 function toggleAudio(){
- if(noPlayer&&!ac){notify('当前浏览器没有可用的音频播放功能。');return}
+ if(!away&&noPlayer&&!ac){notify('当前浏览器没有可用的音频播放功能。');return}
  soundOn=!soundOn;put('bc1231.guangzhou.sound',soundOn);
- if(soundOn){noPlayer=false;startAudio();notify('已打开店里的声音')}
- else {song.pause();haltBackup();level(mix,0,.04);notify('已静音')}
+ if(soundOn){noPlayer=false;startAudio();if(!away)notify('已打开店里的声音')}
+ else {song.pause();haltBackup();level(mix,0,.04);if(!away)notify('已静音')}
  audioUI()
 }
 function strike(freq,dur,vol,delay=0,end=freq,type='sine'){
@@ -159,7 +160,7 @@ function sound(id){
 $('#sound').onclick=toggleAudio;audioUI();
 function onIntent(e){
  if(!gesture){gesture=true;wakeFilm()}
- if(e.target.closest?.('#sound'))return;
+ if(e.target.closest?.('#sound,#rSound'))return;
  if(!started||song.paused||ac?.state==='interrupted')startAudio()
 }
 for(const event of ['pointerdown','touchend','keydown','click'])document.addEventListener(event,onIntent,{capture:true,passive:true});
@@ -279,7 +280,7 @@ for(const el of all('.hot')){
  el.onfocus=()=>{if(el.matches(':focus-visible')&&!movie){const a=point[el.dataset.id];if(a[6]<cx-hw+22||a[6]>cx+hw-22){active(nearest(a[6]));fly(a[6],470)}}}
 }
 view.addEventListener('pointerdown',e=>{
- if(movie||e.target.closest('#restore,#collect')||!e.isPrimary||e.button!==0)return;
+ if(movie||e.target.closest('#restore,#collect,#onward')||!e.isPrimary||e.button!==0)return;
  stopPan();drag={id:e.pointerId,x:e.clientX,y:e.clientY,prev:e.clientX,t:performance.now(),v:0,from:cx,moved:false};
 });
 view.addEventListener('pointermove',e=>{
@@ -315,7 +316,7 @@ function watch(value){
 }
 $('#watch').onclick=()=>watch(true);$('#restore').onclick=()=>watch(false);
 window.addEventListener('keydown',e=>{
- if(layer.open)return;
+ if(away||layer.open)return;
  if(e.key==='Escape'&&quiet)watch(false);
  if(movie)return;
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(clamp(stops+(e.key==='ArrowRight'?1:-1),0,4))}
@@ -367,6 +368,8 @@ function textTime(t){
 function updateClaim(){
  const ready=issued&&!data.ticket&&!movie&&!pending;
  $('#collect').hidden=!ready;
+ $('#onward').hidden=!data.ticket||!issued||movie;
+ if(data.ticket&&issued)window.Line?.offer();
  $('#collect').innerHTML=icon('ticket')+'取出来自明年的车票';
  $('#printing').classList.toggle('waiting',ready);
  tabs[3].classList.toggle('printOK',ready);
@@ -498,7 +501,7 @@ function weather(time,dt){
  rc.restore()
 }
 let weatherT=0,frameId=0,lastDraw=0,glanceNext=0,visible=false,videoBlocked=false;
-function videoOn(){return visible&&(!layer.open||layer.dataset.type==='clock')&&!document.hidden&&!reduced.matches&&cx+hw>2421}
+function videoOn(){return !away&&visible&&(!layer.open||layer.dataset.type==='clock')&&!document.hidden&&!reduced.matches&&cx+hw>2421}
 function updateVideo(){
  if(!videoOn()){if(!river.paused)river.pause();return}
  if(!river.getAttribute('src')&&!videoBlocked){river.src='art/pearl-boat-1.mp4';setTimeout(showFerry,4600)}
@@ -511,7 +514,7 @@ function showFerry(){
 river.onplaying=()=>{river.classList.add('running');$('#channel').classList.remove('available')};
 river.onerror=()=>{videoBlocked=true;river.classList.remove('running');showFerry()};
 function frame(t){
- if(document.hidden)return;
+ if(document.hidden||away)return;
  const now=instant();
  if(clockSecond!==Math.floor(now/1000))checkTime();
  if(t-lastDraw>(reduced.matches?480:14)&&(layer.dataset.type==='clock'||!layer.open&&cx+hw>1740&&cx-hw<2140)){
@@ -563,8 +566,20 @@ function init(){
  if(hero.complete)show();else {hero.addEventListener('load',show);hero.addEventListener('error',()=>{show();notify('窗边画面没有加载好，请联网刷新。',12000)})}
  resume();if(!test)setInterval(()=>{if(!document.hidden)calibrate()},120000)
 }
+// Both sets share one audio context. Park the café while the railway is in view.
+function changeSet(value){
+ if(away===value)return;
+ away=value;main.inert=away;main.classList.toggle('parked',away);
+ if(away){
+  hintOff();caption('');stopPan();clearInterval(bellTimer);
+  river.pause();song.pause();haltBackup();level(rainVol,0,.18);cancelAnimationFrame(frameId)
+ }else{
+  level(rainVol,.034,.46);resize();updateClaim();resume()
+ }
+}
+function cue(t){if(test){anchor(t);clockKnown=true;checkTime()}}
 window.addEventListener('DOMContentLoaded',init,{once:true});
 return {$,all,icon,pad,data,progress,has,mark,save,put,get,test,start,parts,instant,until,sleep,notify,glance,flash,caption,trigger,go,fly,indicate,layer,main,afterClose,updateVideo,drawHands,sound,quietTime,skip:finishShow,
-  get muted(){return !soundOn},toggleAudio,startAudio,get ticketReady(){return issued},get liveClock(){return calibrated},get isReduced(){return reduced.matches},
+  changeSet,cue,get context(){return ac},get master(){return mix},get noise(){return noise},strike,rustle,get muted(){return !soundOn},toggleAudio,startAudio,get ticketReady(){return issued},get liveClock(){return calibrated},get isReduced(){return reduced.matches},
   get isMovie(){return movie},get printing(){return movie||pending},get persisted(){return persisted}};
 })();
