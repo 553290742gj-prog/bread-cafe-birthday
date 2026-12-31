@@ -9,8 +9,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bread Café">
 <meta property="og:url" content="https://553290742gj-prog.github.io/bread-cafe-birthday/">
-<meta property="og:title" content="来自明年的一张车票 · Bread Café">
-<meta property="og:description" content="广州开往东京的跨年夜车，01 号靠窗席。">
+<meta property="og:title" content="主包的日常小店 · Bread Café">
+<meta property="og:description" content="来点一份喜欢的搭配，看看小羊今天在做什么。">
 <meta property="og:image" content="https://553290742gj-prog.github.io/bread-cafe-birthday/newyear/art/pearl-1.webp">
 <meta property="og:image:width" content="1672">
 <meta property="og:image:height" content="941">
@@ -26,8 +26,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="home.css?v=20270101lamb">
+<link rel="stylesheet" href="daily/cafe.css?v=20270101shop1">
 </head>
-<body>
+<body class="day-shop">
 <div class="h-bg" aria-hidden="true"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <img class="h-lights" id="hLights" src="2026/assets/img/lights.webp" alt="" aria-hidden="true">
@@ -38,30 +39,42 @@
     <div class="brand">
       <p class="h-kicker" id="hKicker">BREAD CAFÉ</p>
       <h1 class="h-title" id="hTitle">Bread Café</h1>
-      <p class="h-season" id="hSeason"></p>
+      <p class="h-season"><span id="hSeason"></span><span class="clock-dot">·</span><time id="gzTime" aria-label="广州时间"></time></p>
     </div>
     <div class="cover">
       <button class="h-npc" id="hNpc" aria-label="主包">
         <img id="hNpcImg" data-regular="assets/img/xiaomianbao.webp" data-newyear="assets/img/xiaomianbao-lamb-1.webp" fetchpriority="high" alt="">
         <noscript><img src="assets/img/xiaomianbao.webp" alt=""></noscript>
       </button>
+      <button type="button" class="find-lamb" id="findLamb" data-view="lamb" aria-label="找小羊" hidden></button>
       <p class="poke-bubble" id="pokeBubble" hidden></p>
       <span class="cover-cap" id="coverCap">轻点她试试</span>
     </div>
     <div class="board">
-      <p class="bd-k">TODAY'S SPECIAL</p>
-      <a class="home-stub" id="homeStub" href="newyear/" hidden aria-label="窗边的跨年车票，重温旅程"><span>BC–1231</span><b>广州 → 东京</b><i>01</i></a>
-      <p class="b-date" id="bDate"></p>
-      <p class="b-text" id="bText"></p>
-      <div class="board-links">
-        <a id="trainShortcut" href="newyear/">跨年车票　›</a>
-        <a id="winterTreat" href="winter/?story=latte&amp;v=20261222a">去尝冬夜甜点　›</a>
+      <div class="welcome-top"><span id="bDate" class="b-date"></span>
+        <a class="home-stub" id="homeStub" href="newyear/" hidden aria-label="窗边的跨年车票，重温旅程"><span>BC–1231</span><b>广州 → 东京</b><i>01</i></a>
       </div>
+      <h2 id="greet" class="hello"></h2>
+      <p class="b-text" id="bText"></p>
+      <button type="button" id="menuCall" class="on-counter" data-view="order">
+        <span class="on-art" id="counterPair"></span>
+        <span class="on-copy"><span id="offerLabel">今日特供</span><strong id="offerName"></strong></span><span id="orderLabel" class="on-action">点单</span>
+      </button>
+      <nav class="shortcuts" aria-label="店里的日常">
+        <button type="button" id="petBtn" data-view="lamb"><span class="dock-image"></span><span class="dock-title">小羊店员</span></button>
+        <button type="button" id="passBtn" data-view="stamp"><span class="dock-image"></span><span class="dock-title">集章卡</span><i id="stampBadge" hidden></i></button>
+        <button type="button" id="lookBtn" data-view="closet"><span class="dock-image"></span><span class="dock-title">店长衣橱</span></button>
+      </nav>
+      <p id="tempNote" role="status" hidden>此浏览器暂时存不住记录，本页仍可体验。</p>
+    </div>
+    <div class="board-links">
+      <a id="trainShortcut" href="newyear/#plans">新年旅行清单　›</a>
+      <a id="winterTreat" href="winter/?story=latte&amp;v=20261222a">冬夜甜点　›</a>
     </div>
   </header>
 
   <!-- 菜单 -->
-  <p class="sec-t"><span>MENU · 今日菜单</span></p>
+  <p class="sec-t"><span>STORIES · 特别营业</span></p>
   <a id="trainDoor" class="hero" href="newyear/" style="--img:url('newyear/art/pearl-1.webp')">
     <span class="hero-tag">2026.12.31</span>
     <span class="hero-txt"><b>来自明年的一张车票</b><small>广州 → 东京　·　BC-1231</small><em>23:00 出票 · 23:59 发车</em></span>
@@ -85,8 +98,20 @@
   </div>
   <div id="shelfLocked"></div>
 
-  <p class="h-foot">Bread Café · since 2026.12.05<br><span id="visitLine"></span></p></main>
+  <p class="h-foot">Bread Café · since 2026.12.05<br><span id="visitLine"></span><br>日常记录保存在当前浏览器</p></main>
 
+<dialog id="atelier" aria-labelledby="panelTitle">
+  <div id="panel" class="shop-panel">
+    <header class="panel-head">
+      <button id="insideBack" type="button" aria-label="返回上一页" hidden>‹</button>
+      <div><small id="panelKicker"></small><h2 id="panelTitle"></h2></div>
+      <button type="button" id="insideClose" aria-label="关闭"></button>
+    </header>
+    <div id="inside" tabindex="-1"></div>
+    <footer id="insideFoot" hidden></footer>
+    <p class="floating-note" id="shopNote" role="status" hidden></p>
+  </div>
+</dialog>
 <!-- 券夹 -->
 <section class="sheet" id="wallet" hidden>
   <div class="sheet-card">
@@ -130,6 +155,9 @@
 
 <script src="2026/config.js"></script>
 <script src="home-config.js?v=20261214s"></script>
-<script src="home.js?v=20270101lamb"></script>
+<script src="daily/shelf.js?v=20270101shop1"></script>
+<script src="daily/daily.js?v=20270101shop1"></script>
+<script src="daily/atelier.js?v=20270101shop1"></script>
+<script src="daily/souvenir.js?v=20270101shop1"></script>
 </body>
 </html>
