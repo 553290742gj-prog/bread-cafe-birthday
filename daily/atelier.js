@@ -204,6 +204,7 @@ const D=window.cafeDaily
    const list=pair.filter(i=>i>=0).map(i=>dishes[i])
    frame('WINDOW TABLE','主包，请慢用',`
     <div class="still-life worktop served">${tray(pair)}</div>
+    ${window.breadSeat ? button('carryToSeat','带去 01 号靠窗座　›','clear','id="wCarry" aria-haspopup="dialog"') : ''}
     <div class="order-slip">
       <div class="slip-top"><b>Bread Café</b><small>Nº ${String(number).padStart(3,'0')}</small></div>
       <p>${date.replaceAll('-','.')}　${time}　·　广州</p>
@@ -212,6 +213,9 @@ const D=window.cafeDaily
     </div>
     <button type="button" class="link-text" data-do="back">再挑一份　›</button>`,button('receipt','保存小票','clear')+button('pin','','sun','id="pinOrder"'))
    markButton(pair)
+ }
+ actions.carryToSeat=(b,o)=>{
+   if(topPage().name==='served')window.breadSeat?.(o.pair,b)
  }
  actions.pin=(b,o)=>{
    const pinned=equals(D.data.pin,o.pair)

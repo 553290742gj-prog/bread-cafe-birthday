@@ -1,10 +1,26 @@
 /* Bread Café offline cache.
  * Bump VERSION whenever site files change so phones pick up the new copy. */
-const VERSION = "bread-winter26-v23";
+const VERSION = "bread-winter26-v24";
 const CORE = [
+  // The light front-desk artwork also serves as the offline fallback. Full scenes and sound load on demand.
+  "daily/window/window.css?v=20270101seat1",
+  "daily/window/landscape.js?v=20270101seat1",
+  "daily/window/player.js?v=20270101seat1",
+  "daily/window/seat.js?v=20270101seat1",
+  "daily/window/art/canton-sun-mini.webp",
+  "daily/window/art/canton-dusk-mini.webp",
+  "daily/window/art/canton-night-mini.webp",
+  "daily/window/art/canton-mist-mini.webp",
+  "daily/window/art/tokyo-sun-mini.webp",
+  "daily/window/art/tokyo-dusk-mini.webp",
+  "daily/window/art/tokyo-night-mini.webp",
+  "daily/window/art/tokyo-mist-mini.webp",
+  "daily/window/art/writing-mini.webp",
+  "daily/window/art/canton-rain-mini.webp",
+  "daily/window/art/tokyo-rain-mini.webp",
   // Cache the counter and everyday interactions. Larger outfits and the terrace load when selected.
-  "daily/cafe.css?v=20270101shop1", "daily/shelf.js?v=20270101shop1", "daily/daily.js?v=20270101shop1",
-  "daily/atelier.js?v=20270101shop1", "daily/souvenir.js?v=20270101shop1", "daily/art/tea-mini-1.webp",
+  "daily/cafe.css?v=20270101shop1", "daily/shelf.js?v=20270101seat1", "daily/daily.js?v=20270101shop1",
+  "daily/atelier.js?v=20270101seat1", "daily/souvenir.js?v=20270101shop1", "daily/art/tea-mini-1.webp",
   "daily/art/lamb-mini-1.webp", "daily/art/holiday-mini-1.webp", "daily/art/tools-mini-1.webp",
   "daily/art/pinboard-2.webp", "daily/art/counter-1.webp", "daily/art/biscuit-2.webp",
   "daily/art/lamb-1.webp", "daily/art/holiday-1.webp", "daily/art/tea-1.webp",
@@ -72,11 +88,11 @@ self.addEventListener("install", e => {
     const c = await caches.open(VERSION);
     // Reuse unchanged event assets when moving from the New Year homepage.
     const existing = await caches.keys();
-    const previous = ["bread-winter26-v22", "bread-winter26-v21", "bread-winter26-v20", "bread-winter26-v19", "bread-winter26-v18", "bread-winter26-v17"].find(k => existing.includes(k));
+    const previous = ["bread-winter26-v23", "bread-winter26-v22", "bread-winter26-v21", "bread-winter26-v20", "bread-winter26-v19", "bread-winter26-v18", "bread-winter26-v17"].find(k => existing.includes(k));
     const prior = previous ? await caches.open(previous) : null;
     await Promise.all(CORE.map(async u => {
       try {
-        const reusable = /^(?:2026|winter|assets)\//.test(u) || (["bread-winter26-v21", "bread-winter26-v22"].includes(previous) && u.startsWith("newyear/")) || (previous === "bread-winter26-v22" && (u.startsWith("daily/") || u.startsWith("home.css?")));
+        const reusable = /^(?:2026|winter|assets)\//.test(u) || (["bread-winter26-v21", "bread-winter26-v22", "bread-winter26-v23"].includes(previous) && u.startsWith("newyear/")) || (["bread-winter26-v22", "bread-winter26-v23"].includes(previous) && (u.startsWith("daily/") || u.startsWith("home.css?")));
         const old = prior && reusable && await prior.match(u);
         if (old) await c.put(u, old);
         else await c.add(new Request(u, { cache: "reload" }));
@@ -121,11 +137,33 @@ self.addEventListener("fetch", e => {
   }
   if (url.origin !== location.origin) return;
 
+  // Seat tracks have independent keys. Never return the Christmas soundtrack for a window loop.
+  // 'postmark' still passes through on devices controlled by the former service worker.
+  const seatPrefix = new URL('daily/window/audio/', self.registration.scope).pathname;
+  if (url.pathname.startsWith(seatPrefix) && url.pathname.endsWith('.mp3')) {
+    e.respondWith((async () => {
+      const c = await caches.open(VERSION).catch(() => null);
+      const cached = c && await c.match(req.url).catch(() => null);
+      if (cached) {
+        const range = req.headers.get("range");
+        if (range && !/^bytes=\d+-\d*$/.test(range)) return fetch(req);
+        return range ? rangeFrom(cached, range) : cached;
+      }
+      const r = await fetch(req);
+      if (c && r.status === 200 && !req.headers.has("range")) {
+        const copy = r.clone();
+        e.waitUntil(c.put(req.url, copy).catch(() => {}));
+      }
+      return r;
+    })());
+    return;
+  }
+
   // A cached HTTP date must never be used for the Christmas seal. Let the browser handle streaming ranges.
   if (url.searchParams.has("postmark") || /\.(mp4|wav)$/.test(url.pathname)) return;
 
-  // music: cached full file, sliced for range requests; otherwise straight to the network
-  if (url.pathname.endsWith(".mp3")) {
+  // Only the legacy event soundtrack uses the MUSIC cache key.
+  if (url.pathname === new URL(MUSIC, self.registration.scope).pathname) {
     e.respondWith((async () => {
       const hit = await caches.match(MUSIC);
       if (hit) return req.headers.get("range") ? rangeFrom(hit, req.headers.get("range")) : hit;

@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="Bread Café">
 <meta property="og:url" content="https://553290742gj-prog.github.io/bread-cafe-birthday/">
 <meta property="og:title" content="主包的日常小店 · Bread Café">
-<meta property="og:description" content="来点一份喜欢的搭配，看看小羊今天在做什么。">
+<meta property="og:description" content="来点一份喜欢的搭配，和小羊一起看广州与东京的窗景。">
 <meta property="og:image" content="https://553290742gj-prog.github.io/bread-cafe-birthday/newyear/art/pearl-1.webp">
 <meta property="og:image:width" content="1672">
 <meta property="og:image:height" content="941">
@@ -27,8 +27,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="home.css?v=20270101lamb">
 <link rel="stylesheet" href="daily/cafe.css?v=20270101shop1">
+<link rel="stylesheet" href="daily/window/window.css?v=20270101seat1">
 </head>
-<body class="day-shop">
+<body class="day-shop window-daily">
 <div class="h-bg" aria-hidden="true"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <img class="h-lights" id="hLights" src="2026/assets/img/lights.webp" alt="" aria-hidden="true">
@@ -67,6 +68,16 @@
       </nav>
       <p id="tempNote" role="status" hidden>此浏览器暂时存不住记录，本页仍可体验。</p>
     </div>
+    <section hidden class="window-invite" aria-label="窗边日常">
+      <div class="win-still" id="winCard" aria-hidden="true"></div>
+      <button type="button" class="win-entry" id="winEntry" aria-haspopup="dialog">
+        <span class="win-eyebrow"><i></i><span id="winHomeCity">广州</span><b>·</b><time id="winHomeTime"></time></span>
+        <strong>01 号靠窗座</strong>
+        <span id="winHomeLine">坐下来，看一会儿窗外</span>
+        <i class="win-go" data-icon="arrow"></i>
+      </button>
+      <button type="button" class="win-mood" id="winHomeMood" aria-haspopup="dialog"><span data-icon="mixed"></span><b>心情天气</b></button>
+    </section>
     <div class="board-links">
       <a id="trainShortcut" href="newyear/#plans">新年旅行清单　›</a>
       <a id="winterTreat" href="winter/?story=latte&amp;v=20261222a">冬夜甜点　›</a>
@@ -153,11 +164,53 @@
   <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
 </section>
 
+<dialog id="windowRoom" aria-label="01 号靠窗座">
+  <div id="wStage" class="w-stage">
+    <div id="wBackdrop" aria-hidden="true"></div>
+    <div id="wScene" class="w-scene" aria-hidden="true">
+      <div class="w-world" id="wWorld">
+        <div class="w-film" id="wFilm"></div>
+        <canvas id="wAtmos"></canvas>
+        <span class="w-lamp"></span>
+      </div>
+    </div>
+    <button id="wGlass" type="button" aria-label="轻点画面，隐藏或唤出操作"></button>
+    <button id="wGuest" aria-label="窗边的小客人" type="button" hidden><i></i></button>
+    <div class="w-shade" aria-hidden="true"></div>
+    <header id="wHeader" class="w-ui">
+      <button type="button" id="wExit" class="w-round" data-icon="back" aria-label="回到店里"></button>
+      <div id="wClocks" aria-label="切换城市">
+        <button type="button" data-city="canton"><span>广州</span><time></time></button>
+        <button type="button" data-city="tokyo"><span>东京</span><time></time></button>
+      </div>
+      <button type="button" id="wMute" class="w-round" data-icon="mute" aria-label="打开声音"></button>
+    </header>
+    <button type="button" id="wKnock" class="w-ui" data-icon="bell" aria-label="轻敲窗铃，看看谁来了"></button>
+    <div id="wHint" role="status" hidden></div>
+    <div id="wDelivery" hidden role="status"></div>
+    <section class="w-ui w-console" id="wConsole" aria-label="靠窗座控制台"></section>
+    <div id="wDrawer" hidden>
+      <button type="button" aria-label="收起面板" id="wScrim"></button>
+      <section class="w-desk" role="region" aria-labelledby="wTitle">
+        <div class="w-notch" aria-hidden="true"></div>
+        <header><div><small id="wEnglish"></small><h2 id="wTitle"></h2></div>
+          <button id="wClose" type="button" class="w-round" data-icon="close" aria-label="关闭面板"></button>
+        </header>
+        <div id="wOptions"></div><div id="wFoot"></div>
+      </section>
+    </div>
+    <div id="wSay" aria-live="polite" class="w-sr"></div>
+  </div>
+</dialog>
+
 <script src="2026/config.js"></script>
 <script src="home-config.js?v=20261214s"></script>
-<script src="daily/shelf.js?v=20270101shop1"></script>
+<script src="daily/shelf.js?v=20270101seat1"></script>
 <script src="daily/daily.js?v=20270101shop1"></script>
-<script src="daily/atelier.js?v=20270101shop1"></script>
+<script src="daily/atelier.js?v=20270101seat1"></script>
 <script src="daily/souvenir.js?v=20270101shop1"></script>
+<script src="daily/window/landscape.js?v=20270101seat1"></script>
+<script src="daily/window/player.js?v=20270101seat1"></script>
+<script src="daily/window/seat.js?v=20270101seat1"></script>
 </body>
 </html>

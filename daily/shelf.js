@@ -112,7 +112,7 @@
     let raf = 0;
     function draw() {
       raf = 0;
-      if (!document.hidden && !reduced.matches && !document.querySelector('#atelier[open]')) {
+      if (!document.hidden && !reduced.matches && !document.querySelector('#atelier[open],#windowRoom[open]')) {
         if (kind !== SD.fx) {
           kind = SD.fx;
           N = kind === "firefly" ? 26 : 42;
@@ -132,11 +132,12 @@
           x.restore();
         }
       }
-      if (!document.hidden && !reduced.matches && !document.querySelector('#atelier[open]')) raf=requestAnimationFrame(draw);
+      if (!document.hidden && !reduced.matches && !document.querySelector('#atelier[open],#windowRoom[open]')) raf=requestAnimationFrame(draw);
     }
     function start(){ if(!raf) draw(); }
     document.addEventListener('visibilitychange', start);
     document.querySelector('#atelier').addEventListener('close', start);
+    document.querySelector('#windowRoom')?.addEventListener('close', start);
     reduced.addEventListener?.('change',()=>{ x.clearRect(0,0,W,Hh);start() });
     start();
   })();
