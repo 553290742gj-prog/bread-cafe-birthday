@@ -1,6 +1,6 @@
 /* Bread Café offline cache.
  * Bump VERSION whenever site files change so phones pick up the new copy. */
-const VERSION = "bread-winter26-v21";
+const VERSION = "bread-winter26-v22";
 const CORE = [
   "newyear/", "newyear/index.html", "newyear/art/moon.svg",
   "newyear/cafe.css?v=g8", "newyear/rail.css?v=r4", "newyear/panorama.js?v=g5",
@@ -15,7 +15,7 @@ const CORE = [
   "winter/media/city23-e579bb9de9.webp", "winter/media/porch23-d443b3b66c.webp",
   "winter/media/sleigh21-843e28c82d.webp",
   "winter/", "winter/index.html", "winter/media/friends20-342acd7e73.webp", "winter/media/guests-7a7a30686f.webp", "winter/media/poster-56101a20a3.webp", "winter/media/hearth13-4c7a601fe8.webp",
-  "./", "index.html", "home.css", "home.js", "home-config.js", "manifest.webmanifest", "assets/img/xiaomianbao.webp",
+  "./", "index.html", "home.css?v=20270101lamb", "home.js?v=20270101lamb", "home-config.js", "manifest.webmanifest", "assets/img/xiaomianbao.webp", "assets/img/xiaomianbao-lamb-1.webp",
   "2026/", "2026/index.html", "2026/style.css", "2026/app.js", "2026/config.js",
   "2026/assets/img/cafe_bg.webp",
   "2026/assets/img/cake.webp",
@@ -63,13 +63,14 @@ const MUSIC = "assets/audio/bgm.mp3";
 self.addEventListener("install", e => {
   e.waitUntil((async () => {
     const c = await caches.open(VERSION);
-    // The birthday and Christmas assets did not change in this release.
+    // The v21 train and earlier birthday and Christmas assets have not changed.
     const existing = await caches.keys();
-    const previous = ["bread-winter26-v20", "bread-winter26-v19", "bread-winter26-v18", "bread-winter26-v17"].find(k => existing.includes(k));
+    const previous = ["bread-winter26-v21", "bread-winter26-v20", "bread-winter26-v19", "bread-winter26-v18", "bread-winter26-v17"].find(k => existing.includes(k));
     const prior = previous ? await caches.open(previous) : null;
     await Promise.all(CORE.map(async u => {
       try {
-        const old = prior && /^(?:2026|winter|assets)\//.test(u) && await prior.match(u);
+        const reusable = /^(?:2026|winter|assets)\//.test(u) || (previous === "bread-winter26-v21" && u.startsWith("newyear/"));
+        const old = prior && reusable && await prior.match(u);
         if (old) await c.put(u, old);
         else await c.add(new Request(u, { cache: "reload" }));
       } catch (_) {}

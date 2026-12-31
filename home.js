@@ -63,11 +63,11 @@
   }
 
   /* ---------- season ---------- */
-  function season() {
+  function season(date) {
     if (params.get("season")) return params.get("season");
-    if (H.festivals.some(f => f.key === "cny" && ymd >= f.from && ymd <= f.to)) return "cny";
-    const m = today.getMonth() + 1, d = today.getDate();
-    if (ymd >= "2026-12-29" && ymd <= "2026-12-31") return "newyear";
+    if (H.festivals.some(f => f.key === "cny" && date >= f.from && date <= f.to)) return "cny";
+    const m = Number(date.slice(5, 7)), d = Number(date.slice(8));
+    if (date >= "2026-12-29" && date <= "2026-12-31") return "newyear";
     if (m === 12) return "xmas";
     if (m === 1 && d <= 7) return "newyear";
     if (m <= 2) return "winter";
@@ -84,10 +84,28 @@
     summer:  { kicker: "SUMMER",           label: "夏日 · 营业中",   fx: "firefly" },
     autumn:  { kicker: "AUTUMN",           label: "秋日 · 营业中",   fx: "leaf" }
   };
-  const S = season(), SD = SEASONS[S] || SEASONS.xmas;
-  document.body.dataset.season = S;
-  $("#hKicker").textContent = "BREAD CAFÉ · " + SD.kicker;
-  $("#hSeason").textContent = S === "newyear" && md.startsWith("12-") ? "跨年季 · 营业中" : SD.label;
+  const portrait = $("#hNpcImg");
+  let S, SD;
+  function showPortrait(newYear) {
+    $("#hNpc").classList.toggle("with-lamb", newYear);
+    $("#hNpc").setAttribute("aria-label", newYear ? "主包抱着红围巾小羊，轻点打个招呼" : "主包");
+    portrait.src = newYear ? portrait.dataset.newyear : portrait.dataset.regular;
+  }
+  portrait.addEventListener("error", () => {
+    if (portrait.getAttribute("src") === portrait.dataset.newyear) showPortrait(false);
+  });
+  function updateSeason(date) {
+    const next = season(date);
+    if (next !== S) {
+      S = next;
+      SD = SEASONS[S] || SEASONS.xmas;
+      document.body.dataset.season = S;
+      $("#hKicker").textContent = "BREAD CAFÉ · " + SD.kicker;
+      showPortrait(S === "newyear");
+    }
+    $("#hSeason").textContent = S === "newyear" && date.slice(5, 7) === "12" ? "跨年季 · 营业中" : SD.label;
+  }
+  updateSeason(ymd);
 
   /* ---------- particles ---------- */
   (function fx() {
@@ -95,7 +113,7 @@
     let W, Hh;
     const size = () => { W = cv.width = innerWidth * D; Hh = cv.height = innerHeight * D; };
     size(); addEventListener("resize", size);
-    const kind = SD.fx, N = kind === "firefly" ? 26 : 42;
+    let kind = SD.fx, N = kind === "firefly" ? 26 : 42;
     const mk = top => ({ x: Math.random() * W, y: top ? -20 : Math.random() * Hh, s: (kind === "snow" ? 1.2 + Math.random() * 2.6 : 3 + Math.random() * 4) * D,
       vy: (kind === "firefly" ? (Math.random() - .5) * .3 : .4 + Math.random() * .9) * D, vx: (Math.random() - .5) * .4 * D, r: Math.random() * 6.28, vr: (Math.random() - .5) * .04, t: Math.random() * 100,
       c: kind === "leaf" ? ["#e88a3a", "#d0603a", "#f2b04a", "#b8562e"][Math.floor(Math.random() * 4)] : kind === "red" ? ["#e2434f", "#f2c45a", "#ff8a6b"][Math.floor(Math.random() * 3)] : kind === "spark" ? ["#f2c45a", "#ffffff", "#ffd6e0"][Math.floor(Math.random() * 3)] : "#fff" });
@@ -104,6 +122,11 @@
     window.__fxBurst = burst;
     function draw() {
       if (!document.hidden) {
+        if (kind !== SD.fx) {
+          kind = SD.fx;
+          N = kind === "firefly" ? 26 : 42;
+          ps = Array.from({ length: N }, () => mk(false));
+        }
         x.clearRect(0, 0, W, Hh);
         for (const p of ps) {
           p.t += .02; p.r += p.vr;
@@ -148,7 +171,7 @@
       const mdNow = date.slice(5);
       const message = date === ymd ? line : H.special[mdNow] || H.daily[Math.floor((now + 8 * 3600000) / 86400000) % H.daily.length];
       $("#bDate").textContent = date.replaceAll("-", ".") + " · 今日特供";
-      if (first) $("#hSeason").textContent = "新年 · 营业中";
+      updateSeason(date);
       typeText($("#bText"), first ? "早呀，主包。昨晚那趟列车已经到站啦。今天是 2027 年的第一天，想从哪里开始呢？" : message);
       greetingDate = date;
     }

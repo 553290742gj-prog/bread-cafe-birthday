@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home.css?v=20261229trip">
+<link rel="stylesheet" href="home.css?v=20270101lamb">
 </head>
 <body>
 <div class="h-bg" aria-hidden="true"></div>
@@ -41,7 +41,10 @@
       <p class="h-season" id="hSeason"></p>
     </div>
     <div class="cover">
-      <button class="h-npc" id="hNpc" aria-label="主包"><img id="hNpcImg" src="assets/img/xiaomianbao.webp" alt=""></button>
+      <button class="h-npc" id="hNpc" aria-label="主包">
+        <img id="hNpcImg" data-regular="assets/img/xiaomianbao.webp" data-newyear="assets/img/xiaomianbao-lamb-1.webp" fetchpriority="high" alt="">
+        <noscript><img src="assets/img/xiaomianbao.webp" alt=""></noscript>
+      </button>
       <p class="poke-bubble" id="pokeBubble" hidden></p>
       <span class="cover-cap" id="coverCap">轻点她试试</span>
     </div>
@@ -127,6 +130,6 @@
 
 <script src="2026/config.js"></script>
 <script src="home-config.js?v=20261214s"></script>
-<script src="home.js?v=20261229trip"></script>
+<script src="home.js?v=20270101lamb"></script>
 </body>
 </html>
