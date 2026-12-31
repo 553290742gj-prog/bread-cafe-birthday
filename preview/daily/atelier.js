@@ -252,7 +252,19 @@ const D=window.cafeDaily
    if(D.scarf()==='auto'&&D.holiday()>=0)return ['今天戴了顶小皇冠，来听听铃声吧。','换好新春小袄，来拜年啦。','红帽子一戴，今天帮忙送礼物。','今天的草莓蛋糕，留给寿星。'][D.holiday()]
    return D.data.fed===D.now.date?'吃过小饼干，正等主包摸摸头。':'轻轻摸摸头，或者给它一块小饼干。'
  }
-  views.lamb=o=>{
+ // Load the eating pose on entering the counter. On slow connections keep the current
+ // pose visible until the replacement is ready, and ignore a tap superseded by a nap.
+ let biscuitSheet
+ function warmBiscuits(){
+   if(!biscuitSheet){
+     const image=new Image()
+     image.src=art('biscuit')
+     biscuitSheet=image
+   }
+   return biscuitSheet
+ }
+ views.lamb=o=>{
+   warmBiscuits()
    const spot=D.now.day%3
    const sleepy=D.sleeping()
    const fed=D.data.fed===D.now.date
@@ -267,7 +279,7 @@ const D=window.cafeDaily
      <div class="lamb-controls">
        <button type="button" data-do="cuddle"><span class="pet-symbol">${piece('lamb',0)}</span>摸摸头</button>
        <button type="button" data-do="bell"><span class="pet-symbol">${piece('tools',2)}</span>摇摇铃</button>
-       <button type="button" data-do="cookie"><span class="pet-symbol">${piece('tools',3)}</span><span id="cookieLabel">${fed?'再尝一口':'喂饼干'}</span></button>
+       <button type="button" data-do="cookie"><span class="pet-symbol">${piece('pinboard',1)}</span><span id="cookieLabel">${fed?'再尝一口':'喂饼干'}</span></button>
      </div>
      <div class="scarfs">
        <div class="line-head"><h3>小羊的围巾</h3><small>${count()<3?'抹茶绿 · 集满 3 枚章':D.holiday()>=0?'自动换上节日装':'轻点试戴'}</small></div>
@@ -275,11 +287,26 @@ const D=window.cafeDaily
      </div>`,button('nap',sleepy?'叫醒小羊':'让它打个盹','clear')+button('close','回到店里'))
    showPet(o.award?'把那条抹茶绿的围巾给小羊试试吧。':petInfo())
  }
- let settle
+ let settle,gesture=0
  function showPet(text,mode=''){
    const el=$('#petHead')
    if(!el)return
+   const pending=++gesture
    if(settle){clearTimeout(settle);timers.delete(settle)}
+   if(mode==='cookie'){
+     const image=warmBiscuits()
+     if(!image.complete||!image.naturalWidth){
+       const tapIsCurrent=()=>pending===gesture&&el.isConnected
+       $('#petLine').textContent='小羊伸出两只前蹄，等着接饼干。'
+       image.decode().then(()=>{
+         if(tapIsCurrent()&&image.naturalWidth)showPet(text,mode)
+       }).catch(()=>{
+         if(image===biscuitSheet)biscuitSheet=null
+         if(tapIsCurrent())showPet('小羊接住了饼干，开心地晃了晃耳朵。','stroke')
+       })
+       return
+     }
+   }
    const pose=mode==='cookie'?1:undefined
    el.innerHTML=`<span class="pet-pose ${mode}">${pet(pose)}</span>`
    el.classList.toggle('asleep',D.sleeping())
@@ -369,16 +396,18 @@ const D=window.cafeDaily
    const auto=D.data.outfit==='auto'||count()<lookInfo(D.data.outfit)?.day
    const h=$('#hanger')
    h.innerHTML=`<img class="fit-${o.id}" src="${art(o.id+'-mini')}" alt="${l.name}">`
-   if(!locked){
-    const pic=new Image()
-    pic.className='fit-'+o.id
-    pic.alt=l.name
-    pic.onload=()=>{if(h.isConnected&&o.id===l.id)h.replaceChildren(pic)}
-    pic.src=lookImage(o.id)
-   }
-   $('#seasonIndicator').textContent=locked?'常客限定':current?(auto?'当前 · 自动':'当前 · 固定'):'试穿中'
+   // The stamp gates wearing the uniform, not a clear preview in the wardrobe.
+   const collab=l.id==='apron'
+   $('#panelKicker').textContent=collab?'BREAD COFFEE × BREAD CAFÉ':'THE WARDROBE'
+   h.closest('.fitting-room').classList.toggle('collab',collab)
+   const pic=new Image()
+   pic.className='fit-'+o.id
+   pic.alt=collab?'BREAD COFFEE 窗边座制服，奶油色报童帽配格纹吐司结、棕色围裙':l.name
+   pic.onload=()=>{if(h.isConnected&&o.id===l.id)h.replaceChildren(pic)}
+   pic.src=lookImage(o.id)
+   $('#seasonIndicator').textContent=locked?'联动限定 · 试穿':current?(auto?'当前 · 自动':'当前 · 固定'):'试穿中'
    $('#tryName').textContent=l.name
-   $('#tryLine').textContent=locked?stampHint(l.day):l.line
+   $('#tryLine').textContent=locked?`还差 ${l.day-count()} 枚章，\n就能穿它去当班啦。`:l.line
    $('#tryIndex').textContent=`${D.pad(looks.indexOf(l)+1)} / ${looks.length}`
    const use=$('[data-do="wear"]'),reset=$('[data-do="autoWear"]')
    use.disabled=locked
@@ -484,7 +513,7 @@ const D=window.cafeDaily
        <h3>日期与节日</h3>
        <div class="options dates">${dateOptions.map(([d,n])=>option('date',d,n)).join('')}</div>
        <p>只改变预演小店的问候、造型和集章进度。正式站和日常预览的记录都不受影响。</p>
-       <a href="preview/daily/?v=1">回到日常预览　›</a>
+       <a href="preview/daily/?v=2">回到日常预览　›</a>
       </div>`,button('mockReset','重选','clear')+button('mockApply','看看效果'))
      syncMock(o)
    }
@@ -496,6 +525,8 @@ const D=window.cafeDaily
      o.test[f]=f==='count'?Number(b.dataset.value):b.dataset.value
      syncMock(o)
    }
+   // A shareable fitting-room link never changes the saved outfit.
+   if(new URLSearchParams(location.search).get('view')==='apron')go('closet',{id:'apron'})
    actions.mockReset=(b,o)=>{o.test={count:1,time:'',date:''}; syncMock(o)}
    actions.mockApply=(b,o)=>{
      close()

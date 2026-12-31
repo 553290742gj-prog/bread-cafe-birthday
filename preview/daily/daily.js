@@ -6,7 +6,9 @@ const params = new URLSearchParams(location.search)
 const preview=location.pathname.includes('/preview/daily/')
 const trial=preview&&['try','day','date','time','season'].some(k=>params.has(k))
 const key = 'bc.daily.'+(trial?'rehearsal':preview?'preview':'home')+'.1'
-const art = name => `preview/daily/art/${name}-1.webp`
+// The café's image cache ignores URL queries, so refreshed art has its own file name.
+const newArt=new Set(['biscuit','pinboard','apron','apron-mini'])
+const art = name => `preview/daily/art/${name}-${newArt.has(name)?2:1}.webp`
 const artRoot = {classic:'assets/img/xiaomianbao.webp',wool:'assets/img/xiaomianbao-lamb-1.webp'}
 const lookImage = name=>artRoot[name]||art(name)
 const looks=[
@@ -20,7 +22,7 @@ const looks=[
   ['autumn','秋日针织','今天的银杏叶，刚好够当一枚书签。'],
   ['rain','雨天透明伞','等雨小一点再出发，雨伞就在门口。'],
   ['sleep','星星睡衣','小星星已经困了。晚安，主包。'],
-  ['apron','咖啡店制服','围裙上别好小吐司，今天可以开店啦。',15]
+  ['apron','窗边座制服','别好格纹蝴蝶结，今天去运河边当班。',15]
 ].map(([id,name,line,day=0])=>({id,name,line,day}))
 const dishes=[
  ['黑芝麻羊奶拿铁','黑芝麻拿铁','现磨黑芝麻，羊奶本身就有一点甜。','把炒香的黑芝麻磨细','让羊奶和芝麻香融在一起',4,5],
@@ -36,7 +38,7 @@ const dishes=[
 const awards=[
  [3,'抹茶围巾','小羊有新围巾了','lamb'],
  [7,'小羊布丁','菜单里多了一道隐藏甜点','order'],
- [15,'咖啡店制服','换好围裙，和小羊一起开店','closet'],
+ [15,'窗边座制服','BREAD COFFEE 联动','closet'],
  [30,'三十日明信片','带走一张窗边的明信片','postcard'],
  [52,'秘密露台','楼上有个看珠江的好位置','terrace'],
  [100,'百日灯会','点亮一百盏灯，收下纪念票','festival']
@@ -184,7 +186,8 @@ function petArt(pose=sleeping()?2:0){
  const choice=scarf(),h=holiday()
  if(!pose&&h>=0&&choice==='auto')return ['holiday',h]
  const c=choice==='green'?1:choice==='blue'?2:0
- return ['lamb',3*c+pose]
+ // The two forehooves lift off the counter when the lamb takes its biscuit.
+ return pose===1?['biscuit',c]:['lamb',3*c+pose]
 }
 
 // The illustrated sheets have transparent gutters. Keep their native ratios, including when printed.
@@ -198,20 +201,24 @@ function petArt(pose=sleeping()?2:0){
  function cells(xs,ys){
   return ys.slice(1).flatMap((y,r)=>xs.slice(1).map((x,c)=>[xs[c],ys[r],x-xs[c],y-ys[r]]))
  }
+ const strips={biscuit:3,pinboard:2}
  function crop(name,i){
+  const n=strips[name]
+  if(n)return [i/n,0,1/n,1,1]
   const [x,y,w,h]=maps[name][i],W=name==='seals'?1086:1254,H=name==='seals'?1448:1254
   return [x/W,y/H,w/W,h/H,w/h]
  }
  function piece(name,i,mini=true){
    const [x,y,w,h,ratio]=crop(name,i)
-   const image=art(name+(mini&&name!=='seals'?'-mini':''))
-   const size=`${100/w}% ${100/h}%`,position=`${100*x/(1-w)}% ${100*y/(1-h)}%`
+   const image=art(name+(mini&&!strips[name]&&name!=='seals'?'-mini':''))
+   const size=`${100/w}% ${100/h}%`,position=`${w<1?100*x/(1-w):0}% ${h<1?100*y/(1-h):0}%`
    return `<span class="cut cut-${name}" data-item="${i}" aria-hidden="true"><span style="width:${Math.min(1,ratio)*100}%;height:${Math.min(1,1/ratio)*100}%;background-image:url('${image}');background-size:${size};background-position:${position}"></span></span>`
  }
  const pet=(pose,mini=false)=>piece(...petArt(pose),mini)
- const badgeIcon = (day)=>({3:piece('lamb',3),7:piece('tea',8),15:piece('tools',0),30:piece('seals',7),52:piece('seals',3),100:piece('seals',11)})[day]
+ const badgeIcon = (day)=>({3:piece('lamb',3),7:piece('tea',8),15:piece('pinboard',0),30:piece('seals',7),52:piece('seals',3),100:piece('seals',11)})[day]
  const lookInfo=id=>looks.find(l=>l.id===id)
  function poke(i){
+  if(i===1&&worn()==='apron')return '窗边 A 桌的咖啡好啦。坐在这儿，正好能看见小船经过。'
   const pick=favourite()
   return [
    pick.known?`老样子是${pairText(pick.pair,true)}，记住啦。`:lookInfo(worn()).line,
@@ -279,7 +286,7 @@ function petArt(pose=sleeping()?2:0){
    $('#counterPair').innerHTML=pick.pair.filter(i=>i!==-1).map(i=>piece('tea',i)).join('')
    $('#menuCall').setAttribute('aria-label',`点单，${pairText(pick.pair)}，可以更换搭配`)
    $('#petBtn .dock-image').innerHTML=pet(undefined,true)
-   $('#lookBtn .dock-image').innerHTML=piece('tools',0)
+   $('#lookBtn .dock-image').innerHTML=piece('pinboard',0)
    $('#passBtn .dock-image').innerHTML=piece('tools',1)
    $('#passBtn .dock-title').textContent=`集章卡 · ${count()}`
    $('#stampBadge').hidden=data.seen===seenId()||!count()
